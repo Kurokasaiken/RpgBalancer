@@ -1,0 +1,51 @@
+{
+  "round": {
+    "path": "public/assets/ui/hud-real/controls/stash-filter-round-gemini.webp",
+    "size": [
+      128,
+      128
+    ],
+    "sha256": "be86d1747a3ce2126198542660abda0fdaa18b075e8b5424deb3da01baeb1ed8"
+  },
+  "pill": {
+    "path": "public/assets/ui/hud-real/controls/stash-filter-pill-empty-gemini.webp",
+    "size": [
+      160,
+      83
+    ],
+    "sha256": "b7111441de2b7f3bf75182829abef4b8a62e49bfe7d870e8e6b29df9561a097e"
+  },
+  "icon-all": {
+    "path": "public/assets/ui/hud-real/controls/stash-filter-icon-all-gemini.webp",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "7e3439a1ad8cb19166a4f36e312ef9b664f02e8e0946aa9a7d19e6b3973835ee"
+  },
+  "icon-equipment": {
+    "path": "public/assets/ui/hud-real/controls/stash-filter-icon-equipment-gemini.webp",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "d4def449ac23eb0dbc568e158b2fe3d492b0a42a890042fe8ab085cd64bff188"
+  },
+  "icon-consumable": {
+    "path": "public/assets/ui/hud-real/controls/stash-filter-icon-consumable-gemini.webp",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "1ca23dddce1ed9f2920e2be31fa5f0eac888d3e6e9eb8eed173048cac943f1ab"
+  },
+  "all-pill-reference": {
+    "path": ".mw/specs/hud-real/refs/plan137-stash-filter-gemini-20261127/all-pill-reference-keyed.png",
+    "size": [
+      320,
+      147
+    ],
+    "sha256": "ff23bf8e297ff6342242fb5269e534e093fc03de48b9fd8325423b84c014fb5b",
+    "runtime": false
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "open-sea-reefs-build/v1",
+  "inputs": {
+    "candidate": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix-snowcap/candidate.png",
+      "sha256": "8998284ba9803aa8d9c6d296070f1866eb3d48d02940f1056b7f0772311cfbde"
+    },
+    "landMask": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix-snowcap/land-out.png",
+      "sha256": "584a9af1e4802ce42f7fae5f8c817542982d09db17bd5dbe77c27e23a394b0b4"
+    },
+    "placementCatalog": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/placement-catalog.json",
+      "sha256": "81d0819f7fc758b28cab52f6bc5ca4d198dd6cf72fb70335bfe4b9c28b9ce24f"
+    }
+  },
+  "method": "deterministic donor extraction + transform + local sea grade + procedural shallow/contact/foam; no Gemini pixels",
+  "fragments": [
+    {
+      "placementId": "osr-west-north-reef",
+      "kind": "decorativeReef",
+      "center": {
+        "x": 568,
+        "y": 492
+      },
+      "footprintEllipse": {
+        "rx": 68,
+        "ry": 42,
+        "rotationDeg": -12
+      },
+      "donor": {
+        "id": "round-stack-east",
+        "bbox": [
+          2387,
+          1042,
+          2458,
+          1130
+        ],
+        "source": "recomposed-candidate-v10-islandfix-snowcap/candidate.png"
+      },
+      "transform": {
+        "scale": 0.9,
+        "rotate": 10.0,
+        "flip": false,
+        "opacity": 0.88,
+        "seed": 4201,
+        "haloStrength": 0.18,
+        "foamStrength": 0.24,
+        "gradeStrength": 0.055
+      },
+      "pasteOrigin": [
+        466,
+        388
+      ],
+      "localSize": [
+        204,
+        207
+      ],
+      "spriteSize": [
+        56,
+        59
+      ],
+      "seaMeanRGB": [
+        11.2,
+        88.07,
+        115.18
+      ],
+      "solidPixels": 850,
+      "effectPixels": 6337
+    },
+    {
+      "placementId": "osr-west-south-islet",
+      "kind": "latentCandidate",
+      "center": {
+        "x": 640,
+        "y": 990
+      },
+      "footprintEllipse": {
+        "rx": 82,
+        "ry": 62,
+        "rotationDeg": 8
+      },
+      "donor": {
+        "id": "nw-micro-islet-full",
+        "bbox": [
+          365,
+          78,
+          455,
+          165
+        ],
+        "source": "recomposed-candidate-v10-islandfix-snowcap/candidate.png"
+      },
+      "transform": {
+        "scale": 0.86,
+        "rotate": 5.0,
+        "flip": true,
+        "opacity": 0.96,
+        "seed": 4202,
+        "haloStrength": 0.24,
+        "foamStrength": 0.22,
+        "gradeStrength": 0.035
+      },
+      "pasteOrigin": [
+        531,
+        880
+      ],
+      "localSize": [
+        218,
+        221
+      ],
+      "spriteSize": [
+        70,
+        73
+      ],
+      "seaMeanRGB": [
+        20.23,
+        108.94,
+        135.33
+      ],
+      "solidPixels": 1615,
+      "effectPixels": 8116
+    },
+    {
+      "placementId": "osr-east-sea-stack",
+      "kind": "decorativeReef",
+      "center": {
+        "x": 2395,
+        "y": 805
+      },
+      "footprintEllipse": {
+        "rx": 44,
+        "ry": 70,
+        "rotationDeg": 3
+      },
+      "donor": {
+        "id": "spike-stack-west",
+        "bbox": [
+          135,
+          590,
+          220,
+          705
+        ],
+        "source": "recomposed-candidate-v10-islandfix-snowcap/candidate.png"
+      },
+      "transform": {
+        "scale": 0.68,
+        "rotate": -7.0,
+        "flip": true,
+        "opacity": 0.86,
+        "seed": 4203,
+        "haloStrength": 0.16,
+        "foamStrength": 0.25,
+        "gradeStrength": 0.07
+      },
+      "pasteOrigin": [
+        2288,
+        700
+      ],
+      "localSize": [
+        214,
+        211
+      ],
+      "spriteSize": [
+        66,
+        63
+      ],
+      "seaMeanRGB": [
+        18.32,
+        119.1,
+        141.18
+      ],
+      "solidPixels": 2120,
+      "effectPixels": 9497
+    }
+  ],
+  "validation": {
+    "approvedCount": 3,
+    "latentCount": 1,
+    "solidLandOverlapPixels": 0,
+    "anyLandOverlapPixels": 0,
+    "fragments": [
+      {
+        "id": "osr-west-north-reef",
+        "alphaPixels": 6337,
+        "maxDistance": 48.84,
+        "clearanceRadius": 118.0,
+        "withinClearancePlus18": true
+      },
+      {
+        "id": "osr-west-south-islet",
+        "alphaPixels": 8116,
+        "maxDistance": 58.52,
+        "clearanceRadius": 136.0,
+        "withinClearancePlus18": true
+      },
+      {
+        "id": "osr-east-sea-stack",
+        "alphaPixels": 9497,
+        "maxDistance": 64.88,
+        "clearanceRadius": 124.0,
+        "withinClearancePlus18": true
+      }
+    ],
+    "pass": true
+  },
+  "outputs": {
+    "layer": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/layer-open-sea-reefs.png",
+      "sha256": "b280c543a714f47b629d03748bbbb47f5587fc76c628264e33eb6ff72f6d737a"
+    }
+  }
+}

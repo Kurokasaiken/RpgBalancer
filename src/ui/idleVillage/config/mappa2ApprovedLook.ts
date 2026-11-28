@@ -7,6 +7,7 @@
  * (the pin test `tests/unit/mappa2ApprovedLook.test.ts` makes the change explicit).
  */
 import type { PixiMapTune, PixiWorldMapEffects } from '@/ui/idleVillage/pixiSpike/PixiWorldMap';
+import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
 
 
 export const MAPPA2_MANIFEST_PATH = '/assets/world/mappa2/base/manifest.json';
@@ -92,14 +93,18 @@ const hexToRgb01 = (hex: string): [number, number, number] => {
 
 const v = MAPPA2_APPROVED;
 
+const SEA_FIT = DEFAULT_GAME_FRAME_CONFIG.worldDressing.safeFit;
+
 /** The PixiWorldMap props that make the approved look (everything except camera, regions and callbacks). */
 export const MAPPA2_APPROVED_MAP_PROPS = {
   manifestPath: MAPPA2_MANIFEST_PATH,
   stageColor: MAPPA2_STAGE_COLOR,
-  /* R-331 (ruling Director): the resting cover fit is also the widest allowed zoom —
-   * no sea margin, so wheel-out clamps at the resting scale and the procedural-sea
-   * band is never shown. */
-  seaMargin: { xPx: 0, yPx: 0 },
+  /* R-398 (ruling Director 2026-11-28, supersedes the R-331 round-2 pin): the zoom lock is
+   * OFF — wheel-out may travel below the resting cover fit down to the manifest `minZoom`,
+   * across the same open-sea margins the /gameOld worldDressing ships (R-148): the deep-sea
+   * shader fades to fog ~1700 world px out, so the band reads as open ocean. mappa2 keeps its
+   * cover fit as the resting look; the Director is calibrating the resting % via the +/− chrome. */
+  seaMargin: { xPx: SEA_FIT.seaMarginPx, yPx: SEA_FIT.seaMarginYPx ?? SEA_FIT.seaMarginPx },
   tune: {
     cloudParallax: 1,
     cloudMorph: 1,
@@ -171,5 +176,22 @@ export const MAPPA2_V2_LAND = {
 export const MAPPA2_V2_TILES = {
   manifestUrl: '/assets/world/mappa2/base/tiles/v2/tiles.json',
   budget: { budgetCells: 72 }, // desktop Retina: at overview the whole map (66 cells, ~70 MB) is already magnified 1.17x
+} as const;
+
+/* PLAN-135 P5 (Director ruling §17, recomposed-candidate-v12-manual-island): /game runs the approved
+ * recomposed composition — continent 0.90 about canvas centre +58 px, corner masses at identity,
+ * sea-filled margins. The pack lives at `world/mappa2/rc/` (regenerated masks, remapped coordinate
+ * JSONs, symlinks to unchanged art); painted layers ship as `rc_*` files inside `base/layers/` so
+ * the canonical pack is untouched. `MAPPA2_RECOMPOSED = false` restores the previous look.
+ * Director ruling 2026-11-30: recomposed pack REJECTED («pezzi mangiati dalla mappa») — the
+ * canonical pack is the correct version; rc artifacts left dormant pending cleanup. */
+export const MAPPA2_RECOMPOSED = false;
+export const MAPPA2_RC_MANIFEST_PATH = '/assets/world/mappa2/rc/manifest.json';
+export const MAPPA2_RC_REGIONS_BASE = '/assets/world/mappa2/rc';
+export const MAPPA2_RC_LAND = {
+  baseFile: 'rc_base_flat.nocanopy.v2.webp',
+  canopySuffix: '.v2hi',
+  revealSeaFile: 'rc_Mare.v2.webp',
+  fullBaseFile: 'rc_base_flat.v2.webp',
 } as const;
 

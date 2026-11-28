@@ -1,0 +1,301 @@
+{
+  "id": "nav-night11-v2",
+  "source": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+  "source_sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+  "crop_box": [
+    390,
+    710,
+    1285,
+    941
+  ],
+  "target_size": [
+    1027,
+    263
+  ],
+  "seats_crop_px": [
+    {
+      "id": "left_outer",
+      "cx": 252.5,
+      "cy": 148.5,
+      "r": 38
+    },
+    {
+      "id": "left_inner",
+      "cx": 334.5,
+      "cy": 159.5,
+      "r": 35
+    },
+    {
+      "id": "right_inner",
+      "cx": 560.5,
+      "cy": 159.5,
+      "r": 35
+    },
+    {
+      "id": "right_outer",
+      "cx": 639.5,
+      "cy": 150.5,
+      "r": 38
+    }
+  ],
+  "medallion_crop_px": {
+    "cx": 450,
+    "cy": 132,
+    "r": 76
+  },
+  "shape_revision": "curved lens body polygons + warm city-crown material zone; v1 flat band rejected by Director",
+  "left_body_polygon": [
+    [
+      148,
+      143
+    ],
+    [
+      166,
+      127
+    ],
+    [
+      190,
+      116
+    ],
+    [
+      220,
+      108
+    ],
+    [
+      260,
+      101
+    ],
+    [
+      305,
+      95
+    ],
+    [
+      350,
+      93
+    ],
+    [
+      390,
+      95
+    ],
+    [
+      405,
+      105
+    ],
+    [
+      405,
+      154
+    ],
+    [
+      388,
+      168
+    ],
+    [
+      350,
+      179
+    ],
+    [
+      300,
+      184
+    ],
+    [
+      250,
+      181
+    ],
+    [
+      205,
+      175
+    ],
+    [
+      170,
+      164
+    ]
+  ],
+  "right_body_polygon": [
+    [
+      495,
+      105
+    ],
+    [
+      510,
+      95
+    ],
+    [
+      550,
+      93
+    ],
+    [
+      595,
+      95
+    ],
+    [
+      640,
+      101
+    ],
+    [
+      680,
+      108
+    ],
+    [
+      710,
+      116
+    ],
+    [
+      734,
+      127
+    ],
+    [
+      752,
+      143
+    ],
+    [
+      730,
+      164
+    ],
+    [
+      695,
+      175
+    ],
+    [
+      650,
+      181
+    ],
+    [
+      600,
+      184
+    ],
+    [
+      550,
+      179
+    ],
+    [
+      512,
+      168
+    ],
+    [
+      495,
+      154
+    ]
+  ],
+  "crown_zone_polygon": [
+    [
+      225,
+      109
+    ],
+    [
+      244,
+      88
+    ],
+    [
+      275,
+      72
+    ],
+    [
+      315,
+      58
+    ],
+    [
+      360,
+      55
+    ],
+    [
+      398,
+      42
+    ],
+    [
+      430,
+      42
+    ],
+    [
+      450,
+      40
+    ],
+    [
+      472,
+      42
+    ],
+    [
+      505,
+      45
+    ],
+    [
+      545,
+      55
+    ],
+    [
+      590,
+      58
+    ],
+    [
+      630,
+      75
+    ],
+    [
+      665,
+      91
+    ],
+    [
+      684,
+      109
+    ],
+    [
+      650,
+      119
+    ],
+    [
+      250,
+      119
+    ]
+  ],
+  "classification": "curved opaque lens + medallion/seat interiors + material classifier + warm/dark architecture inside crown zone; leaf endpoints with cloud contamination guard; dominant connected component plus classified crown/endpoint material; 1px close; gaussian feather 3x3",
+  "seat_cleanup": "pictograms extracted first as standalone transparent icons, then interiors inpainted/rebuilt as radial petrol lacquer; rings rebuilt as deterministic bronze annuli",
+  "icons": {
+    "village": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v2/village.webp",
+      "sha256": "ef40b50cab599e0e666701c7c2b7646d6b5ad6e40e5185774be366bae73eca92",
+      "alphaPixels": 929
+    },
+    "map": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v2/map.webp",
+      "sha256": "79048425093458f3c157695a7fa0b267d96d5ff2a677b27589912fab4e17dc0e",
+      "alphaPixels": 1097
+    },
+    "roster": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v2/roster.webp",
+      "sha256": "ae5b31a1255fb6cde2a15881bd0f0ae03e8491f4711f8f0581960e564f57010a",
+      "alphaPixels": 812
+    },
+    "stash": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v2/stash.webp",
+      "sha256": "fc3976f1d9aba58caced3cc8352fb706a74d2570b71896cb6a52a50dbeeca702",
+      "alphaPixels": 1269
+    }
+  },
+  "icon_sheet": ".mw/specs/hud-real/nav-night11-v2/navbar-night11-v2-icons-sheet.png",
+  "enamel_regrade": {
+    "pixels": 21304,
+    "before_median_lab": [
+      15.98,
+      -17.04,
+      4.07
+    ],
+    "after_median_lab": [
+      18.4,
+      -18.75,
+      4.66
+    ],
+    "before_L_p5_p95": [
+      6.68,
+      30.01
+    ],
+    "after_L_p5_p95": [
+      8.86,
+      32.22
+    ]
+  },
+  "outputs": {
+    "production": "public/assets/ui/hud-real/nav/bar-night11-v2.webp",
+    "production_sha256": "b8619d625f16864e02646665ccb2090496e75871467f353afaf36390f1d82568",
+    "spec_preview": ".mw/specs/hud-real/nav-night11-v2/navbar-night11-v2-preview-teal.png",
+    "alpha": ".mw/specs/hud-real/nav-night11-v2/navbar-night11-v2-alpha.png"
+  }
+}

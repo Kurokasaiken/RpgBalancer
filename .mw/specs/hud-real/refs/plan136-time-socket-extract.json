@@ -1,0 +1,28 @@
+{
+  "plan": "PLAN-136",
+  "ruling": "Director 2026-11-28: painted seat verbatim \u2014 thick bright rim, same glass dome",
+  "source": "public/assets/ui/hud-real/time/bar-slim.webp",
+  "centre": [
+    430.5,
+    51.5
+  ],
+  "box": 90,
+  "cut": {
+    "r": 35.5,
+    "featherPx": 0.7
+  },
+  "artifacts": [
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket.webp",
+      "sha256": "160329ed8151c27f319e55cff55599a566adc0f3c360cd9339ffd5d3c52b4e26"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket-hover.webp",
+      "sha256": "4c0434e313b2b86c2748402e975d1f43973a755b5cee392bbe5a4fe512954f80"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket-pressed.webp",
+      "sha256": "7d54fa32b7c90516437dba411b0ad8641e4cfaa4e4f3d2d919e1e3f16fbaf866"
+    }
+  ]
+}

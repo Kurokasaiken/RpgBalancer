@@ -1,0 +1,9 @@
+Sprite sheet di nuvole dipinte per un videogioco fantasy, in riga su sfondo TRASPARENTO (alpha), stesso stile pittorico della mappa allegata (fantasy strategy map, pennellate visibili, ricco ma pulito).
+
+Disegna 6 nuvole separate in una sola riga orizzontale, ben spaziate, ognuna una nuvola cumulus completa e isolata con contorno proprio — nessuna nuvola che tocchi l'altra, niente terra, niente cielo, niente stelle, solo le nuvole.
+
+Stile notturno lunare: masse volumetriche bianco-argento illuminate da sopra (luce di luna), sotto e nei cavi ombre blu-ciano fredde e saturate; silhouette morbide e rigonfie, qualche velatura sottile ai bordi inferiori. Devono leggere come nuvole che galleggiano sopra un mondo di notte, luminose contro un cielo blu scuro.
+
+Varia le forme: 2 cumuli grandi e torreggianti, 2 medi e schiacciati orizzontalmente, 2 piccoli e tondeggianti. Bordi definiti dal pennello, non soft-focus digitale.
+
+NO terra, NO mare, NO montagne, NO cielo visibile tra le nuvole, NO stelle, NO luna, NO testo, NO cornici, NO sfondo pieno: solo le nuvole su alpha.

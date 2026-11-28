@@ -1,0 +1,5 @@
+Use the attached image only as the strict visual reference for the colour, finish and line language of the small ivory-gold pictograms inside the fantasy-game filter buttons.
+
+Generate ONLY a small potion-vial consumable pictogram: a compact round CLEAR colourless glass vial with narrow neck and cork, filled with luminous emerald-green liquid, simple elegant silhouette, thick readable shapes, matching the pictogram style of the reference. No button, no ring, no circle, no pill, no background panel, no letters and no text — only the isolated glyph.
+
+The outline and details are warm ivory/champagne gold, with subtle highlights; the glass itself is clear colourless or very pale cool blue, absolutely NOT pink, NOT purple, NOT magenta; the liquid is emerald green. Production game-UI asset, orthographic front view, centred large in the image, crisp edges, on a perfectly uniform flat chroma-key magenta background (#FF00FF). No cast shadow, no watermark.

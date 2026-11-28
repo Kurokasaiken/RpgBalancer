@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9222', { timeout: 120000 });
+const ctx = browser.contexts()[0];
+const p = ctx.pages().find(pg => pg.url().includes(process.argv[2]));
+const t = await p.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' '));
+console.log('has village:', /frontier village/i.test(t));
+console.log('has goblin:', /goblin|warband|horde/i.test(t));
+const m = t.match(/The scene:[^.]{0,160}/i);
+console.log('scene:', m ? m[0] : 'n/a');
+await browser.close();

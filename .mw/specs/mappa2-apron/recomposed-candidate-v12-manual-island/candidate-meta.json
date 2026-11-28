@@ -1,0 +1,223 @@
+{
+  "schema": "mappa2-pieces-candidate/v2",
+  "scale": 0.9,
+  "cornerScale": 1.0,
+  "anchors": {
+    "continent": [
+      1376.0,
+      768.0,
+      0,
+      58.0
+    ],
+    "left": [
+      0,
+      1536
+    ],
+    "right": [
+      2752,
+      1536
+    ]
+  },
+  "halo": 44,
+  "removalExtra": 22,
+  "submergedExtra": 36,
+  "feather": 22.0,
+  "edgeTaper": 120.0,
+  "components": {
+    "continent": 29,
+    "left": 18,
+    "right": 17,
+    "manual": 1
+  },
+  "manualContinentCentroids": [
+    {
+      "requested": [
+        578.1,
+        765.0
+      ],
+      "component": 17,
+      "matchedCentroid": [
+        578.12,
+        764.97
+      ],
+      "distance": 0.04,
+      "previousOwner": 2,
+      "area": 13630
+    },
+    {
+      "requested": [
+        482.2,
+        695.4
+      ],
+      "component": 18,
+      "matchedCentroid": [
+        482.18,
+        695.38
+      ],
+      "distance": 0.029,
+      "previousOwner": 2,
+      "area": 1075
+    },
+    {
+      "requested": [
+        475.2,
+        729.0
+      ],
+      "component": 20,
+      "matchedCentroid": [
+        475.2,
+        729.03
+      ],
+      "distance": 0.026,
+      "previousOwner": 2,
+      "area": 1015
+    },
+    {
+      "requested": [
+        411.2,
+        782.4
+      ],
+      "component": 23,
+      "matchedCentroid": [
+        411.2,
+        782.35
+      ],
+      "distance": 0.046,
+      "previousOwner": 2,
+      "area": 2844
+    }
+  ],
+  "manualPiece": {
+    "requested": [
+      793.7,
+      102.4
+    ],
+    "component": 3,
+    "matchedCentroid": [
+      793.73,
+      102.38
+    ],
+    "distance": 0.038,
+    "previousOwner": 2,
+    "area": 17665,
+    "translate": [
+      -148.0,
+      259.0
+    ]
+  },
+  "backdrop": {
+    "detailDonorOffsetsUsed": 11,
+    "detailCoverageInRemoval": 1.0,
+    "detailStrength": 0.75,
+    "colourDiffusion": {
+      "size": [
+        344,
+        192
+      ],
+      "iterations": 600,
+      "validCoverage": 0.1422,
+      "donorMeanRGB": [
+        12.85,
+        101.16,
+        124.42
+      ]
+    },
+    "donorLowfreq": false,
+    "detailTile": {
+      "source": [
+        456,
+        192,
+        200,
+        200
+      ],
+      "sourceCoverage": 1.0,
+      "mirrorTiled": true
+    },
+    "detailPatches": {
+      "patchSize": 192,
+      "spacing": 128,
+      "candidateSquares": 46,
+      "nodes": 286,
+      "coverage": 1.0
+    },
+    "detailRms": {
+      "rmsScale": 2.9504,
+      "rawRmsScale": 2.9504,
+      "capped": false,
+      "donorRms": 4.3796,
+      "synthRmsBefore": 1.4844
+    },
+    "midDetail": {
+      "strength": 0.35,
+      "patches": {
+        "patchSize": 192,
+        "spacing": 128,
+        "candidateSquares": 46,
+        "nodes": 286,
+        "coverage": 1.0
+      },
+      "rms": {
+        "rmsScale": 2.2636,
+        "rawRmsScale": 2.2636,
+        "capped": false,
+        "donorRms": 5.8067,
+        "synthRmsBefore": 2.5653
+      }
+    },
+    "spatialSea": {
+      "enabled": false
+    },
+    "stableSea": {
+      "enabled": false
+    },
+    "patchSize": 192,
+    "patchSpacing": 128,
+    "detailMode": "patch",
+    "removalCoverage": 0.5834,
+    "removalRadius": 102,
+    "movingPiecesOnly": true,
+    "donorMargin": 70
+  },
+  "stableSeaMargins": {
+    "source": 0,
+    "target": 36
+  },
+  "d4Decision": {
+    "composerLocalSanitize": true,
+    "canonicalMaskTouched": false,
+    "d4SeaLikePixelsRemoved": 5637,
+    "reviewWindow": [
+      850,
+      0,
+      1900,
+      270
+    ],
+    "northSnowcapInferredPixels": 8705,
+    "northSnowcapComponent": 2
+  },
+  "layers": {
+    "seaBacking": "layer-sea-backing.png",
+    "continent": "layer-continent.png",
+    "leftCorner": "layer-left-corner.png",
+    "rightCorner": "layer-right-corner.png",
+    "foregroundLeft": "layer-foreground-left-corner.png",
+    "foregroundRight": "layer-foreground-right-corner.png"
+  },
+  "inputs": [
+    "layers/base_flat.webp",
+    "layers/Mare.webp",
+    "layers/Foreground.webp",
+    "masks/land_mask.webp",
+    "masks/sea_mask.webp",
+    "final-composition-spec.json#fixedSemanticZones"
+  ],
+  "notIncluded": [
+    "sky",
+    "clouds",
+    "grade",
+    "night",
+    "POI",
+    "canopy split",
+    "derived masks"
+  ]
+}

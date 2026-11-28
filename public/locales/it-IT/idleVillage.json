@@ -972,7 +972,9 @@
       "spaceKey": "Spazio"
     },
     "compass": {
-      "recenter": "Ricentra la mappa"
+      "recenter": "Ricentra la mappa",
+      "zoomIn": "Zoom avanti",
+      "zoomOut": "Zoom indietro"
     },
     "status": {
       "dayLabel": "Giorno",

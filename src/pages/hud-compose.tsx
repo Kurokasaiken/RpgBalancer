@@ -8,6 +8,7 @@ import { SkinScope } from '@/ui/idleVillage/skins/primitives';
 import { HudRealCrest, CREST_SIZE } from '@/ui/idleVillage/hudReal/HudRealCrest';
 import { HudRealPanel } from '@/ui/idleVillage/hudReal/HudRealPanel';
 import { HudRealVoce } from '@/ui/idleVillage/hudReal/HudRealVoce';
+import { VOCE_NIGHT11_BUST } from '@/ui/idleVillage/hudReal/voceNight11Geometry';
 import { HudRealSeal } from '@/ui/idleVillage/hudReal/HudRealSeal';
 import { HudRealRoundButton } from '@/ui/idleVillage/hudReal/HudRealRoundButton';
 import { EngravedIcon } from '@/ui/idleVillage/components/gameFrame/engravedIcons';
@@ -112,6 +113,11 @@ export default function HudComposePage() {
   }) as unknown as QuestRunState, [residents]);
   const [recenterSignal, setRecenterSignal] = useState(0);
   const [panelsOpen, setPanelsOpen] = useState(view !== 'narrative');
+  /* ?voceTool=1 — lab: drag the Voce bandiera with the pointer (arrows fine-tune, Shift x10);
+   *  the readout reports design-px values to bake back into HudRealVoce. */
+  const voceTool = params.has('voceTool');
+  const [voceAdj, setVoceAdj] = useState({ shift: 6, dy: 13 });
+  const voceDrag = useRef<{ x: number; y: number; shift: number; dy: number } | null>(null);
   const [rosterOpenState, setRosterOpenState] = useState(false);
   const [hudHidden, setHudHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -318,14 +324,47 @@ export default function HudComposePage() {
           not a production component — outcome messages come out of Voce itself. */}
 
       {inView('voce') && (
-        <div data-hudslot="voce" style={{ ...place(rects.voce), zIndex: 5 }}>
-          {/* bottom of the 440x230.56 piece sits 6 px above the screen edge (like the nav) so the lower gem is never clipped */}
+        <div data-hudslot="voce" style={{ ...place(rects.voce), zIndex: 5 }}
+          onPointerDown={voceTool ? (e) => {
+            if ((e.target as HTMLElement).closest('button')) return;
+            voceDrag.current = { x: e.clientX, y: e.clientY, shift: voceAdj.shift, dy: voceAdj.dy };
+            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+          } : undefined}
+          onPointerMove={voceTool ? (e) => {
+            const d = voceDrag.current;
+            if (!d) return;
+            const sc = rects.voce.w / 440;
+            setVoceAdj({ shift: Math.round(d.shift + (e.clientX - d.x) / sc), dy: Math.round(d.dy + (e.clientY - d.y) / sc) });
+          } : undefined}
+          onPointerUp={voceTool ? () => { voceDrag.current = null; } : undefined}
+          onKeyDown={voceTool ? (e) => {
+            const step = e.shiftKey ? 10 : 1;
+            if (e.key === 'ArrowLeft') setVoceAdj((v) => ({ ...v, shift: v.shift - step }));
+            else if (e.key === 'ArrowRight') setVoceAdj((v) => ({ ...v, shift: v.shift + step }));
+            else if (e.key === 'ArrowUp') setVoceAdj((v) => ({ ...v, dy: v.dy - step }));
+            else if (e.key === 'ArrowDown') setVoceAdj((v) => ({ ...v, dy: v.dy + step }));
+          } : undefined}
+          tabIndex={voceTool ? 0 : undefined}>
+          {/* bottom of the tall Night 11 bust sits 6 px above the screen edge (like the nav) so the silhouette is never clipped */}
           <div style={{
-            position: 'absolute', left: 0, top: (f.H - 6) - (rects.voce.y + 230.56 * (rects.voce.w / 440)),
+            position: 'absolute', left: 0, top: (f.H - 6) - (rects.voce.y + VOCE_NIGHT11_BUST.h * (rects.voce.w / 440)),
             transform: `scale(${rects.voce.w / 440})`, transformOrigin: 'top left',
           }}>
-            <HudRealVoce title={stress ? 'La via del Nord e la lunga marcia delle sette sorelle' : 'La via del Nord'}>{stress ? "Il vento porta con sé un profumo di salsedine e di cenere, e laggiù oltre le scogliere gli antichi fari tornano ad accendersi uno dopo l'altro mentre la marea sale… sembra che ci sia una nuova isola all'orizzonte." : "Il vento porta con sé un profumo di salsedine… sembra che ci sia una nuova isola all'orizzonte."}</HudRealVoce>
+            <HudRealVoce plaqueShift={voceTool ? voceAdj.shift : undefined} plaqueDy={voceTool ? voceAdj.dy : undefined} title={stress ? 'La via del Nord e la lunga marcia delle sette sorelle' : 'La via del Nord'}>{stress ? "Il vento porta con sé un profumo di salsedine e di cenere, e laggiù oltre le scogliere gli antichi fari tornano ad accendersi uno dopo l'altro mentre la marea sale… sembra che ci sia una nuova isola all'orizzonte." : "Il vento porta con sé un profumo di salsedine… sembra che ci sia una nuova isola all'orizzonte."}</HudRealVoce>
           </div>
+        </div>
+      )}
+
+      {voceTool && inView('voce') && (
+        <div data-voce-tool="" style={{
+          position: 'fixed', left: 420, bottom: 10, zIndex: 3001, padding: '8px 14px', borderRadius: 10,
+          background: 'rgba(6, 24, 20, 0.92)', border: '1.5px solid #c9a55a', color: '#f3ead0',
+          fontFamily: 'Marcellus, "Cardo", serif', fontSize: 14, cursor: 'pointer', userSelect: 'none',
+        }}
+          title="Click to copy"
+          onClick={() => navigator.clipboard?.writeText(`PLAQUE_SHIFT = ${voceAdj.shift}, PLAQUE_DY = ${voceAdj.dy}`)}>
+          shift <b style={{ color: '#f1d88a' }}>{voceAdj.shift}</b> · dy <b style={{ color: '#f1d88a' }}>{voceAdj.dy}</b>
+          <span style={{ marginLeft: 10, fontSize: 11, opacity: 0.7 }}>trascina la bandiera · frecce ±1 (⇧±10) · click per copiare</span>
         </div>
       )}
 

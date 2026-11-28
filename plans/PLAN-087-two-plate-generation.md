@@ -65,3 +65,25 @@ croppiamo**: `panel = wide[0:panelW]` + `scene = wide[panelW-overlap:]`.
 Coincidenza al pixel per costruzione, niente outpainting (Gemini non lo fa),
 parallasse gratis sull'extra. Si applica a tutte le generazioni con reveal
 da ora in poi.
+
+## Addendum — Lastra «ospite della cornice» (PLAN-138 r020, 2026-11-28)
+
+Terzo tipo di lastra, per gli elementi che escono dalla cornice di un
+componente HUD (pilota: barra Eventi). Nasce dal ruling Director
+2026-11-28 su PLAN-138 (il «3D» è un elemento davanti alla cornice;
+immagini nuove generate apposta; set riusabile armonizzato ai colori del
+dipinto base). Oltre a quanto chiede la lastra **mobile**, il prompt
+dichiara:
+
+| Campo | Contenuto |
+|---|---|
+| ancora e posa | come tocca il binario oro: `grip` afferra, `perch` si appoggia sopra, `hang` pende sotto, `cross` attraversa, `grow` cresce dal binario; descrivere la porzione a contatto |
+| luce | la direzione della luce misurata sui riflessi dell'oro della cornice, non quella del dipinto |
+| sagoma | chiara e leggibile alla misura reale del componente (pochi dettagli interni, valori separati dal fondo) |
+| fondo | magenta piatto per il key deterministico (precedente R-395, `scripts/hud-real/build-stash-scroll-components.py`) |
+| riferimenti | cornice pulita + dipinto base + ospiti già approvati dello stesso tema |
+
+Una chat Gemini per tema; correzioni con edit ancorato nella stessa chat.
+L'armonizzazione colori sul dipinto base è un passo di build, non di
+prompt: vedi PLAN-138 D8 e `build-frame-guest.py`. Definizione completa
+e gate: PLAN-138 §3 D6–D8.

@@ -39,10 +39,10 @@ import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFr
 import type { ResourceReadoutItem } from '@/ui/idleVillage/components/gameFrame/ResourceReadout';
 
 const TC = CASSETTO_LAYOUT_CONFIG.topChrome;
-/* R-352: the resource bar renders at RES_K so its capsule band matches the
- *  banner's (`topChrome.capsulePx`, measured on the signed art). R-376-bis:
- *  `resourcesBoost` enlarges the bar in proportion to the banner. */
-const RES_K = (TC.capsulePx.time / TC.capsulePx.resources) * TC.resourcesBoost;
+/* R-396 (Director 2026-11-28, ruling C): the resource bar renders at the
+ *  banner's band height — parity read from the generated geometry;
+ *  `resourcesBoost` stays the proportion knob (1.0 = exact parity). */
+const RES_K = (TIME_SLIM_BAR.h / RESOURCES_SLIM_BAR.h) * TC.resourcesBoost;
 /* R-376: the pointed-cap art is natively specular — the bar mounts at its
  *  own size, no cap-mirror slice, no shift, no clip. */
 const RES_W = RESOURCES_SLIM_BAR.w * RES_K;
@@ -220,7 +220,7 @@ describe('R-339 T6 — two separate slim elements, e2e-compatible slots', () => 
   });
 });
 
-describe('R-376 — the resource bar is natively specular end-to-end and capsule-matched', () => {
+describe('R-376/R-396 — the resource bar is natively specular end-to-end and band-height matched', () => {
   // INV:game-top-chrome.INV-6
   it('mounts the signed art with no cap mirror, no shift, no clip — the retired R-352 hack', () => {
     renderChrome();
@@ -240,10 +240,13 @@ describe('R-376 — the resource bar is natively specular end-to-end and capsule
   });
 
   // INV:game-top-chrome.INV-6
-  it('the bar renders at RES_K so its capsule band matches the banner', () => {
+  it('the bar renders at RES_K so its band height matches the banner (R-396)', () => {
     renderChrome();
     const slot = screen.getByTestId('chrome-resources');
-    /* fit = 1 at 1440: the slot is exactly the scaled bar. */
+    /* fit = 1 at 1440: the slot is exactly the scaled bar — R-396 parity:
+     *  RES_H equals the banner's band height, read from the generated
+     *  geometry (no hand-measured capsule px). */
+    expect(RES_H).toBe(TIME_SLIM_BAR.h * TC.resourcesBoost);
     expect(parseFloat(slot.style.height)).toBeCloseTo(RES_H, 6);
     expect(parseFloat(slot.style.width)).toBeCloseTo(RES_W, 6);
     /* The inner unscaled bar is reduced by fit × RES_K. */
@@ -341,10 +344,25 @@ describe('R-386 — collapsed event selection and gem semantics', () => {
     gem = document.querySelector('[data-events-gem-tone]') as HTMLImageElement;
     expect(gem.style.filter).toBe(EVENTS_BAR_CONFIG.gemFilters.warning);
 
-    rerender(<HudRealEventsBar events={[]} />);
+  });
+
+  // INV:game-top-chrome.INV-14
+  it('empty/quiet mounts the registered battle banner with live i18n empty copy', () => {
+    render(<HudRealEventsBar events={[]} />);
+    const bar = document.querySelector('[data-hudreal-events-bar]') as HTMLElement;
     expect(bar.dataset.gemTone).toBe('neutral');
-    gem = document.querySelector('[data-events-gem-tone]') as HTMLImageElement;
-    expect(gem.style.filter).toBe('');
+    /* 2026-11-27 battle/empty mockup: with no event selected there is no type
+     *  gem to recolour — the quiet state mounts the registered battle banner
+     *  and keeps the empty sentence as live i18n text. */
+    expect(document.querySelector('[data-events-gem-tone]')).not.toBeInTheDocument();
+    const emptyArt = document.querySelector('[data-events-empty-battle] img') as HTMLImageElement;
+    expect(emptyArt).toBeInTheDocument();
+    expect(emptyArt.getAttribute('src')).toBe(EVENTS_BAR_CONFIG.assets.emptyBattleBar);
+    expect(parseFloat(bar.style.width)).toBeCloseTo(EVENTS_BAR_CONFIG.emptyBattle.widthPx, 6);
+    expect(parseFloat(bar.style.height)).toBeCloseTo(EVENTS_BAR_CONFIG.emptyBattle.heightPx, 6);
+    expect(emptyArt.style.height).toBe('auto');
+    expect(parseFloat(emptyArt.style.top)).toBeCloseTo(EVENTS_BAR_CONFIG.emptyBattle.imageTopPx, 6);
+    expect((document.querySelector('[data-events-empty-battle] [data-events-bar-title]') as HTMLElement).textContent).toBe('gameFrame.events.empty');
   });
 
   // INV:game-top-chrome.INV-9
@@ -415,6 +433,8 @@ describe('R-339 T6 — the sun ornament seats in the slim banner emerald', () =>
     expect(phase!.getAttribute('data-phase')).toBe('night');
     const moon = phase!.querySelector('img[src*="moon.webp"]') as HTMLImageElement;
     expect(moon.style.opacity).toBe('1');
+    expect(DEFAULT_GAME_FRAME_CONFIG.timeOfDay.dial.moonUrl).toBe('/assets/ui/hud-real/time/moon.webp');
+    expect(DEFAULT_GAME_FRAME_CONFIG.timeOfDay.dialSlim.moonUrl).toBe('/assets/ui/hud-real/time/moon.webp');
   });
 });
 

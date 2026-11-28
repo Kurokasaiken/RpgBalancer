@@ -1,0 +1,34 @@
+{
+  "candidateSha": "ca6371f632205105dd0652e4482b877ae982e29cfd1eab852a0d14c5bb99e6e9",
+  "manualLayerMeasured": {
+    "bbox": [
+      508,
+      276,
+      776,
+      471
+    ],
+    "centroid": [
+      644.9642193762832,
+      383.44569361618926
+    ],
+    "pixels": 30687
+  },
+  "expectedCentroid": [
+    645.7343334276818,
+    361.38454571185963
+  ],
+  "diffV10": {
+    "bbox": [
+      461,
+      0,
+      987,
+      521
+    ],
+    "changedGt3": 121715,
+    "max": 254
+  },
+  "boards": [
+    ".mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island/board-manual-island-full-2x2.png",
+    ".mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island/board-manual-island-detail-2x2.png"
+  ]
+}

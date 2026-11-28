@@ -1,0 +1,366 @@
+{
+  "schema": "open-sea-reefs-placement/v2",
+  "canvas": {
+    "width": 2752,
+    "height": 1536,
+    "space": "world_pixels",
+    "origin": "top_left"
+  },
+  "vocabulary": {
+    "status": [
+      "proposed",
+      "needsDirector",
+      "approved",
+      "rejected"
+    ],
+    "class": [
+      "decorativeReef",
+      "latentCandidate",
+      "obstacle"
+    ],
+    "maskPolicy": [
+      "solidObstacle",
+      "foamOnly",
+      "visualOnly"
+    ]
+  },
+  "inputs": {
+    "candidate": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v9/candidate.png",
+      "sha256": "6e5c1767f79016195eb394a4a0e1a17e9e9cb02e4d70370ddf4e1261a5da697d",
+      "expectedSha256": "6e5c1767f79016195eb394a4a0e1a17e9e9cb02e4d70370ddf4e1261a5da697d"
+    },
+    "referenceG2": {
+      "path": ".mw/specs/mappa2-apron/refs/ref-open-sea-g2-reef.png",
+      "sha256": "f5cbb1f1b82e1f3decb9b4fd9147103b00ae8f6a1ead1a31a593f2963f2cc69e",
+      "expectedSha256": "f5cbb1f1b82e1f3decb9b4fd9147103b00ae8f6a1ead1a31a593f2963f2cc69e"
+    },
+    "landMask": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v9/land-out.png",
+      "sha256": "6ceec06971bf6e46749c7b786e6978eb058c58ccb2437cca70faf46b82d20e20"
+    }
+  },
+  "method": "G2 qualitative prior + authored world-pixel placement; no metric conversion assumed",
+  "directorGate": {
+    "rulingAt": "2026-11-28",
+    "verbatim": "1,2, 3 e sopra il 3 c'è un bel po d spazio libero, e anche il mare sembra un po' piatto, nn possiamo esaminare meglio il mare, riseptto a cme era prima?",
+    "approvedIds": [
+      "osr-west-north-reef",
+      "osr-west-south-islet",
+      "osr-east-sea-stack"
+    ],
+    "rejectedIds": [
+      "osr-east-north-reef",
+      "osr-reject-east-south-reef",
+      "osr-reject-southwest-rocks",
+      "osr-reject-west-atoll-noise"
+    ],
+    "followUp": "Esaminare mare aperto sopra osr-east-sea-stack: spazio libero e texture/backing piatto rispetto al mare originale."
+  },
+  "constraints": {
+    "maxLatentCandidates": 1,
+    "foregroundY": 1118,
+    "northSkyReserved": true,
+    "noBakedShips": true
+  },
+  "entries": [
+    {
+      "id": "osr-west-north-reef",
+      "status": "approved",
+      "class": "decorativeReef",
+      "center": {
+        "x": 568,
+        "y": 492
+      },
+      "footprintEllipse": {
+        "rx": 68,
+        "ry": 42,
+        "rotationDeg": -12
+      },
+      "salience": 0.55,
+      "clearanceRadius": 118,
+      "referenceBBox": [
+        256,
+        228,
+        52,
+        35
+      ],
+      "notes": "Roccia/reef isolata nel bacino ovest-nord; segnale forte in G2, mare realmente aperto in v9.",
+      "maskPolicy": "solidObstacle",
+      "production": {
+        "sourcePlacementId": "osr-west-north-reef",
+        "footprint": {
+          "solidPixels": 830,
+          "solidThreshold": 0.35,
+          "bbox": [
+            550,
+            473,
+            585,
+            515
+          ],
+          "centroid": [
+            564.882,
+            493.476
+          ]
+        },
+        "hashes": {
+          "reefLayer": "400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117",
+          "composite": "f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe"
+        }
+      }
+    },
+    {
+      "id": "osr-west-south-islet",
+      "status": "approved",
+      "class": "latentCandidate",
+      "center": {
+        "x": 640,
+        "y": 990
+      },
+      "footprintEllipse": {
+        "rx": 82,
+        "ry": 62,
+        "rotationDeg": 8
+      },
+      "salience": 0.72,
+      "clearanceRadius": 136,
+      "referenceBBox": [
+        296,
+        442,
+        68,
+        57
+      ],
+      "notes": "Micro-isola verde/sabbiosa nel bacino ovest-sud; unico candidato luogo latente, nessuna UI/affordance. Rebasing v10-islandfix: spostata da (660,929) a (640,990) perché l'isola esistente ora viaggia correttamente col continente e il vecchio centro produceva overlap di halo/foam.",
+      "maskPolicy": "solidObstacle",
+      "production": {
+        "sourcePlacementId": "osr-west-south-islet",
+        "footprint": {
+          "solidPixels": 1676,
+          "solidThreshold": 0.35,
+          "bbox": [
+            614,
+            962,
+            669,
+            1018
+          ],
+          "centroid": [
+            643.069,
+            991.542
+          ]
+        },
+        "hashes": {
+          "reefLayer": "400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117",
+          "composite": "f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe"
+        }
+      }
+    },
+    {
+      "id": "osr-east-sea-stack",
+      "status": "approved",
+      "class": "decorativeReef",
+      "center": {
+        "x": 2395,
+        "y": 805
+      },
+      "footprintEllipse": {
+        "rx": 44,
+        "ry": 70,
+        "rotationDeg": 3
+      },
+      "salience": 0.82,
+      "clearanceRadius": 124,
+      "referenceBBox": [
+        1150,
+        328,
+        62,
+        84
+      ],
+      "notes": "Sea stack est molto leggibile; rischio falso POI alto. In produzione ridurre altezza/salienza rispetto a G2.",
+      "maskPolicy": "solidObstacle",
+      "production": {
+        "sourcePlacementId": "osr-east-sea-stack",
+        "footprint": {
+          "solidPixels": 2073,
+          "solidThreshold": 0.35,
+          "bbox": [
+            2363,
+            783,
+            2423,
+            836
+          ],
+          "centroid": [
+            2393.99,
+            813.332
+          ]
+        },
+        "hashes": {
+          "reefLayer": "400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117",
+          "composite": "f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe"
+        }
+      }
+    },
+    {
+      "id": "osr-east-north-reef",
+      "status": "rejected",
+      "class": "decorativeReef",
+      "center": {
+        "x": 2171,
+        "y": 576
+      },
+      "footprintEllipse": {
+        "rx": 28,
+        "ry": 24,
+        "rotationDeg": 0
+      },
+      "salience": 0.34,
+      "clearanceRadius": 88,
+      "referenceBBox": [
+        1077,
+        282,
+        16,
+        14
+      ],
+      "notes": "Rifiutato al gate Director 2026-11-28: il crop mostra copertura/affollamento dall'arco roccioso esistente e il segnale Gemini è debole; il Director ha approvato solo 1/2/3."
+    },
+    {
+      "id": "osr-reject-east-south-reef",
+      "status": "rejected",
+      "class": "decorativeReef",
+      "center": {
+        "x": 2421,
+        "y": 1081
+      },
+      "footprintEllipse": {
+        "rx": 58,
+        "ry": 34,
+        "rotationDeg": -6
+      },
+      "salience": 0.48,
+      "clearanceRadius": 96,
+      "referenceBBox": [
+        1191,
+        532,
+        36,
+        24
+      ],
+      "notes": "Rifiutato in catalogazione iniziale: troppo vicino allo sea stack/foreground sud-est già esistente e alla fascia foreground."
+    },
+    {
+      "id": "osr-reject-southwest-rocks",
+      "status": "rejected",
+      "class": "decorativeReef",
+      "center": {
+        "x": 645,
+        "y": 1360
+      },
+      "footprintEllipse": {
+        "rx": 60,
+        "ry": 34,
+        "rotationDeg": 0
+      },
+      "salience": 0.5,
+      "clearanceRadius": 96,
+      "referenceBBox": [
+        270,
+        623,
+        67,
+        67
+      ],
+      "notes": "Rifiutato: la zona contiene già rocce in v9; il segnale è probabilmente variazione Gemini/non pixel-preserving."
+    },
+    {
+      "id": "osr-reject-west-atoll-noise",
+      "status": "rejected",
+      "class": "decorativeReef",
+      "center": {
+        "x": 399,
+        "y": 1048
+      },
+      "footprintEllipse": {
+        "rx": 28,
+        "ry": 26,
+        "rotationDeg": 0
+      },
+      "salience": 0.35,
+      "clearanceRadius": 80,
+      "referenceBBox": [
+        195,
+        517,
+        11,
+        15
+      ],
+      "notes": "Rifiutato: troppo vicino all'atollo/reef esistente; rischio di leggere come duplicato o artefatto di allineamento."
+    }
+  ],
+  "validation": {
+    "entries": [
+      {
+        "id": "osr-west-north-reef",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.0,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      },
+      {
+        "id": "osr-west-south-islet",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.0,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      },
+      {
+        "id": "osr-east-sea-stack",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.0,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      },
+      {
+        "id": "osr-east-north-reef",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.03,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      },
+      {
+        "id": "osr-reject-east-south-reef",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.1873,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      },
+      {
+        "id": "osr-reject-southwest-rocks",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.0141,
+        "foregroundOverlap": true,
+        "passesInitialSeaCheck": false
+      },
+      {
+        "id": "osr-reject-west-atoll-noise",
+        "insideCanvas": true,
+        "centerLandValue": 0,
+        "ellipseLandRatio": 0.4993,
+        "foregroundOverlap": false,
+        "passesInitialSeaCheck": true
+      }
+    ],
+    "latentCandidateCount": 1,
+    "latentCountPass": true,
+    "allProposedInsideSea": true
+  },
+  "productionProvenance": {
+    "maskReport": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/mask-proposals-report.json",
+      "sha256": "82fad80cc35e5a410e3d344aea20cf76aeb841a17a72d13db9284cc1113d47cc"
+    },
+    "missingApprovedIds": []
+  },
+  "consumption": "Geography/obstacle/latentCandidate records only: no POI/runtime/UI keys, no activation, no labels. Consuming this contract for gameplay requires a separate plan."
+}

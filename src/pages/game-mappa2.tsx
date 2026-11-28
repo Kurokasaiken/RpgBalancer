@@ -48,7 +48,7 @@ import { playLevelUpCue } from '@/ui/idleVillage/rosterV2/heroLevelCue';
 import { EXPIRE_FADE_MS, MAP_QUEST_POI_TARGET, MapQuestPoi } from '@/ui/idleVillage/components/gameFrame/MapQuestPoi';
 import { POI_ZANARA_CONFIG } from '@/balancing/config/idleVillage/poiZanaraConfig';
 import { PixiWorldMap, type PixiBootProgress, type PixiMapAnchor } from '@/ui/idleVillage/pixiSpike/PixiWorldMap';
-import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_REGIONS_BASE, MAPPA2_V2_LAND, MAPPA2_V2_TILES } from '@/ui/idleVillage/config/mappa2ApprovedLook';
+import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_MANIFEST_PATH, MAPPA2_RECOMPOSED, MAPPA2_REGIONS_BASE, MAPPA2_RC_LAND, MAPPA2_RC_MANIFEST_PATH, MAPPA2_RC_REGIONS_BASE, MAPPA2_V2_LAND, MAPPA2_V2_TILES } from '@/ui/idleVillage/config/mappa2ApprovedLook';
 import { detectTier, readTierEnv, TIER_PROFILES, tierForQuality, type TierProfile } from '@/ui/idleVillage/config/mappa2Tiers';
 import { getGameSettings, subscribeGameSettings } from '@/ui/idleVillage/state/gameSettings';
 import { mountainClarityLive, mountainShadeLive, seaGradeLive } from './mappa2-grade';
@@ -77,11 +77,12 @@ import { useGameMenuFlow } from '@/ui/idleVillage/components/gameFrame/menu/useG
 import { MenuDialogDress } from '@/ui/idleVillage/components/gameFrame/menu/GameMenuDialog';
 import { useHudPanels } from '@/ui/idleVillage/components/gameFrame/useHudPanels';
 import type { HudPanelId } from '@/ui/idleVillage/components/gameFrame/hudPanelRegistry';
-import { HudRealRoundButton } from '@/ui/idleVillage/hudReal/HudRealRoundButton';
 import { HudRealMenuPanel } from '@/ui/idleVillage/hudReal/HudRealMenuPanel';
+import { HudNightTrioCapsule } from '@/ui/idleVillage/hudReal/HudNightTrioCapsule';
+import { HudTrioSocketButton } from '@/ui/idleVillage/hudReal/HudTrioSocketButton';
 import { saveNowToManualSlot } from '@/ui/idleVillage/state/gameSaveService';
 import { useGameAutosave } from '@/ui/idleVillage/state/useGameAutosave';
-import { ambientForPhase, DAYLIGHT, nightShownAt, offeredSpeeds, type Ambient } from '@/ui/idleVillage/config/timeOfDay';
+import { ambientForPhase, continuousDayFraction, DAYLIGHT, nightShownAt, offeredSpeeds, skyWheelStarsOpacity, type Ambient } from '@/ui/idleVillage/config/timeOfDay';
 import { DirectorPanel, type DirectorAction } from '@/ui/idleVillage/components/gameFrame/DirectorPanel';
 import { HudRealReliquary } from '@/ui/idleVillage/hudReal/HudRealReliquary';
 import { HudRealMerchantPanel } from '@/ui/idleVillage/hudReal/HudRealMerchantPanel';
@@ -106,7 +107,6 @@ import { RosterKitShell, useRosterKitData, type RosterDropVerdict } from '@/ui/i
 import { QuestJourneyRoute, QuestOverlays, QuestRunWindow, RegionTooltip, useHeroSheet, type HeroSheetApi, type HudEvent, type HudPanelsApi, type VillageScreenViewHandle } from '@/ui/idleVillage/components/gameFrame';
 import { MapDemoPoi } from '@/ui/idleVillage/components/gameFrame/MapDemoPoi';
 import { VillageStashPanel } from '@/ui/idleVillage/components/gameFrame/VillageStashPanel';
-import { CASSETTO_LAYOUT_CONFIG } from '@/balancing/config/idleVillage/cassettoLayoutConfig';
 import { GameTopChrome } from '@/ui/idleVillage/components/gameFrame/GameTopChrome';
 import { useVillageStashStore } from '@/ui/idleVillage/store/useVillageStashStore';
 import { VILLAGE_STASH_CONFIG } from '@/balancing/config/idleVillage/villageStashConfig';
@@ -128,7 +128,7 @@ import '@/ui/idleVillage/components/gameFrame/gameFrameCursors.css';
  */
 
 /* PLAN-115 F4/D4: the map profile follows the «Qualità grafica» setting (auto = device tier); dev seam `?tier=desktop|deck|mobile`. */
-const DEV_Q = import.meta.env.DEV ? new URLSearchParams(window.location.search) : new URLSearchParams();
+const DEV_Q = import.meta.env.DEV || import.meta.env.MODE === 'deve' ? new URLSearchParams(window.location.search) : new URLSearchParams();
 const TIER_Q = DEV_Q.get('tier');
 const DETECTED_TIER = detectTier(readTierEnv());
 
@@ -139,6 +139,7 @@ const TOD_PREVIEW = DEV_Q.get('tod');
 const PAGE = DEFAULT_GAME_FRAME_CONFIG.gamePage;
 const TOD = DEFAULT_GAME_FRAME_CONFIG.timeOfDay.map;
 const HIDE = DEFAULT_GAME_FRAME_CONFIG.hudHide;
+const QUIET = DEFAULT_GAME_FRAME_CONFIG.hudQuiet;
 const CORNER = PAGE.corner;
 /* Dev A/B seam for the GPU-budget options: `?light=none` or a subset `?light=dist,tile,base,foam,field`; default = the profile's. */
 const LIGHT_Q = DEV_Q.get('light');
@@ -228,9 +229,12 @@ function mapOptionsFor(profile: TierProfile) {
     const on = new Set(LIGHT_Q.split(','));
     return { halfDistanceMasks: on.has('dist'), halfSeaTile: on.has('tile'), foamBaseFromDisplayed: on.has('base'), halfFoamMasks: on.has('foam'), halfSeaField: on.has('field') };
   })();
-  const tiles = LOOK_V1 || LAND || DEV_Q.get('tiles') === '0' ? undefined : { ...MAPPA2_V2_TILES, budget: { ...MAPPA2_V2_TILES.budget, ...profile.tiles } };
+  /* PLAN-135 P5: the rc look swaps manifest/land/regions to the recomposed pack; hi-res tiles are
+   * off until the streamed cells are regenerated from the new composition. */
+  const useRc = MAPPA2_RECOMPOSED && !LOOK_V1 && LAND === null;
+  const tiles = LOOK_V1 || LAND || useRc || DEV_Q.get('tiles') === '0' ? undefined : { ...MAPPA2_V2_TILES, budget: { ...MAPPA2_V2_TILES.budget, ...profile.tiles } };
   const hiLand = LOOK_V1 ? undefined
-    : LAND === null ? { ...MAPPA2_V2_LAND, canopySuffix: profile.canopySuffix }
+    : LAND === null ? { ...(useRc ? MAPPA2_RC_LAND : MAPPA2_V2_LAND), canopySuffix: profile.canopySuffix }
     : LAND === 'hi' ? { baseFile: 'base_flat.nocanopy.hi.webp', canopySuffix: '.hi' }
     : LAND === 'hiclean' ? { baseFile: 'base_flat.nocanopy.hiclean.webp', canopySuffix: '.hiclean' }
     : LAND === 'hiraw' ? { baseFile: 'base_flat.nocanopy.hiraw.webp', canopySuffix: '.hiraw' }
@@ -241,7 +245,9 @@ function mapOptionsFor(profile: TierProfile) {
     ? { ...MAPPA2_GAME_GRADE, multUrl: MAPPA2_GAME_GRADE.multUrl.replace('game-grade-', 'game-grade-noclarity-'), addUrl: MAPPA2_GAME_GRADE.addUrl.replace('game-grade-', 'game-grade-noclarity-') }
     : profile.grade;
   const effects = { ...MAPPA2_APPROVED_MAP_PROPS.effects, seabed: MAPPA2_APPROVED_MAP_PROPS.effects.seabed && profile.seabed, ...(HI_RES ? { hiRes: true } : {}) };
-  return { gpuLight, tiles, hiLand, grade, effects };
+  return { gpuLight, tiles, hiLand, grade, effects,
+    manifestPath: useRc ? MAPPA2_RC_MANIFEST_PATH : MAPPA2_MANIFEST_PATH,
+    regionsBase: useRc ? MAPPA2_RC_REGIONS_BASE : MAPPA2_REGIONS_BASE };
 }
 
 const barStyle = (b: BarPlacement, hidden = false): React.CSSProperties => ({
@@ -287,6 +293,24 @@ export default function GameMappa2Page() {
   const [held, setHeld] = useState({ paused: false, ambient: liveAmbient });
   if (clockPaused !== held.paused) setHeld({ paused: clockPaused, ambient: liveAmbient });
   const ambient = clockPaused ? held.ambient : liveAmbient;
+  /* PLAN-137: one continuous clock feeds both the northern sky wheel and the
+   * Time dial miniature. `cycleProgress` alone is phase-local and would jump
+   * at dusk/dawn; normalizing by the configured day/night units makes the two
+   * surfaces scales of the same clock. */
+  const dayNightCycle = config.globalRules.dayNightCycle;
+  /* Dev `?tod=` is a witness of one instant, not only a map filter: without
+   * this override the world could show night while the dial still said sun. */
+  const phasePreview = TOD_PREVIEW === 'night'
+    ? { isDayPhase: false, cycleProgress: 0.5 }
+    : TOD_PREVIEW === 'dusk'
+      ? { isDayPhase: true, cycleProgress: 0.9 }
+      : TOD_PREVIEW === 'day'
+        ? { isDayPhase: true, cycleProgress: 0.5 }
+        : undefined;
+  const effectiveIsDayPhase = phasePreview?.isDayPhase ?? isDayPhase;
+  const effectiveCycleProgress = phasePreview?.cycleProgress ?? (cycleProgress ?? 0);
+  const skyCycleFraction = continuousDayFraction(effectiveIsDayPhase, effectiveCycleProgress, dayNightCycle.dayTimeUnits, dayNightCycle.nightTimeUnits);
+  const skyStarOpacity = skyWheelStarsOpacity(ambient.light, TOD.skyWheel.stars);
   /* Keys 1..n pick the configured speeds in order, as on the old page. Space is owned by useTimeEngineLoop.
    * Same guards as the old page: no modifiers, no repeats, no typing targets, and a key another handler already claimed is left alone. */
   const { setSpeedMultiplier, resumeGame } = gameplay;
@@ -380,7 +404,7 @@ export default function GameMappa2Page() {
     hooks.startInvasion = () => setShroudCovered(true);
     /* Registers the threat directly in the ledger (no theatre) — E2E probes
      * that need an eligible event without the card/shroud timing. */
-    hooks.confirmInvasion = () => setInvasion({ dueDay: currentDay + INVASION_WARNING_DAYS, startDay: currentDay });
+    hooks.confirmInvasion = () => setInvasion({ dueDay: state.currentDay + INVASION_WARNING_DAYS, startDay: state.currentDay });
     hooks.getInvasion = () =>
       invasion
         ? { startDay: invasion.startDay, dueDay: invasion.dueDay, currentDay: state.currentDay, progress: Math.min(1, Math.max(0, (state.currentDay - invasion.startDay) / INVASION_MARCH_DAYS)) }
@@ -934,6 +958,34 @@ export default function GameMappa2Page() {
     return () => window.removeEventListener('keydown', onKey);
   }, [toggleHud]);
   const hideKey = HIDE.shortcut.toUpperCase();
+  /* PLAN-137 quiet state: after configured stillness the chrome steps down in
+   * luminance, never opacity/content. It is activity-driven (not ambient
+   * decoration); any pointer/key/wheel input restores full brightness. */
+  const [hudQuiet, setHudQuiet] = useState(false);
+  useEffect(() => {
+    if (QUIET.idleMs <= 0) return undefined;
+    let timer = 0;
+    const arm = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setHudQuiet(true), QUIET.idleMs);
+    };
+    const wake = () => {
+      setHudQuiet(false);
+      arm();
+    };
+    arm();
+    for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const) {
+      window.addEventListener(type, wake, { passive: true });
+    }
+    return () => {
+      window.clearTimeout(timer);
+      for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const) {
+        window.removeEventListener(type, wake);
+      }
+    };
+  }, []);
+  const quietTransitionMs = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : QUIET.transitionMs;
+  const quietFilter = hudQuiet ? `brightness(${QUIET.brightness})` : undefined;
   /* The hidden state fades the bars; `pointerEvents` is resolved per element —
    * it must NEVER be spread onto a full-frame container with an `undefined`
    * value: a plain `undefined` in the style object unmounts a previous
@@ -941,8 +993,8 @@ export default function GameMappa2Page() {
    * drag/wheel/click (R-325 regression). The frame stays 'none' forever; the
    * bars each get 'none' while hidden; the corner controls take `barsHidden`
    * on a wrapper that has no other pointerEvents rule. */
-  const barsHidden: React.CSSProperties = { opacity: hudHidden ? 0 : 1, pointerEvents: hudHidden ? 'none' : undefined, transition: `opacity ${HIDE.slideMs}ms ease` };
-  const barsFade: React.CSSProperties = { opacity: hudHidden ? 0 : 1, transition: `opacity ${HIDE.slideMs}ms ease` };
+  const barsHidden: React.CSSProperties = { opacity: hudHidden ? 0 : 1, visibility: hudHidden ? 'hidden' : undefined, pointerEvents: hudHidden ? 'none' : undefined, transition: `opacity ${HIDE.slideMs}ms ease` };
+  const barsFade: React.CSSProperties = { opacity: hudHidden ? 0 : 1, filter: quietFilter, transition: `opacity ${HIDE.slideMs}ms ease, filter ${quietTransitionMs}ms ease` };
 
   /* Director tooling (R-325): the full /gameOld beat set — invasion theatre,
    *  quest reveal/run/lost, level-up, reliquary, settlement lost, revive. */
@@ -959,6 +1011,17 @@ export default function GameMappa2Page() {
    *  helper), so the list the menu shows lives page-local until the config can be amended. */
   const [regionHover, setRegionHover] = useState<PixiRegionHover | null>(null);
   const [focusRequest, setFocusRequest] = useState<{ x: number; y: number; n: number; zoom?: number } | null>(null);
+  const [zoomRequest, setZoomRequest] = useState<{ factor: number; n: number } | null>(null);
+  const zoomReadoutRef = useRef<HTMLSpanElement>(null);
+  /* R-398: the map +/− chrome reports the live zoom as a % — written straight to the
+   *  DOM node so camera updates never re-render the page. */
+  const handleCameraState = useCallback((cam: { zoom: number }) => {
+    const el = zoomReadoutRef.current;
+    if (el) el.textContent = `${Math.round(cam.zoom * 100)}%`;
+  }, []);
+  const stepZoom = useCallback((factor: number) => {
+    setZoomRequest((prev) => ({ factor, n: (prev?.n ?? 0) + 1 }));
+  }, []);
   /* «POI types» family review — Zanara exemplars driven by the live clock. */
   const [poiDemo, setPoiDemo] = useState(POI_DEMO_ON);
   /* R-180: «POI types» reviews the marker family — the golden quest POI rides
@@ -1390,19 +1453,26 @@ export default function GameMappa2Page() {
         <PixiWorldMap
           key={tier /* a new quality reboots the map with that profile (options are read once per boot) */}
           {...MAPPA2_APPROVED_MAP_PROPS}
+          manifestPath={map.manifestPath}
           effects={map.effects}
           mountainShade={SPLIT_GRADE ? mountainShadeLive : undefined}
           mountainClarity={SPLIT_GRADE ? mountainClarityLive : undefined}
           seaGrade={SPLIT_GRADE ? seaGradeLive : map.grade}
           ambient={ambient}
           nightLight={TOD.plates}
+          /* R-398 (ruling Director 2026-11-28): the northern sky wheel stays OFF on /game until the
+           *  sky art is finished — the live map keeps the painted sea behind the peaks; the layer
+           *  remains wired (`enabled: false` hides it without rebuilding the world). */
+          skyWheel={{ ...TOD.skyWheel, enabled: false, cycleFraction: skyCycleFraction, starOpacity: skyStarOpacity }}
           hiLand={map.hiLand}
           baseTiles={map.tiles}
           gpuLight={map.gpuLight}
           recenterSignal={recenterSignal}
           wonderRequest={wonderRequest}
           focusRequest={focusRequest}
-          regions={{ assetBase: MAPPA2_REGIONS_BASE, onHover: setRegionHover }}
+          zoomRequest={zoomRequest}
+          onCameraState={handleCameraState}
+          regions={{ assetBase: map.regionsBase, onHover: setRegionHover }}
           anchors={anchorsWithGhosts}
           worldOverlay={
             journeyRouteRuns.length
@@ -1464,7 +1534,7 @@ export default function GameMappa2Page() {
         ) : (
           <>
             <div data-hudslot="time" style={barStyle(hud.time, hudHidden)}>
-              <HudRealTimeConnected locked={timeFrozen} />
+              <HudRealTimeConnected locked={timeFrozen} phasePreview={phasePreview} skyWheel={{ ...TOD.skyWheel, cycleFraction: skyCycleFraction, starOpacity: skyStarOpacity }} />
             </div>
             <div data-hudslot="resources" style={barStyle(hud.resources, hudHidden)}>
               <HudRealResources items={resources} />
@@ -1515,48 +1585,65 @@ export default function GameMappa2Page() {
         )}
       </div>
 
-      {/* HUD critique run 2026-11-24 (Director picks C2+H2): the three discs sit on a shared enamel
-       *  capsule — same family as the resources/nav plaques — and the whole cluster runs at 78%
-       *  brightness, second-level chrome so the top chrome leads the hierarchy. Painted on this
-       *  element: [data-hud-corner] is deliberately outside .skin-scope (R-336), skin rules never
-       *  reach it here. */}
-      <div data-hud-corner="" style={{ position: 'absolute', right: `calc(${CORNER.offsetPx}px + env(safe-area-inset-right, 0px))`, bottom: `calc(${CORNER.offsetPx}px + env(safe-area-inset-bottom, 0px))`, zIndex: 6, display: 'flex', alignItems: 'flex-end', gap: CORNER.gapPx, transform: hud.cornerScale !== 1 ? `scale(${hud.cornerScale})` : undefined, transformOrigin: 'bottom right', filter: 'brightness(.78)' }}>
-        <div aria-hidden="true" style={{ position: 'absolute', inset: '-9px -14px', zIndex: -1, borderRadius: 999, border: '1.5px solid #b8933f', background: 'linear-gradient(180deg, #12524b, #08302c 85%)', boxShadow: 'inset 0 0 0 2px rgba(6, 26, 24, 0.9), inset 0 0 12px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(20, 12, 4, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5)' }} />
-        <div style={barsHidden}>
-          <HudGameMenu
-            visible={panels.visible}
-            onTogglePanel={panels.toggle}
-            panelIds={PANEL_MENU}
-            includeDev={directorEnabled}
-            onSaveNow={() => saveNowToManualSlot({ flush: flushGameplay })}
-            {...menuFlow.menuProps}
-            renderTrigger={({ open, onToggle, label }) => (
-              <HudRealRoundButton label={label} shortcut="Esc" active={open} onClick={onToggle} size={CORNER.buttonPx}
-                buttonProps={{ 'aria-haspopup': 'menu', 'aria-expanded': open, 'data-testid': 'hud-menu-trigger' }}>
-                <img src="/assets/ui/nav/ctl-menu-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
-              </HudRealRoundButton>
-            )}
-            renderPanel={({ children, panelProps }) => <HudRealMenuPanel panelProps={panelProps}>{children}</HudRealMenuPanel>}
-          />
-        </div>
-        {directorEnabled && (
-          <div style={barsHidden}>
-            <HudRealRoundButton
-              label={t('gameFrame.director.title')}
-              shortcut="D"
-              active={panels.visible.director}
-              onClick={() => panels.toggle('director')}
-              size={CORNER.buttonPx}
-              buttonProps={{ 'data-testid': 'hud-director-trigger' }}
-            >
-              <img src="/assets/ui/nav/ctl-director-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
-            </HudRealRoundButton>
-          </div>
-        )}
-        <HudRealRoundButton label={t(hudHidden ? 'gameFrame.hud.show' : 'gameFrame.hud.hide')} shortcut={hideKey} active={hudHidden} onClick={toggleHud} size={CORNER.buttonPx}
-          buttonProps={{ 'data-testid': 'hud-hide-toggle' }}>
-          <img src="/assets/ui/nav/ctl-eye-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
-        </HudRealRoundButton>
+      {/* PLAN-137 SP-5: Night 11 horizontal three-disc capsule. The shell is extracted
+       *  raster; commands stay the existing live React controls. The centre seat is inert
+       *  when Director is unavailable — the mockup pin is never treated as that command.
+       *  [data-hud-corner] remains deliberately outside .skin-scope (R-336), so the socket
+       *  matrix is applied locally by HudTrioSocketButton without editing shared skin rules. */}
+      <div data-hud-corner="" style={{ position: 'absolute', right: `calc(${CORNER.offsetPx}px + env(safe-area-inset-right, 0px))`, bottom: `calc(${CORNER.offsetPx}px + env(safe-area-inset-bottom, 0px))`, zIndex: 6, transform: hud.cornerScale !== 1 ? `scale(${hud.cornerScale})` : undefined, transformOrigin: 'bottom right', filter: hudQuiet ? `brightness(${0.78 * QUIET.brightness})` : undefined, transition: `filter ${quietTransitionMs}ms ease` }}>
+        <HudNightTrioCapsule
+          layout={{ ...CORNER.capsule, buttonPx: CORNER.buttonPx }}
+          menu={(
+            <div style={barsHidden}>
+              <HudGameMenu
+                visible={panels.visible}
+                onTogglePanel={panels.toggle}
+                panelIds={PANEL_MENU}
+                includeDev={directorEnabled}
+                onSaveNow={() => saveNowToManualSlot({ flush: flushGameplay })}
+                {...menuFlow.menuProps}
+                renderTrigger={({ open, onToggle, label }) => (
+                  <HudTrioSocketButton label={label} shortcut="Esc" active={open} onClick={onToggle} size={CORNER.buttonPx}
+                    buttonProps={{ 'aria-haspopup': 'menu', 'aria-expanded': open, 'data-testid': 'hud-menu-trigger' }}>
+                    <img src="/assets/ui/nav/ctl-menu-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
+                  </HudTrioSocketButton>
+                )}
+                renderPanel={({ children, panelProps }) => <HudRealMenuPanel panelProps={panelProps}>{children}</HudRealMenuPanel>}
+              />
+            </div>
+          )}
+          director={directorEnabled ? (
+            <div style={barsHidden}>
+              <HudTrioSocketButton
+                label={t('gameFrame.director.title')}
+                shortcut="D"
+                active={panels.visible.director}
+                onClick={() => panels.toggle('director')}
+                size={CORNER.buttonPx}
+                buttonProps={{ 'data-testid': 'hud-director-trigger' }}
+              >
+                <img src="/assets/ui/nav/ctl-director-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
+              </HudTrioSocketButton>
+            </div>
+          ) : undefined}
+          hideHud={(
+            <HudTrioSocketButton label={t(hudHidden ? 'gameFrame.hud.show' : 'gameFrame.hud.hide')} shortcut={hideKey} active={hudHidden} onClick={toggleHud} size={CORNER.buttonPx}
+              buttonProps={{ 'data-testid': 'hud-hide-toggle' }}>
+              <img src="/assets/ui/nav/ctl-eye-128.webp" alt="" aria-hidden width={CORNER.iconPx} height={CORNER.iconPx} style={{ display: 'block', objectFit: 'contain' }} />
+            </HudTrioSocketButton>
+          )}
+        />
+      </div>
+      {/* R-398: map zoom chrome (+/− step zoom, live % readout) — same socket family as the
+       *  corner trio, stacked right above it. Wheel stays enabled (seaMargin floor). */}
+      <div data-hud-zoom="" style={{ position: 'absolute', right: `calc(${CORNER.offsetPx}px + env(safe-area-inset-right, 0px))`, bottom: `calc(${CORNER.offsetPx + CORNER.buttonPx + 10}px + env(safe-area-inset-bottom, 0px))`, zIndex: 6, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, filter: hudQuiet ? `brightness(${0.78 * QUIET.brightness})` : undefined, transition: `filter ${quietTransitionMs}ms ease` }}>
+        <HudTrioSocketButton label={t('gameFrame.compass.zoomIn')} shortcut="+" onClick={() => stepZoom(1.15)} size={CORNER.buttonPx}>
+          <span aria-hidden style={{ color: '#f1d88a', fontSize: Math.round(CORNER.buttonPx * 0.52), lineHeight: 1, fontFamily: 'serif' }}>+</span>
+        </HudTrioSocketButton>
+        <span ref={zoomReadoutRef} data-testid="map-zoom-level" style={{ color: '#f1d88a', fontSize: 12, fontFamily: 'serif', textShadow: '0 1px 2px rgba(0,0,0,.8)', letterSpacing: '0.04em' }} />
+        <HudTrioSocketButton label={t('gameFrame.compass.zoomOut')} shortcut="−" onClick={() => stepZoom(1 / 1.15)} size={CORNER.buttonPx}>
+          <span aria-hidden style={{ color: '#f1d88a', fontSize: Math.round(CORNER.buttonPx * 0.52), lineHeight: 1, fontFamily: 'serif' }}>−</span>
+        </HudTrioSocketButton>
       </div>
       <MenuDialogDress.Provider value="zanara">{menuFlow.screens}</MenuDialogDress.Provider>
 

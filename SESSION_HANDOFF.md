@@ -1,5 +1,42 @@
 # Session Handoff — 2026-10-14 (ultima voce: 2026-11-19)
 
+## 2026-11-28 — PLAN-139 T5 data contract chiuso
+
+Catalogo `open-sea-reefs-placement/v2` sha `621ff66f528141dfdad2424913a0c93972d4c96a5361775748753f63975c1dba` (class/maskPolicy/footprint T4/hashes, vocabolario chiuso, `consumption` = niente POI/gameplay senza piano separato) + manifest `v12manual-input` v2 (`sourcePlacementId`/`class`; layer PNG sha invariato). Schema validator `scripts/plan135/validate-open-sea-placement-schema.py` + test red-first `tests/unit/plan135/openSeaPlacementSchema.test.ts` 7/7 PASS; plan135 suite 11/11; build:check PASS; closure:lint rosso solo per debiti baseline preesistenti (2 file nuovi coperti da EXC-20261128-open-sea-placement-schema-*). Fix provenance: generatore catalogo riportato a centro isoletta ribasato (640,990). Nessun `open-sea-landmarks.json` (YAGNI). Resume: T6 `validate-open-sea-obstacles.py` + mappa clearance + corridoi pre-registrati per PLAN-101.
+
+## 2026-11-28 — T3 reef v3 approvato
+
+Director ha scelto `1` = tenere così la relazione isola NW/reef ovest-north. Gate visivo T3 chiuso sulla composite `open-sea-reefs-v3-v12manual/candidate.png` sha `f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe`. Resume: procedere con T4 mask deltas offline/audit consumatori; mai toccare maschere canoniche o runtime/pack prima dei gate successivi.
+
+## 2026-11-28 — PLAN-138 hero: strada «metà destra» + guida ai prompt
+
+- Director: sinistra fissa (gemma, pannello, testo), Gemini dipinge solo dal taglio a destra, linee comprese. Guida `.mw/specs/composition-system/hero-prompt-guide.md` (niente css/px nei prompt; unico modello = golden reference, mai i nostri composti). Ingressi `scripts/plan138/build-hero-half-template.py` → `.mw/specs/composition-system/half/` (template, golden-magenta, zone solo per noi, geometria).
+- La strada «solo dipinto» (`build-hero-layers.py`, v14→v23 su Assedio) resta come banco di prova; parametri e regole in `hero-pipeline-draft.md`.
+- Resume: Director genera la prima barra con la guida; poi scrivere lo script di post-produzione della metà destra (sinistra rimessa identica, giuntura sfumata nel buio, controlli §9).
+
+## 2026-11-28 — PLAN-138 hero: revisione del pilota 1, regole aggiornate
+
+- Director ha rivisto il pilota (`.mw/specs/composition-system/hero-pilot-20261128/`): transizione «dal nulla», niente 3D sopra/sotto, binario che riprende dopo la scena, taglio a destra; Assedio con cornice doppia. Regole nuove registrate in R-393 e nella bozza (sezione «Regole estetiche dal golden», 14 regole); prompt Villaggio v3; sporgenze dal golden 24/15/53 in `hero-template-geometry.json`; `lockedFrame` ridotto a gemma + pannello; maschera binari `hero-frame-mask.png` (la cornice non si vela mai: applicata a `apply-hero-transition.py` e al tool, verificati in headless).
+- Tool `public/tools/hero-transition/` costruito senza richiesta («nn t ho chiesto d costruire il tool»): resta finché il Director non decide.
+- Resume: secondo giro col prompt `.mw/specs/composition-system/hero-handoff-prompt.md` (aggiornato). Decisione aperta: elemento sopra tagliato dal bordo schermo o banda ~5 px più bassa.
+
+## 2026-11-28 — PLAN-138 barra Eventi hero: direzione nuova, pronta per il pilota altrove
+
+- r020 «ospiti della cornice» **respinta**: la cornice deve sparire nell'immagine come nella golden. Ruling completi in `RICHIESTE.md` R-393 (addenda 2026-11-28): Tempo slim specchiato come base (gemma a sinistra, niente quadrante), posizione simmetrica al Tempo, dipinto che cresce a destra (non in basso), codice colore semantico globale, dipinto intero come opera autonoma, barra ricomposta (pixel non coincidenti), crepa solo per eventi speciali.
+- Bozza pipeline `.mw/specs/composition-system/hero-pipeline-draft.md`; ingressi `scripts/plan138/build-hero-template.py` → `test-results/plan138-direction/hero-template-*`; misure HUD `hud-top-rects.json`; tavole `placement-versions.png`, `seat-symmetric-1440.png`, `esempi-a-misura-reale.png`.
+- Correzione evidenza: il witness T0 era sulla schermata di boot; ricattura post-boot con `scripts/plan138/capture-game-top.mjs`.
+- **Resume**: il Director vuole proseguire in un'altra sessione col prompt `.mw/specs/composition-system/hero-handoff-prompt.md` (pilota Villaggio + Assedio). Proposte card separate: codice colore globale, mappa sotto la barra (il Director se ne occupa). PLAN-138 va riscritto dopo il pilota.
+
+## 2026-11-28 — PLAN-138 r020 «ospiti della cornice» scritta, in attesa ok Director
+
+- Director insoddisfatto della board v2 (ritagli che escono dalla cornice). Dopo domande in chat ha deciso: «3D» = elemento davanti alla cornice che la tocca; immagini nuove generate apposta (prompt dell'agente, genera il Director); movimento da valutare dopo con i mezzi esistenti PLAN-046/050; set riusabile per tema armonizzato nei colori del dipinto base.
+- **PLAN-138 riscritto a r020** (§0 nuova; D1→Mode G, D3 board ospiti, D6 lastra ospite, D7 prese, D8 armonizzazione ΔE, D9 movimento; T2–T5 riscritti; T5b set per tema; T5c movimento opzionale; contratto OB riscritto). T0/T1/D2/D5 restano. Addendum «lastra ospite della cornice» in `plans/PLAN-087-two-plate-generation.md`. Backup r019 solo in scratchpad di sessione.
+- Resume: chiedere approvazione r020. Poi T4a: prompt di edit del guscio pulito (senza assedio interno) → Director genera → prese `frame-sockets.json` + misura luce. Poi T4b: un solo ospite (mano goblin sul binario alto) a grandezza reale su `/game` per la prova di leggibilità, prima del pilota a 4.
+
+## 2026-11-28 — v12 manual island + reef v3 pronti per gate
+
+Director ha scelto nel tool cutout `(450,259)` (`dx=-148,dy=259`) per l'isola NW. Baseline offline `.mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island/candidate.png` sha `ca6371f632205105dd0652e4482b877ae982e29cfd1eab852a0d14c5bb99e6e9`; composer ora ha `--manual-piece-centroid/--manual-piece-translate`, layer `manual-island`, removal mask corretta; validator PASS + determinismo PASS. Reef v3 composite `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v3-v12manual/candidate.png` sha `f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe`; layer sha `400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117`; determinismo layer+composite PASS; zero overlap land. Witness inline full/detail in `open-sea-reefs-v3-v12manual/`. Punto aperto per gate: `osr-west-north-reef` è ora vicino all'isola spostata (nessun solid overlap, ma overlap halo/effetto e lettura quasi a catena); decidere se tenere, spostare o rimuovere. Nessun runtime/pack/maschera canonica toccato.
+
 ## 2026-11-28 — PLAN-138 composition system: T0+T1 committati, T4 board v2 in attesa pick Director
 
 - **PLAN-138 battezzato** (`status: in_progress`, commit `bc8b92da3`); dibattito multi-AI converged su artifact-r019 sha `b5db5c18f5e0d6b71a5b3545857b21d41dae8ac9a373414d12e074990debfb30`, run `.mw/runs/20261127-plan138-composition/`.
@@ -1346,3 +1383,12 @@ Director verbatim: «approvo». La v4 metal-dominant diventa baseline visiva cor
 
 ### 2026-11-28 — PLAN-137 close stash armonizzato
 Director verbatim: «il pulsante chiudi nn è stato allienato cn i nuovi pulsanti. Ho detto che qeusto è il nuo standard, ma lo dobbiamo portare x tutta la HUD e UI. ma dobbiamo prima armonizzare dimensione e colori». Implementato solo nel perimetro stash: `data-panel-close` ora usa `data-stash-control-art="gemini-round"`, `stash-filter-round-gemini.webp`, 30px, stesso asse verticale dei filtri, glifo X DOM 16px warm-gold, nessun socket di stato/asset swap. Nuovo invariant `village-stash-panel.INV-6`; test aggiornati. Witness `test-results/plan137-stash-close/` (`witness-stash-close-gemini-header.png`, report sameAsset/sameVerticalAxis true). Test mirati 20/20 PASS; lint scoped exit 0 con warnings "file ignored"; `build:check` PASS. `closure:lint` e `governance:check` restano rossi per debito baseline/parallel lane; `village-stash-panel.INV-3/INV-5` erano già mutati da lavoro precedente. Prossimo ambito possibile, non ancora eseguito: porting dello standard Gemini round al resto della HUD/UI.
+
+## Resume point — PLAN-139 T4 mask proposals completate (2026-11-28)
+- T3 chiuso/approvato: composite `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v3-v12manual/candidate.png` sha `f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe`; Director scelta `1 — tenere così`, nessuna modifica relazione isola NW/reef.
+- T4 completato offline in `.mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/`; report `mask-proposals-report.json`; board `board-mask-proposals-3x4.png` già letta inline. Script `scripts/plan135/build-open-sea-mask-proposals.py` py_compile PASS; rebuild deterministico PASS.
+- Hash principali: land `3114f9425f2bf5cd…`, sea `dd179f25727b6908…`, shallow `6f73bb3824e19d57…`, foam `7be85cc0ffd42d33…`, coastDistance `19a51e3598b0b63f…`, seaZones `40241233878f209d…`; surfZones interim-copy `4bf8db947b483696…`.
+- Validazione PASS: land/sea complement holes/overlap/over `0`; reef cores `4579/4579` on land; sea_zones R roundtrip PASS. Tutti e 3 i placement approved classificati `solidObstacle` per nuclei 830–2073 px.
+- Non toccare canonical pack/runtime/masks. `surf_zones` interim non promuovibile; `land_distance`, `foam_clean`, `foam_strokes` non prodotti perché art/final-pipeline dependent. Integrazione canonica NON autorizzata.
+- Prossimo resume: iniziare T5 (contratto dati futuro senza YAGNI) oppure chiedere gate Director se vuole prima ispezionare/approvare le mask proposals. Non verificato runtime shader/foam/night/HUD.
+

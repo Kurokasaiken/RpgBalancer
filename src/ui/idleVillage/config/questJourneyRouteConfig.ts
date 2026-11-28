@@ -33,6 +33,10 @@ export const QuestJourneyRouteConfigSchema = z
     markerBadgeGlyphWorldPx: z.number().positive(),
     /** Length of the travelling glint on the traveled stretch. */
     glintLengthWorldPx: z.number().positive(),
+    /** Width and lantern dimensions of the silver homecoming signal. */
+    returnSignalWidthWorldPx: z.number().positive(),
+    returnLanternRadiusWorldPx: z.number().positive(),
+    returnLanternGapProgress: z.number().positive(),
   })
   .strict()
   .superRefine((config, ctx) => {
@@ -92,4 +96,7 @@ export const QUEST_JOURNEY_ROUTE_CONFIG = QuestJourneyRouteConfigSchema.parse({
   markerBadgeOffsetWorldPx: 74,
   markerBadgeGlyphWorldPx: 30,
   glintLengthWorldPx: 46,
+  returnSignalWidthWorldPx: 10,
+  returnLanternRadiusWorldPx: 9,
+  returnLanternGapProgress: 0.035,
 });

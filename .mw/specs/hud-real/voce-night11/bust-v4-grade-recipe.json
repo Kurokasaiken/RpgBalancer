@@ -1,0 +1,11 @@
+{
+  "input": "bust-raw-v2.png",
+  "chain": [
+    "retouch-v1 bust pass (gold+12 med-protected)",
+    "v4 grade medallion path"
+  ],
+  "output": {
+    "path": "public/assets/ui/hud-real/voce-night11/bust-night11-v4.webp",
+    "sha256": "038cb06cbbad02b6660fa446830c9468e30099b9c4c25f81843485651981df93"
+  }
+}

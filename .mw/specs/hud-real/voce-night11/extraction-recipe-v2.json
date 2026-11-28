@@ -1,0 +1,26 @@
+{
+  "source": {
+    "path": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+    "crop": [
+      0,
+      548,
+      370,
+      393
+    ],
+    "pieceCrop": [
+      0,
+      20,
+      300,
+      345
+    ]
+  },
+  "method": "rembg/isnet matte + color-keyed recovery (gold h22-60 everywhere; deepgreen h125-178 only y>110; sea/white excluded); connectivity>=6px touching mainmass-dilate3; opaque medallion core; despeckle area>=24; no rectangular negative regions",
+  "output": {
+    "path": ".mw/specs/hud-real/voce-night11/bust-raw-v2.png",
+    "size": [
+      704,
+      806
+    ],
+    "sha256": "c61ca24b72a348ef7ac0712c9851c845b1b43e24c0a585b5ff0a0c0dd8884984"
+  }
+}

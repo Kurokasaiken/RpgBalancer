@@ -318,7 +318,9 @@ console.log('prompt submitted, waiting for generation…');
 const deadline = Date.now() + TIMEOUT_S * 1000;
 let after = before;
 while (Date.now() < deadline) {
-  after = await countGenerated(page);
+  // Gemini may navigate (fresh /app -> /app/<chat-id>) while we poll;
+  // the evaluate then dies with the context. Treat it as a transient.
+  try { after = await countGenerated(page); } catch { /* navigation transient — keep polling */ }
   if (after > before) break;
   await page.waitForTimeout(3000);
 }

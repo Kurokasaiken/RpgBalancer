@@ -766,7 +766,12 @@ const gameFrameGamePageSchema = z.object({
   /** Panels the game menu lists on /game (ids of hudPanelRegistry); empty = the Panels section is hidden until /game has them. */
   menuPanels: z.array(z.string()),
   /** Bottom-right corner (menu + hide HUD): offset from the screen edge, gap between buttons, button diameter (px). */
-  corner: z.object({ offsetPx: z.number().nonnegative(), gapPx: z.number().nonnegative(), buttonPx: z.number().positive(), iconPx: z.number().positive() }),
+  corner: z.object({
+    offsetPx: z.number().nonnegative(), gapPx: z.number().nonnegative(), buttonPx: z.number().positive(), iconPx: z.number().positive(),
+    capsule: z.object({
+      widthPx: z.number().positive(), heightPx: z.number().positive(), seatCenterXPx: z.tuple([z.number(), z.number(), z.number()]), seatCenterYPx: z.number().positive(),
+    }),
+  }),
   /** Zanara game menu (dropdown over the corner): sizes in px; colours are the signed Zanara palette (zanaraOrn `Z`). */
   menu: z.object({
     minWidthPx: z.number().positive(), padX: z.number().nonnegative(), padY: z.number().nonnegative(), gapPx: z.number().nonnegative(),
@@ -834,6 +839,31 @@ const gameFrameTimeOfDaySchema = z.object({
     }),
     /** Dev `?tod=night|dusk|day` previews. */
     preview: z.object({ night: lightSchema, dusk: lightSchema, day: lightSchema }),
+    /** Northern sky wheel (PLAN-137): one painted wheel shared by world and Time dial, driven only by the game clock. */
+    skyWheel: z.object({
+      baseUrl: z.string(),
+      starsUrl: z.string(),
+      maskUrl: z.string(),
+      /** Horizontal period of the seamless sky tile in world px. */
+      tileWidthPx: z.number().positive(),
+      /** World-space height of the sky band at the northern edge. */
+      heightPx: z.number().positive(),
+      /** Fraction of one tile period travelled in a full game day: sub-360° drift keeps the wheel quiet at x1. */
+      scrollTilesPerCycle: z.number().positive(),
+      /** Star visibility as the ambient light falls; max opacity keeps the wheel subordinate to game signals. */
+      stars: z.object({ fadeStartLight: z.number().min(0).max(1), fullAtLight: z.number().min(0).max(1), maxOpacity: z.number().min(0).max(1) }),
+      /** Broken sun/moon glitter on sea only: clock-driven, weak enough never to compete with danger chrome. */
+      seaGlint: z.object({
+        url: z.string(),
+        widthWorldPx: z.number().positive(),
+        heightWorldPx: z.number().positive(),
+        topWorldPx: z.number(),
+        travelMarginWorldPx: z.number().positive(),
+        warmPeakOpacity: z.number().min(0).max(1),
+        nightPeakOpacity: z.number().min(0).max(1),
+        fullNightAtLight: z.number().min(0).max(1),
+      }),
+    }),
     /** Night plates (built by `scripts/build-mappa2-night.py` from `mappa2NightPlates.json`) and their live tuning. */
     plates: z.object({
       multUrl: z.string(),
@@ -881,6 +911,7 @@ const gameFrameConfigSchema = z.object({
   debug: gameFrameDebugSchema,
   stageZones: gameFrameStageZonesSchema,
   gamePage: gameFrameGamePageSchema,
+  hudQuiet: z.object({ idleMs: z.number().nonnegative(), brightness: z.number().min(0).max(1), transitionMs: z.number().nonnegative() }),
   timeOfDay: gameFrameTimeOfDaySchema,
 });
 
@@ -1075,6 +1106,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
     barHeightPx: 3,
   },
   hudHide: { slideMs: 520, offscreenPx: 260, shortcut: 'h', idleHideMs: 30000, wonderOnHide: true },
+  hudQuiet: { idleMs: 12000, brightness: 0.88, transitionMs: 900 },
   eventTheatre: { cardDelayMs: 700, freezeReleaseMs: 1000 },
   /* R-200: goblin enters ~1s after the veil lifts, rovine ~5s later — one
    *  offer at a time so each entrance reads (and the Director's «Show quest»
@@ -1213,7 +1245,12 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
   gamePage: {
     startPaused: true, speeds: [1, 2, 4, 8], navShowLabels: false,
     menuPanels: [],
-    corner: { offsetPx: 18, gapPx: 8, buttonPx: 44, iconPx: 22 },
+    corner: {
+      offsetPx: 18, gapPx: 8, buttonPx: 44, iconPx: 22,
+      /* Night 11 SP-5: scale 52/71 from the extracted disc rhythm; centres are
+       * the recipe seats (41/112/183, y40) scaled to the live hit rhythm. */
+      capsule: { widthPx: 163, heightPx: 59, seatCenterXPx: [30, 82, 134], seatCenterYPx: 29.5 },
+    },
     menu: { minWidthPx: 250, padX: 18, padY: 18, gapPx: 6, liftPx: 14, rowHeightPx: 34, rowRadiusPx: 8, rowFontPx: 13, labelFontPx: 11, radius: 16 },
     dialog: { padX: 24, padY: 22, radius: 18, titlePx: 18, controlRadiusPx: 8, controlHeightPx: 32, veilAlpha: 0.72 },
   },
@@ -1226,6 +1263,25 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         dawnRiseStart: 0.8, dawnWarmStart: 0.8, dawnWarmPeak: 0.92, dawnWarmFadeStart: 0.97,
       },
       preview: { night: { light: 0.35, warm: 0 }, dusk: { light: 0.7, warm: 1 }, day: { light: 1, warm: 0 } },
+      skyWheel: {
+        baseUrl: '/assets/world/mappa2/base/fx/sky/sky-wheel-base.webp',
+        starsUrl: '/assets/world/mappa2/base/fx/sky/sky-wheel-stars.webp',
+        maskUrl: '/assets/world/mappa2/base/fx/sky/sky-wheel-mask.webp',
+        tileWidthPx: 1024,
+        heightPx: 560,
+        scrollTilesPerCycle: 0.22,
+        stars: { fadeStartLight: 0.82, fullAtLight: 0.36, maxOpacity: 0.82 },
+        seaGlint: {
+          url: '/assets/world/mappa2/base/fx/sky/sea-glint.webp',
+          widthWorldPx: 520,
+          heightWorldPx: 1080,
+          topWorldPx: 80,
+          travelMarginWorldPx: 620,
+          warmPeakOpacity: 0.18,
+          nightPeakOpacity: 0.24,
+          fullNightAtLight: 0.55,
+        },
+      },
       plates: {
         multUrl: '/assets/world/mappa2/base/fx/night/night-mult.webp',
         addUrl: '/assets/world/mappa2/base/fx/night/night-add.webp',

@@ -1,0 +1,29 @@
+{
+  "sourceSize": [
+    1024,
+    1024
+  ],
+  "crop": [
+    15,
+    8,
+    1009,
+    1023
+  ],
+  "keptComponents": 557360,
+  "largestComponentArea": 557360,
+  "medallionTransparentSize": [
+    994,
+    1015
+  ],
+  "placed": {
+    "x": 384,
+    "y": 0,
+    "w": 258,
+    "h": 263
+  },
+  "out": "public/assets/ui/hud-real/nav/bar-dark-medallion-v1.webp",
+  "bar": [
+    1027,
+    263
+  ]
+}

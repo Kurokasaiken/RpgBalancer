@@ -1,0 +1,11 @@
+{
+  "width": 4096,
+  "height": 560,
+  "donor": [
+    "fx/sky/sky-wheel-base.webp",
+    "fx/sky/sky-wheel-stars.webp"
+  ],
+  "wrapBoundaryMeanAbsDiff": 0.9327380657196045,
+  "innerColumnMeanAbsDiff": 0.16630807518959045,
+  "note": "painted brushwork re-graded along ring t=x/W in [0,1); events separate runtime layers"
+}

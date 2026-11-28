@@ -1,0 +1,35 @@
+{
+  "schema": "open-sea-reefs-composite/v1",
+  "inputs": {
+    "baseline": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island/candidate.png",
+      "sha256": "ca6371f632205105dd0652e4482b877ae982e29cfd1eab852a0d14c5bb99e6e9"
+    },
+    "layer": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/v12manual-input/layer-open-sea-reefs.png",
+      "sha256": "400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117"
+    },
+    "buildManifest": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/v12manual-input/open-sea-reefs-build-manifest.json",
+      "sha256": "feb763853f1d6d050f04eee6ce31e52a2bb3b62076aab2c9fb1968c46c51ac16"
+    }
+  },
+  "diff": {
+    "changedPixels": 25695,
+    "outsideLayerAlphaChangedPixels": 0,
+    "bbox": [
+      519,
+      448,
+      2453,
+      1042
+    ],
+    "maxChannelDiff": 142,
+    "meanChannelDiffOnChanged": 18.5532
+  },
+  "outputs": {
+    "candidate": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v3-v12manual/candidate.png",
+      "sha256": "f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe"
+    }
+  }
+}

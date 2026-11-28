@@ -489,7 +489,7 @@ const CHARTER_DATA: ComponentCharter[] = [
       { material: 'ottone', region: 'stash-grid', note: 'socket quadrato events-family: rim ottone + pozzo laccato' },
       { material: 'smalto-smeraldo', region: 'stash-grid', note: 'interno scuro/laccato delle alcove quadrate' },
       { material: 'oro-filetto', region: 'scroll-track', note: 'thumb/track DOM verde-oro, solo overflow' },
-      { material: 'champagne', region: 'kind-tabs', note: 'glifi incisi sui socket round canonici data-ctl=round' },
+      { material: 'champagne', region: 'kind-tabs', note: 'pictogrammi Gemini + glifo X del close sullo stesso round Events-reference' },
     ],
     anatomy: {
       kind: 'zones',
@@ -502,8 +502,8 @@ const CHARTER_DATA: ComponentCharter[] = [
     },
     states: {
       default: {
-        changes: 'griglia 5×3 di square-socket DOM + filtri/close nella title row; nessuna scritta visibile nel footer',
-        ruling: 'R-391/PLAN-136 stash round sockets 2026-11-26',
+        changes: 'griglia 5×3 di square-socket DOM + filtri/close nella title row sullo standard round Gemini 30px; nessuna scritta visibile nel footer',
+        ruling: 'R-391/PLAN-136 stash round sockets 2026-11-26 + PLAN-137 close harmonization 2026-11-28',
       },
       hover: {
         changes: 'bordo/esterno della square alcove si colora con glow smeraldo; dettaglio solo nel tooltip condiviso',
@@ -534,12 +534,12 @@ const CHARTER_DATA: ComponentCharter[] = [
         ruling: 'D-20261120-piastrina + ri-significato mockup stash 2026-11-21',
       },
       {
-        trait: 'kind tabs come radiogroup data-ctl=round con glifi incisi derivati da config',
-        ruling: 'R-353 stash griglia+tab 2026-11-16',
+        trait: 'kind tabs e close come famiglia Events-reference Gemini — pictogrammi/glifo DOM sullo stesso round',
+        ruling: 'PLAN-137 Director 2026-11-28',
       },
       {
-        trait: 'socket rotondo Events canonico condiviso per filtri/close su stash, roster e tempo',
-        ruling: 'R-391/PLAN-136 Director 2026-11-26',
+        trait: 'socket rotondo Events canonico ancora condiviso su roster e tempo; lo stash è il pilota del nuovo standard Gemini',
+        ruling: 'R-391/PLAN-136 Director 2026-11-26 + PLAN-137 close harmonization 2026-11-28',
       },
     ],
     typeFloor: [

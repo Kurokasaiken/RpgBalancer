@@ -17,7 +17,13 @@ import { HudTooltip } from '@/ui/idleVillage/components/gameFrame/HudTooltip';
 import { NAV_BAR as BAR } from './navBarGeometry';
 import { hudPx } from './hudType';
 
-const ASSET = '/assets/ui/hud-real/nav/bar-dark.webp';
+const ASSET = '/assets/ui/hud-real/nav/bar-dark-medallion-v2.webp';
+const NIGHT11_ICONS: Partial<Record<GameFrameNavItemConfig['id'], string>> = {
+  village: '/assets/ui/hud-real/nav/icons-night11-v3/village.webp',
+  map: '/assets/ui/hud-real/nav/icons-night11-v3/map.webp',
+  roster: '/assets/ui/hud-real/nav/icons-night11-v3/roster.webp',
+  villageStash: '/assets/ui/hud-real/nav/icons-night11-v3/stash.webp',
+};
 /* R-380 visual fork (Director 2026-11-24): `?navskin=green` swaps in the
  * emerald-to-black recolour of the dock art; `?navskin=dark` is the
  * Director-painted variant — green up top, fading to black from the bar's
@@ -25,7 +31,7 @@ const ASSET = '/assets/ui/hud-real/nav/bar-dark.webp';
  * voices in a flat enamel capsule (green top → black bottom). */
 const ASSET_ORIG = '/assets/ui/hud-real/nav/bar.webp';
 const ASSET_GREEN = '/assets/ui/hud-real/nav/bar-green.webp';
-const ASSET_DARK = '/assets/ui/hud-real/nav/bar-dark.webp';
+const ASSET_DARK = '/assets/ui/hud-real/nav/bar-dark-medallion-v2.webp';
 type NavSkin = 'art' | 'green' | 'dark' | 'capsule';
 const navSkin = (): NavSkin => {
   if (typeof window === 'undefined') return 'dark';
@@ -158,7 +164,11 @@ export function HudRealNav({ navItems, activeNavId, alsoActiveNavIds, onNavSelec
               }}
             >
               <span data-hr-glyph="" style={{ display: 'grid', placeItems: 'center', filter: 'drop-shadow(0 1px 2px rgba(3, 26, 30, 0.9))' }}>
-                <HudGlyph iconId={item.icon} label={label} size={40} style={{ color: item.locked ? '#8fa89b' : active ? '#fff1bd' : C.gold, opacity: item.locked ? 0.55 : 1, filter: item.locked ? 'none' : 'drop-shadow(0 1px 0 rgba(255, 244, 200, 0.55)) drop-shadow(0 -1px 0 rgba(60, 38, 4, 0.8))' }} />
+                {NIGHT11_ICONS[item.id] ? (
+                  <img src={NIGHT11_ICONS[item.id]} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: item.locked ? 0.55 : 1, filter: active ? 'brightness(1.16)' : 'brightness(0.98)' }} />
+                ) : (
+                  <HudGlyph iconId={item.icon} label={label} size={40} style={{ color: item.locked ? '#8fa89b' : active ? '#fff1bd' : C.gold, opacity: item.locked ? 0.55 : 1, filter: item.locked ? 'none' : 'drop-shadow(0 1px 0 rgba(255, 244, 200, 0.55)) drop-shadow(0 -1px 0 rgba(60, 38, 4, 0.8))' }} />
+                )}
               </span>
               {item.locked && (
                 <span aria-hidden="true" style={{

@@ -1,0 +1,41 @@
+{
+  "width": 4096,
+  "height": 640,
+  "wrapBoundaryMeanAbsDiff": 0.10572917014360428,
+  "innerColumnMeanAbsDiff": 0.20568948984146118,
+  "phases": [
+    {
+      "t": 0.0,
+      "label": "dawn"
+    },
+    {
+      "t": 0.12,
+      "label": "morning"
+    },
+    {
+      "t": 0.3,
+      "label": "day"
+    },
+    {
+      "t": 0.5,
+      "label": "afternoon"
+    },
+    {
+      "t": 0.62,
+      "label": "dusk"
+    },
+    {
+      "t": 0.72,
+      "label": "twilight"
+    },
+    {
+      "t": 0.82,
+      "label": "night"
+    },
+    {
+      "t": 0.93,
+      "label": "latenight"
+    }
+  ],
+  "note": "strip x axis = full day cycle [0,1); events are separate runtime layers (PLAN-137)"
+}

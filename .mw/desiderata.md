@@ -1978,3 +1978,64 @@ alla futura Chronicle docked (niente tab pendente);<!-- REQ:v38-states --> stati
 minimi: CTA disabilitata+motivo, slot party vuoto/pieno, empty-state edge-tab,
 journey "N days"+totale;<!-- REQ:v38-invariants --> tutto via skinConfigRegistry,
 config-first, i18n EN/IT, primitivi esistenti; niente overlay sulla mappa.
+
+## v39 — Mare aperto PLAN-135: scogli/isolette/faro come geografia e luoghi latenti
+
+**Status:** `FROZEN`
+**Date:** 2026-11-27
+**Authorized by:** Fausto — *"approv"* (avallo sulla candidata R-394 presentata in sessione,
+dopo il chiarimento *"anche potenziali luoghi alcuni"*)
+
+### User-stated (parole del Director)
+
+1. «guarda questa mappa, adesso che abbiamo + mare aperto, cosa facciamo? aggiungiamo
+   qualche scoglio in +? qualche isoletta? il faro?» — il problema esplorato è la
+   popolazione/geografia del mare aperto dopo il reframe 0.90.
+2. «anche potenziali luoghi alcuni» — alcuni elementi aggiunti possono essere luoghi
+   futuri, non solo decorazione visiva.
+
+### AI inference (derivata, marcata come tale)
+
+3. La fork texture-only del mare interno non è materiale a riposo: non è la direzione
+   principale e non va promossa di per sé.
+4. Il mare aperto deve restare leggibile: pochi elementi, gerarchia chiara, nessun
+   affollamento da arcipelago.
+5. Gli elementi vanno distinti in due classi:
+   - **scogli/reef decorativi** — piccoli, non interattivi, senza affordance da POI;
+   - **luoghi latenti** — micro-isola e/o faro-isola visualmente memorabili, attivabili
+     in futuro da quest/eventi/stato reale.
+6. Un luogo latente è geografia dipinta, non un medaglione velato: resta coerente con il
+   ruling PLAN-135 che scarta il POI ignoto come icona bloccata/velata.
+7. Le navi restano un sistema dinamico separato: nessuna nave cotta nel dipinto.
+8. Nord/cielo non sono il terreno giusto per spendere dettagli importanti finché la fase
+   cielo resta aperta.
+
+### Cosa questo NON autorizza
+
+- nessuna modifica a pack canonico, runtime `/game`, maschere, rotte navali o POI reali;
+- nessun batch di nuovi POI o meccanica gameplay;
+- nessun affordance visivo cliccabile/velato per luoghi non ancora attivi;
+- nessun affollamento del mare aperto;
+- nessuna nave cotta nel dipinto;
+- nessuna implementazione senza visual-fork offline e ruling esplicito.
+
+### Still unresolved
+
+- numero, posizioni e dimensioni precise dei reef/scogli;
+- se il faro entra nel primo batch o dopo;
+- quale micro-isola può diventare luogo latente;
+- metodo costruttivo: compositing da mare/coste esistenti, paintover o generazione mirata;
+- riflessi futuri su maschere mare/terra, rotte navali, coordinate gameplay e POI reali.
+
+**Formulazione approvata (FROZEN):**
+<!-- REQ:v39-sparse-open-sea -->L'arricchimento del mare aperto deve essere rado e
+gerarchico: pochi scogli/reef e al massimo 1–2 luoghi latenti, mai un mare affollato;
+<!-- REQ:v39-two-classes -->scogli/reef decorativi e luoghi latenti sono classi visive
+distinte — i primi non devono sembrare interattivi, i secondi devono essere memorabili;
+<!-- REQ:v39-latent-no-affordance -->un luogo latente è geografia dipinta senza affordance
+UI finché una quest, un evento o uno stato reale non lo attiva — nessun medaglione
+velato o falso POI;<!-- REQ:v39-fork-first -->prima di qualsiasi produzione serve una
+visual-fork offline con mare pulito, reef sparsi e reef+luoghi latenti;
+<!-- REQ:v39-no-baked-ships -->nessuna nave viene cotta nel dipinto: navi e rotte restano
+dinamiche.
+

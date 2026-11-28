@@ -66,10 +66,13 @@ invariants:
     statement: >-
       La resource bar è speculare da capo a capo PER ARTE NATIVA e scalata in proporzione al banner; dopo la correzione
       R-379 i capi riusano il terminale sobrio della barra Tempo (punta piccola oro/smeraldo, simmetrica a destra e
-      sinistra) mentre il componente Tempo e il suo quadrante restano intatti. La slim art `bar-slim.webp` ha sedi capo
-      simmetriche per costruzione e la barra renderizza scalata di `(capsulePx.time / capsulePx.resources) ×
-      topChrome.resourcesBoost` — la capsula pareggia quella del banner (orpelli esclusi dalla misura) e il boost la
-      ingrandisce fino a ~larghezza banner; il testo dei chip scala col boost e non scende mai sotto il px firmato.
+      sinistra) mentre il componente Tempo e il suo quadrante restano intatti. AMEND R-396 (Director 2026-11-28,
+      ruling C sulla visual-fork resources-bar): la lacca della banda è ripaint nel TEAL del Tempo in pipeline
+      (`teal_lacquer` in `build-slim-bars.py`, +19 hue OpenCV sui soli pixel verdi fra le spalle dei capi — lo
+      smeraldo firmato dei capi resta, come nel Tempo) e la barra renderizza scalata di
+      `(TIME_SLIM_BAR.h / RESOURCES_SLIM_BAR.h) × topChrome.resourcesBoost` — parità di banda letta sulla
+      geometria generata (la misura a mano `capsulePx` è RITIRATA), `resourcesBoost` resta il knob di proporzione
+      (1.0 = parità esatta → ~330×54); il testo dei chip scala col boost e non scende mai sotto il px firmato.
       L'hack R-352 `resCapMirror` (fetta di coda flippata + clip interno + config `topChrome.resCapMirror`) è RITIRATO:
       nessun overlay, nessun clip, nessun shift dell'arte.
     test_refs:
@@ -81,7 +84,9 @@ invariants:
       Medaglione Tempo slim — GOLDEN REFERENCE battezzato dal Director 2026-11-25 («battezzo questo componente così
       com'è, questo è il golden reference per la UI»): assets gen3 rigenerati da Gemini vincolati ai battezzati
       (frame-v1 sha256 bb79a818, sun-v1 simmetrizzato sha256 e31f485e, moon battezzato 68569354; golden preservati in
-      .mw/specs/hud-real/time/golden/). Iterazione gen4 (Director 2026-11-26, pick lacq-1 su contact sheet di 3):
+      .mw/specs/hud-real/time/golden/). AMEND R-392/PLAN-137 SP-12 (2026-11-27, SUPERSEDED): il disco Luna Night 11 estratto (`moon-night11-v1.webp`)
+      è stato provato e poi RESPINTO dal Director dopo confronto live («la precedente è ancora migliore, lasciamo quella»).
+      `moonUrl` resta quindi il moon battezzato precedente; sole, frame, wash e geometria restano invariati. Iterazione gen4 (Director 2026-11-26, pick lacq-1 su contact sheet di 3):
       la gemma del frame è ripaint SMALTO LACCATO smeraldo (highlight speculari + ombre profonde, vincolata al
       ref crop dello smalto della barra) perché il teal sfaccettato gen3 non era in famiglia col verde laccato;
       pick finale lacq-2 (Director 2026-11-26, dopo confronto live: lacq-1 concentrava gli highlight sul bordo
@@ -175,6 +180,24 @@ invariants:
       (ring/glow/colore) e non una nuova famiglia raster.
     test_refs:
       - tests/unit/idleVillage/hudRealLegibility.test.tsx
+  - id: game-top-chrome.INV-14
+    source: director-spec
+    source_ref: R-386
+    statement: >-
+      Empty/quiet battle banner (Director 2026-11-27: «componente eventi.jpeg in download è il nuovo mockup del
+      componente Eventi, mostramelo direttamente sulla HUD»): quando nessun evento è selezionato la barra chiusa
+      monta i riferimenti registrati `ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg` (matte alpha)
+      e `ref-eventi-bar-battle-empty-2026-11-27.jpeg` (colori black-backed 1:1) come asset produzione
+      `events/bar-battle-empty.webp`, derivato deterministicamente con alpha feathered e copia baked rimossa.
+      Dopo il reject Director 2026-11-28 («il fumo sopra è ritagliato male, bocciato») il raster non è forzato
+      dentro i 68px del bottone: è montato con overflow controllato sopra/sotto la barra; solo la fascia pre-frame
+      di fumo è compressa in build (115→80px), mentre la cornice ornamentale resta non distorta e il fumo non deve
+      essere segato dal bordo viewport. La lettura empty resta testo vivo i18n sopra la fascia ripulita — mai testo baked nel raster. Questa è una
+      variante scoped allo stato vuoto: gli eventi non-empty continuano a consumare il guscio Time condiviso,
+      la semantica gemma e il countdown compatti di INV-8/INV-10 finché il Director non battezza una variante
+      non-empty nella nuova lingua visiva.
+    test_refs:
+      - tests/unit/idleVillage/r339TopChrome.test.tsx
 ---
 # game-top-chrome
 
@@ -193,3 +216,11 @@ stesso master, non un componente o frame disegnato a parte.
 ## Emendamento R-391/PLAN-136 — round socket condiviso
 
 Il tempo non è più un audit passivo: i socket rettangolari dipinti sono rimossi in varianti baked control-neutral e pausa/velocità montano `round-socket-normal.webp`. Questo allinea Tempo al controllo Events canonico senza cambiare meccanica, tasti o azioni store. Witness: `test-results/plan136-stash-round-sockets/witness-time-sole-after.png`.
+
+### Emendamento PLAN-137 — glow condiviso, geometria invariata (2026-11-27)
+
+Director: la modifica richiesta è **solo comportamentale** — glow caldo dell'icona/glifo e alone oro del ring — senza cambiare ring, componenti o asset. Il Tempo conserva quindi il socket `round-socket-normal.webp` e la geometria ad anello già battezzata; gli stati pressed/selected aggiungono il bloom condiviso della famiglia round. Witness: `test-results/plan137-stash-gate/witness-time-round-glow-hidpi.png`.
+
+## Empty battle-banner exception (2026-11-27)
+
+Il mockup Director empty/quiet è montato direttamente sulla HUD solo per lo stato empty/quiet. Dal 2026-11-28 il ritaglio usa il re-export magenta `ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg` per il matte alpha e il mockup black-backed `ref-eventi-bar-battle-empty-2026-11-27.jpeg` per i colori, così fumo/pennellate non vengono persi e il verde/magenta non contamina la scena. Non è una terza shell Events parallela per gli stati non-empty: il suo scope è la lettura “nessun evento all'orizzonte”, con testo live i18n sopra l'asset ripulito. Gli stati con evento selezionato restano vincolati al guscio Time condiviso fino a un nuovo ruling esplicito.

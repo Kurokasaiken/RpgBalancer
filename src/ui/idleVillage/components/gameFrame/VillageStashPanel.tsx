@@ -6,7 +6,6 @@ import { useHudPanelDrag } from './useHudPanelDrag';
 import { villageStashViewModel, type VillageStashRowView } from './villageStashViewModel';
 import { stashItemCovers, StashQtyBadge, StashItemTooltipBody, STASH_TOOLTIP_STYLE } from './stashItemFace';
 import { VillageStashItemIcon } from './villageStashItemIcons';
-import { EngravedIcon, type EngravedIconId } from './engravedIcons';
 import {
   countReservations,
   reservedElsewhereCount,
@@ -60,6 +59,9 @@ const titleId = 'village-stash-panel-title';
  *  frame vuoto invece di accumulare toppe»). Zone geometry measured on the
  *  asset with grid overlay (scripts/hud-real/build-stash-frame-clean.py). */
 const STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-no-grid.webp';
+/* Static emerald pennant extracted from the Night 11 reference: a centred header ornament,
+ *  not a filter-selection follower (Director ruling 2026-11-27). */
+const STASH_CENTER_RIBBON_SRC = '/assets/ui/hud-real/stash-center-ribbon.webp';
 /* Backing-image pixel size; the panel keeps its aspect (1147/833 ≈ 1.377). */
 const STASH_BACKDROP_W: number = 1146.0;
 const STASH_BACKDROP_H: number = 831.0;
@@ -84,23 +86,27 @@ const SQUARE_SOCKET_SRC = '/assets/ui/hud-real/controls/square-socket-normal.web
 
 /* Three rows of five, as the frame shows at rest. */
 const ALCOVE_MIN_SLOTS = 15;
-/* Scrollbar track in the right gutter (asset px). Drawn in the DOM, not in the backing. */
-const SCROLL_TRACK_X: number = 1018.0;
-const SCROLL_TRACK_Y: number = 225.0;
-const SCROLL_TRACK_W: number = 22.0;
-const SCROLL_TRACK_H: number = 445.0;
+/* Scrollbar track in the right gutter (asset px). The backing is clean; when
+ *  overflow needs a scrollbar, the DOM mounts the regenerated painted track and
+ *  emerald thumb as real transparent components (R-395). The container is wider
+ *  than the visible rail so the small target stays pointer-usable. */
+const STASH_SCROLL_TRACK_SRC = '/assets/ui/hud-real/controls/stash-scroll-track.webp';
+const STASH_SCROLL_THUMB_SRC = '/assets/ui/hud-real/controls/stash-scroll-thumb.webp';
+const SCROLL_TRACK_X: number = 1038.0;
+const SCROLL_TRACK_Y: number = 190.0;
+const SCROLL_TRACK_W: number = 49.0;
+const SCROLL_TRACK_H: number = 535.0;
 const GRID_ROW_CQH: number = (130.5 / STASH_BACKDROP_H) * 100;
 
-/* Kind filter rings (Director 2026-11-25): round socket buttons in the
- *  time-control/roster ring family seated on the plain recessed enamel
- *  strip (asset rows 125–205, centre 165). Ring Ø keeps the protruding
- *  socket proportion of the time controls. */
-/* Filter-ring glyphs — visual vocabulary of the kind filter, not gameplay
- *  data: `all` wears the stash pouch, each kind its engraved family glyph. */
-const STASH_FILTER_RING_ICON: Record<string, EngravedIconId> = {
-  all: 'ico-pouch',
-  equipment: 'ico-swords',
-  consumable: 'ico-vial',
+/* Kind filters (Director 2026-11-27): Gemini-generated Events-reference
+ *  components seated on the recessed enamel strip. State is behaviour only —
+ *  never a socket/asset swap. */
+/* Filter pictograms — Gemini-generated layers keyed from the Director-approved
+ *  Events filter reference. They are visual vocabulary only, not gameplay data. */
+const STASH_FILTER_ICON_SRC: Record<string, string> = {
+  all: '/assets/ui/hud-real/controls/stash-filter-icon-all-gemini.webp',
+  equipment: '/assets/ui/hud-real/controls/stash-filter-icon-equipment-gemini.webp',
+  consumable: '/assets/ui/hud-real/controls/stash-filter-icon-consumable-gemini.webp',
 };
 
 
@@ -401,6 +407,23 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
           style={{ position: 'relative', width: '100%', height: '100%', containerType: 'size', overflow: 'hidden' }}
         >
           <img src={STASH_BACKDROP_SRC} alt="" aria-hidden draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+          <style>{`[data-hud-panel="villageStash"] .skin-scope [data-testid="stash-filters"] button[data-ctl="round"]::after { display: none; }`}</style>
+          <img
+            src={STASH_CENTER_RIBBON_SRC}
+            alt=""
+            aria-hidden
+            draggable={false}
+            data-testid="stash-center-ribbon"
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '15.2%',
+              width: '11.4%',
+              transform: 'translateX(-50%)',
+              pointerEvents: 'none',
+              zIndex: 1,
+            }}
+          />
 
           {/* Title — the erased «VILLAGE STASH» band, Cinzel like the mockup */}
           <div
@@ -426,28 +449,29 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
               {t('gameFrame.stash.title')}
             </span>
           </div>
-          {/* Close — the same round control as the kind filters (data-ctl=round), so the two read as one family. */}
+          {/* Close — same Gemini Events-reference round standard as the kind filters; only the glyph differs. */}
           <button
             type="button"
             data-ctl="round"
             data-panel-close=""
+            data-stash-control-art="gemini-round"
             aria-label={t('gameFrame.panels.close')}
             title={t('gameFrame.panels.close')}
             onClick={onClose}
             style={{
               position: 'absolute',
-              left: `calc(${(1054 / STASH_BACKDROP_W) * 100}% - 21px)`,
-              top: `calc(${(74 / STASH_BACKDROP_H) * 100}% - 21px)`,
-              ['--round-size' as string]: '42px',
+              left: `calc(${(1054 / STASH_BACKDROP_W) * 100}% - 15px)`,
+              top: `calc(${(74 / STASH_BACKDROP_H) * 100}% - 15px)`,
+              ['--round-size' as string]: '30px',
             }}
           >
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style={{ width: 24, height: 24 }}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ width: 16, height: 16 }}>
               <path d="M5.5 5.5 L18.5 18.5 M18.5 5.5 L5.5 18.5" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round" fill="none" />
             </svg>
           </button>
 
-          {/* Kind filters — same round socket family, seated in the title row
-           *  immediately left of the close control (R-391). */}
+          {/* Kind filters — Gemini-generated Events-reference family, seated in the title row
+           *  immediately left of the close control. */}
           <div
             role="group"
             aria-label={t('gameFrame.stash.filterLabel')}
@@ -469,6 +493,7 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
                   key={id}
                   type="button"
                   data-ctl="round"
+                  data-stash-filter-shape={id === 'all' ? 'pill' : 'round'}
                   data-testid={`stash-filter-${id}`}
                   aria-pressed={active}
                   data-state={active ? 'selected' : undefined}
@@ -476,7 +501,14 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
                   title={label}
                   onClick={() => setTab(id)}
                 >
-                  <EngravedIcon id={STASH_FILTER_RING_ICON[id] ?? 'ico-dot'} className="h-3 w-3 shrink-0" />
+                  <img
+                    src={STASH_FILTER_ICON_SRC[id] ?? STASH_FILTER_ICON_SRC.all}
+                    alt=""
+                    aria-hidden
+                    draggable={false}
+                    data-stash-filter-icon={id}
+                  />
+                  {id === 'all' && <span aria-hidden="true">{label}</span>}
                 </button>
               );
             })}
@@ -557,26 +589,36 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
               }}
               style={{
                 ...P((SCROLL_TRACK_X / STASH_BACKDROP_W) * 100, (SCROLL_TRACK_Y / STASH_BACKDROP_H) * 100, (SCROLL_TRACK_W / STASH_BACKDROP_W) * 100, (SCROLL_TRACK_H / STASH_BACKDROP_H) * 100),
-                borderRadius: 999,
-                border: '1px solid rgba(184, 147, 63, 0.72)',
-                background: 'linear-gradient(180deg, rgba(5, 24, 20, 0.92), rgba(9, 44, 33, 0.9))',
-                boxShadow: 'inset 0 1px 5px rgba(0,0,0,0.75)',
                 cursor: 'pointer',
               }}
             >
+              <img
+                src={STASH_SCROLL_TRACK_SRC}
+                alt=""
+                aria-hidden
+                draggable={false}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+              />
               <div
                 data-testid="stash-scroll-thumb"
                 style={{
                   position: 'absolute',
-                  left: '18%',
-                  width: '64%',
+                  left: '50%',
+                  width: '38%',
+                  transform: 'translateX(-50%)',
                   top: `${thumbTopPct}%`,
                   height: `${thumbHeightPct}%`,
-                  borderRadius: 999,
-                  background: 'linear-gradient(180deg, #9ed7af, #2f7754 45%, #173f30)',
-                  boxShadow: '0 0 5px rgba(98, 210, 151, 0.55), inset 0 1px 2px rgba(255,255,255,0.28)',
                 }}
-              />
+              >
+                <img
+                  src={STASH_SCROLL_THUMB_SRC}
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  data-stash-scroll-thumb-art=""
+                  style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }}
+                />
+              </div>
             </div>
           )}
 

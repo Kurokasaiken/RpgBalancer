@@ -1,0 +1,5 @@
+Repaint this ornate fantasy UI bar faithfully, keeping the same painted style, gold filigree and proportions. Changes:
+1. REMOVE the circular compass medallion on the left (the round gold ring with the star/compass rose). Replace it with the same dark teal-green enamel field that fills the middle of the bar, continuing seamlessly — NO circular ornament there.
+2. The inner enamel field must be ONE uniform dark teal enamel surface — REMOVE the darker recessed horizontal band/channel in the middle; the enamel should have only the subtle mottled paint texture, same brightness as the areas just under the top rail and above the bottom rail.
+3. KEEP exactly: the left gold-and-green-gem pointed tip, the engraved gold flourishes, the gold rails top and bottom, and the right round red medallion with gold spokes.
+Output: single horizontal bar centered on a flat pure magenta (#FF00FF) background, no shadow, no text, same aspect ratio as the reference.

@@ -488,7 +488,9 @@ export default interface Resources {
         "supplies": "Supplies"
       },
       "compass": {
-        "recenter": "Re-centre the map"
+        "recenter": "Re-centre the map",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out"
       },
       "director": {
         "expeditionLost": "Expedition lost",
@@ -1009,7 +1011,7 @@ export default interface Resources {
           "consumable": "Consumables",
           "equipment": "Equipment"
         },
-        "title": "Village stash",
+        "title": "Stash",
         "unavailable": "No copies left in the store",
         "usableInExpeditions": "Usable in expeditions",
         "viewToggle": "Switch grid / list view"

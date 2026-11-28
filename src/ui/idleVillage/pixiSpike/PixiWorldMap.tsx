@@ -33,7 +33,7 @@ import {
 } from '@/balancing/config/idleVillage/mobileFitConfig';
 import { Mappa2SecondaryWaterSchema, type Mappa2SecondaryWater } from '../config/mappa2SecondaryWaterConfig';
 import { parseMappa2AmbientDirector } from '../config/mappa2AmbientDirectorConfig';
-import { washGradeFor } from '../config/timeOfDay';
+import { seaGlintOpacity, seaGlintX, washGradeFor } from '../config/timeOfDay';
 import { parseMappa2Fauna, type Mappa2StormoConfig } from '../config/mappa2FaunaConfig';
 import { AmbientDirector, DEFAULT_AMBIENT_DIRECTOR_CONFIG, type AmbientDirectorConfig, type ShoalZone, type TakeoffZone } from './ambient/ambientDirector';
 import { StormoAdapter } from './ambient/ambientStormo';
@@ -177,6 +177,10 @@ export interface PixiWorldMapProps {
   recenterSignal?: number;
   /** Glide the camera to a point (fractions of the world canvas, 0-1); `n` makes a repeat request on the same point count. `zoom` overrides the glide's target zoom — without it the glide zooms in to `max(cam.zoom, floor*1.5)`. */
   focusRequest?: { x: number; y: number; n: number; zoom?: number } | null;
+  /** Step zoom from page chrome (map +/− controls): `factor` multiplies the camera zoom about the viewport centre; `n` re-triggers repeats on the same factor. */
+  zoomRequest?: { factor: number; n: number } | null;
+  /** Emits `{ zoom }` on every camera apply where the zoom changed — lets HUD chrome render a live zoom readout without polling a test seam. */
+  onCameraState?: (cam: { zoom: number }) => void;
   effects?: Partial<PixiWorldMapEffects>;
   /** Overrides every cloud band's shadow opacity (the generated bands ship at 2-4%, which is invisible). */
   cloudShadowOpacity?: number;
@@ -210,6 +214,32 @@ export interface PixiWorldMapProps {
     easePerFrame: number; fullNightAt: number;
     lightsBreath: { depth: number; freqA: number; freqB: number };
     bio: { startAt: number; floor: number; speed: number };
+  };
+  /** PLAN-137 northern sky wheel: painted sky inside the northern sea mask, driven by the same continuous game clock as the Time dial. */
+  skyWheel?: {
+    baseUrl: string;
+    starsUrl: string;
+    maskUrl: string;
+    tileWidthPx: number;
+    heightPx: number;
+    scrollTilesPerCycle: number;
+    /** Continuous 0..1 fraction of the full day+night cycle. */
+    cycleFraction: number;
+    /** Runtime star visibility, derived from ambient light. */
+    starOpacity: number;
+    /** Broken sun/moon glitter clipped to the same sea mask; driven by the identical cycle fraction. */
+    seaGlint?: {
+      url: string;
+      widthWorldPx: number;
+      heightWorldPx: number;
+      topWorldPx: number;
+      travelMarginWorldPx: number;
+      warmPeakOpacity: number;
+      nightPeakOpacity: number;
+      fullNightAtLight: number;
+    };
+    /** False hides the wheel without rebuilding the world. */
+    enabled?: boolean;
   };
   /**
    * GPU-budget options (2026-11-10, /game). Read once at boot. Each one trades a few levels of 8-bit precision in a
@@ -842,6 +872,7 @@ const REGION_RING_Z = 5;
 const CLOUD_BAND_Z = 10;
 const NIGHT_WASH_Z = 20;
 /** Baked rock shade: over the land and canopies, under the region rings and clouds. */
+const SKY_WHEEL_Z = 2;
 const MOUNTAIN_SHADE_Z = 3;
 /** Village roofs where smoke rises (world px), puffs per chimney, and a puff's life. */
 const VILLAGE_CHIMNEYS = [
@@ -925,6 +956,8 @@ export function PixiWorldMap({
   seaMargin,
   recenterSignal = 0,
   focusRequest = null,
+  zoomRequest = null,
+  onCameraState,
   effects,
   stageColor = '#0b1a24',
   worldLayer,
@@ -939,6 +972,7 @@ export function PixiWorldMap({
   mountainClarity,
   seaGrade,
   nightLight,
+  skyWheel,
   gpuLight,
   hiLand,
   baseTiles,
@@ -1020,6 +1054,8 @@ export function PixiWorldMap({
   const nightAddUrl = nightLight?.addUrl;
   const nightBioAUrl = nightLight?.bioAUrl;
   const nightBioBUrl = nightLight?.bioBUrl;
+  const skyWheelRef = useRef(skyWheel);
+  skyWheelRef.current = skyWheel;
   seaGradeRef.current = seaGrade;
   const seaGradeMultUrl = seaGrade?.multUrl;
   const seaGradeAddUrl = seaGrade?.addUrl;
@@ -1043,6 +1079,9 @@ export function PixiWorldMap({
   const safeFitRef = useRef(safeFit);
   safeFitRef.current = safeFit;
   const focusRef = useRef<((x: number, y: number, zoom?: number) => void) | null>(null);
+  const zoomRef = useRef<((factor: number) => void) | null>(null);
+  const onCameraStateRef = useRef(onCameraState);
+  onCameraStateRef.current = onCameraState;
   const anchorLayerRef = useRef<HTMLDivElement>(null);
   const worldBoxRef = useRef<HTMLDivElement>(null);
   const worldOverlayBoxRef = useRef<HTMLDivElement>(null);
@@ -1263,6 +1302,12 @@ export function PixiWorldMap({
         wantAsset(layerUrl(manifest.world, swapBase ? (hiLand && !fxOn.hiRes ? hiLand.baseFile : layer.file.replace('.webp', '.nocanopy.webp')) : hiLand?.fullBaseFile && layer.id === 'base_flat' ? hiLand.fullBaseFile : layer.file));
       }
       wantAsset(seaFieldUrl);
+      if (skyWheel?.enabled !== false) {
+        wantAsset(skyWheel?.baseUrl);
+        wantAsset(skyWheel?.starsUrl);
+        wantAsset(skyWheel?.maskUrl);
+        wantAsset(skyWheel?.seaGlint?.url);
+      }
       if (fxOn.seaPattern || (fxOn.seabed && (seabed?.opacity ?? 0) > 0)) wantAsset(seaTileUrl);
       if (fxOn.coastFoam) wantAsset(halfDistanceMasks && !fxOn.hiRes ? coastDistanceUrl.replace('.webp', '.half.webp') : coastDistanceUrl);
       if (manifest.pack?.waterfall && manifest.pack.fxAtlases.waterfallFlow) {
@@ -1460,6 +1505,45 @@ export function PixiWorldMap({
       buildStep();
 
       const ticks: ((seconds: number) => void)[] = [];
+
+      /* PLAN-137 northern sky wheel: a world-space painted sky clipped to the
+       * northern sea mask. It sits above the flat sea painting and open-sea
+       * pattern (z 0) but below mountain grade, region rings and clouds; the
+       * existing night plates still darken it as part of the world. Its scroll
+       * comes only from the continuous game clock passed by the page — pause,
+       * reload and high speed therefore behave exactly like the Time dial. */
+      const skyCfg0 = skyWheelRef.current;
+      if (skyCfg0?.enabled !== false) {
+        const [skyBaseTex, skyStarsTex, skyMaskTex] = await Promise.all([
+          load(skyCfg0!.baseUrl),
+          load(skyCfg0!.starsUrl),
+          load(skyCfg0!.maskUrl),
+        ]);
+        if (disposed) return;
+        skyBaseTex.source.style.addressMode = 'repeat';
+        skyStarsTex.source.style.addressMode = 'repeat';
+        const skyLayer = new Container();
+        skyLayer.zIndex = SKY_WHEEL_Z;
+        const skyBase = new TilingSprite({ texture: skyBaseTex, width: canvas.width, height: skyCfg0!.heightPx });
+        const skyStars = new TilingSprite({ texture: skyStarsTex, width: canvas.width, height: skyCfg0!.heightPx });
+        skyLayer.addChild(skyBase, skyStars);
+        const skyMask = new Sprite(skyMaskTex);
+        skyMask.width = canvas.width;
+        skyMask.height = canvas.height;
+        world.addChild(skyMask);
+        skyLayer.mask = skyMask;
+        world.addChild(skyLayer);
+        ticks.push(() => {
+          const cfg = skyWheelRef.current;
+          skyLayer.visible = cfg?.enabled !== false;
+          if (!cfg) return;
+          const offset = (cfg.cycleFraction % 1) * cfg.tileWidthPx * cfg.scrollTilesPerCycle;
+          skyBase.tilePosition.x = -offset;
+          skyStars.tilePosition.x = -offset;
+          skyStars.alpha = Math.max(0, Math.min(1, cfg.starOpacity));
+        });
+      }
+
       // PLAN-115 F3 — after `ticks` exists (the tile logic runs on it); the layer is inserted right above the base anyway.
       if (baseTiles && baseSprite && !hiRes && canopyOn) { // cells are canopy-free: only under the swaying cut-outs
         const tiles = await mountBaseTiles({
@@ -2925,6 +3009,38 @@ export function PixiWorldMap({
         });
       }
 
+      /* PLAN-137 sea glint: one broken sun/moon path clipped to the sea mask.
+       * It is deliberately a single weak additive sprite, not a physical reflection;
+       * its position and strength come only from the same continuous clock/ambient. */
+      if (skyWheelRef.current?.enabled !== false && skyWheelRef.current?.seaGlint) {
+        const glintCfg = skyWheelRef.current.seaGlint;
+        const [glintTex, glintMaskTex] = await Promise.all([load(glintCfg.url), load(seaMaskUrl)]);
+        if (disposed) return;
+        const glint = new Sprite(glintTex);
+        glint.anchor.set(0.5, 0);
+        glint.width = glintCfg.widthWorldPx;
+        glint.height = glintCfg.heightWorldPx;
+        glint.y = glintCfg.topWorldPx;
+        glint.blendMode = 'add';
+        const glintMask = new Sprite(glintMaskTex);
+        glintMask.width = canvas.width;
+        glintMask.height = canvas.height;
+        world.addChild(glintMask);
+        glint.mask = glintMask;
+        world.addChild(glint);
+        ticks.push(() => {
+          const cfg = skyWheelRef.current;
+          const gc = cfg?.seaGlint;
+          if (!cfg || !gc || cfg.enabled === false) { glint.visible = false; return; }
+          const amb = ambientRef.current ?? { light: 1, warm: 0 };
+          glint.x = seaGlintX(cfg.cycleFraction, canvas.width, gc.widthWorldPx, gc.travelMarginWorldPx);
+          glint.alpha = seaGlintOpacity(amb.light, amb.warm, gc);
+          glint.visible = glint.alpha > 0.004;
+          const night = Math.min(1, Math.max(0, (gc.fullNightAtLight - amb.light) / gc.fullNightAtLight));
+          glint.tint = night > amb.warm ? 0xbfd7ff : 0xffc982;
+        });
+      }
+
       // ── Painted waves and sea marks: fade in, hold, fade out, drift ──
       const seaMaskForMarks = fxOn.waves || fxOn.seaMarks ? await load(seaMaskUrl) : null;
       /** Every wave and sea mark, for the spacing rule (also read by the sea creatures). */
@@ -3382,9 +3498,14 @@ export function PixiWorldMap({
         const zb = zoomBounds();
         return zb.mobile ? zb.min : Math.max(floorZoom(), cameraConfig.minZoom ?? 0);
       };
+      let lastZoomNotified = -1;
       const apply = () => {
         const zb = zoomBounds();
         cam.zoom = Math.min(zb.max, Math.max(zb.mobile ? zb.min : floorZoom(), cam.zoom));
+        if (onCameraStateRef.current && Math.abs(cam.zoom - lastZoomNotified) > 1e-4) {
+          lastZoomNotified = cam.zoom;
+          onCameraStateRef.current({ zoom: cam.zoom });
+        }
         const visW = app.screen.width / cam.zoom;
         const visH = app.screen.height / cam.zoom;
         cam.panX = Math.min(Math.max(cam.panX, -margin), Math.max(-margin, canvas.width + margin - visW));
@@ -3503,6 +3624,19 @@ export function PixiWorldMap({
 
       let userMoved = false;
       let drag: { x: number; y: number } | null = null;
+      /* Page chrome step-zoom (+/− controls): same anchor math as the wheel,
+       * pivot at the viewport centre, user floor and manifest max still apply. */
+      zoomRef.current = (factor) => {
+        const sx = app.screen.width / 2;
+        const sy = app.screen.height / 2;
+        const wx = cam.panX + sx / cam.zoom;
+        const wy = cam.panY + sy / cam.zoom;
+        cam.zoom = Math.min(zoomBounds().max, Math.max(userFloor(), cam.zoom * factor));
+        cam.panX = wx - sx / cam.zoom;
+        cam.panY = wy - sy / cam.zoom;
+        userMoved = true;
+        apply();
+      };
 
       buildStep();
       // ── Clickable regions: one 8-bit id map, one highlight sprite per hovered territory ──
@@ -3958,6 +4092,7 @@ export function PixiWorldMap({
         if (tiltRoot) tiltRoot.style.transform = '';
         refitRef.current = null;
         focusRef.current = null;
+        zoomRef.current = null;
         camRef.current = null;
       };
 
@@ -4029,6 +4164,12 @@ export function PixiWorldMap({
     focusRef.current?.(focusRequest.x * width, focusRequest.y * height, focusRequest.zoom);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest?.n]);
+
+  useEffect(() => {
+    if (!zoomRequest || !manifest) return;
+    zoomRef.current?.(zoomRequest.factor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoomRequest?.n]);
 
   return (
     <div style={{ position: 'absolute', inset: 0 }}>

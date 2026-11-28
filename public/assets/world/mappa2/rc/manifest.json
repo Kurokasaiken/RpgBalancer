@@ -1,0 +1,960 @@
+{
+ "version": "1.2.0",
+ "world": "mappa2",
+ "variant": "base",
+ "coordinateSystem": {
+  "space": "world_pixels",
+  "origin": "top_left",
+  "unit": "px",
+  "canvas": {
+   "width": 2752,
+   "height": 1536
+  }
+ },
+ "resolutionHint": {
+  "runtime": {
+   "width": 2752,
+   "height": 1536
+  },
+  "source": {
+   "width": 2752,
+   "height": 1536
+  },
+  "scaleTarget": 1
+ },
+ "assetPolicy": {
+  "resolution": "prefer_hd"
+ },
+ "camera": {
+  "minZoom": 0.18,
+  "maxZoom": 3,
+  "defaultZoom": 1,
+  "panEnabled": true,
+  "zoomEnabled": true,
+  "bounds": {
+   "minX": 0,
+   "maxX": 2752,
+   "minY": 0,
+   "maxY": 1536
+  }
+ },
+ "renderer": {
+  "mode": "auto",
+  "domObjectThreshold": 50,
+  "enableForParticles": true,
+  "enableForShaders": true,
+  "fallbackToDom": true,
+  "imageFit": "fill",
+  "autoFit": true
+ },
+ "surfaceLayers": [
+  {
+   "id": "base_flat",
+   "file": "rc_base_flat.v2.webp",
+   "type": "texture",
+   "zIndex": 5,
+   "tags": [
+    "background",
+    "flattened"
+   ]
+  },
+  {
+   "id": "sea",
+   "file": "rc_Mare.v2.webp",
+   "type": "texture",
+   "zIndex": 10,
+   "tags": [
+    "water"
+   ]
+  },
+  {
+   "id": "foreground",
+   "file": "rc_Foreground.webp",
+   "rect": {
+    "x": 0,
+    "y": 1118,
+    "width": 2752,
+    "height": 418,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "type": "texture",
+   "zIndex": 80,
+   "tags": [
+    "foreground"
+   ]
+  }
+ ],
+ "atmosphereLayers": [],
+ "visualStates": [
+  {
+   "id": "default",
+   "labelKey": "world.states.default",
+   "base": true,
+   "overrides": []
+  }
+ ],
+ "regions": [
+  {
+   "id": "snow_peaks",
+   "nameKey": "world.region.snow_peaks",
+   "bounds": {
+    "x": 962,
+    "y": 174,
+    "width": 811,
+    "height": 490
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "waterfall_plateau",
+   "nameKey": "world.region.waterfall_plateau",
+   "bounds": {
+    "x": 1111,
+    "y": 360,
+    "width": 377,
+    "height": 357
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "ridge_forest",
+   "nameKey": "world.region.ridge_forest",
+   "bounds": {
+    "x": 766,
+    "y": 385,
+    "width": 400,
+    "height": 549
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "deep_forest",
+   "nameKey": "world.region.deep_forest",
+   "bounds": {
+    "x": 941,
+    "y": 688,
+    "width": 402,
+    "height": 270
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "river_meadows",
+   "nameKey": "world.region.river_meadows",
+   "bounds": {
+    "x": 1330,
+    "y": 649,
+    "width": 385,
+    "height": 413
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "red_desert",
+   "nameKey": "world.region.red_desert",
+   "bounds": {
+    "x": 1663,
+    "y": 291,
+    "width": 436,
+    "height": 406
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "red_canyons",
+   "nameKey": "world.region.red_canyons",
+   "bounds": {
+    "x": 1693,
+    "y": 662,
+    "width": 490,
+    "height": 292
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "volcanic_massif",
+   "nameKey": "world.region.volcanic_massif",
+   "bounds": {
+    "x": 1516,
+    "y": 895,
+    "width": 540,
+    "height": 462
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "bayou",
+   "nameKey": "world.region.bayou",
+   "bounds": {
+    "x": 920,
+    "y": 904,
+    "width": 518,
+    "height": 415
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "sandy_coast",
+   "nameKey": "world.region.sandy_coast",
+   "bounds": {
+    "x": 138,
+    "y": 946,
+    "width": 876,
+    "height": 572
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "green_islet",
+   "nameKey": "world.region.green_islet",
+   "bounds": {
+    "x": 1291,
+    "y": 1125,
+    "width": 229,
+    "height": 261
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "nw_archipelago",
+   "nameKey": "world.region.nw_archipelago",
+   "bounds": {
+    "x": 179,
+    "y": 153,
+    "width": 763,
+    "height": 230
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "west_atoll",
+   "nameKey": "world.region.west_atoll",
+   "bounds": {
+    "x": 138,
+    "y": 378,
+    "width": 580,
+    "height": 1004
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "east_cliffs",
+   "nameKey": "world.region.east_cliffs",
+   "bounds": {
+    "x": 2019,
+    "y": 135,
+    "width": 596,
+    "height": 1093
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "se_volcanic_isles",
+   "nameKey": "world.region.se_volcanic_isles",
+   "bounds": {
+    "x": 1936,
+    "y": 938,
+    "width": 679,
+    "height": 579
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "sea_west",
+   "nameKey": "world.region.sea_west",
+   "bounds": {
+    "x": 138,
+    "y": 135,
+    "width": 806,
+    "height": 1287
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "sea_north",
+   "nameKey": "world.region.sea_north",
+   "bounds": {
+    "x": 275,
+    "y": 135,
+    "width": 2083,
+    "height": 466
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "sea_east",
+   "nameKey": "world.region.sea_east",
+   "bounds": {
+    "x": 1886,
+    "y": 135,
+    "width": 728,
+    "height": 1156
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "coral_lagoon",
+   "nameKey": "world.region.coral_lagoon",
+   "bounds": {
+    "x": 577,
+    "y": 863,
+    "width": 1416,
+    "height": 654
+   },
+   "tags": [
+    "region"
+   ]
+  },
+  {
+   "id": "sea_south",
+   "nameKey": "world.region.sea_south",
+   "bounds": {
+    "x": 1884,
+    "y": 1103,
+    "width": 731,
+    "height": 414
+   },
+   "tags": [
+    "region"
+   ]
+  }
+ ],
+ "anchors": [],
+ "tags": [
+  "world-map",
+  "mappa2"
+ ],
+ "pack": {
+  "packVersion": 1,
+  "packRoot": "/assets/world/mappa2/rc/",
+  "generator": {
+   "sourceSha256": "e3760858fc36e509fb0aba06a0bc56772bd09a64aa1b268de572deef779e884a",
+   "pipelineVersion": "mappa2-recomposed-v1",
+   "maskRevision": 5
+  },
+  "maskFiles": {
+   "sea": "masks/sea_mask.webp",
+   "land": "masks/land_mask.webp",
+   "shallow": "masks/shallow_mask.webp",
+   "internalWater": "masks/internal_water_mask.webp",
+   "coastDistance": "masks/coast_distance.webp",
+   "foam": "masks/foam_mask.webp",
+   "seaZones": "masks/sea_zones.webp"
+  },
+  "anchorFiles": {
+   "points": "points.json"
+  },
+  "regionIndex": {
+   "idsFile": "region_ids.png",
+   "metadataFile": "regions.json",
+   "biomesFile": "biomes.json"
+  },
+  "waterfall": {
+   "flowMask": "masks/waterfall_mask.webp",
+   "impactMask": "masks/waterfall_impact_mask.webp",
+   "basinMask": "masks/waterfall_basin_mask.webp",
+   "flowRect": {
+    "x": 1270,
+    "y": 470,
+    "width": 151,
+    "height": 152,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "impactRect": {
+    "x": 1218,
+    "y": 571,
+    "width": 235,
+    "height": 86,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "basinRect": {
+    "x": 1141,
+    "y": 580,
+    "width": 320,
+    "height": 86,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "impactPoint": {
+    "x": 1340,
+    "y": 532
+   },
+   "lakeMask": "masks/waterfall_lake_mask.webp",
+   "lakeRect": {
+    "x": 1173,
+    "y": 405,
+    "width": 379,
+    "height": 163,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "lakePolygon": [
+    [
+     1150,
+     335
+    ],
+    [
+     1320,
+     308
+    ],
+    [
+     1490,
+     300
+    ],
+    [
+     1570,
+     340
+    ],
+    [
+     1560,
+     410
+    ],
+    [
+     1480,
+     465
+    ],
+    [
+     1360,
+     480
+    ],
+    [
+     1220,
+     455
+    ],
+    [
+     1150,
+     400
+    ]
+   ],
+   "flowPolygon": [
+    [
+     1318.0,
+     375.0
+    ],
+    [
+     1323.0,
+     381.0
+    ],
+    [
+     1317.0,
+     396.0
+    ],
+    [
+     1322.0,
+     409.0
+    ],
+    [
+     1318.0,
+     488.0
+    ],
+    [
+     1311.0,
+     491.0
+    ],
+    [
+     1311.0,
+     502.0
+    ],
+    [
+     1301.0,
+     514.0
+    ],
+    [
+     1390.0,
+     515.0
+    ],
+    [
+     1400.0,
+     504.0
+    ],
+    [
+     1373.0,
+     495.0
+    ],
+    [
+     1370.0,
+     479.0
+    ],
+    [
+     1359.0,
+     466.0
+    ],
+    [
+     1357.0,
+     385.0
+    ],
+    [
+     1367.0,
+     376.0
+    ]
+   ],
+   "basinPolygon": [
+    [
+     1243.0,
+     522.0
+    ],
+    [
+     1249.0,
+     557.0
+    ],
+    [
+     1278.0,
+     568.0
+    ],
+    [
+     1278.0,
+     574.0
+    ],
+    [
+     1260.0,
+     588.0
+    ],
+    [
+     1310.0,
+     586.0
+    ],
+    [
+     1322.0,
+     577.0
+    ],
+    [
+     1346.0,
+     582.0
+    ],
+    [
+     1382.0,
+     574.0
+    ],
+    [
+     1409.0,
+     560.0
+    ],
+    [
+     1428.0,
+     535.0
+    ],
+    [
+     1428.0,
+     523.0
+    ],
+    [
+     1415.0,
+     508.0
+    ],
+    [
+     1372.0,
+     499.0
+    ],
+    [
+     1320.0,
+     497.0
+    ],
+    [
+     1293.0,
+     519.0
+    ],
+    [
+     1265.0,
+     522.0
+    ],
+    [
+     1252.0,
+     512.0
+    ]
+   ],
+   "paintedFlowTile": "fx/waterfall/painted_flow_tile.webp",
+   "paintedFlowRect": {
+    "x": 1270,
+    "y": 434,
+    "width": 151,
+    "height": 224,
+    "sourceWidth": 2752,
+    "sourceHeight": 1536
+   },
+   "paintedFlowClip": [
+    [
+     1327.0,
+     379.0
+    ],
+    [
+     1327.0,
+     394.0
+    ],
+    [
+     1324.0,
+     399.0
+    ],
+    [
+     1326.0,
+     447.0
+    ],
+    [
+     1322.0,
+     461.0
+    ],
+    [
+     1322.0,
+     492.0
+    ],
+    [
+     1315.0,
+     495.0
+    ],
+    [
+     1315.0,
+     506.0
+    ],
+    [
+     1310.0,
+     511.0
+    ],
+    [
+     1386.0,
+     511.0
+    ],
+    [
+     1384.0,
+     503.0
+    ],
+    [
+     1366.0,
+     496.0
+    ],
+    [
+     1366.0,
+     483.0
+    ],
+    [
+     1363.0,
+     478.0
+    ],
+    [
+     1356.0,
+     476.0
+    ],
+    [
+     1353.0,
+     381.0
+    ],
+    [
+     1357.0,
+     379.0
+    ]
+   ],
+   "paintedFlowFrames": [
+    "fx/waterfall/flip_f0.webp",
+    "fx/waterfall/flip_f1.webp",
+    "fx/waterfall/flip_f2.webp",
+    "fx/waterfall/flip_f3.webp",
+    "fx/waterfall/flip_f4.webp",
+    "fx/waterfall/flip_f5.webp",
+    "fx/waterfall/flip_f6.webp",
+    "fx/waterfall/flip_f7.webp",
+    "fx/waterfall/flip_f8.webp",
+    "fx/waterfall/flip_f9.webp",
+    "fx/waterfall/flip_f10.webp",
+    "fx/waterfall/flip_f11.webp",
+    "fx/waterfall/flip_f12.webp",
+    "fx/waterfall/flip_f13.webp",
+    "fx/waterfall/flip_f14.webp",
+    "fx/waterfall/flip_f15.webp",
+    "fx/waterfall/flip_f16.webp",
+    "fx/waterfall/flip_f17.webp",
+    "fx/waterfall/flip_f18.webp",
+    "fx/waterfall/flip_f19.webp",
+    "fx/waterfall/flip_f20.webp",
+    "fx/waterfall/flip_f21.webp",
+    "fx/waterfall/flip_f22.webp",
+    "fx/waterfall/flip_f23.webp"
+   ]
+  },
+  "canopyLayers": [],
+  "cloudBands": [
+   {
+    "name": "far",
+    "driftSeconds": 2600,
+    "opacity": 0.62,
+    "shadowOpacity": 0.026,
+    "scale": 0.76,
+    "sprites": [
+     {
+      "src": "fx/clouds/mappa2_cloud_01.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_01_shadow.webp",
+      "width": 263,
+      "y": 160,
+      "delaySeconds": 0
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_02.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_02_shadow.webp",
+      "width": 312,
+      "y": 490,
+      "delaySeconds": 710
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_03.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_03_shadow.webp",
+      "width": 305,
+      "y": 820,
+      "delaySeconds": 1420
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_04.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_04_shadow.webp",
+      "width": 255,
+      "y": 1150,
+      "delaySeconds": 2130
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_05.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_05_shadow.webp",
+      "width": 216,
+      "y": 1480,
+      "delaySeconds": 2840
+     }
+    ]
+   },
+   {
+    "name": "mid",
+    "driftSeconds": 1700,
+    "opacity": 0.74,
+    "shadowOpacity": 0.034,
+    "scale": 1.05,
+    "sprites": [
+     {
+      "src": "fx/clouds/mappa2_cloud_05.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_05_shadow.webp",
+      "width": 216,
+      "y": 110,
+      "delaySeconds": 220
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_06.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_06_shadow.webp",
+      "width": 190,
+      "y": 430,
+      "delaySeconds": 780
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_07.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_07_shadow.webp",
+      "width": 185,
+      "y": 750,
+      "delaySeconds": 1340
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_08.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_08_shadow.webp",
+      "width": 131,
+      "y": 1070,
+      "delaySeconds": 1900
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_09.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_09_shadow.webp",
+      "width": 111,
+      "y": 1390,
+      "delaySeconds": 2460
+     }
+    ]
+   },
+   {
+    "name": "near",
+    "driftSeconds": 1150,
+    "opacity": 0.92,
+    "shadowOpacity": 0.044,
+    "scale": 1.38,
+    "sprites": [
+     {
+      "src": "fx/clouds/mappa2_cloud_09.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_09_shadow.webp",
+      "width": 111,
+      "y": 80,
+      "delaySeconds": 370
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_10.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_10_shadow.webp",
+      "width": 96,
+      "y": 440,
+      "delaySeconds": 820
+     },
+     {
+      "src": "fx/clouds/mappa2_cloud_11.webp",
+      "shadowSrc": "fx/clouds/mappa2_cloud_11_shadow.webp",
+      "width": 77,
+      "y": 800,
+      "delaySeconds": 1270
+     }
+    ]
+   }
+  ],
+  "fxAtlases": {
+   "ambientSeaLife": "fx/ambient-sea-life.webp",
+   "ambientLandLife": "fx/ambient-land-life.webp",
+   "ambientWeather": "fx/ambient-weather.webp",
+   "rare": "fx/rare-events.webp",
+   "waterfallFlow": "fx/waterfall/flow_streaks.webp",
+   "waterfallMist": "fx/waterfall/mist_blob.webp",
+   "waterfallRipple": "fx/waterfall/ripple_ring.webp",
+   "landLifeLeaf": "fx/land-life/leaf.webp",
+   "landLifeMote": "fx/land-life/mote.webp",
+   "landLifeFlutter": "fx/land-life/butterfly.webp"
+  },
+  "landLife": {
+   "anchorsFile": "land-life-anchors.json",
+   "maxLeaves": 24,
+   "maxMotes": 36,
+   "maxFlutters": 10
+  },
+  "bootPhases": {
+   "manifest": [
+    "manifest.json"
+   ],
+   "core-paint": [
+    "layers/base_flat.webp",
+    "layers/Mare.webp",
+    "layers/Foreground.webp",
+    "layers/base_flat.nocanopy.webp",
+    "layers/base_flat.clean.webp"
+   ],
+   "terrain-masks": [
+    "masks/sea_mask.webp",
+    "masks/land_mask.webp",
+    "masks/shallow_mask.webp",
+    "masks/internal_water_mask.webp",
+    "masks/coast_distance.webp",
+    "masks/foam_mask.webp",
+    "masks/waterfall_mask.webp",
+    "masks/waterfall_impact_mask.webp",
+    "masks/waterfall_basin_mask.webp"
+   ],
+   "ambient": [
+    "layers/forest_canopy_01.canopy.webp",
+    "layers/forest_canopy_02.canopy.webp",
+    "layers/forest_canopy_03.canopy.webp",
+    "layers/forest_canopy_04.canopy.webp",
+    "layers/forest_canopy_05.canopy.webp",
+    "layers/forest_canopy_06.canopy.webp",
+    "layers/forest_canopy_07.canopy.webp",
+    "layers/forest_canopy_08.canopy.webp",
+    "layers/forest_canopy_09.canopy.webp",
+    "layers/forest_canopy_10.canopy.webp",
+    "layers/forest_canopy_11.canopy.webp",
+    "layers/forest_canopy_12.canopy.webp",
+    "layers/forest_canopy_13.canopy.webp",
+    "layers/forest_canopy_14.canopy.webp",
+    "layers/forest_canopy_15.canopy.webp",
+    "layers/forest_canopy_16.canopy.webp",
+    "layers/forest_canopy_17.canopy.webp",
+    "layers/forest_canopy_18.canopy.webp",
+    "layers/forest_canopy_19.canopy.webp",
+    "layers/forest_canopy_20.canopy.webp",
+    "layers/forest_canopy_21.canopy.webp",
+    "layers/forest_canopy_22.canopy.webp",
+    "layers/forest_canopy_23.canopy.webp",
+    "layers/forest_canopy_24.canopy.webp",
+    "layers/forest_canopy_25.canopy.webp",
+    "layers/forest_canopy_26.canopy.webp",
+    "layers/forest_canopy_27.canopy.webp",
+    "layers/forest_canopy_28.canopy.webp",
+    "layers/forest_canopy_29.canopy.webp",
+    "layers/forest_canopy_30.canopy.webp",
+    "layers/forest_canopy_31.canopy.webp",
+    "layers/forest_canopy_32.canopy.webp",
+    "layers/forest_canopy_33.canopy.webp",
+    "layers/forest_canopy_34.canopy.webp",
+    "layers/forest_canopy_35.canopy.webp",
+    "layers/forest_canopy_36.canopy.webp",
+    "layers/forest_canopy_37.canopy.webp",
+    "layers/forest_canopy_38.canopy.webp",
+    "layers/forest_canopy_39.canopy.webp",
+    "layers/forest_canopy_40.canopy.webp",
+    "fx/clouds/mappa2_cloud_01.webp",
+    "fx/clouds/mappa2_cloud_02.webp",
+    "fx/clouds/mappa2_cloud_03.webp",
+    "fx/clouds/mappa2_cloud_04.webp",
+    "fx/clouds/mappa2_cloud_05.webp",
+    "fx/clouds/mappa2_cloud_05.webp",
+    "fx/clouds/mappa2_cloud_06.webp",
+    "fx/clouds/mappa2_cloud_07.webp",
+    "fx/clouds/mappa2_cloud_08.webp",
+    "fx/clouds/mappa2_cloud_09.webp",
+    "fx/clouds/mappa2_cloud_09.webp",
+    "fx/clouds/mappa2_cloud_10.webp",
+    "fx/clouds/mappa2_cloud_11.webp",
+    "fx/clouds/mappa2_cloud_01_shadow.webp",
+    "fx/clouds/mappa2_cloud_02_shadow.webp",
+    "fx/clouds/mappa2_cloud_03_shadow.webp",
+    "fx/clouds/mappa2_cloud_04_shadow.webp",
+    "fx/clouds/mappa2_cloud_05_shadow.webp",
+    "fx/clouds/mappa2_cloud_05_shadow.webp",
+    "fx/clouds/mappa2_cloud_06_shadow.webp",
+    "fx/clouds/mappa2_cloud_07_shadow.webp",
+    "fx/clouds/mappa2_cloud_08_shadow.webp",
+    "fx/clouds/mappa2_cloud_09_shadow.webp",
+    "fx/clouds/mappa2_cloud_09_shadow.webp",
+    "fx/clouds/mappa2_cloud_10_shadow.webp",
+    "fx/clouds/mappa2_cloud_11_shadow.webp"
+   ],
+   "ambient-fx": [
+    "fx/ambient-sea-life.webp",
+    "fx/ambient-land-life.webp",
+    "fx/ambient-weather.webp",
+    "fx/waterfall/flow_streaks.webp",
+    "fx/waterfall/mist_blob.webp",
+    "fx/waterfall/ripple_ring.webp",
+    "fx/land-life/leaf.webp",
+    "fx/land-life/mote.webp",
+    "fx/land-life/butterfly.webp"
+   ],
+   "rare": [
+    "fx/rare-events.webp"
+   ],
+   "region-hover": [
+    "region_ids.png",
+    "regions.json",
+    "biomes.json"
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "plan": "PLAN-136",
+  "ruling": "Director 2026-11-28: round-socket-normal.webp is the canonical round HUD socket \u2014 time sockets derived from it, AI redraws discarded",
+  "source": "public/assets/ui/hud-real/controls/round-socket-normal.webp",
+  "srcRimPx": 42.882023926967726,
+  "tile": 90,
+  "rimOutPx": 35.5,
+  "artifacts": [
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket.webp",
+      "sha256": "1a7b995ebfc31a394ce1b0e062acbdef3e1c753aec74b511fc5e49c0a1deea89"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket-hover.webp",
+      "sha256": "634f4da3c9f712461ede271646be9a67b9a4e34f9ef693373bf8e543d1733c61"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-time-socket-pressed.webp",
+      "sha256": "b9ee0042935496e604ca2a5679eb05f0db5a3a8bae04ba5c191659f7056479fc"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Time Sockets Lab — posiziona e ridimensiona sul mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0b0e12; color:#e8dcc0; font-family:'Cardo',serif; padding:20px; }
+  h2 { font-weight:400; color:#e8c766; margin:0 0 4px; font-size:16px; }
+  .note { color:#8fa8ad; font-size:12.5px; font-style:italic; margin:0 0 14px; max-width:860px; }
+  #stage { position:relative; width:839px; height:108px; margin-bottom:16px; }
+  #stage img.bg { position:absolute; inset:0; display:block; }
+  .sock { position:absolute; border-radius:50%; cursor:grab; user-select:none;
+          background-repeat:no-repeat; background-position:center; background-size:100% 100%;
+          display:grid; place-items:center; font-family:'Cardo',serif; font-weight:700; color:#f6e3a4;
+          text-shadow:0 1px 2px rgba(3,26,30,.9); touch-action:none; }
+  .sock.sel { outline:2px dashed rgba(232,199,102,.95); outline-offset:3px; }
+  .panel { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:6px 0 14px; }
+  .panel label { font-size:13px; display:flex; align-items:center; gap:8px; }
+  input[type=range] { width:200px; accent-color:#e8c766; }
+  .btn { background:#1c2a30; color:#e8c766; border:1px solid #3a4a50; border-radius:5px;
+         padding:6px 14px; font-family:'Cardo',serif; font-size:13px; cursor:pointer; }
+  .btn:hover { background:#25363d; }
+  .btn.on { background:#3a4a20; }
+  #out { width:100%; max-width:860px; height:160px; background:#101820; color:#bfe3b0; border:1px solid #2a3a42;
+         border-radius:6px; font:12px/1.5 monospace; padding:10px; resize:vertical; }
+  .vals { font:12.5px monospace; color:#bfe3b0; }
+</style>
+</head>
+<body>
+
+<h2>Time Sockets Lab — overlay sul mockup</h2>
+<p class="note">Sfondo = mockup dipinto (toggle: barra controlless). I 4 socket sono i NOSTRI asset: trascinali dove vuoi
+(click = seleziona, rotellina = ridimensiona il selezionato, slider = dimensione globale e glifi).
+Quando la disposizione è quella giusta → <b>DUMP JSON</b> → incollami il contenuto.</p>
+
+<div id="stage">
+  <img class="bg" id="bgimg" src="/assets/ui/hud-real/time/bar-slim.webp" width="839" height="108">
+</div>
+
+<div class="panel">
+  <label>Box <input id="size" type="range" min="50" max="140" value="90" step="1"><span class="vals" id="sizeV"></span></label>
+  <label>Glifi <input id="glyph" type="range" min="14" max="44" value="30" step="1"><span class="vals" id="glyphV"></span></label>
+  <button class="btn" id="bgbtn">BG: mockup</button>
+  <button class="btn" id="dump">DUMP JSON</button>
+  <button class="btn" id="reset">RESET</button>
+</div>
+<div class="vals" id="live" style="margin-bottom:8px"></div>
+<textarea id="out" readonly placeholder="il JSON dei valori scelti appare qui — incollamelo"></textarea>
+
+<script>
+const stage = document.getElementById('stage');
+// painted socket centres on the mockup (image px): 431.5 / 513.5 / 595.5 / 677.5, cy ~51.5
+const DEF = [
+  { id:'pause', glyph:'▶',  cx:431.5, cy:51.5 },
+  { id:'x1',    glyph:'×1', cx:513.5, cy:51.5 },
+  { id:'x2',    glyph:'×2', cx:595.5, cy:51.5 },
+  { id:'x4',    glyph:'×4', cx:677.5, cy:51.5 },
+];
+const RIM_FRAC = 71/90;
+let sel = null;
+
+const socks = DEF.map(def => {
+  const el = document.createElement('div');
+  el.className = 'sock'; el.dataset.id = def.id; el.textContent = def.glyph;
+  el._cx = def.cx; el._cy = def.cy;
+  el.addEventListener('pointerdown', e => {
+    sel = el;
+    document.querySelectorAll('.sock').forEach(s => s.classList.remove('sel'));
+    el.classList.add('sel');
+    el.setPointerCapture(e.pointerId);
+    el._ox = e.clientX; el._oy = e.clientY; el._scx = el._cx; el._scy = el._cy;
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', e => {
+    if (el._ox === undefined) return;
+    el._cx = el._scx + (e.clientX - el._ox);
+    el._cy = el._scy + (e.clientY - el._oy);
+    layout(); live();
+  });
+  el.addEventListener('pointerup', () => delete el._ox);
+  stage.appendChild(el);
+  return el;
+});
+
+const size = () => +document.getElementById('size').value;
+const glyph = () => +document.getElementById('glyph').value;
+
+function layout() {
+  const d = size(), g = glyph();
+  socks.forEach(el => {
+    el.style.width = el.style.height = d + 'px';
+    el.style.left = (el._cx - d/2) + 'px';
+    el.style.top = (el._cy - d/2) + 'px';
+    el.style.fontSize = g + 'px';
+    el.style.backgroundImage = `url('/assets/ui/hud-real/controls/round-time-socket.webp')`;
+  });
+  document.getElementById('sizeV').textContent = `box ${d}px img · rim Ø${(d*RIM_FRAC/2).toFixed(1)} dsgn`;
+  document.getElementById('glyphV').textContent = `${g}px img`;
+}
+function live() {
+  const s = [...socks].sort((a,b)=>a._cx-b._cx);
+  const gaps = s.slice(1).map((el,i)=>(((el._cx-s[i]._cx)-size()*RIM_FRAC)/2).toFixed(1));
+  document.getElementById('live').textContent =
+    `rim Ø${(size()*RIM_FRAC/2).toFixed(1)} dsgn · gap ${gaps.join(' / ')} · cx ${s.map(e=>(e._cx/2).toFixed(1)).join(', ')} · cy ${(socks[0]._cy/2).toFixed(1)}`;
+}
+document.getElementById('size').addEventListener('input', ()=>{ layout(); live(); });
+document.getElementById('glyph').addEventListener('input', ()=>{ layout(); live(); });
+stage.addEventListener('wheel', e => {
+  if (!sel) return; e.preventDefault();
+  const r = document.getElementById('size');
+  r.value = Math.min(140, Math.max(50, +r.value + (e.deltaY<0? 2 : -2)));
+  layout(); live();
+}, {passive:false});
+document.getElementById('bgbtn').addEventListener('click', function() {
+  const mock = this.classList.toggle('on');
+  document.getElementById('bgimg').src = mock
+    ? '/assets/ui/hud-real/time/bar-slim-controlless.webp'
+    : '/assets/ui/hud-real/time/bar-slim.webp';
+  this.textContent = mock ? 'BG: controlless' : 'BG: mockup';
+});
+document.getElementById('reset').addEventListener('click', () => {
+  socks.forEach((el,i)=>{ el._cx=DEF[i].cx; el._cy=DEF[i].cy; });
+  document.getElementById('size').value = 90;
+  layout(); live();
+});
+document.getElementById('dump').addEventListener('click', () => {
+  const d = size();
+  const data = {
+    boxImgPx: d,
+    rimDesignPx: +(d*RIM_FRAC/2).toFixed(2),
+    glyphImgPx: glyph(),
+    sockets: [...socks].sort((a,b)=>a._cx-b._cx).map(el => ({
+      id: el.dataset.id,
+      cxDesign: +(el._cx/2).toFixed(2), cyDesign: +(el._cy/2).toFixed(2),
+    })),
+  };
+  document.getElementById('out').value = JSON.stringify(data, null, 2);
+});
+layout(); live();
+</script>
+</body>
+</html>

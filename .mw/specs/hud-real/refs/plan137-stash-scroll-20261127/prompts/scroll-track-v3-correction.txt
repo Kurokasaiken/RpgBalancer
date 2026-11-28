@@ -1,0 +1,17 @@
+Correct the previous scrollbar TRACK generation using the original attached reference as the visual target. The previous result is structurally richer, but it has a major material error: too much of the object became green enamel. In the reference the track is primarily an aged pale silver/gold METAL construction, with dark emerald only inside the recessed groove/inlay.
+
+Generate ONE SINGLE corrected isolated game-UI asset on flat solid magenta #ff00ff: the EMPTY vertical scrollbar TRACK only, no thumb/slider.
+
+Required corrections:
+- Make exposed aged silver-gold metal dominate the visible construction. Dark emerald enamel must be confined mainly to the long recessed groove/inlay and very thin inset accents; do NOT make the outer shoulders/body mostly green.
+- Both sides of the groove must read as continuous, substantial metal rails/edge lines, with subtle segmented pin marks. They must not be thin pale lines lost inside large green panels.
+- Keep the long dark emerald groove deep, narrow and shadowed, but surrounded by visible metal structure.
+- Make the top cap slender and mostly metal: a pointed aged-metal cap/spearhead with the small crossed branch-like fitting beneath it. Remove the broad green shield-like shoulder mass.
+- Make the lower filigree compact and subordinate: small aged-metal leaf/filigree pieces around the lower rail, not large leaves covering the groove.
+- Make the bottom finial shorter and integrated into the metal end cap; avoid a long dagger-like spike.
+- Use aged silver with subtle warm gold oxidation, not flat white plastic. Use deep dark emerald green only as enamel/inlay.
+- Keep all construction details: fine continuous metal rails, pin/segment marks, layered borders, pointed caps, crossed fitting, lower filigree.
+- Perfectly vertical, front orthographic, centered, very long and slim, high resolution, crisp clean edges, isolated on solid magenta.
+- No backing panel, no inventory grid, no emerald thumb, no extra object, no text, no watermark, no cast shadow.
+
+The corrected asset must preserve the ornate completeness requested before, but rebalance the materials so metal is visibly dominant and green is only the recessed enamel.

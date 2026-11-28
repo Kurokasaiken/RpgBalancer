@@ -1,0 +1,4 @@
+sourcePlacementId,class,maskPolicy,solidThreshold,solidPixels,bbox,centroid,placementCenterDistance
+osr-west-north-reef,decorativeReef,solidObstacle,0.35,830,"[550, 473, 585, 515]","[564.882, 493.476]",3.45
+osr-west-south-islet,latentCandidate,solidObstacle,0.35,1676,"[614, 962, 669, 1018]","[643.069, 991.542]",3.434
+osr-east-sea-stack,decorativeReef,solidObstacle,0.35,2073,"[2363, 783, 2423, 836]","[2393.99, 813.332]",8.393

@@ -1,0 +1,59 @@
+{
+  "source": {
+    "path": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+    "sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "crop": {
+    "x": 0,
+    "y": 548,
+    "w": 370,
+    "h": 393
+  },
+  "pieceCrop": {
+    "x": 0,
+    "y": 20,
+    "w": 300,
+    "h": 345
+  },
+  "production": {
+    "w": 704,
+    "h": 806,
+    "designW": 352,
+    "designH": 403,
+    "asset2x": true
+  },
+  "outputs": {
+    "composite": ".mw/specs/hud-real/voce-night11/voce-night11-composite-v1.png",
+    "arch": ".mw/specs/hud-real/voce-night11/gold-arch-v1.png",
+    "drape": ".mw/specs/hud-real/voce-night11/tree-drape-v1.png",
+    "portrait": ".mw/specs/hud-real/voce-night11/portrait-profile-crown-v1.png",
+    "runtime": "public/assets/ui/hud-real/voce-night11/bust-night11-v1.webp"
+  },
+  "hashes": {
+    "composite": "2acb4155198be0cc21f3910a3edc2bca0217fac7c9382d457ae2734eadcee084",
+    "arch": "2952db0d649d766f89582ddda58ff8bfffcfa7d9e98775f79b9137b73cd53c70",
+    "drape": "2d7f152a7d9ead565649f515014069935de05ae63e92a272c8208077a8077a57",
+    "portrait": "ddc4b441e14b583b551cd9ac1f1bd2e69c6df2f8936e12f8d93d448d5227f5d1",
+    "runtime": "351c5a1f9c9e13894723d332825e432543863bfa23c5680985f470a393378db9"
+  },
+  "segmentation": {
+    "tool": "rembg/isnet-general-use",
+    "modes": [
+      "alpha_matting(fg=240,bg=20,erode=10)",
+      "binary"
+    ],
+    "hybrid": "binary opaque medallion core inside ellipse center(140,164) radii(134,138); remapped matte outside (lo=70,hi=205,gamma=1.3)",
+    "negativeRegions": [
+      "x<143,y<55",
+      "x>267,y<215",
+      "x>290",
+      "y>365"
+    ],
+    "despeckle": "connected components area>=24, coronet tip preserved x140..160/y20..60",
+    "note": "no generative fill/inpaint; segmentation only"
+  }
+}

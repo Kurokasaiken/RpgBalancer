@@ -1,0 +1,35 @@
+{
+  "schema": "open-sea-reefs-composite/v1",
+  "inputs": {
+    "baseline": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix-snowcap/candidate.png",
+      "sha256": "8998284ba9803aa8d9c6d296070f1866eb3d48d02940f1056b7f0772311cfbde"
+    },
+    "layer": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/layer-open-sea-reefs.png",
+      "sha256": "b280c543a714f47b629d03748bbbb47f5587fc76c628264e33eb6ff72f6d737a"
+    },
+    "buildManifest": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-build-manifest.json",
+      "sha256": "802a18daa15ef59031a0565b9947595a8026d8ff476dec4f5c2b85719d7b308d"
+    }
+  },
+  "diff": {
+    "changedPixels": 25686,
+    "outsideLayerAlphaChangedPixels": 0,
+    "bbox": [
+      519,
+      448,
+      2453,
+      1042
+    ],
+    "maxChannelDiff": 142,
+    "meanChannelDiffOnChanged": 18.4737
+  },
+  "outputs": {
+    "candidate": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v2-v10snow/candidate.png",
+      "sha256": "12b825e423610d77acfe8194c96bbedfa3107621878777f14eb5dc45b7e149ca"
+    }
+  }
+}

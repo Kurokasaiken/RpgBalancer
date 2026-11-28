@@ -38,5 +38,43 @@ export function washGradeFor(ambient: Ambient, hasPlates: boolean): { tint: numb
   return { tint: (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255), visible };
 }
 
+
+/** Continuous fraction of the full day+night cycle (0 at dawn, 1 at the next dawn). */
+export function continuousDayFraction(isDayPhase: boolean, phaseProgress: number, dayTimeUnits: number, nightTimeUnits: number): number {
+  const total = dayTimeUnits + nightTimeUnits;
+  if (!(total > 0)) return 0;
+  const p = Math.min(1, Math.max(0, phaseProgress));
+  const units = isDayPhase ? p * dayTimeUnits : dayTimeUnits + p * nightTimeUnits;
+  return (units / total) % 1;
+}
+
+/** Horizontal pixel offset of the sky wheel for a continuous cycle fraction; deterministic across reloads. */
+export function skyWheelScrollPx(cycleFraction: number, tileWidthPx: number): number {
+  if (!(tileWidthPx > 0)) return 0;
+  const f = ((cycleFraction % 1) + 1) % 1;
+  return f * tileWidthPx;
+}
+
+/** Opacity of the painted star layer for the current global light. */
+export function skyWheelStarsOpacity(light: number, cfg: { fadeStartLight: number; fullAtLight: number; maxOpacity: number }): number {
+  const span = cfg.fadeStartLight - cfg.fullAtLight;
+  if (!(span > 0)) return light <= cfg.fullAtLight ? cfg.maxOpacity : 0;
+  const t = Math.min(1, Math.max(0, (cfg.fadeStartLight - light) / span));
+  return t * cfg.maxOpacity;
+}
+
+
+/** Horizontal world position of the sun/moon glitter path; edges travel off-map so the cycle wrap is never visible. */
+export function seaGlintX(cycleFraction: number, worldWidthPx: number, spriteWidthPx: number, marginPx: number): number {
+  const f = ((cycleFraction % 1) + 1) % 1;
+  return -marginPx - spriteWidthPx / 2 + f * (worldWidthPx + marginPx * 2);
+}
+
+/** Opacity of the broken sea glitter: warm at dawn/dusk, silver-blue at night, absent in ordinary daylight. */
+export function seaGlintOpacity(light: number, warm: number, cfg: { warmPeakOpacity: number; nightPeakOpacity: number; fullNightAtLight: number }): number {
+  const night = Math.min(1, Math.max(0, (cfg.fullNightAtLight - light) / cfg.fullNightAtLight));
+  return Math.min(1, Math.max(warm * cfg.warmPeakOpacity, night * cfg.nightPeakOpacity));
+}
+
 /** Speeds offered on /game: the configured list, capped by the engine's max multiplier. */
 export const offeredSpeeds = (speeds: readonly number[], maxSpeedMultiplier: number): number[] => speeds.filter((s) => s <= maxSpeedMultiplier);

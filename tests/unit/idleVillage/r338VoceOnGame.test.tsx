@@ -108,7 +108,7 @@ describe('R-338 — placeHudBlueprint exposes the signed voce slot (B1, bottom-l
     const p = placeHudBlueprint(1440, 900, 1);
     expect(p.voce).toBeDefined();
     expect(p.voce!.left).toBeCloseTo(M, 3);
-    expect(p.voce!.top + 230.56 * p.voce!.scale).toBeCloseTo(900 - 6, 3);
+    expect(p.voce!.top + 230.5 * p.voce!.scale).toBeCloseTo(900 - 6, 3);
     expect(p.voce!.scale).toBeCloseTo(360 / 440, 3);
     expect(p.voce!.left + 440 * p.voce!.scale).toBeLessThanOrEqual(p.nav.left); // clear of the nav dock
   });

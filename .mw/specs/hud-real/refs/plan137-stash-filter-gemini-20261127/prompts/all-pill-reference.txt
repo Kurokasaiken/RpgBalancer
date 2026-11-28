@@ -1,0 +1,5 @@
+Use the attached image only as the strict visual reference for the complete horizontal "All" filter pill in the fantasy-game filter row.
+
+Generate ONE isolated COMPLETE horizontal "All" filter pill in exactly that visual language: a compact rounded capsule with thin champagne-gold rim and glossy deep emerald enamel centre; on the left the small clustered-people pictogram in warm ivory/champagne gold; on the right the English word "All" in elegant ivory serif letters. Use exactly the word All, correctly spelled, and no other text.
+
+Production game-UI asset, orthographic front view, centred large in the image, crisp edges, on a perfectly uniform flat chroma-key magenta background (#FF00FF). No panel, no scene, no extra objects, no cast shadow on the background, no watermark.

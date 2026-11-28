@@ -10,16 +10,25 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { VOCE_PIECE as P } from './vocePieceGeometry';
+import { VOCE_NIGHT11_BUST as NIGHT11_BUST } from './voceNight11Geometry';
 
-const ASSET = '/assets/ui/hud-real/voce/piece.webp';
-const BUST_ASSET = '/assets/ui/hud-real/voce/bust.webp';
-const C = { title: '#f0d58c', text: '#f3ead0', shadow: '0 1px 2px rgba(3, 26, 30, 0.9)' } as const;
+/* R-392 junction fix: plaque-only derivative (no old-bust remnants) — the plaque never had a left
+ * cap even in the PLAN-110 art: it disappeared behind the bust. Mounted UNDER the bust it reads
+ * as sliding out from behind the medallion again. Same 880x461 canvas, geometry unchanged. */
+const ASSET = '/assets/ui/hud-real/voce-night11/plaque-only-v4.webp';
+const BUST_ASSET = NIGHT11_BUST.asset;
+const C = { title: '#f1d88a' /* = HudRealTime C.gold */, text: '#f3ead0', shadow: '0 1px 2px rgba(3, 26, 30, 0.9)' } as const;
 const GROW = 5;
-/** The bust half of the piece (voce/bust.webp, cut left of the plaque) in design px. */
-const BUST_W = 260;
-const BUST_H = 230.5;
-/** The plaque half of the piece inside the same 440 design px. */
-const PLAQUE_X = 192.5;
+/** The extracted Night 11 bust in design px (R-392); the silhouette is taller than the plaque piece. */
+const BUST_W = NIGHT11_BUST.w;
+const BUST_H = NIGHT11_BUST.h;
+/* R-392 junction ruling (Director, variant A, revised 2026-11-28): with the bust scaled back to the
+ * pre-Night-11 footprint (201x230.5) the junction returns to the original PLAN-110 design — the band
+ * emerges from behind the medallion with only a small slide. The PLAN-110 portrait painted inside
+ * the plaque canvas (x 0-175) is erased in plaque-only-v3: the bust alone carries the portrait.
+ * Final position tuned by the Director with the lab tool (2026-11-28): shift 6, dy 13. */
+const PLAQUE_SHIFT = 6;
+const PLAQUE_DY = 13;
 
 const SCOPED_CSS = `
 @keyframes hrVoceIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
@@ -45,9 +54,15 @@ export interface HudRealVoceProps {
   onReopen?: () => void;
   /** Labels (i18n owned by the caller). */
   labels?: { expand: string; collapse: string; dismiss: string; bust?: string };
+  /** Lab only (`?voceTool=1` on hud-compose): live override of PLAQUE_SHIFT, design px. */
+  plaqueShift?: number;
+  /** Lab only: vertical offset of the plaque from its bottom-anchored home, design px (+ down). */
+  plaqueDy?: number;
 }
 
-export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismiss, onReopen, labels = { expand: 'Leggi tutto', collapse: 'Riduci', dismiss: 'Chiudi' } }: HudRealVoceProps) {
+export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismiss, onReopen, labels = { expand: 'Leggi tutto', collapse: 'Riduci', dismiss: 'Chiudi' }, plaqueShift, plaqueDy }: HudRealVoceProps) {
+  const shift = plaqueShift ?? PLAQUE_SHIFT;
+  const dy = plaqueDy ?? PLAQUE_DY;
   const f = P.field;
   const msgKey = messageKey ?? '';
   const [expanded, setExpanded] = useState(false);
@@ -119,17 +134,17 @@ export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismis
     <section data-hudreal-voce="" data-expanded={expanded ? 'true' : 'false'} aria-live="polite"
       onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}
       onKeyDown={(e) => { if (e.key === 'Escape') dismiss(); }}
-      style={{ position: 'relative', userSelect: 'none', width: P.w, height: P.h }}>
+      style={{ position: 'relative', userSelect: 'none', width: P.w, height: BUST_H }}>
       <style>{SCOPED_CSS}</style>
       {/* bust: the persistent part — never leaves; a click reopens the plaque over a live message.
-       *  Second-level chrome (HUD critique run 2026-11-24, Director pick B2+H2): the bust runs at
-       *  78% brightness so day/resources/nav lead the hierarchy; the gold drop-shadow follows the
-       *  painted silhouette (affordance) and the brass ↻ chip appears only while a dismissed
-       *  message can actually be reopened. The plaque stays full-bright — it is live content. */}
+       *  Full brightness (Director 2026-11-28: the B2+H2 78% dimming is revoked — the medallion
+       *  must read at the reference luminosity); the gold drop-shadow follows the painted
+       *  silhouette (affordance) and the brass ↻ chip appears only while a dismissed message
+       *  can actually be reopened. */}
       <button type="button" data-hr-voce-bust="" aria-expanded={plaqueOpen} aria-label={plaqueOpen ? undefined : displayed.children != null ? `${displayed.title ?? ''} — ${labels.expand}` : labels.bust ?? `${labels.expand}`}
         onClick={() => { if (!plaqueOpen && displayed.children != null) { setPlaqueOpen(true); setEntering(true); onReopen?.(); } }}
-        style={{ position: 'absolute', left: 0, width: BUST_W, height: BUST_H, top: 0, padding: 0, border: 0, background: 'none', cursor: !plaqueOpen && displayed.children != null ? 'pointer' : 'default', filter: 'brightness(.78)' }}>
-        <img src={BUST_ASSET} alt="" draggable={false} style={{ display: 'block', width: BUST_W, height: BUST_H, filter: 'drop-shadow(0 0 10px rgba(240,201,135,.75)) drop-shadow(0 0 3px rgba(20,12,4,.9))' }} />
+        style={{ position: 'absolute', left: 0, width: BUST_W, height: BUST_H, top: 0, padding: 0, border: 0, background: 'none', cursor: !plaqueOpen && displayed.children != null ? 'pointer' : 'default', zIndex: 2 }}>
+        <img src={BUST_ASSET} alt="" draggable={false} style={{ display: 'block', width: BUST_W, height: BUST_H, filter: 'drop-shadow(0 0 3px rgba(20,12,4,.9))' }} />
         {!plaqueOpen && displayed.children != null && (
           <span aria-hidden="true" style={{
             position: 'absolute', left: '50%', top: '66.7%', transform: 'translate(-50%,-50%)', width: 30, height: 30, borderRadius: '50%',
@@ -141,9 +156,9 @@ export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismis
       {/* plaque: the dismissible bandiera — mounted only while a message is current */}
       {plaqueOpen && (
       <div data-hr-voce-plaque="" aria-hidden={!plaqueOpen}
-        style={{ position: 'absolute', left: PLAQUE_X, top: 0, width: P.w - PLAQUE_X, height: P.h, overflow: 'hidden' }}>
+        style={{ position: 'absolute', left: 0, top: BUST_H - P.h + dy, width: P.w + shift, height: P.h, overflow: 'hidden', zIndex: 1 }}>
         <div data-hr-voce-plaque-anim="" style={{
-          position: 'absolute', left: -PLAQUE_X, top: 0, width: P.w, height: P.h,
+          position: 'absolute', left: shift, top: 0, width: P.w, height: P.h,
           transform: leaving || entering ? 'translateX(-24px)' : undefined, opacity: leaving || entering ? 0 : 1,
           transition: 'transform 240ms ease-in, opacity 240ms ease-in',
         }}>
@@ -151,7 +166,7 @@ export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismis
           <div style={{
             position: 'absolute', left: f.x - GROW, top: f.y - GROW, width: f.w + GROW * 2, height: f.h + GROW * 2, boxSizing: 'border-box',
             padding: '0 12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', overflow: expanded ? 'visible' : 'hidden',
-            ...(expanded ? { height: 'auto', minHeight: f.h + GROW * 2, top: 'auto', bottom: P.h - (f.y + f.h + GROW), background: 'linear-gradient(180deg, rgba(9, 52, 40, 0.97), rgba(7, 40, 32, 0.97))', borderRadius: 8, boxShadow: '0 4px 18px rgba(0, 0, 0, 0.55)', paddingTop: 8, paddingBottom: 8 } : {}),
+            ...(expanded ? { height: 'auto', minHeight: f.h + GROW * 2, top: 'auto', bottom: P.h - (f.y + f.h + GROW), background: 'linear-gradient(180deg, rgba(9, 51, 43, 0.97), rgba(6, 41, 34, 0.97))', borderRadius: 8, boxShadow: '0 4px 18px rgba(0, 0, 0, 0.55)', paddingTop: 8, paddingBottom: 8 } : {}),
             fontFamily: '"Cardo", serif', color: C.text, textShadow: C.shadow,
           }}>
             {displayed.title && <span style={{ fontFamily: 'Marcellus, "Cardo", serif', fontSize: 14, lineHeight: '16px', letterSpacing: 1, color: C.title, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{displayed.title}</span>}
@@ -161,9 +176,9 @@ export function HudRealVoce({ title, children, messageKey, autoCloseMs, onDismis
           </div>
           <div style={{ position: 'absolute', left: f.x + f.w - 92, top: f.y + f.h + GROW + 2, display: 'flex', gap: 6 }}>
             <button type="button" data-hr-voce-expand="" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}
-              style={{ font: '600 12px "Cardo", serif', color: C.title, background: 'rgba(5, 32, 26, 0.85)', border: '1px solid rgba(240, 213, 140, 0.5)', borderRadius: 10, padding: '1px 9px', cursor: 'pointer', whiteSpace: 'nowrap' }}>{expanded ? labels.collapse : labels.expand}</button>
+              style={{ font: '600 12px "Cardo", serif', color: C.title, background: 'rgba(5, 38, 32, 0.85)', border: '1px solid rgba(241, 216, 138, 0.5)', borderRadius: 10, padding: '1px 9px', cursor: 'pointer', whiteSpace: 'nowrap' }}>{expanded ? labels.collapse : labels.expand}</button>
             <button type="button" data-hr-voce-close="" aria-label={labels.dismiss} onClick={dismiss}
-              style={{ font: '700 12px "Cardo", serif', color: C.title, background: 'rgba(5, 32, 26, 0.85)', border: '1px solid rgba(240, 213, 140, 0.5)', borderRadius: '50%', width: 20, height: 20, cursor: 'pointer', padding: 0 }}>×</button>
+              style={{ font: '700 12px "Cardo", serif', color: C.title, background: 'rgba(5, 38, 32, 0.85)', border: '1px solid rgba(241, 216, 138, 0.5)', borderRadius: '50%', width: 20, height: 20, cursor: 'pointer', padding: 0 }}>×</button>
           </div>
         </div>
       </div>

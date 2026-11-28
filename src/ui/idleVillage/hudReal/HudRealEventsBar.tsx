@@ -114,6 +114,78 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
   const fieldW = Math.max(0, frameLeft - BAR.content.medallionClearancePx - fieldX);
   const medallionIcon = BAR.content.medallionIconSizePx;
 
+  if (!selected && BAR.emptyBattle.enabled) {
+    const emptyArt = BAR.emptyBattle;
+    return (
+      <button
+        type="button"
+        data-hudreal-events-bar=""
+        data-events-empty-battle=""
+        data-event-id="none"
+        data-event-type="none"
+        data-gem-tone={tone}
+        data-events-count={events.length}
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        onClick={onToggle}
+        style={{
+          position: 'relative',
+          width: emptyArt.widthPx,
+          height: emptyArt.heightPx,
+          padding: 0,
+          border: 0,
+          background: 'transparent',
+          cursor: onToggle ? 'pointer' : 'default',
+          userSelect: 'none',
+          color: BAR.colors.text,
+        }}
+      >
+        <style>{`
+[data-hudreal-events-bar]:focus { outline: none; }
+[data-hudreal-events-bar]:focus-visible { outline: 2px solid ${BAR.colors.focus}; outline-offset: 3px; }
+[data-hudreal-events-bar]:not(:disabled):hover { filter: brightness(1.12); }
+`}</style>
+        <img
+          src={BAR.assets.emptyBattleBar}
+          alt=""
+          draggable={false}
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: emptyArt.imageTopPx,
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            pointerEvents: 'none',
+          }}
+        />
+        <span
+          data-events-bar-title=""
+          style={{
+            position: 'absolute',
+            left: emptyArt.text.xPx,
+            top: emptyArt.text.yPx,
+            width: emptyArt.text.wPx,
+            height: emptyArt.text.hPx,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            fontFamily: BAR.fonts.title,
+            fontSize: hudPx(HUD_TYPE.caption),
+            fontWeight: BAR.content.titleWeight,
+            letterSpacing: BAR.content.titleTrackingPx,
+            lineHeight: `${emptyArt.text.hPx}px`,
+            color: BAR.colors.gold,
+            textShadow: BAR.colors.shadow,
+            pointerEvents: 'none',
+          }}
+        >
+          {countdown}
+        </span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"

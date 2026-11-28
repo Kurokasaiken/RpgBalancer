@@ -1,0 +1,23 @@
+Image 1 is the left part of our game HUD bar on flat magenta. Image 2 (the golden reference) shows exactly how the finished bar must look on the right side: the scene, the way it rises from the dark panel, how it overflows above and below, and how it frays into brushstrokes at the end. Use image 2 as the model for everything to the right of the cut, but keep OUR bar from image 1: do not copy the gem, the ornate frame or the text of image 2. Image 3 is a layout guide for the right side: six numbered coloured frames show exactly where each part goes, and the faint grey shape inside each frame marks the kind of content for that spot. Frame 1 (cyan, inside the bar right after the cut) is the near-dark start; frame 2 (yellow, inside the bar) is the first element emerging, still half in shadow; frame 3 (red, inside the bar) is the fully lit subject; frame 4 (green, above the bar) is the meaningful element rising over the top edge; frame 5 (orange, below the bar) is the heavy mass spilling under the bottom edge; frame 6 (violet, at the right end) is the dry brushstrokes. The frames, the numbers and the grey shapes are guides, not content: never paint them. Image 4 is our painting: use its subject, palette and brushwork.
+
+Keep everything in image 1 exactly as it is: the emerald gem, the lacquered green panel and the gold lines — same shapes, same colours, same position. Do not redraw or decorate them. Continue the bar to the right of the cut on the same canvas; the finished bar ends at about five sixths of the canvas width.
+
+The scene: our expedition returning home along a high mountain ridge road: small distant figures with pack animals and a sapphire banner.
+
+From left to right:
+- Right after the cut, the dark panel turns into the shadowed near part of the scene: almost black silhouettes in faint mist. No sudden jump from dark to bright.
+- At about two thirds of the bar, the first element emerges, still half in shadow: a stone waymark cairn in silhouette at the roadside.
+- In the last third of the bar, the subject, fully visible and lit: the small returning expedition on the ridge road — tiny figures, pack animals and a sapphire banner, in full light. It is not oversized, as in image 2.
+- At the right end the painting frays into loose dry brushstrokes the colour of parchment, fanning slightly upward, going past the end of the bar by about one bar height. No straight edge, no vertical cut, no rectangle.
+
+Above the bar, from the cut to the end: the northern peaks breaking the top edge and white birds in flight — the homecoming. It is solid and clearly visible, not faded, rising at most half the bar height above the bar. The top edge is soft and irregular, made of plumes of different heights — taller on the left, lower on the right.
+
+Below the bar, in its last quarter and a little beyond its end: a rocky slope with scree and low shrubs spills over the bottom edge, bigger and nearer than the subject, at most a quarter of the bar height below it. Its edge is crisp and heavy. Top and bottom must look different and asymmetric.
+
+The frame lines: the top gold line continues from the cut and is swallowed by what rises above the bar; it stays faintly visible through it, then disappears. The bottom line continues clean under the scene — gold edge, green channel, thin gold line, with no dark outline above or below — and the scene sits directly on it. Where the heavy mass begins, the bottom line ends in a leaf-shaped tip that curves upward and thins out, its tail hidden under the mass. After that there is no frame at all.
+
+Light and colour: low northern light, cold blue distances against the warm gold of the home valley. Depth in 3-4 planes with a jump in scale: a big near foreground, the subject, the far background, the sky; a dark jagged skyline against a brighter sky, readable even when the bar is shown very small. One small saturated accent only: the sapphire banner of the expedition. A small sign of life: white alpine birds in flight, small white flowers on the rocky slope.
+
+Style: our hand-painted style — broad oil brushwork with thick impasto, Jaime Jones-like confident strokes, Rude Beauty palette.
+
+Everything outside the painting is flat pure magenta #FF00FF: no gradient, no shadow on the magenta. No text, no letters, no logos anywhere. No second medallion, no round portal, no rainbow light, no new decorative frame.

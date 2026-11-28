@@ -1,0 +1,38 @@
+{
+  "id": "nav-socket-cleanup-v1",
+  "input": "public/assets/ui/hud-real/nav/bar-dark-medallion-v1.webp",
+  "input_sha256": "83369a8b35d52056d844de7f2dd2e9bdea34a9747d8869094933f5ef258d3622",
+  "output": "public/assets/ui/hud-real/nav/bar-dark-medallion-v2.webp",
+  "output_sha256": "09cae5cbd0c455ae6fa510274fa8aa2b28222996564be25a9981c06bc0b403fe",
+  "centers_asset_px": [
+    [
+      145.72,
+      129.44
+    ],
+    [
+      314.08,
+      129.44
+    ],
+    [
+      711.92,
+      129.44
+    ],
+    [
+      880.28,
+      129.44
+    ]
+  ],
+  "mask": {
+    "ring_out_radius": 60,
+    "square_half": 72,
+    "corner_min": 28,
+    "feather_sigma": 2,
+    "blend_strength": 0.9
+  },
+  "method": "enamel-only Telea model with metal/glass/transparent invalid, gaussian sigma 9; diagonal corner lobes only; alpha untouched",
+  "diagnostics": {
+    "mask": ".mw/specs/hud-real/nav-socket-cleanup-v1/corner-cleanup-mask.png",
+    "enamel_model": ".mw/specs/hud-real/nav-socket-cleanup-v1/enamel-model.png",
+    "before_after": ".mw/specs/hud-real/nav-socket-cleanup-v1/before-after-teal.png"
+  }
+}

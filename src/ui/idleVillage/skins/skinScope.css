@@ -549,21 +549,33 @@
 }
 .skin-scope [data-ctl="round"] svg { width: 14px; height: 14px; }
 .skin-scope [data-ctl="round"]:hover:not(:disabled) {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-hover.webp');
 }
 .skin-scope [data-ctl="round"]:active:not(:disabled) {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-pressed.webp');
 }
 .skin-scope [data-ctl="round"][aria-pressed="true"],
+.skin-scope [data-ctl="round"][aria-checked="true"],
 .skin-scope [data-ctl="round"][data-state="selected"] {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-selected.webp');
 }
 .skin-scope [data-ctl="round"]:hover:not(:disabled) {
   filter: brightness(1.16) drop-shadow(0 0 2px rgba(218, 178, 92, 0.38));
 }
 .skin-scope [data-ctl="round"][aria-pressed="true"],
+.skin-scope [data-ctl="round"][aria-checked="true"],
 .skin-scope [data-ctl="round"][data-state="selected"] {
-  filter: brightness(1.12) drop-shadow(0 0 4px rgba(94, 213, 158, 0.58));
+  filter: brightness(1.12) drop-shadow(0 0 2px rgba(255, 232, 150, 0.45)) drop-shadow(0 0 8px rgba(218, 156, 45, 0.36));
+  text-shadow: 0 0 1.2px rgba(255, 238, 170, 0.82), 0 0 4px rgba(224, 157, 45, 0.5);
+}
+.skin-scope [data-ctl="round"][aria-pressed="true"] svg,
+.skin-scope [data-ctl="round"][aria-checked="true"] svg,
+.skin-scope [data-ctl="round"][data-state="selected"] svg,
+.skin-scope [data-ctl="round"][aria-pressed="true"] img,
+.skin-scope [data-ctl="round"][aria-checked="true"] img,
+.skin-scope [data-ctl="round"][data-state="selected"] img {
+  color: #ffed9e;
+  filter: drop-shadow(0 0 1.6px rgba(255, 238, 170, 0.92)) drop-shadow(0 0 4.8px rgba(224, 157, 45, 0.62));
 }
 .skin-scope [data-ctl="round"]:disabled {
   background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
@@ -601,16 +613,16 @@
 .skin-scope [data-hud-controls] label[data-ctl="round"] [data-roster-pill-value] { display: none; }
 .skin-scope [data-hud-controls] label[data-ctl="round"]:hover,
 .skin-scope [data-hud-controls] button[data-ctl="round"]:hover:not(:disabled) {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-hover.webp');
 }
 .skin-scope [data-hud-controls] button[data-ctl="round"]:active:not(:disabled) {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-pressed.webp');
 }
 .skin-scope [data-hud-controls] button[data-ctl="round"][aria-pressed="true"],
 .skin-scope [data-hud-controls] button[data-ctl="round"][aria-checked="true"],
 .skin-scope [data-hud-controls] label[data-ctl="round"][data-state="selected"],
 .skin-scope [data-hud-controls] button[data-ctl="round"][data-state="selected"] {
-  background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
+  background-image: url('/assets/ui/hud-real/controls/round-selected.webp');
 }
 .skin-scope [data-hud-controls] label[data-ctl="round"]:hover,
 .skin-scope [data-hud-controls] button[data-ctl="round"]:hover:not(:disabled) {
@@ -620,16 +632,103 @@
 .skin-scope [data-hud-controls] button[data-ctl="round"][aria-checked="true"],
 .skin-scope [data-hud-controls] label[data-ctl="round"][data-state="selected"],
 .skin-scope [data-hud-controls] button[data-ctl="round"][data-state="selected"] {
-  filter: brightness(1.12) drop-shadow(0 0 4px rgba(94, 213, 158, 0.58));
+  filter: brightness(1.12) drop-shadow(0 0 2px rgba(255, 232, 150, 0.45)) drop-shadow(0 0 8px rgba(218, 156, 45, 0.36));
 }
 .skin-scope [data-hud-controls] button[data-ctl="round"]:disabled {
   background-image: url('/assets/ui/hud-real/controls/round-socket-normal.webp');
   cursor: default;
 }
+/* PLAN-137 socket state matrix: selection is never colour/glow alone. The
+ * little emerald pennant is a geometric redundancy channel; hover remains a
+ * brightness pass and focus keeps its own accent ring, so the three states
+ * cannot collapse into one another. */
+.skin-scope [data-hud-controls] button[data-ctl="round"][aria-pressed="true"]::after,
+.skin-scope [data-hud-controls] button[data-ctl="round"][aria-checked="true"]::after,
+.skin-scope [data-hud-controls] button[data-ctl="round"][data-state="selected"]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 10px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #6ee7b7, #1f8f68 72%, #b8933f 73%, #f1d88a);
+  clip-path: polygon(50% 0, 100% 38%, 72% 100%, 28% 100%, 0 38%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
 .skin-scope [data-hud-controls] label[data-ctl="round"]:focus-within,
 .skin-scope [data-hud-controls] button[data-ctl="round"]:focus-visible {
   box-shadow: none;
   filter: drop-shadow(0 0 3px var(--skin-icon-accent));
+}
+/* PLAN-137 stash filters: Gemini-generated Events-reference components.
+ * State never swaps to the round-control socket matrix; pictograms are keyed
+ * generated layers, the All label stays live/i18n, selection is behavior only
+ * (ring/glyph glow). */
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"]:hover:not(:disabled),
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"]:active:not(:disabled),
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"][aria-pressed="true"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"][data-state="selected"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="round"]:disabled {
+  background-image: url('/assets/ui/hud-real/controls/stash-filter-round-gemini.webp');
+}
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"]:hover:not(:disabled),
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"]:active:not(:disabled),
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"][aria-pressed="true"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"][data-state="selected"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-stash-filter-shape="pill"]:disabled {
+  background-image: url('/assets/ui/hud-real/controls/stash-filter-pill-empty-gemini.webp');
+}
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-stash-filter-shape="pill"] {
+  width: 64px;
+  height: 30px;
+  min-width: 64px;
+  padding: 0 7px 0 6px;
+  gap: 3px;
+  background-size: 100% 100%;
+  font: 700 12px var(--skin-font-display);
+  letter-spacing: 0.025em;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-stash-filter-shape="pill"] img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-stash-filter-shape="round"] img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][aria-pressed="true"],
+.skin-scope [data-hud-controls] [data-testid="stash-filters"] button[data-ctl="round"][data-state="selected"] {
+  filter: brightness(1.08) drop-shadow(0 0 1px rgba(255, 240, 180, 0.75)) drop-shadow(0 0 3px rgba(255, 210, 95, 0.45)) drop-shadow(0 0 6px rgba(214, 146, 32, 0.25));
+}
+/* Close joins the Gemini Events-reference family before the HUD-wide port:
+ * same 30px round asset/material, with only the glyph and no selected state. */
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-ctl="round"][data-stash-control-art="gemini-round"],
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-ctl="round"][data-stash-control-art="gemini-round"]:hover:not(:disabled),
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-ctl="round"][data-stash-control-art="gemini-round"]:active:not(:disabled),
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-ctl="round"][data-stash-control-art="gemini-round"]:disabled {
+  background-image: url('/assets/ui/hud-real/controls/stash-filter-round-gemini.webp');
+}
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-stash-control-art="gemini-round"] svg {
+  width: 16px;
+  height: 16px;
+  color: #ffed9e;
+  filter: drop-shadow(0 0 1.2px rgba(255, 238, 170, 0.68)) drop-shadow(0 0 3.6px rgba(224, 157, 45, 0.42));
+}
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-stash-control-art="gemini-round"]:hover:not(:disabled),
+[data-hud-panel="villageStash"] .skin-scope [data-hud-controls] button[data-stash-control-art="gemini-round"]:active:not(:disabled) {
+  filter: brightness(1.08) drop-shadow(0 0 1px rgba(255, 240, 180, 0.75)) drop-shadow(0 0 3px rgba(255, 210, 95, 0.45)) drop-shadow(0 0 6px rgba(214, 146, 32, 0.25));
 }
 /* PLAN-136 square alcove socket: the asset is the cell frame; interaction
    states stay DOM/CSS so the raster remains a single neutral reusable piece. */

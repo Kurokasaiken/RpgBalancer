@@ -1,0 +1,5 @@
+Use the attached image only as the strict visual reference for the colour, finish and line language of the small ivory-gold pictograms inside the fantasy-game filter buttons.
+
+Generate ONLY a small crossed-swords equipment pictogram: two simple elegant medieval swords crossed diagonally in an X, thick readable shapes, matching the pictogram style of the reference. No button, no ring, no circle, no pill, no background panel, no letters and no text — only the isolated glyph.
+
+The glyph is a solid engraved fantasy-UI pictogram in warm ivory/champagne gold, with a subtle light upper highlight and slightly darker lower edge, clean readable silhouette. Production game-UI asset, orthographic front view, centred large in the image, crisp edges, on a perfectly uniform flat chroma-key magenta background (#FF00FF). No cast shadow, no watermark.

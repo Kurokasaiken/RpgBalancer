@@ -1,0 +1,44 @@
+{
+  "recipe": "round-socket-emerald-recolor-v1",
+  "directorRuling": "V0 floating discs, interiors green like the enamel; brass rings and outer bezel untouched; dome-only radial mask",
+  "params": {
+    "targetHue": 0.405,
+    "hueBlend": 0.95,
+    "saturationMul": 2.6,
+    "saturationAdd": 0.2,
+    "luminanceGamma": 0.55,
+    "luminanceGain": 1.12,
+    "domeRadius": 34,
+    "center": [
+      58,
+      58
+    ],
+    "enamelMaxChannel": 150
+  },
+  "variants": {
+    "round-socket-normal": {
+      "source": "public/assets/ui/hud-real/controls/round-socket-normal.webp",
+      "sourceSha256": "ee978b6b6e1583d9bcdf9944b43beac3666c96f69464b2c2f21fe77e5d7e0908",
+      "output": "public/assets/ui/hud-real/controls/round-socket-normal-emerald.webp",
+      "outputSha256": "8da16a2e2553963707444c4e0e1c1a7765adaddec1a46e921e8a7f321a9a0771"
+    },
+    "round-hover": {
+      "source": "public/assets/ui/hud-real/controls/round-hover.webp",
+      "sourceSha256": "6e177d9154d099a788c02e844cc341658fc415f57d5f0271ab969b3157342a22",
+      "output": "public/assets/ui/hud-real/controls/round-hover-emerald.webp",
+      "outputSha256": "54c4b2e4f5b1911c3010da83d30a00f28853840c0faf12b1fa4c17ee618625a1"
+    },
+    "round-pressed": {
+      "source": "public/assets/ui/hud-real/controls/round-pressed.webp",
+      "sourceSha256": "177c58858f221f0c98df503a7e2b5d357d4e8815e2247d39048122194732f742",
+      "output": "public/assets/ui/hud-real/controls/round-pressed-emerald.webp",
+      "outputSha256": "5f9a6a6262e5890059de1ec665621a0335e7fd6e48bda76f4e8eefe040a55a53"
+    },
+    "round-selected": {
+      "source": "public/assets/ui/hud-real/controls/round-selected.webp",
+      "sourceSha256": "9c0ebf90fb2ad31cb43d19ac1396d91b9aaa1e43f957820b900be366391fb453",
+      "output": "public/assets/ui/hud-real/controls/round-selected-emerald.webp",
+      "outputSha256": "de610b868651ff3e245773ded29f407fb60d1704f54d3380cf668f9035281e20"
+    }
+  }
+}

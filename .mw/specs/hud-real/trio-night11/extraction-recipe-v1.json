@@ -1,0 +1,97 @@
+{
+  "id": "trio-night11-v1",
+  "source": {
+    "path": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+    "sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "cropBox": [
+    1320,
+    780,
+    1672,
+    941
+  ],
+  "segmentationInput": {
+    "path": ".mw/specs/hud-real/trio-night11/segmentation-rembg-alpha-v1.png",
+    "sha256": "f7417fa6001323b391a550c42d46d8a75df925e4d323480ce2bdf01db0997e25",
+    "note": "frozen rembg matte used only as alpha-selection evidence"
+  },
+  "silhouette": {
+    "method": "measured stadium silhouette constrained by frozen rembg matte plus warm-metal restoration; no generative fill",
+    "centerY": 111,
+    "endCenters": [
+      137,
+      313
+    ],
+    "endRadius": 35,
+    "terminalTips": [
+      "left x108..123",
+      "right x333..348"
+    ],
+    "centerPips": [
+      "top x229 y74..86",
+      "bottom x229 y137..149"
+    ],
+    "feather": "gaussian 3x3",
+    "bboxInCrop": {
+      "x": 123,
+      "y": 71,
+      "w": 223,
+      "h": 80
+    }
+  },
+  "diskCleaning": {
+    "method": "deterministic donor-enamel reconstruction inside r<=27 of measured wells + translucent radial emerald glaze",
+    "disks": [
+      {
+        "id": "menu",
+        "cx": 164,
+        "cy": 111,
+        "outerR": 36,
+        "innerR": 29,
+        "x": 41,
+        "y": 40
+      },
+      {
+        "id": "middle",
+        "cx": 235,
+        "cy": 111,
+        "outerR": 36,
+        "innerR": 29,
+        "x": 112,
+        "y": 40
+      },
+      {
+        "id": "right",
+        "cx": 306,
+        "cy": 111,
+        "outerR": 36,
+        "innerR": 29,
+        "x": 183,
+        "y": 40
+      }
+    ],
+    "preserved": "outer rings and capsule filet are never inpainted"
+  },
+  "outputs": {
+    "diagnosticRgba": ".mw/specs/hud-real/trio-night11/capsule-night11-v1-rgba.png",
+    "runtime": "public/assets/ui/hud-real/trio-night11/capsule-night11-v1.webp",
+    "runtimeSize": [
+      446,
+      160
+    ],
+    "nativeTrimmedSize": [
+      223,
+      80
+    ],
+    "diskSeat": ".mw/specs/hud-real/trio-night11/disk-seat-clean-v1.png",
+    "filetto": ".mw/specs/hud-real/trio-night11/capsule-filetto-top-v1.png"
+  },
+  "hashes": {
+    "diagnosticRgba": "93d93a1b6c08ca93d683fad3002f354ad948c5c85369b7072af8944717b784b5",
+    "runtime": "33d2fda38baaeba5237bc5e65084a0e51df4e597e5748a21f19f8504872488f1"
+  }
+}

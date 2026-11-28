@@ -1,0 +1,48 @@
+{
+  "request": "R-395",
+  "method": "Gemini regenerated ornamental assets; deterministic magenta soft-key extraction and crop only. Track v4 replaces v3 after a second corrective pass made the end fittings metal-dominant; thumb retained from the original two-piece sheet.",
+  "trackGeneration": {
+    "sourceSheet": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/raw/scroll-track-v4-0.png",
+    "sourceSha256": "68ace2f886baf93a993f711462354c2077d48bdafc5c9c7ff89d92c146a84585",
+    "prompt": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/prompts/scroll-track-v4-end-metal-correction.txt",
+    "reference": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/stash-scroll-piece-reference-x4.png",
+    "geminiChatUrl": "https://gemini.google.com/app/7f9d5fac32c2139f"
+  },
+  "thumbGeneration": {
+    "sourceSheet": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/raw/scroll-components-0.png",
+    "sourceSha256": "15e8e1fe1560897bdf48ac98115a0929dab702821548ca95bc8a62d30e337587",
+    "prompt": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/prompts/scroll-components.txt",
+    "geminiChatUrl": "https://gemini.google.com/app/1d6910681b94e0b8"
+  },
+  "rejectedPriorTrack": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/rejected/stash-scroll-track-v1-simplified.webp",
+  "rejectedV2Track": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/rejected/stash-scroll-track-v2-green-dominant.webp",
+  "rejectedV3Track": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/rejected/stash-scroll-track-v3-metal-partial.webp",
+  "track": {
+    "artifact": "public/assets/ui/hud-real/controls/stash-scroll-track.webp",
+    "sha256": "d6976f103d42ee4c8c009bd10a172226c7d4d2c9b987fe3adf18598c000aa99b",
+    "size": [
+      197,
+      2227
+    ],
+    "sourceBox": [
+      124,
+      23,
+      344,
+      2273
+    ]
+  },
+  "thumb": {
+    "artifact": "public/assets/ui/hud-real/controls/stash-scroll-thumb.webp",
+    "sha256": "ecc38b3eeccb956ced9b7862f03498ba57affa2d18ef570d096384f06a00388b",
+    "size": [
+      62,
+      449
+    ],
+    "sourceBox": [
+      647,
+      213,
+      732,
+      684
+    ]
+  }
+}

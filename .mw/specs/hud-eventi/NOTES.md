@@ -53,7 +53,7 @@
 
 ### Pareggio altezza simmetrica (2026-11-26, Director: «sistema simmetrico di 3 componenti dello stesso peso»)
 
-- Misure chiave: TIME_SLIM_BAR 419.5×54, RESOURCES_SLIM_BAR 379×62 con RES_K≈1.105 → RES_H≈68.5, ROW_H=68.5; capsulePx time 52.5 resources 57; chronicleReservePx 360, fit condiviso e eventsFit calcolati in GameTopChrome.
+- Misure chiave: TIME_SLIM_BAR 419.5×54, RESOURCES_SLIM_BAR 379×62 con RES_K≈1.105 → RES_H≈68.5, ROW_H=68.5; capsulePx time 52.5 resources 57; chronicleReservePx 360, fit condiviso e eventsFit calcolati in GameTopChrome. AMEND R-396 (2026-11-28): `capsulePx` ritirato — RES_K = TIME_SLIM_BAR.h/RESOURCES_SLIM_BAR.h × resourcesBoost(1.0) ≈ 0.871 → barra Risorse teal 330×54, stessa lacca e stessa altezza del Tempo.
 - Prima iterazione (cap ROW_H/EVENTS_H) troppo debole: a 1440 il vincolo larghezza (348/488=0.713) è più stretto del cap (0.736) → nessun cambiamento visivo.
 - Implementato pareggio vero: `eventsHeightFit = (TIME_SLIM_BAR.h * fit) / EVENTS_H` — la barra Eventi rendera alla STESSA altezza resa del banner Tempo (gemello speculare). DA VERIFICARE VISIVAMENTE SU /game — se il Director la vuole pareggiata alle Risorse (più alte) invece che al Tempo, cambiare TIME_SLIM_BAR.h con RES_H in quella formula. Se il risultato sembra troppo piccolo/cramped, valutare target intermedio o scala capsule. Il probe live delle 3 barre misurate (`height-probe`) è fallito per boot flaky — RIFARE: misurare getBoundingClientRect di chrome-day-banner/chrome-resources/chrome-events e confrontare.
 
@@ -105,3 +105,35 @@ Director: *«fai quella parte integralmente»* e *«non deve essere un altro com
 - Dentro la fascia donor-baked vengono montati titolo/countdown Events; nel medaglione destro il gem-content `events/gem-neutral.webp` porta il tono (warning/danger via filtri provvisori) e il glifo tipo preserva il segno non colour-only.
 - Il pannello aperto legacy a slice resta in produzione ma viene scalato da 488 a 419.5 design px per seguire la larghezza del guscio condiviso; `dockTopPx` 50 lo ancora sotto il rail senza gap.
 - Witness runtime headless `/game` della variante baked-empty: `.mw/runs/20261126-events-empty-shell/neutral-pair.png`, `neutral-open-pair.png`, probe `probe-output.json` (`errors: []`, `blackwell: false`, `shellSrc: time/bar-slim-empty.webp`). Witness precedenti del passaggio a guscio condiviso in `.mw/runs/20261126-events-shared-shell/`.
+
+## ref-eventi-bar-battle-empty-2026-11-27.jpeg
+
+- **Path:** `.mw/specs/hud-eventi/refs/ref-eventi-bar-battle-empty-2026-11-27.jpeg`
+- **sha256:** `a50806b422d7f368da6eaf127af034619ae094915203d87747535126490bfbd9`
+- **Size:** 1584×672
+- **Registered:** 2026-11-27
+- **Director quote:** *«componente eventi.jpeg in download è il nuovo mockup del componente Eventi, mostramelo direttamente sulla HUD»*
+- **Meaning:** new visual reference for the Events collapsed/empty surface: ultra-wide battle horizon plaque, emerald medallion left, ornate green enamel field, castle/battle scenery and shield right. The baked words “Nothing on the horizon.” mark it as the quiet/empty reading; production keeps the empty sentence live through i18n instead of shipping baked copy.
+- **Production derivative:** `scripts/hud-real/build-events-battle-empty.py` now uses `ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg` only for the alpha matte and this black-backed reference for colors, removes the baked English copy with letter-mask inpainting, preserves full source width/brushwork, and writes `public/assets/ui/hud-real/events/bar-battle-empty.webp` (1584×311, sha256 `5385c889ed8a2574179f4c11910d4b48b9539ed78cfda29b628d5b3aa1d08967`). The raster is intentionally taller than the 68px button: the component mounts it with controlled overflow, and the builder compresses only the pre-frame smoke band (115→80px) so the upper smoke keeps its silhouette without being guillotined by the viewport. Supersedes the first black-backed extraction (1534×250, sha256 `58b0ada8a7a55d89c01ed1be0633935b71cdb4f2768f1e20ab67eb517e299011`), which lost smoke/brush pieces.
+- **Integration boundary:** first mount is empty/quiet state only. Non-empty events still use the shared mirrored Time shell until the Director baptizes a non-empty variant in the new battle-banner language.
+
+## ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg
+
+- **Path:** `.mw/specs/hud-eventi/refs/ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg`
+- **sha256:** `b5fc2f9f5ea173c0067919f7a7c6bdcddbff5cc8fa6699cddff62d9cfd5fc4d9`
+- **Size:** 1584×672
+- **Registered:** 2026-11-28
+- **Director quote:** *«l0ho rifatto cn sfondo magenta, adesso dovrebbe essere + facile da scontornare senza eprdere pezzi»*
+- **Meaning:** alpha-matte companion of `ref-eventi-bar-battle-empty-2026-11-27.jpeg`, same composition on magenta backing. It is used only to key transparency; colors still come from the black-backed reference so smoke/brushwork does not turn magenta/green. Final smoke-fit integration witness: `test-results/r386-events-magenta-recrop/board-smokefit-final-2x2.png`.
+
+## bar-body — Events bar senza fregio circolare (2026-11-28)
+
+- **Director quote:** *«dovrebbe esserci una versione dove nn c'è il fregio circolare»* + *«Questo deve andare nel componente Eventi, quello su cui stiamo lavorando x fare l'immagine dipinta dentro (la metà a destra se ne andrà)»*
+- **Gen:** `.mw/specs/hud-eventi/bar-body-gen/gemini-0.png` (2210×464, sha `2e6832fc…`), repaint Gemini della reference registrata — rimosso il medaglione bussola a sinistra e la banda scura incassata centrale; punta-gemma, filettature e medaglione rosso intatti; sfondo magenta. Chat: `https://gemini.google.com/app/29e3c7054093d4bb`.
+- **Builder:** `scripts/hud-real/build-events-bar-body.py` — stessa ricetta di `build-events-bar.py` (magenta-key, decontaminazione, trim, gold grade verso Tempo).
+- **Produzione:** `public/assets/ui/hud-real/events/bar-body.webp` (2170×440, sha `98282114…`). Uso: base body del componente Eventi — la metà destra ospiterà l'immagine dipinta (come bar-battle-empty).
+- **Tentativi scartati:** riempimento raster per-riga/interpolazione (piatto, residui oro) e chirurgia inpaint — sostituiti dal repaint AI.
+
+## Body golden Director (2026-11-28)
+
+Le reference battezzate dal Director per il body condiviso Tempo/Eventi sono registrate in `.mw/specs/hud-real/refs/REGISTERED.md` → "Bar body golden". `events/bar-body.webp` (repaint Gemini del 28/11) è **scartato** — non è il body corretto; il golden è `ref-body-2026-11-28.png` (flippato per Eventi) + varianti `solo-nero`/`solo-verde`.

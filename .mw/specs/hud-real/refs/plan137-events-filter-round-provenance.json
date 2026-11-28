@@ -1,0 +1,14 @@
+{
+  "artifact": "public/assets/ui/hud-real/controls/events-filter-round.webp",
+  "sha256": "9fd5f0abf29b1a533a011df153b372a36a6417f35b8de20fe08746c327c37db6",
+  "source": "public/assets/ui/hud-real/events/panel-bodytop.webp",
+  "crop": [
+    290,
+    21,
+    380,
+    111
+  ],
+  "mask": "circle radius 44.2px around fitted rim centre (335,66), feather 0.9px; excludes outer socket shadow and panel specks",
+  "reference": ".mw/specs/hud-eventi/refs/ref-eventi-panel-aperto-2026-11-26.jpg",
+  "plan": "PLAN-137"
+}

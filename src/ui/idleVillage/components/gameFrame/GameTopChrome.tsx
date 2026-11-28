@@ -22,6 +22,7 @@ import { HudRealResources } from '@/ui/idleVillage/hudReal/HudRealResources';
 import { HudRealEventsBar } from '@/ui/idleVillage/hudReal/HudRealEventsBar';
 import { HudRealEventsPanel } from '@/ui/idleVillage/hudReal/HudRealEventsPanel';
 import { EVENTS_PANEL_CONFIG } from '@/balancing/config/idleVillage/eventsPanelConfig';
+import { EVENTS_BAR_CONFIG } from '@/balancing/config/idleVillage/eventsBarConfig';
 import { TIME_SLIM_BAR } from '@/ui/idleVillage/hudReal/timeSlimGeometry';
 import { RESOURCES_SLIM_BAR } from '@/ui/idleVillage/hudReal/resourcesSlimGeometry';
 import { CASSETTO_LAYOUT_CONFIG } from '@/balancing/config/idleVillage/cassettoLayoutConfig';
@@ -32,21 +33,27 @@ import type { HudEvent } from './HudEventLedger';
 
 const TC = CASSETTO_LAYOUT_CONFIG.topChrome;
 const RES_SLIM_ASSET = '/assets/ui/hud-real/resources/bar-slim.webp';
-/* R-352: the resource bar renders at RES_K so its capsule (the plain band,
- *  ornaments ignored — `topChrome.capsulePx`, measured on the signed art)
- *  matches the banner's. R-376 (Director 2026-11-21): the regenerated
- *  pointed-cap art is natively specular end-to-end — the resCapMirror
- *  flipped-slice hack was retired with the medallion it was hiding.
- *  R-376-bis (Director 2026-11-21): `resourcesBoost` enlarges the bar in
- *  proportion to the banner (~420×68.6 — same width, the pair reads as
- *  siblings); chip text scales with it, never below designed px. */
-const RES_K = (TC.capsulePx.time / TC.capsulePx.resources) * TC.resourcesBoost;
+/* R-352: the resource bar renders at RES_K so its band matches the banner's.
+ *  R-376 (Director 2026-11-21): the regenerated pointed-cap art is natively
+ *  specular end-to-end — the resCapMirror flipped-slice hack was retired
+ *  with the medallion it was hiding.
+ *  R-396 (Director 2026-11-28, ruling C on the resources-bar fork): the bar
+ *  renders at the banner's band height (TIME_SLIM_BAR.h) — same lacquer
+ *  teal, same profile, one object across the top row; `resourcesBoost`
+ *  stays as the Director's proportion knob (1.0 = exact parity) and chip
+ *  text scales with it, never below designed px. The hand-measured
+ *  `capsulePx` ratio was retired — parity reads the generated geometry. */
+const RES_K = (TIME_SLIM_BAR.h / RESOURCES_SLIM_BAR.h) * TC.resourcesBoost;
 const RES_W = RESOURCES_SLIM_BAR.w * RES_K;
 const RES_H = RESOURCES_SLIM_BAR.h * RES_K;
-/* Events is the same Time shell object mirrored: its dimensions are Time's,
- *  not a parallel Events-art contract. */
-const EVENTS_W = TIME_SLIM_BAR.w;
-const EVENTS_H = TIME_SLIM_BAR.h;
+/* Events keeps the shared-Time width. The 2026-11-27 empty-state battle
+ *  banner is taller than the slim shell but still fits the shared top row;
+ *  non-empty events continue to render the mirrored Time shell centred in
+ *  the same slot. */
+const EVENTS_W = Math.max(TIME_SLIM_BAR.w, EVENTS_BAR_CONFIG.emptyBattle.widthPx);
+const EVENTS_H = EVENTS_BAR_CONFIG.emptyBattle.enabled
+  ? Math.max(TIME_SLIM_BAR.h, EVENTS_BAR_CONFIG.emptyBattle.heightPx)
+  : TIME_SLIM_BAR.h;
 const EVENTS_PANEL_SCALE = EVENTS_W / EVENTS_PANEL_CONFIG.art.w;
 /** Row height = the tallest bar. */
 const ROW_H = Math.max(TIME_SLIM_BAR.h, RES_H);
@@ -179,7 +186,7 @@ export const GameTopChrome: React.FC<GameTopChromeProps> = ({ items, locked = fa
             ['--hud-text-k' as string]: String(eventsFit > 0 ? 1 / eventsFit : 1),
           }}
         >
-          <div style={{ position: 'absolute', left: 0, top: 0, width: EVENTS_W, height: EVENTS_H, transform: `scale(${eventsFit})`, transformOrigin: 'top left' }}>
+          <div style={{ position: 'absolute', left: 0, top: 0, width: EVENTS_W, height: EVENTS_H, transform: `scale(${eventsFit})`, transformOrigin: 'top left', display: 'flex', alignItems: 'center' }}>
             <HudRealEventsBar events={events} open={eventsOpen} onToggle={onToggleEvents} />
             {/* R-386-open (Director 2026-11-26): the open panel hangs directly
              *  below the bar — the bar stays the visual header while "the part
@@ -190,7 +197,9 @@ export const GameTopChrome: React.FC<GameTopChromeProps> = ({ items, locked = fa
               style={{
                 position: 'absolute',
                 left: 0,
-                top: EVENTS_PANEL_CONFIG.behavior.dockTopPx,
+                top: events.length === 0 && EVENTS_BAR_CONFIG.emptyBattle.enabled
+                  ? EVENTS_BAR_CONFIG.emptyBattle.panelDockTopPx
+                  : EVENTS_PANEL_CONFIG.behavior.dockTopPx,
                 width: EVENTS_PANEL_CONFIG.art.w,
                 transform: `scale(${EVENTS_PANEL_SCALE})`,
                 transformOrigin: 'top left',

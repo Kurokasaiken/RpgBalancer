@@ -5,10 +5,13 @@ request: R-393
 date: 2026-11-27
 baptized: 2026-11-28 (Director «procedi»)
 documentation_impact: REQUIRED
-revision: r019 (debate 20261127-plan138-composition, post acceptance-17 objections)
+revision: r020 (svolta Director 2026-11-28 «ospiti della cornice», da approvare; base r019 debate 20261127-plan138-composition)
 ---
 
 # PLAN-138 — Composition System: da dipinto a elemento HUD con strabordo 3D (pilota Events/Horizon)
+
+> **r020 (2026-11-28): la modalità produttiva diventa «ospiti della cornice».**
+> Leggere prima la §0; dove r019 e r020 divergono vale r020.
 
 > **BATTEZZATO dal Director 2026-11-28 («procedi» dopo esito dibattito).**
 > Basato su R-393. Revisione r019 CONVERGENTE del
@@ -23,6 +26,76 @@ revision: r019 (debate 20261127-plan138-composition, post acceptance-17 objectio
 > a successore, D5 = gate P≥2 strong + Q≥1 con report-and-stop,
 > baseline-failures congelata a T0, `emptyHorizon` chiave config mutuamente
 > esclusiva con `emptyBattle`, control-pick eleggibile con rationale.
+
+## 0. Revisione r020 — svolta Director 2026-11-28: «ospiti della cornice»
+
+> **Stato r020: RESPINTA nel D1 dal Director (2026-11-28): la cornice deve
+> sparire nell'immagine come nella golden reference, non tre strati con
+> ospiti. Vedi R-393 addendum. Da riscrivere dopo le risposte alle domande.**
+> **Stato precedente: scritta su richiesta Director («prima aggiorna il plan»),
+> da approvare.** Finché il Director non la approva, nessun prompt viene
+> inviato e nessun asset viene prodotto con le regole r020.
+
+**Perché.** La board v2 di T4 (ritagli dello stesso dipinto che escono
+sopra/sotto la cornice) è stata giudicata insoddisfacente dal Director:
+*«nn sn per niente soddisfatto da come sta andando questo plan. ho bisogno
+d + supporto: elemnenti 3d che escono ecc.»*. Diagnosi registrata: un
+ritaglio di un dipinto piatto esce con la stessa scala, nitidezza e luce
+del dipinto, quindi si legge come «rettangolo incollato» e non come
+qualcosa che viene verso chi guarda. È lo stesso errore strutturale già
+descritto da PLAN-087 («crop + feather = qualità da sticker»).
+
+**Ruling Director (verbatim, 2026-11-28)**, sulle quattro domande poste in
+chat:
+*«1a, 2a, 3 da valutare, ma abbiamo già un plan x mostrare le quest in un
+certo modo, e creare le immagini x fare parallasse, quindi quel tipo "d
+cose" dovrebbero essere già coperte, magari dobbiamo fare qualche minimo
+cambiamento alla regola d generazione, ma animazioni carine già c sn
+(bruma che si muove, ecc). 4 un set abbastanza ampio dovrebbe bastare, ma
+si deve allineare correttamente all'immagine d base (uniformare colori,
+ecc)»*.
+Lettura delle risposte:
+- **1a** — il «3D» è un elemento che sta **davanti** alla cornice e la tocca
+  (afferra, si appoggia, pende, attraversa), non un dipinto che continua.
+- **2a** — si possono usare **immagini nuove generate apposta**: l'agente
+  scrive i prompt, il Director genera (GPT/Gemini), come da ruling
+  2026-10-27 «gli asset li genera il Director».
+- **3** — il movimento è da valutare dopo, e solo con i mezzi che esistono
+  già (bruma, ambient e parallasse di PLAN-046/050). Nessun motore nuovo.
+- **4** — **un set riusabile abbastanza ampio**, organizzato per tema, e ogni
+  ospite va **armonizzato nei colori** al dipinto su cui viene montato.
+
+**Cosa resta valido di r019.** T0 (budget misurati: `headroomTop`,
+`B_max`, `F_min`; `frameRectPx`; baseline-failures congelata), T1
+(inventario dei 36 dipinti, utile per scegliere i dipinti base), D2
+(strabordo verticale entro budget, INV-15a: `insets.top` non cambia mai),
+D5, il confine con R-386 (questo plan non diventa proprietario del
+componente), la chiave config `emptyHorizon` mutuamente esclusiva con
+`emptyBattle`, il pin sha di `bar-battle-empty.webp`, le lezioni visive
+della board v1/v2 (dipinto nella vignetta destra, pannello ornato e zona
+testo a sinistra intatti, niente rettangoli).
+
+**Cosa cambia.**
+1. **D1** — la modalità produttiva diventa **Mode G «ospiti della
+   cornice»**: cornice pulita + dipinto base nella vignetta + 1–2 ospiti
+   generati a parte e montati come livelli sopra la cornice. Lo strabordo
+   pittorico baked (Mode B come in r019) esce dal plan; Mode A per
+   estrazione resta fuori.
+2. **Regola di generazione** — una nuova lastra «ospite della cornice»
+   come addendum di PLAN-087 (vedi D6), non una regola parallela.
+3. **D3/T4** — la board confronta ospiti sullo stesso dipinto, più un
+   controllo che porta lo stesso ospite su un secondo dipinto (prova
+   l'armonizzazione). Il predicato di diversità su bande crop di r019 è
+   superato.
+4. **T2/T3/T5** — schema, builder e montaggio seguono gli ospiti:
+   registro ospiti, script di armonizzazione, livelli DOM misurati con il
+   loro rect reale (non più la proiezione raster→CSS dei candidati baked).
+5. **Contratto di chiusura** riscritto sulle stesse famiglie di
+   obbligazioni (schema/builder, witness, pick, spec, baseline, docs).
+
+**Cosa viene superato senza essere cancellato.** `scripts/plan138/bake-v2-3d.py`
+e le board `test-results/plan138-t4-board/` e `plan138-t4-board-v2/`
+restano come evidenza dell'approccio respinto; non entrano in produzione.
 
 ## 1. Richiesta e baseline vincolanti
 
@@ -112,21 +185,27 @@ traps T-04/T-30/T-32/33/T-35/36.
   OB-4b). `GO-A|GO-B-only` non altera
   i budget e T1 li raffina dall'inventario.
   Output obbligatorio: `{B_max, F_min, GO-A|GO-B-only}`.
-- **D1 — Mode B = unica modalità produttiva di questo plan (r003).** I candidati
-  della board sono SEMPRE raster baked. Nota semantica (r003): uno strabordo
-  BAKED non richiede l'estrazione pulita dell'elemento — è contenuto dipinto
-  composto nello stesso raster (la finestra di crop si estende oltre la
-  silhouette del frame e l'elemento attraversa il bordo dentro il quadro
-  stesso, come nel riferimento battle-empty). `paintingCutout` nello spec è
-  quindi opzionale in Mode B: serve solo se il candidato vuole un elemento
-  ritagliato e rimontato; i candidati possono realizzare lo strabordo anche
-  per sola estensione pittorica. Perciò `GO-B-only` NON blocca la produzione:
-  esclude solo la variante layered futura. `board-pick.json` fissa
-  `mode: const "B"` (enum [A,B] riservato al successore). Mode A layered NON
-  è implementata qui: l'esito T0 resta registrato in
-  `.mw/specs/composition-system/` e autorizza solo un task successivo deciso
-  dal Director — anche in caso di GO-A.
-- **D2 — Strabordo verticale canonico con budget.** Per il pilota Horizon/Events
+- **D1 — Mode G «ospiti della cornice» = unica modalità produttiva (r020,
+  sostituisce il D1 r003).** La barra Eventi vuota si compone di tre
+  livelli:
+  1. **Guscio pulito**: la cornice ornata senza scena dipinta dentro.
+     Il guscio attuale `bar-battle-empty.webp` (`58b0ada8…`) contiene
+     l'assedio dipinto e resta intatto come golden/fallback; il guscio
+     pulito è un asset nuovo, rigenerato dal Director (edit ancorato nella
+     stessa chat, niente patch o inpaint).
+  2. **Dipinto base** nella vignetta destra (lezione board v1: pannello
+     ornato e zona testo a sinistra intatti), scelto dall'inventario T1.
+  3. **1–2 ospiti**: elementi generati a parte con la lastra «ospite della
+     cornice» (D6), montati come `<img>` sopra la cornice,
+     `pointer-events:none`, con un'ancora dichiarata (D7).
+  Perché livelli e non un unico raster: lo stesso ospite si riusa su
+  dipinti diversi (punto 4 del ruling), e un livello separato potrà
+  ricevere il movimento esistente se il Director lo approva (punto 3).
+  L'armonizzazione per coppia ospite × dipinto avviene al build (D8),
+  quindi a runtime il livello è già nei colori giusti.
+- **D2 — Strabordo verticale canonico con budget.** *(r020: i budget
+  restano; in Mode G si misurano sul rect reale di ogni ospite, vedi T5 —
+  la proiezione raster per-candidato qui sotto vale per l'evidenza r019.)* Per il pilota Horizon/Events
   ogni candidato deve avere ≥1 strabordo top O bottom in design px, con budget
   per-edge dichiarati nello spec: `overflowTopPx ≤ headroomTopPx`
   (INV-15a: interamente dentro l'occupancy già pubblicata — `insets.top`
@@ -152,26 +231,19 @@ traps T-04/T-30/T-32/33/T-35/36.
   Decorativo ⇒ `pointer-events:none` asserito da probe.
   Eccezione documentata per dipinto senza elementi adatti: registrata
   nell'inventario (non è un fallimento silenzioso).
-- **D3 — Board 2×2 con variabile controllata (r002).** Tre CANDIDATI davvero
-  diversi sullo STESSO dipinto (isola la variabile compositiva — bande crop
-  diverse dentro lo stesso quadro contano come composizioni diverse) + UNA
-  cella di CONTROLLO sul SECONDO dipinto (oggetto separato: dimostra che il
-  linguaggio non dipende da una sola illustrazione). Il controllo è una
-  composizione completa a tutti gli effetti (r004): porta gli STESSI
-  campi dei candidati — `bandRef`, `silhouetteKind`, `edgeSet`,
-  `fadeMask.kind`, `overflowPx`, `frameRectPx`, `compositionRef` — e
-  deve soddisfare D2 (≥1 strabordo verticale entro budget), così un
-  eventuale control-pick è verificabile contro D2 e contro gli OB
-  esattamente come un candidato. Resta fuori dal confronto a variabile
-  controllata (il predicato D3 pairwise si applica solo ai 3 candidati)
-  MA è eleggibile dal Director come "control-pick" se la sua direzione
-  risulta superiore — in quel caso il rationale è obbligatorio (r003,
-  mediazione dell'obiezione su diversità pittorica). Predicato di diversità (r002): ogni coppia di candidati
-  differisce in ≥2 di {`bandRef` (finestra crop diversa, IoU < 0.5),
-  `edge set`, `silhouetteKind` (profilo frame: rettangolare / a coda /
-  a scarto), `fadeMask.kind`}, di cui ALMENO 1 deve essere `bandRef` o
-  `silhouetteKind`. `zOrder` escluso dal predicato (in Mode B non ci sono
-  layer). Vietato differire solo in overflowPx. → pick Director (v35).
+- **D3 — Board degli ospiti (r020, sostituisce il D3 r002).** Board 2×2
+  sullo **stesso dipinto pilota** (`incalzare-v2.png`, scelto dal
+  Director) e sullo stesso guscio pulito: tre celle con ospiti diversi
+  (un ospite per cella, ancore diverse) + una cella di **controllo** con
+  l'ospite più promettente del pilota su un **secondo dipinto** di tema
+  compatibile scelto dall'inventario T1. Il controllo dimostra che
+  l'armonizzazione D8 funziona davvero su un'altra immagine. Ogni cella
+  è catturata su `/game` headless a grandezza reale, con accanto uno zoom
+  ×2 della zona dell'ospite: si giudica alla misura vera, non sul raster
+  ingrandito. Le tre celle devono differire per ospite **e** ancora; è
+  vietato differire solo per posizione lungo lo stesso binario. →
+  pick Director (v35). Dopo il pick si può comporre una cella con due
+  ospiti, solo se il Director la chiede.
 - **D4 — (tagliato)** l'esplorazione compatto↔espanso passa a un plan successore:
   nessun OB la copre e il Director decide dopo il pick compatto.
 - **D5 — Inventario su bande, rubrica pinata.** T1 valuta finestre-crop 6:1
@@ -188,6 +260,53 @@ traps T-04/T-30/T-32/33/T-35/36.
   un dipinto Q≠P con ≥1 banda strong per il controllo. Se manca →
   **report al Director e stop** — niente generazione silenziosa (v35);
   la generazione resta decisione Director via `scene_prompt_form.md`.
+- **D6 — Lastra «ospite della cornice» (r020, addendum PLAN-087).**
+  Estende la convenzione «due lastre» con un terzo tipo. Rispetto al
+  pezzo mobile normale il prompt dichiara in più:
+  (a) **ancora e posa** rispetto al binario (`grip` afferra, `perch` si
+  appoggia sopra, `hang` pende sotto, `cross` attraversa, `grow` cresce
+  dal binario), con la porzione che tocca l'oro descritta;
+  (b) **luce della cornice**: tutti gli ospiti hanno la direzione della
+  luce misurata sui riflessi dell'oro del guscio pulito (misura fatta a
+  T4a, non presunta), non quella del dipinto. È questo che tiene coerente
+  il set su dipinti diversi;
+  (c) **sagoma forte e leggibile a misura reale**: la barra monta a
+  419.5×68.35 design px, quindi un ospite sul binario è alto poche decine
+  di px. Il prompt chiede sagoma chiara, pochi dettagli interni, valori
+  separati dal fondo;
+  (d) **fondo piatto magenta per il ritaglio** (precedente R-395:
+  `scripts/hud-real/build-stash-scroll-components.py`, key deterministico
+  senza repaint);
+  (e) **riferimenti allegati**: guscio pulito + dipinto base + ospiti già
+  approvati dello stesso tema (regola scene-author: mai solo testo).
+  Una chat Gemini per tema; ogni correzione è un edit ancorato nella sua
+  chat. I prompt passano `scripts/check-scene-prompt.py` dove applicabile;
+  i criteri specifici dell'ospite (ancora, luce, sagoma, magenta) vengono
+  verificati dalla lettura scritta prima dell'invio.
+- **D7 — Ancore della cornice (r020).** Sul guscio pulito l'agente autora
+  le **prese** in coordinate raster, committate in
+  `.mw/specs/composition-system/frame-sockets.json`: `rail-top` e
+  `rail-bottom` come segmenti lungo i binari oro (solo nel tratto della
+  vignetta destra), `end-right` sulla terminazione destra. La gemma a
+  sinistra, il pozzo del testo vivo e i controlli non sono prese. Ogni
+  ospite dichiara `socket`, `anchorKind` e la sua `contactLine` (i pixel
+  dove tocca l'oro, per l'ombra di contatto). La posizione nel config è
+  `socket + offset lungo il segmento`.
+- **D8 — Armonizzazione colori (r020, punto 4 del ruling).** Script
+  deterministico per coppia ospite × dipinto:
+  (1) trasferimento parziale di colore in Lab verso la zona del dipinto
+  dietro/accanto all'ospite, con forza parametrica calibrata sul pilota e
+  un limite di spostamento perché l'ospite non perda la sua identità;
+  (2) bordo di luce caldo dall'oro, sul lato della luce misurata in D6b;
+  (3) ombra di contatto sul binario lungo la `contactLine`.
+  Misura: ΔE fra palette dell'ospite e palette locale del dipinto, prima
+  e dopo, scritto nel report. Come in PLAN-128 il ΔE **segnala ma non
+  boccia**: decide il Director a occhio sulla board a grandezza reale.
+- **D9 — Movimento (r020, punto 3: da valutare).** Nel pilota gli ospiti
+  sono fermi. Dopo il pick, e solo su richiesta Director, si può provare
+  sugli ospiti il movimento che esiste già (ambient/bruma/parallasse di
+  PLAN-046/050) con `prefers-reduced-motion` rispettato. Nessun motore di
+  animazione nuovo in questo plan.
 - **Sei famiglie = vocabolario provvisorio.** `composition_system.md` marca:
   "Horizon: validata (pilota Events/empty)" / le altre cinque "ipotesi non
   validate, legate a piloti futuri". Niente mapping famiglie→componenti come
@@ -221,112 +340,116 @@ Output `materials-inventory.json` + contact sheet 2×2.
 **Accetta:** rubrica D5 applicata a tutte le bande; report citabile;
 `composition_archetypes.md` v1 NON modificato.
 
-### T2 — `composition.json` (dialetto piece-kit, non schema parallelo)
-Schema `<surface>.composition.json` in estensione del dialetto
-`pieceSchema.ts`/`charterSchema.ts`: painting ref+crop (`bandRef`),
-`frameRectPx` {x,y,w,h} (silhouette del manufatto in coordinate raster —
-riferimento di misura per OB-2/OB-4b), frame pieces,
-`strabordo[]` = { `source`: `{kind:"piece",pieceId}` |
-`{kind:"paintingCutout",paintingRef,maskRef,featherPx}`, `edge`∈{top,bottom,
-left,right}, `overflowPx`>0, `zOrder`, `shadow`, `withinOccupancy`:bool,
-`pointerEvents` default `"none"` }, `fadeMask`, `liveTextWell`, stati.
-**Accetta:** schema validato + fixture compilata (l'esempio reale è output
-del builder del pick, non un esempio che invecchia in T2).
+### T2 — Registro ospiti + spec di composizione (dialetto piece-kit, r020)
+Due oggetti, entrambi nel dialetto Zod esistente (`pieceSchema.ts` /
+`charterSchema.ts`), mai uno schema parallelo:
+- **registro ospiti**: per ogni ospite `id`, `theme`, `anchorKind`,
+  `socketKinds[]` ammessi, `contactLine`, `assets.master` (alpha),
+  `provenance` {`promptRef`, chat Gemini, sha256 del raw e del keyed}.
+  Dove vive (categoria nuova `guest` in `pieces.json` oppure file gemello
+  validato dallo stesso schema) si decide leggendo `pieceSchema.ts` e il
+  gate piece-kit di `closure:lint` (PLAN-130 OB-2): si sceglie l'opzione
+  che non rompe quel gate, con motivazione scritta.
+- **`<surface>.composition.json`**: guscio, dipinto base + crop della
+  vignetta, `frameRectPx`, `strabordo[]` con
+  `source: {kind:"guest", guestId}` (il kind `piece` resta;
+  `paintingCutout` è superato da r020), `socket`, `offsetPx`, `edge`,
+  `zOrder`, `shadow`, `withinOccupancy`, `pointerEvents:"none"`,
+  `liveTextWell`, stati.
+**Accetta:** schema validato + fixture reale prodotta dal builder del
+pilota; `frame-sockets.json` valido contro lo stesso dialetto.
 
-### T3 — `build-composition.py` (winner-first, battle-empty intoccata)
-Builder deterministico spec→asset **solo Mode B baked** (r002: nessun ramo
-A in produzione; T0 informa il successore): alpha feather, provenance sha,
-report, manifest. La funzione `overflowMeasured(edge)` che confronta
-alpha-bbox e `frameRectPx` è la STESSA usata dal probe di OB-2/OB-4b. Riutilizza gli helper della ricetta battle-empty ma NON la
-tocca. **Accetta:** `sha256(bar-battle-empty.webp) === 58b0ada8…` invariato
-(regression pin); `--check` idempotente; fixture del modo/i coperti;
+### T3 — `build-frame-guest.py` (r020)
+Builder deterministico: lastra magenta → alpha (helper di
+`build-stash-scroll-components.py`, nessun repaint) → armonizzazione D8
+per il dipinto indicato → ombra di contatto → webp + report (ΔE
+prima/dopo, alphaBBox, sha256). `--check` idempotente.
+`build-events-battle-empty.py` e il suo asset non vengono toccati.
+**Accetta:** `sha256(bar-battle-empty.webp) === 58b0ada8…` invariato;
+`--check` verde su due esecuzioni; report ΔE presente per ogni coppia;
 `r339TopChrome` 29/29 verdi invariati.
 
-### T4 — Board e pick PRIMA della generalizzazione
-Le tre composizioni del D3 sono costruite con script cv2 per-composizione
-(ricetta battle-empty riusata) — non dal builder generico. Board 2×2 →
-**pick Director** (v35). Output `board-pick.json` validato su
-`board-pick.schema.json` (nuovo, dialetto piece-kit): `{planId, roundId,
-dateISO, boardRef:{path,sha256}, candidates[3]:{id,paintingRef,bandRef,
-silhouetteKind,edgeSet,fadeMaskKind,overflowPx,frameRectPx,compositionRef,
-cellQuadrant}, control:{id,role:"control",paintingRef,bandRef,silhouetteKind,
-edgeSet,fadeMaskKind,overflowPx,frameRectPx,compositionRef,cellQuadrant},
-winner:{id,rationale}, losers[3]:{id,scarto},
-mode: const "B"}` (r004: control con type completo; losers = TUTTE le
-celle non vincenti — 3 in ogni caso: se vince un candidato i losers sono
-2 candidati + controllo, se vince il controllo i losers sono i 3
-candidati). **Accetta:** schema valido; i 3 candidates hanno lo
-STESSO paintingRef e predicato D3 verificato (IoU<0.5 su bandRef);
-`control.paintingRef ≠ candidates[].paintingRef`; control soddisfa D2;
-gate di budget pre-board (r015/r016): per OGNI candidato e per il
-controllo la proiezione è esplicita e per-candidato — ogni raster porta
-il proprio `candFrameRectPx` (silhouette del frame nel suo raster,
-authored dal builder nella cella) e `rasterHeightPx`; montando nello
-stesso slot `<img>` della shell alla stessa dimensione renderizzata —
-vincolo di produzione (r017/r018): lo slot di riferimento è quello del
-guscio ESISTENTE `emptyBattle` (`widthPx:heightPx` già dichiarati nella
-config `eventsBarConfig` — NON `emptyHorizon`, che nasce solo a T5 e
-riusa la stessa geometria). I raster dei candidati sono SEMPRE prodotti
-per riempire quello slot full-bleed (mount come asset della barra,
-nessun object-fit/crop/letterbox — l'<img> stira il raster al suo rect,
-scarto di aspect limitato all'arrotondamento a raster px interi,
-verificato: `|candRasterW/candRasterH − slotW/slotH| ≤ 1/candRasterH`);
-il raster contiene SOLO la barra, nessun canvas circostante, quindi
-`alphaBBox` = bbox dei pixel opachi del raster barra:
-`alphaBBox.top/bottom` segnano gli estremi dello strabordo (o del frame
-se nessuno strabordo su quel lato) e confrontati con `candFrameRectPx`
-danno l'overflow per edge. `imgRectCss` è il rect renderizzato, che
-per costruzione coincide col rect del raster — `k_c` è esatto:
-`k_c = imgRectCss.height ÷ candRasterHeightPx`,
-`candFrameTopCss = imgRectCss.top + candFrameRectPx.top × k_c`,
-`candFrameBottomCss = imgRectCss.top + candFrameRectPx.bottom × k_c`,
-`overflowTopCss = max(0, candFrameRectPx.top − alphaBBox.top) × k_c`,
-`overflowBottomCss = max(0, alphaBBox.bottom − candFrameRectPx.bottom) × k_c`
-(r019 — convenzione di segno esplicita: coordinate raster con y che cresce
-verso il basso; strabordo top presente ⟹ `alphaBBox.top <
-candFrameRectPx.top` ⟹ overflow POSITIVO; assente ⟹ differenza 0)
-(alphaBBox = la stessa funzione del probe OB-4b sul raster committato).
-Vincoli: `candFrameBottomCss + overflowBottomCss ≤ nextChromeTopCss` E
-`overflowTopCss ≤ candFrameTopCss − occupancyTopCss` — un candidato che
-fallisce il gate è ESCLUSO prima che la board sia mostrata; se restano
-<3 candidati → report al Director e stop;
-winner ∈ candidates OPPURE winner = control con rationale "control-pick"
-obbligatorio; losers = 4 celle − winner; sha board = disco.
+### T4 — Pilota ospiti e pick (r020, sostituisce il T4 r019)
+- **T4a — Guscio pulito, prese e luce.** L'agente scrive il prompt di edit
+  del guscio (togliere la scena d'assedio interna, tenere cornice, gemma,
+  pannello ornato, scudo/pennellata a destra solo se il Director li vuole
+  tenere), il Director genera. Sul guscio approvato l'agente autora
+  `frame-sockets.json` e misura la direzione della luce sui riflessi
+  dell'oro. **Accetta:** guscio approvato dal Director; prese e luce
+  committate con l'immagine annotata come evidenza.
+- **T4b — Prova di leggibilità prima del set.** Prima di generare più
+  ospiti, un primo ospite (la mano goblin sul binario alto) viene
+  generato, ritagliato, armonizzato e montato su `/game` a grandezza
+  reale. Se non si legge a misura vera, si corregge la regola D6c prima
+  di proseguire. **Accetta:** witness a grandezza reale + zoom ×2 e
+  verdetto Director «si legge / non si legge».
+- **T4c — Pilota a 4 ospiti (tema bosco/goblin, dalla fiction di
+  `incalzare-v2`).** Mano goblin che afferra il binario alto (`grip`,
+  `rail-top`); lancia che attraversa la cornice (`cross`); corvo
+  appollaiato (`perch`, `rail-top`); radici e funghi che crescono dal
+  binario basso (`grow`, `rail-bottom`). Un prompt per ospite nella chat
+  del tema, il Director genera, l'agente fa la lettura scritta contro D6
+  prima di presentare (regola scene-author: niente candidati con difetti
+  noti). Gli elementi vengono dalla fiction e dal dipinto: niente
+  creature inventate.
+- **T4d — Board e pick.** Board D3 → pick Director. Output
+  `board-pick.json` (dialetto piece-kit): `{planId, dateISO,
+  boardRef:{path,sha256}, cells[4]:{id, role: candidate|control,
+  paintingRef, guestIds[], sockets[], compositionRef}, winner:{id,
+  rationale}, losers[3]:{id, scarto}, mode: const "G"}`.
+  **Accetta:** schema valido; i 3 candidati condividono `paintingRef` e
+  differiscono per ospite e ancora; il controllo ha `paintingRef`
+  diverso; ogni cella rispetta il gate di budget (T5) prima di essere
+  mostrata; sha della board = file su disco.
 
-### T5 — Montaggio del pick (seam R-386 dichiarata)
-Il vincente entra come NUOVA chiave config `eventsBarConfig.emptyHorizon`
-{Zod strict: enabled (default false), widthPx, heightPx, panelDockTopPx,
-text{}, overflow{top,bottom}, assets.bar} — `emptyBattle` e il suo asset
-`58b0ada8…` restano intatti come fallback/golden. Il componente monta
-ESATTAMENTE una tra `emptyBattle` e `emptyHorizon` (mutua esclusione
-asserita da test). R-386 resta proprietario del componente; seam = la
-chiave config consumata dal componente esistente; il ritiro di
-`emptyBattle` è piano successore, fuori scope. Se il budget strabordo
-sta interamente dentro l'occupancy pubblicata non serve alcuna modifica
-al calcolo `insets.top`; se non ci sta, è violazione di INV-15a — non si
-modifica INV-1 per ospitarlo. Contratto `game-top-chrome` aggiornato
-con **INV-15** (bozza): (a) `insets.top` è IDENTICO negli stati empty e selected-event: lo
-strabordo è (i) interamente dentro l'occupancy già pubblicata, oppure
-(ii) sporge SOTTO di essa con pointer-events:none senza modificare
-`insets.top` — vietato includerlo nel calcolo INV-1; (b) a pannello aperto
-la regione di strabordo — contenuto dipinto dentro l'asset della barra in
-Mode B, non un layer separato — è occlusa dal panel per normale stacking
-DOM; non esiste un layer da nascondere e nulla viene conteggiato
-nell'occupancy (INV-11);
-(c) `pointer-events:none`, hit-area invariata; (d) visibilità segue
-`minFitScale` (nascosto ≤900px).
-Test: `r339TopChrome` 29/29 invariati + NUOVO `r339TopChrome.strabordo`
-scritto RED-first (witness pre-fix committato) poi GREEN.
-Witness headless /game chiuso+aperto a DPR 1 e 2 (T-04).
-Test aggiuntivo: `insets.top(empty+emptyHorizon) === insets.top(selected)`.
-**Accetta:** probe `errors: []`; `overflowMeasured(edge) ≥ overflowPx`
-dichiarato E `≥ F_min`, calcolato dal raster committato con la funzione del
-builder poi riportato in px scalati (`× eventsFit`) nel probe headless sul
-rect DOM dell'`img`, closed E open, DPR 1 e 2; `pointer-events:none`
-asserito.
+### T5 — Montaggio del pick (seam R-386 dichiarata, r020)
+Nuova chiave `eventsBarConfig.emptyHorizon` {Zod strict: `enabled`
+(default false), `widthPx`, `heightPx`, `panelDockTopPx`, `text{}`,
+`assets.shell`, `vignette{paintingRef, crop}`, `guests[]{guestId,
+asset, socket, offsetPx, zOrder}`}. `emptyBattle` e il suo asset restano
+intatti come fallback/golden; il componente monta esattamente una delle
+due (mutua esclusione asserita da test). R-386 resta proprietario del
+componente: la seam è la chiave config.
+**Budget misurato sul rect reale di ogni ospite** (`getBoundingClientRect`
+dell'`<img>` su `/game` headless), non più con la proiezione raster:
+- sopra: `guestRect.top ≥ occupancyTopCss` (INV-15a, `insets.top`
+  invariato);
+- sotto: `guestRect.bottom ≤ nextChromeTopCss`;
+- nessuna intersezione con il pozzo del testo vivo, il medaglione/glifi
+  e i controlli;
+- parte fuori dalla cornice `≥ F_min` su almeno un lato verticale (D2).
+Contratto `game-top-chrome` **INV-15** (bozza, r020): (a) `insets.top`
+identico negli stati empty e selected-event; gli ospiti non entrano nel
+calcolo INV-1; (b) gli ospiti sono livelli separati: a pannello aperto il
+pannello li copre per z-order dichiarato (asserito da test), nessun
+ospite resta sopra il pannello; (c) `pointer-events:none`, hit-area
+invariata; (d) visibilità segue `minFitScale` (nascosto ≤900px).
+Test: `r339TopChrome` 29/29 invariati + nuovo `r339TopChrome.strabordo`
+RED-first poi GREEN; `insets.top(empty+emptyHorizon) === insets.top(selected)`.
+Witness headless `/game` chiuso e aperto a DPR 1 e 2 (T-04).
+**Accetta:** probe `errors: []`; tutti i vincoli di budget veri per ogni
+ospite, chiuso e aperto, DPR 1 e 2; `pointer-events:none` asserito.
+
+### T5b — Set per tema (r020, punto 4 del ruling)
+Dopo il pick e il montaggio del pilota, il set si allarga per tema con la
+stessa regola D6 e lo stesso builder. L'elenco dei temi viene dagli
+eventi che esistono nel gioco ed è confermato dal Director prima di
+generare; per tema si punta a 4–6 ospiti con ancore diverse. Ogni ospite
+nuovo passa T3 e il gate di budget T5 su almeno due dipinti del suo tema.
+**Accetta:** registro ospiti aggiornato; board per tema con pick
+Director; nessun ospite montato senza report ΔE.
+
+### T5c — Movimento (opzionale, solo su richiesta Director, D9)
+Prova del movimento esistente (ambient/bruma/parallasse PLAN-046/050) su
+uno o due ospiti del pick, con `prefers-reduced-motion`. **Accetta:**
+cattura pilotata (`Animation.currentTime` o equivalente: il preview pane
+congela le animazioni) e verdetto Director; altrimenti il task resta non
+eseguito, e non è un fallimento del plan.
 
 ### T6 — Vocabolario `composition_system.md`
 Doc in `src/docs/docs/art-direction/`: tre livelli, regola strabordo+budget,
+ospiti della cornice (prese, luce della cornice, armonizzazione, set per
+tema — r020),
 status per famiglia ("Horizon: validata" / altre "non validate"), legame con
 archetypes v1 (intra-dipinto) e SLICEKIT (a valle). Linkato da INDEX/context.
 **Accetta:** grep `composition_system` da `context/INDEX.md` e
@@ -344,44 +467,51 @@ lint scoped 120s, build:check 180s, test scoped 300s.
 
 ## 5. Living contracts e superfici
 
-- `game-top-chrome.md` — INV-15 (nuovo) + INV-14 già presente.
-- `.mw/specs/composition-system/` nuovo; `.mw/specs/hud-eventi/` refs+NOTES.
+- `game-top-chrome.md` — INV-15 (bozza r020) + INV-14 già presente.
+- `plans/PLAN-087-two-plate-generation.md` — addendum «lastra ospite della
+  cornice» (D6), unica fonte della regola di generazione.
+- `.mw/specs/composition-system/` — `frame-sockets.json`, registro ospiti,
+  report ΔE, `board-pick.json`; `.mw/specs/hud-eventi/` refs+NOTES.
 - `composition_archetypes.md` v1 — NON toccata.
-- `RICHIESTE.md` R-393 — esito con sha board-pick.
+- `RICHIESTE.md` R-393 — ruling r020 ed esito con sha board-pick.
 
-## 6. Contratto di chiusura (r001)
+## 6. Contratto di chiusura (r020)
 
-| ID | Obligazione (misurabile) |
+| ID | Obbligazione (misurabile) |
 |---|---|
-| OB-1 | Schema `composition.json` (dialetto piece-kit) validato; builder `--check` verde; `r339TopChrome.strabordo` RED→GREEN; r339 esistente 29/29 invariati; sha battle-empty `58b0ada8…` invariato |
-| OB-2 | Witness headless /game chiuso+aperto a DPR 1 e 2, `errors: []`, alpha-bbox vs silhouette in px scalati ≥ `overflowPx` dichiarato per edge, occupancy INV-1 rispettata |
-| OB-3 | `board-pick.json` valido: esattamente 3 candidates sullo stesso paintingRef con predicato D3 verificato, control su paintingRef diverso con type completo e D2 soddisfatto, winner ∈ candidates OPPURE = control con rationale "control-pick", losers[3] = tutte le celle non vincenti con scarto, `mode:"B"`, board sha = disco, data ISO; R-393 addendum con lo sha |
-| OB-4a | Ogni `strabordo[]` nello spec: edge, overflowPx>0, zOrder, shadow, withinOccupancy, pointerEvents="none" |
-| OB-4b | `overflowMeasured(edge) ≥ overflowPx` dichiarato E `≥ F_min` da alpha-bbox vs `frameRectPx` (stessa funzione builder/probe), in px scalati per `eventsFit`, DPR 1+2; su closed: elementi interamente visibili (no clip viewport); su open: consentita occlusione del panel per INV-15b — verificato che la parte occlusa sta sotto il panel, nessun clip viewport sul resto; ≥1 strabordo verticale nel pick OPPURE waiver Director loggato in R-393 |
+| OB-1 | Registro ospiti + `composition.json` + `frame-sockets.json` validati nel dialetto piece-kit; `build-frame-guest.py --check` verde; `r339TopChrome.strabordo` RED→GREEN; r339 esistente 29/29 invariati; sha battle-empty `58b0ada8…` invariato |
+| OB-2 | Witness headless `/game` chiuso+aperto a DPR 1 e 2, `errors: []`; per ogni ospite montato: `rect.top ≥ occupancyTopCss`, `rect.bottom ≤ nextChromeTopCss`, nessuna intersezione con testo vivo/medaglione/controlli, parte fuori cornice `≥ F_min` su ≥1 lato verticale; a pannello aperto nessun ospite sopra il pannello |
+| OB-3 | `board-pick.json` valido (`mode:"G"`): 3 candidati sullo stesso `paintingRef` diversi per ospite e ancora, controllo su `paintingRef` diverso, winner + rationale, losers[3] con scarto, sha board = disco, data ISO; R-393 addendum con lo sha |
+| OB-4a | Ogni ospite montato ha nel registro: `anchorKind`, `socket`, `contactLine`, `shadow`, `pointerEvents:"none"`, provenance completa (prompt, chat, sha raw e keyed) |
+| OB-4b | Report ΔE prima/dopo per ogni coppia ospite × dipinto montata; verdetto Director di leggibilità a grandezza reale registrato (T4b) e pick registrato (T4d) |
 | OB-5 | `known-baseline-failures.json` congelato al commit base (T0 step 1); failure non presente nel file = failure del plan e blocca; timeout T7 rispettati |
-| OB-6 | `composition_system.md` esiste + link INDEX/context (grep-verificabile); R-393 aggiornata con sha board-pick; famiglie non pilotate marcate "non validate" |
+| OB-6 | `composition_system.md` esiste + link INDEX/context (grep-verificabile); addendum D6 presente in PLAN-087; R-393 aggiornata con sha board-pick; famiglie non pilotate marcate "non validate" |
 
 ## 7. Rischi e confini
 
 - Fuori scope: implementazioni Roster/Stash/Quest/Personaggio (vocabolario
-  soltanto, marcato non validato); meccanica Events; espanso (successore);
-  nuovo linguaggio visivo; testo baked; orizzontale come requisito del pilota;
-  generazione silenziosa di dipinti.
-- GO-B-only ≠ fallimento: il pilota esce comunque in Mode B con la ricetta
-  matura; Mode A torna solo su task autorizzato.
-- T-04: nessun claim visivo senza witness; T-32: dopo ~3 patch si rigenera;
-  T-33: attribuire il layer prima di fixare.
-- Estrazione da raster opaco può produrre alone (T0 lo misura prima del
-  commit di spesa).
+  soltanto, marcato non validato); meccanica Events; stato espanso
+  (successore); nuovo linguaggio visivo; testo baked; generazione di
+  immagini senza un prompt approvato.
+- **Effetto presepe**: troppi ospiti o ospiti troppo grandi coprono la
+  lettura dell'evento. Massimo 2 per barra; il pick decide la misura.
+- **Leggibilità a misura reale**: è il rischio principale e viene provato
+  in T4b prima di spendere generazioni sul set.
+- **Deriva del set**: ospiti generati in chat diverse divergono nello
+  stile. Mitigazione D6e: una chat per tema, ospiti approvati allegati.
+- T-04: nessun claim visivo senza witness; T-32: dopo ~3 patch si
+  rigenera; T-33: attribuire il layer prima di fixare.
 
 ## Behavioral Verification
 
-- [ ] BV dopo T5 su /game: baseline, closed-state probe, open-panel probe,
-      DPR 1 e 2, board pick — `BV PASS`/`BV BLOCKED` registrato.
+- [ ] BV dopo T5 su `/game`: baseline, probe a pannello chiuso, probe a
+      pannello aperto, DPR 1 e 2, board pick — `BV PASS`/`BV BLOCKED`
+      registrato.
 
 ## Documentation & Knowledge Update
 
 - [ ] `composition_system.md` + link INDEX/context (OB-6)
+- [ ] Addendum D6 in `PLAN-087` (OB-6)
 - [ ] `.mw/specs/composition-system/` + addendum `hud-eventi/NOTES.md`
 - [ ] `plans/INDEX.md` riga PLAN-138; `RICHIESTE.md` R-393 esito+sha
 - [ ] Contratto `game-top-chrome` INV-15; `known-baseline-failures.json`

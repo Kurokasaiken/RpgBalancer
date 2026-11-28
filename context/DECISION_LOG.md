@@ -5,6 +5,33 @@
 
 ---
 
+## 2026-11-28 — PLAN-138 r020: lo strabordo 3D si fa con «ospiti della cornice», non con ritagli del dipinto
+
+**Da:** r019 — Mode B baked: il dipinto (o un suo ritaglio) esce dalla silhouette della cornice dentro un unico raster; board v2 con ritagli rettangolari/ellittici sopra e sotto i binari.
+**A:** Mode G — guscio pulito + dipinto base nella vignetta destra + 1–2 ospiti generati a parte (nuova lastra «ospite della cornice» in PLAN-087: ancora sul binario, luce della cornice, sagoma leggibile, fondo magenta), montati come livelli DOM su prese authored della cornice, armonizzati nei colori per coppia ospite × dipinto (ΔE segnala, non boccia), set riusabile per tema; movimento solo con i mezzi PLAN-046/050 e solo se il Director lo chiede.
+**Motivo:** Director insoddisfatto della board v2; un ritaglio di un dipinto piatto ha la stessa scala, luce e nitidezza del dipinto e si legge come incollato (stesso errore già descritto da PLAN-087). Ruling Director 2026-11-28: «1a, 2a, 3 da valutare … 4 un set abbastanza ampio dovrebbe bastare, ma si deve allineare correttamente all'immagine d base».
+**Fonte:** RICHIESTE R-393 addendum 2026-11-28 · PLAN-138 §0 r020 · PLAN-087 addendum · `test-results/plan138-t4-board-v2/board-2x2.jpg` (approccio respinto)
+
+---
+
+## 2026-11-27 — Mappa /game: 0.90 solo continente con metodo v8, nord a mare, PLAN-137 solo HUD
+
+**Da:** PLAN-135 §16 componeva il centro scalato con masse laterali ferme tramite candidate v2–v7 (cuciture rette, ghosting, isole sospese); R-392 voleva cielo nel nord liberato; mappa e cielo erano divisi fra PLAN-135 e PLAN-137.
+**A:** geometria §16.1 invariata (continente 0.90 +58, angoli fermi) costruita con il metodo v8: un unico fondo di mare non scalato, terra + alone di acqua bassa ritagliati e trasformati per pezzo, fondo ripulito e riempito con dettaglio del mare dipinto reale. Nord a mare. Angoli scalati, nuvole e cielo serale solo nella fase opzionale §17.6. Tutto ciò che sta dentro la mappa è di PLAN-135 (§17–§18); PLAN-137 resta HUD.
+**Motivo:** prova v8 con HUD vera senza cuciture né isole sospese; il Director ha provato gli angoli scalati e li ha ritirati senza cielo («senza cielo la versione precedente era meglio»); il cielo a 0.90 resta una fascia sottile dietro le barre, a 0.82 rimpicciolisce troppo la mappa.
+**Fonte:** RICHIESTE R-387/R-392 addenda 2026-11-27 · PLAN-135 §17 · `test-results/plan135-pieces/`
+
+---
+
+## 2026-11-27 — Pattern appreso: geometria prima dell'atmosfera; piani intersecanti richiedono contratto ponte
+
+**Da:** il lavoro R-392/PLAN-137 è partito dal cielo decorativo dentro la maschera mare esistente; il mandato geometrico congiunto PLAN-135 (`0.90/+58`, masse laterali, remap) e il confronto col mockup sono rimasti scoperti.
+**A:** un effetto atmosferico non conta come avanzamento di un mandato geometrico finché geometria, ownership layer, coordinate e confronto baseline non sono affrontati; due piani intersecanti richiedono una sezione/contratto ponte esplicito prima dell'esecuzione.
+**Motivo:** la candidate offline v4, una volta finalmente confrontata col mockup approvato, è risultata respinta per cuciture, ghosting, isole sospese e assenza di fit `/game` con HUD; il report iniziale aveva sovrastimato l'avanzamento.
+**Fonte:** `.mw/runs/learn-plan137-reframe-sky/pattern-candidate.md` · `PROPOSALS.md` P-018
+
+---
+
 ## 2026-11-18 — R-357 chiusa `fatta` con waived-director; tracker unico = PLAN-125
 
 **Da:** R-357 (`in corso`) cumulava la richiesta originale e il diario di esecuzione; il lavoro

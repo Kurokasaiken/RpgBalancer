@@ -1,0 +1,5 @@
+Repaint this ornate fantasy UI bar faithfully, keeping the same painted style, gold filigree and proportions. Changes:
+1. REMOVE the four round gold-rimmed sockets painted on the right side of the enamel field. Replace them with the same dark teal-green enamel field that fills the rest of the bar, continuing seamlessly — NO circles there.
+2. The inner enamel field must be ONE uniform dark teal enamel surface — no darker recessed band or channel; only the subtle mottled paint texture, same brightness as the areas just under the top rail and above the bottom rail.
+3. KEEP exactly: the left ornate gold bracket with scrollwork, the gold rails top and bottom, and the right gold tip with the green gem.
+Output: single horizontal bar centered on a flat pure magenta (#FF00FF) background, no shadow, no text, same aspect ratio as the reference.

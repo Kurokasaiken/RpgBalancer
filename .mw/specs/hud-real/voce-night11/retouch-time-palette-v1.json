@@ -1,0 +1,11 @@
+{
+  "targets": {
+    "goldHue": 44,
+    "goldSat": 0.56,
+    "lacquerHue": "160-167"
+  },
+  "outputs": {
+    "piece-v2": "8ab8db571e24bbb3cd3e7919e0a4874f5387ebb4a3643c28b589bacc299c7dd7",
+    "bust-night11-v2": "df92faeaad87e3a518276106f3b4a3747614eadf77e786e9decb37f6b4eb4552"
+  }
+}

@@ -3,64 +3,26 @@
   "artifacts": [
     {
       "artifact": "public/assets/ui/hud-real/time/bar-controlless.webp",
-      "sha256": "ca06ba8115cce3dbd240895cd5302df78aaac45fc0eccd3ef25418bbd602b3ec",
+      "sha256": "5691755f8646f802f89c80d3f7b63a10c00e75bde53508d4744818b58a1975a9",
       "source": "public/assets/ui/hud-real/time/bar.webp",
-      "rects": [
-        [
-          508,
-          54,
-          578,
-          124
-        ],
-        [
-          594,
-          54,
-          664,
-          124
-        ],
-        [
-          680,
-          53,
-          749,
-          124
-        ],
-        [
-          766,
-          53,
-          836,
-          124
-        ]
+      "method": "cv2.inpaint TELEA r7",
+      "maskBounds": [
+        455,
+        34,
+        889,
+        143
       ]
     },
     {
       "artifact": "public/assets/ui/hud-real/time/bar-slim-controlless.webp",
-      "sha256": "5cb01c71f807838de839981efebc01ce49784d226528ae8fbc276eb3242ec899",
+      "sha256": "2553e3343c2c0c6cf13c178165d302a02e0682312c19df68e5ec7a922767450d",
       "source": "public/assets/ui/hud-real/time/bar-slim.webp",
-      "rects": [
-        [
-          398,
-          17,
-          465,
-          88
-        ],
-        [
-          480,
-          17,
-          547,
-          88
-        ],
-        [
-          562,
-          17,
-          629,
-          88
-        ],
-        [
-          644,
-          17,
-          711,
-          88
-        ]
+      "method": "cv2.inpaint TELEA r7",
+      "maskBounds": [
+        354,
+        13,
+        756,
+        94
       ]
     }
   ]

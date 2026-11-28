@@ -1,0 +1,67 @@
+{
+  "schema": "plan139-east-sea-texture-review-v1",
+  "crop": [
+    2200,
+    300,
+    2700,
+    700
+  ],
+  "purpose": "Confronto qualitativo mare est sopra placement 3; coordinate canvas, non geografia allineata semanticamente per base_flat/Mare.",
+  "inputs": {
+    "base": {
+      "path": "public/assets/world/mappa2/base/layers/base_flat.webp",
+      "sha256": "c9509818c3ac83719b2d061ed6e333f12d85072d0464f980e43df317f397ea12"
+    },
+    "mare": {
+      "path": "public/assets/world/mappa2/base/layers/Mare.webp",
+      "sha256": "e4f6db9a8de987887549c7205b49212b18dcb7269af2e96f67070431ddc91405"
+    },
+    "v8": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v8-fixedcorners/candidate.png",
+      "sha256": "62264178b1738f4a95a4b47d684dfc8f03d7bea27da3621539302df13f88fecb"
+    },
+    "v9": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v9/candidate.png",
+      "sha256": "6e5c1767f79016195eb394a4a0e1a17e9e9cb02e4d70370ddf4e1261a5da697d"
+    },
+    "halo110": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v10-halo110/candidate.png",
+      "sha256": "e3bd1c3edc0fd1b3e167751301fa0742d3241efa2959bbdb66036361c0c040d6"
+    },
+    "spatial": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v10-halo110-spatial/candidate.png",
+      "sha256": "641de670ef553c7235089a26efd0a31bbfc72560a4fd96ab235e8336789bad08"
+    },
+    "g2": {
+      "path": ".mw/specs/mappa2-apron/refs/ref-open-sea-g2-reef.png",
+      "sha256": "f5cbb1f1b82e1f3decb9b4fd9147103b00ae8f6a1ead1a31a593f2963f2cc69e"
+    }
+  },
+  "metrics": {
+    "3 v8 fixedcorners": {
+      "lumStd": 20.94,
+      "gradMean": 1.827
+    },
+    "4 v9 baseline approvata": {
+      "lumStd": 21.59,
+      "gradMean": 2.129
+    },
+    "5 v10 halo110": {
+      "lumStd": 21.95,
+      "gradMean": 2.208
+    },
+    "6 v10 halo110 + spatial": {
+      "lumStd": 22.25,
+      "gradMean": 2.222
+    }
+  },
+  "caveats": [
+    "Le metriche sono calcolate sul crop intero e includono coste/terre presenti nel riquadro: servono solo da supporto, non da verdetto.",
+    "G2 è mezza scala e non pixel-preserving: confronto stilistico, non misura geometrica.",
+    "base_flat/Mare originali non sono allineati semanticamente al reframe 0.90; indicano il livello di texture del materiale sorgente, non la posizione finale."
+  ],
+  "outputs": {
+    "board": ".mw/specs/mappa2-apron/open-sea-reefs/east-open-water-review/board-3x3.png",
+    "boardSha256": "d1aa9dbd3ce1da7cbc52ef8e99bd7098cd5e72b903787b0aba43caf3ecf00efa"
+  }
+}

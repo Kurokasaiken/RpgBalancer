@@ -1,0 +1,76 @@
+{
+  "id": "nav-night11-v1",
+  "source": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+  "source_sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+  "crop_box": [
+    390,
+    710,
+    1285,
+    941
+  ],
+  "target_size": [
+    1027,
+    263
+  ],
+  "seats_crop_px": [
+    {
+      "id": "left_outer",
+      "cx": 258,
+      "cy": 137,
+      "r": 38
+    },
+    {
+      "id": "left_inner",
+      "cx": 330,
+      "cy": 140,
+      "r": 36
+    },
+    {
+      "id": "right_inner",
+      "cx": 568,
+      "cy": 140,
+      "r": 36
+    },
+    {
+      "id": "right_outer",
+      "cx": 647,
+      "cy": 137,
+      "r": 38
+    }
+  ],
+  "medallion_crop_px": {
+    "cx": 450,
+    "cy": 132,
+    "r": 76
+  },
+  "classification": "spatial envelope + opaque medallion/seat interiors + gold/emerald/dark material classifier; dominant connected component; 1px close; gaussian feather 3x3",
+  "seat_cleanup": "interior disks inpainted then rebuilt as radial petrol lacquer inside r-8; rings untouched",
+  "enamel_regrade": {
+    "pixels": 11867,
+    "before_median_lab": [
+      15.55,
+      -16.83,
+      3.75
+    ],
+    "after_median_lab": [
+      18.01,
+      -18.95,
+      4.52
+    ],
+    "before_L_p5_p95": [
+      6.48,
+      42.12
+    ],
+    "after_L_p5_p95": [
+      9.12,
+      44.62
+    ]
+  },
+  "body_enamel_fill": "deterministic project-emerald gradient + seeded blurred grain; excludes gold/gems, medallion and seat wells; removes translucent baked map skyline",
+  "outputs": {
+    "production": "public/assets/ui/hud-real/nav/bar-night11-v1.webp",
+    "production_sha256": "b68caa4e9232b38359c02a750aebe735bb7dc378d35e5edff31a0d489b2cfd9d",
+    "spec_preview": ".mw/specs/hud-real/nav-night11/navbar-night11-v1-preview-teal.png",
+    "alpha": ".mw/specs/hud-real/nav-night11/navbar-night11-v1-alpha.png"
+  }
+}

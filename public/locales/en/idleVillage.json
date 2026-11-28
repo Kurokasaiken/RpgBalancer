@@ -977,7 +977,9 @@
       "spaceKey": "Space"
     },
     "compass": {
-      "recenter": "Re-centre the map"
+      "recenter": "Re-centre the map",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
     },
     "status": {
       "dayLabel": "Day",

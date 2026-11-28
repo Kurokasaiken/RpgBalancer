@@ -1,0 +1,28 @@
+{
+  "recipe": "events-filter-components-empty-v1",
+  "note": "painted gold frames preserved; interiors rebuilt as deterministic empty emerald enamel so runtime icons/text stay live and localizable",
+  "roundBox": [
+    318,
+    169,
+    368,
+    219
+  ],
+  "pillBox": [
+    212,
+    168,
+    305,
+    221
+  ],
+  "outputs": {
+    "events-filter-pillround-empty.webp": {
+      "artifact": "public/assets/ui/hud-real/controls/events-filter-pillround-empty.webp",
+      "sha256": "00a261a2c1520fab673ca9fceabd0caa78529add64e299c6add62974cb821c8d",
+      "source": ".mw/specs/hud-eventi/refs/ref-eventi-filter-components-2026-11-27.jpg"
+    },
+    "events-filter-pill-empty.webp": {
+      "artifact": "public/assets/ui/hud-real/controls/events-filter-pill-empty.webp",
+      "sha256": "320aa289cf776cf3841f5af41a00cd35e4c2e75cc5d6c3c1185fbecb30527381",
+      "source": ".mw/specs/hud-eventi/refs/ref-eventi-filter-components-2026-11-27.jpg"
+    }
+  }
+}

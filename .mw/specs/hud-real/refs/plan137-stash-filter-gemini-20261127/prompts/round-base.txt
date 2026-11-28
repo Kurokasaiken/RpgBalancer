@@ -1,0 +1,5 @@
+Use the attached image only as the strict visual reference for the materials and style of the small fantasy-game filter buttons: luminous deep emerald enamel, slim antique champagne-gold rim, clean glossy finish, subtle inner shading.
+
+Generate ONE isolated EMPTY circular filter button, the round "pallino" shell, in exactly that visual language. Perfectly circular and symmetrical. Thin champagne-gold outer rim, glossy deep emerald enamel centre, luminous teal-green upper highlight, darker green inner lower edge. Absolutely no icon, no symbol, no letter and no text inside.
+
+Production game-UI asset, orthographic front view, centred large in the image, crisp edges, on a perfectly uniform flat chroma-key magenta background (#FF00FF). No panel, no scene, no extra objects, no cast shadow on the background, no watermark.

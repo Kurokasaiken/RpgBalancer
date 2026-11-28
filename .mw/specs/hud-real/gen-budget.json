@@ -1,5 +1,9 @@
 {
   "maxTotal": 170,
-  "used": 117,
-  "note": "Immagini Gemini che questa coda pu\u00f2 ancora generare (tetto di sicurezza per il limite settimanale). Si cambia a mano."
+  "used": 122,
+  "note": "Immagini Gemini che questa coda pu\u00f2 ancora generare (tetto di sicurezza per il limite settimanale). Si cambia a mano.",
+  "r395Accounted": true,
+  "r395TrackV2Accounted": true,
+  "r395TrackV3Accounted": true,
+  "r395TrackV4Accounted": true
 }

@@ -13,6 +13,7 @@
  * `textK` = 1 / bar scale: the page sets it as `--hud-text-k` so the bar's text keeps its designed px (`hudPx`) instead of
  * shrinking with the art. The game HUD zoom (>= 1) is NOT compensated: it is meant to enlarge everything.
  */
+import { VOCE_NIGHT11_BUST } from '../voceNight11Geometry';
 import { blueprintMode, frameFor, M, resolveAll, resolveSlots, SLOTS_B, TOP_ROW_H, type Frame } from './hudLayoutB';
 
 /** Intrinsic design size of each integral bar and the y of its socket row (where it is centred on its slot). */
@@ -21,10 +22,10 @@ export const GAME_HUD_BARS = {
   /* R-376: regenerated pointed-cap bar (no medallion/pendant) — 917×150 asset. */
   resources: { w: 458.6, h: 75.15, rowY: 37.9 },
   nav: { w: 513, h: 131.25 },
-  /* R-338: the narrator piece (voce/piece.webp) is 440×230.56 design px; its slot (360 wide,
-   *  blueprint B1 'voce') only reserves its lower band — the art overflows upward, bottom edge
-   *  VOCE_BOTTOM px above the screen's, same as the nav (Director ruling, /hud-compose). */
-  voce: { w: 440, h: 230.56 },
+  /* R-392: the Night 11 narrator bust is a taller transparent silhouette; the signed slot stays
+   *  440 design px wide (360 px on screen) and only reserves its lower band — the art overflows
+   *  upward, bottom edge VOCE_BOTTOM px above the screen's, same as the nav. */
+  voce: { w: 440, h: VOCE_NIGHT11_BUST.h },
 } as const;
 
 /** The narrator's lowest point sits this far above the bottom edge (like NAV_BOTTOM). */

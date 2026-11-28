@@ -1,0 +1,32 @@
+{
+  "schema": "mappa2-recomposed-candidate/v2",
+  "sourceSpec": ".mw/specs/mappa2-apron/final-composition-spec.json",
+  "inputs": [
+    "layers/base_flat.nocanopy.webp",
+    "layers/Mare.webp",
+    "masks/land_mask.webp",
+    "masks/sea_mask.webp",
+    "manifest.json#regions/snow_peaks",
+    "fx/sky/sky-wheel-base.webp"
+  ],
+  "fixedProtectPx": 26,
+  "horizonSeaPx": 42.0,
+  "skyFeatherPx": 7,
+  "seed": 13527,
+  "transformedTopY": 134.79999999999995,
+  "mainCentralLandComponent": {
+    "area": 979265,
+    "x": 728,
+    "y": 178,
+    "width": 1519,
+    "height": 1100
+  },
+  "snowPeaksTransformedBounds": [
+    962.0,
+    174.39999999999998,
+    1772.9,
+    664.9
+  ],
+  "interpretation": "sea backing reconstructed from sea pixels; fixed land excluded from warp and reapplied once at identity; central content scales 0.90/+58; sky ownership follows the transformed crest and is suppressed inside fixed side ownership",
+  "caveat": "visual candidate for T16-C/D quality gate, not production integration; dynamic wheel/stars remain runtime layers and are not baked"
+}

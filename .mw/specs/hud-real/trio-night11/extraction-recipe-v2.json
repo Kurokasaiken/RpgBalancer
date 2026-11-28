@@ -1,0 +1,26 @@
+{
+  "recipe": "trio-night11-timeenamel-recolor-v2",
+  "derivedFrom": "extraction-recipe-v1.json",
+  "source": "capsule-night11-v1-rgba.png",
+  "sourceSha256": "93d93a1b6c08ca93d683fad3002f354ad948c5c85369b7072af8944717b784b5",
+  "directorRuling": "shape/filetto/rhythm Night 11; enamel colours from live /game Time chrome (emerald family); brass untouched; intensity E2 forte picked on comparison board",
+  "params": {
+    "targetHue": 0.405,
+    "hueBlend": 0.95,
+    "saturationMul": 2.8,
+    "saturationAdd": 0.22,
+    "luminanceMul": 1.55,
+    "verticalGradient": 0.1,
+    "enamelMaxChannel": 130
+  },
+  "outputs": {
+    "diagnosticRgba": ".mw/specs/hud-real/trio-night11/capsule-night11-v2-rgba.png",
+    "runtime": "public/assets/ui/hud-real/trio-night11/capsule-night11-v2.webp"
+  },
+  "runtimeSha256": "a43dcf3c837f4a90a4fb7775a6ad1662264e0d07f2c21b698fd321b73312d6a3",
+  "size": [
+    446,
+    160
+  ],
+  "upscale": 2
+}

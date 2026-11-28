@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-11-27",
+  "provider": "Gemini web (Canary CDP background tab)",
+  "chat": "https://gemini.google.com/app/0c4343fb72a39287",
+  "reference": ".mw/specs/hud-eventi/refs/ref-eventi-filter-components-crop.png",
+  "files": {
+    "all-pill-reference-keyed.png": {
+      "sha256": "ff23bf8e297ff6342242fb5269e534e093fc03de48b9fd8325423b84c014fb5b",
+      "bytes": 66121
+    },
+    "all-pill-reference.png": {
+      "sha256": "0112b74a8d7eab75b8e04ae310f6b554046e49bb82ab57bd88851ad92368bce0",
+      "bytes": 356847
+    },
+    "icon-all.png": {
+      "sha256": "c5715614db72917aadae51e1ba03666f1f887254d5accc556ce42e10b72b4723",
+      "bytes": 296330
+    },
+    "icon-consumable-v1-magenta-glass.png": {
+      "sha256": "4c32f14897251b8e961ba2f665dc45ac74f19280f18b26eb739eca5ae9e028b6",
+      "bytes": 353425
+    },
+    "icon-consumable.png": {
+      "sha256": "9b9ba64211f3eb84c062ee14125243eff35c66b2bb4e0edf98d217ff34570d09",
+      "bytes": 449606
+    },
+    "icon-equipment.png": {
+      "sha256": "1e035c216f221665ca98a40a70de6cc2d81e72e2b8c7ebc8b6ad71bbdf4cc786",
+      "bytes": 368239
+    },
+    "pill-empty.png": {
+      "sha256": "657583e26bb5732e1b901492854259f57be3869e9dccd458d93f5d8dbb9d428e",
+      "bytes": 305620
+    },
+    "round-base.png": {
+      "sha256": "db33adc3501d274d046f800e8edca4f7cf2456290e3b26ab52080607df09a3d3",
+      "bytes": 506737
+    }
+  },
+  "note": "Raw generated components on chroma-key magenta; prompts preserved in prompts/. icon-consumable-v1-magenta-glass.png is the rejected first vial kept only for provenance; runtime uses the regenerated clear-glass vial. all-pill-reference is visual reference only: runtime keeps text live for i18n.",
+  "postprocess_note": "2026-11-27 Director: «+ golden d base» — the empty round/pill metal is enriched deterministically in build-stash-filter-gemini-components.py (warm-hue HSV saturation/value lift). Shape, alpha, icon layers and Gemini raw assets are unchanged."
+}

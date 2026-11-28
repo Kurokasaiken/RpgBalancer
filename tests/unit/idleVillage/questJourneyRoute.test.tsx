@@ -104,6 +104,17 @@ describe('QuestJourneyRoute', () => {
     expect(free).not.toContain('quest-journey-route-badge-parked');
   });
 
+  it('turns the travelled line into a silver return signal only on ritorno', () => {
+    const returning = markup(makeRun('ritorno', 5));
+    const outbound = markup(makeRun('andata', 5));
+
+    expect(returning).toContain('data-testid="quest-journey-route-return-signal"');
+    expect(returning).toContain('data-testid="quest-journey-route-return-lantern"');
+    expect(returning).toContain('var(--skin-poi-halo-work)');
+    expect(outbound).not.toContain('quest-journey-route-return-signal');
+    expect(outbound).not.toContain('quest-journey-route-return-lantern');
+  });
+
   it('shows the encumbered-loot pouch badge only on the return leg', () => {
     const returning = markup({ ...makeRun('ritorno', 5), loot: ['goblin chest'] });
     const outbound = markup({ ...makeRun('andata', 5), loot: ['goblin chest'] });

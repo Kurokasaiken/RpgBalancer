@@ -12,7 +12,26 @@ import { z } from 'zod';
 
 const eventsBarConfigSchema = z
   .object({
-    assets: z.object({ neutralGem: z.string().min(1), medallionFrame: z.string().min(1) }).strict(),
+    assets: z.object({ neutralGem: z.string().min(1), medallionFrame: z.string().min(1), emptyBattleBar: z.string().min(1) }).strict(),
+    /** Director-registered empty-state battle banner (2026-11-27). The raster
+     *  is only the painted frame/scene; the readable empty copy stays live i18n. */
+    emptyBattle: z
+      .object({
+        enabled: z.boolean(),
+        widthPx: z.number().positive(),
+        heightPx: z.number().positive(),
+        panelDockTopPx: z.number().positive(),
+        imageTopPx: z.number(),
+        text: z
+          .object({
+            xPx: z.number().nonnegative(),
+            yPx: z.number().nonnegative(),
+            wPx: z.number().positive(),
+            hPx: z.number().positive(),
+          })
+          .strict(),
+      })
+      .strict(),
     /** Live-reading spacing inside the shared Time-shell content well. */
     content: z
       .object({
@@ -61,7 +80,19 @@ const eventsBarConfigSchema = z
 export type EventsBarConfig = z.infer<typeof eventsBarConfigSchema>;
 
 const RAW_EVENTS_BAR_CONFIG: EventsBarConfig = {
-  assets: { neutralGem: '/assets/ui/hud-real/events/gem-neutral.webp', medallionFrame: '/assets/ui/hud-real/events/dial-frame.webp' },
+  assets: {
+    neutralGem: '/assets/ui/hud-real/events/gem-neutral.webp',
+    medallionFrame: '/assets/ui/hud-real/events/dial-frame.webp',
+    emptyBattleBar: '/assets/ui/hud-real/events/bar-battle-empty.webp',
+  },
+  emptyBattle: {
+    enabled: true,
+    widthPx: 419.5,
+    heightPx: 68.35,
+    panelDockTopPx: 62,
+    imageTopPx: -9,
+    text: { xPx: 75, yPx: 24, wPx: 178, hPx: 24 },
+  },
   content: {
     horizontalGapPx: 7,
     countdownGapPx: 10,

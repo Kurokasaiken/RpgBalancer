@@ -1,0 +1,66 @@
+{
+  "schema": "mappa2-pieces-candidate/v1",
+  "scale": 0.9,
+  "anchors": {
+    "continent": [
+      1376.0,
+      768.0,
+      0,
+      58.0
+    ],
+    "left": [
+      0,
+      1536
+    ],
+    "right": [
+      2752,
+      1536
+    ]
+  },
+  "halo": 44,
+  "removalExtra": 22,
+  "feather": 22.0,
+  "edgeTaper": 120.0,
+  "components": {
+    "continent": 26,
+    "left": 23,
+    "right": 17
+  },
+  "backdrop": {
+    "detailDonorOffsetsUsed": 12,
+    "detailCoverageInRemoval": 0.5732
+  },
+  "inputs": [
+    "layers/base_flat.webp",
+    "layers/Mare.webp",
+    "layers/Foreground.webp",
+    "masks/land_mask.webp",
+    "masks/sea_mask.webp",
+    "final-composition-spec.json#fixedSemanticZones"
+  ],
+  "notIncluded": [
+    "sky",
+    "clouds",
+    "grade",
+    "night",
+    "POI",
+    "canopy split",
+    "derived masks"
+  ],
+  "skyClouds": {
+    "seed": 13527,
+    "horizonSide": 330,
+    "horizonCenter": 190,
+    "inputs": [
+      "fx/clouds/mappa2_cloud_01..13.webp",
+      "fx/sky/sky-wheel-stars.webp",
+      "land-out.png"
+    ],
+    "notIncluded": [
+      "sun/star flare",
+      "animation",
+      "phase-driven day cycle",
+      "night grade of the map"
+    ]
+  }
+}

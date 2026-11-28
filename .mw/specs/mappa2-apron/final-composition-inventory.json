@@ -1,0 +1,5350 @@
+{
+  "schema": "mappa2-final-composition-inventory/v1",
+  "status": "draft-machine-inventory",
+  "sourceSpec": ".mw/specs/mappa2-apron/final-composition-spec.json",
+  "classificationRule": {
+    "fixed": "only land pixels/coordinates inside Director fixed semantic polygons keep identity",
+    "central": "all sea, including sea inside fixed polygons, plus central land scales 0.90 about canvas centre and shifts +58px world downward",
+    "transition": "mixed rects/edges require manual review; polygons are semantic indications, not cut masks",
+    "northFill": "newly exposed northern area is sky (R-392 correction), not sea inpainting"
+  },
+  "assetMatrix": [
+    {
+      "path": "layers/base_flat.webp",
+      "action": "recompose",
+      "reason": "flattened painted base: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/Mare.webp",
+      "action": "recompose",
+      "reason": "painted sea layer: transformed with central sea; north exposed area becomes sky, not sea fill"
+    },
+    {
+      "path": "layers/Foreground.webp",
+      "action": "manual-review",
+      "reason": "bottom strip is an open \u00a716.5 decision: fixed, central or recomposed case by case"
+    },
+    {
+      "path": "layers/base_flat.clean.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.hi.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.hi.seahi.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.hi.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.hiclean.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.hiraw.seahi.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.hiraw.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.v2.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.nocanopy.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/base_flat.v2.webp",
+      "action": "recompose",
+      "reason": "flattened painted base variant: central content is recomposed; fixed land is preserved by masks"
+    },
+    {
+      "path": "layers/Mare.hisea.webp",
+      "action": "recompose",
+      "reason": "painted sea layer variant: transformed with central sea; north exposed area becomes sky, not sea fill"
+    },
+    {
+      "path": "layers/Mare.v2.webp",
+      "action": "recompose",
+      "reason": "painted sea layer variant: transformed with central sea; north exposed area becomes sky, not sea fill"
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_01.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2629,
+        "y": 0,
+        "width": 123,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_02.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 755,
+        "y": 42,
+        "width": 122,
+        "height": 101,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.detail.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_03.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 55,
+        "y": 45,
+        "width": 291,
+        "height": 198,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_04.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2530,
+        "y": 47,
+        "width": 99,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_05.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2647,
+        "y": 47,
+        "width": 105,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_06.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2622,
+        "y": 109,
+        "width": 130,
+        "height": 70,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_07.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 289,
+        "y": 214,
+        "width": 76,
+        "height": 47,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.detail.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_08.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2598,
+        "y": 274,
+        "width": 154,
+        "height": 100,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_09.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 839,
+        "y": 278,
+        "width": 60,
+        "height": 72,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_10.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1191,
+        "y": 313,
+        "width": 158,
+        "height": 92,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_11.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 2666,
+        "y": 323,
+        "width": 86,
+        "height": 151,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.hiclean.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.hiraw.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.v2.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.v2hi.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_12.canopy.webp",
+      "action": "manual-review",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 0,
+        "y": 335,
+        "width": 71,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_13.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 93,
+        "y": 341,
+        "width": 72,
+        "height": 56,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_14.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 810,
+        "y": 355,
+        "width": 78,
+        "height": 57,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_15.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1113,
+        "y": 403,
+        "width": 84,
+        "height": 33,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_16.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1421,
+        "y": 416,
+        "width": 76,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_17.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 879,
+        "y": 443,
+        "width": 158,
+        "height": 97,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_18.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1133,
+        "y": 461,
+        "width": 111,
+        "height": 67,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_19.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 981,
+        "y": 518,
+        "width": 71,
+        "height": 80,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_20.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 734,
+        "y": 524,
+        "width": 45,
+        "height": 43,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_21.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 899,
+        "y": 536,
+        "width": 98,
+        "height": 28,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_22.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1389,
+        "y": 539,
+        "width": 72,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_23.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1087,
+        "y": 555,
+        "width": 53,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_24.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1038,
+        "y": 558,
+        "width": 240,
+        "height": 108,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_25.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1214,
+        "y": 577,
+        "width": 200,
+        "height": 111,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_26.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1597,
+        "y": 580,
+        "width": 104,
+        "height": 34,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_27.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 801,
+        "y": 617,
+        "width": 83,
+        "height": 84,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_28.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 890,
+        "y": 621,
+        "width": 64,
+        "height": 39,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_29.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1333,
+        "y": 645,
+        "width": 73,
+        "height": 41,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_30.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 794,
+        "y": 670,
+        "width": 652,
+        "height": 458,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_31.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 548,
+        "y": 681,
+        "width": 80,
+        "height": 125,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_32.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1313,
+        "y": 692,
+        "width": 350,
+        "height": 229,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_33.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 380,
+        "y": 764,
+        "width": 62,
+        "height": 36,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.detail.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_34.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1482,
+        "y": 813,
+        "width": 221,
+        "height": 127,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_35.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1229,
+        "y": 941,
+        "width": 74,
+        "height": 40,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.hiclean.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.hiraw.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.v2.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.v2hi.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_36.canopy.webp",
+      "action": "fixed-identity",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 368,
+        "y": 1051,
+        "width": 93,
+        "height": 86,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_37.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 799,
+        "y": 1064,
+        "width": 118,
+        "height": 107,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_38.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1100,
+        "y": 1088,
+        "width": 68,
+        "height": 59,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_39.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 1341,
+        "y": 1099,
+        "width": 163,
+        "height": 73,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.hiclean.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.hiraw.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.v2.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.v2hi.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "layers/forest_canopy_40.canopy.webp",
+      "action": "transform-central",
+      "reason": "canopy cut-out inherits its authored world rect",
+      "rect": {
+        "x": 996,
+        "y": 1106,
+        "width": 66,
+        "height": 71,
+        "sourceWidth": 2752,
+        "sourceHeight": 1536
+      }
+    },
+    {
+      "path": "masks/canopy_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/coast_distance.half.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/coast_distance.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/coast_distance.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_clean.half.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_clean.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_clean.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_mask.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_strokes.half.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_strokes.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/foam_strokes.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/internal_water_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/lake_shimmer_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/land_distance.half.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/land_distance.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/land_distance.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/land_mask.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/land_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/river_flow_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/sea_mask.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/sea_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/sea_zones.half.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/sea_zones.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/shallow_mask.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/shallow_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/surf_zones.hi.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/surf_zones.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/waterfall_basin_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/waterfall_impact_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/waterfall_lake_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "masks/waterfall_mask.webp",
+      "action": "regenerate",
+      "reason": "world-space mask must be derived from the recomposed base, not hand-patched"
+    },
+    {
+      "path": "fx/ambient-sea-life.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_01.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_01_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_02.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_02_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_03.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_03_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_04.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_04_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_05.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_05_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_06.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_06_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_07.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_07_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_08.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_08_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_09.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_09_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_10.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_10_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_11.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_11_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_12.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_12_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_13.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_13_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_14.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_14_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_15.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_15_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_16.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/clouds/mappa2_cloud_16_shadow.webp",
+      "action": "manual-review",
+      "reason": "edge/cloud treatment is governed by R-392: edge clouds move little; north sky composition may replace placement"
+    },
+    {
+      "path": "fx/land-life/butterfly.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/land-life/leaf.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/land-life/mote.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/mountain-shade.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/delfino_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/delfino_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/delfino_part2.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/delfino_part3.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/manta_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/manta_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/martello_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/martello_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/pesce_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/pesce_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/pescione_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/pescione_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_body.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_part1.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_part2.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_part3.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_part4.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-life/tartaruga_part5.png",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-sapphire-add.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/sea-sapphire-mult.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/village/parts/pal-curve.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/pal-gate.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/pal-straight.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/ring-pal-closed.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/ring-wall-closed.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/tower-stone.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/tower-wood.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/wall-curve.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/wall-gate.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/parts/wall-straight.png",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/stage0.webp",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/stage1.webp",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/stage2.webp",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/stage3.webp",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/stage4.webp",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/village/village.json",
+      "action": "transform-central",
+      "reason": "village cradle and its painted plates sit on central land"
+    },
+    {
+      "path": "fx/volcano/crater.json",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/crater.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/lava.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/smoke_1.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/smoke_2.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/smoke_3.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/volcano/smoke_4.webp",
+      "action": "transform-central",
+      "reason": "volcano crater sits on central land"
+    },
+    {
+      "path": "fx/water/basin_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/basin_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/bay2_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/delta_sea_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_alpine_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_east_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_bayou_west_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_canyon_pond_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/lake_estuary_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/mouths_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_central_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_east_tributary_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_east_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_falls_link_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_flow_tile.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/river_red_mountains_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/sea_arch_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/water/west_shallows_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f0.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f1.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f10.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f11.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f12.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f13.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f14.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f15.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f16.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f17.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f18.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f19.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f2.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f20.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f21.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f22.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f23.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f3.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f4.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f5.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f6.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f7.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f8.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flip_f9.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/flow_streaks.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/mist_blob.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/painted_flow_tile.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/waterfall/ripple_ring.webp",
+      "action": "regenerate",
+      "reason": "painted-water derivative of central river/lake/waterfall geometry"
+    },
+    {
+      "path": "fx/weather/ash.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/weather/ember.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/weather/mist_blob.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "fx/weather/snow_glint.webp",
+      "action": "regenerate",
+      "reason": "world-space visual derivative; regenerate after base composition"
+    },
+    {
+      "path": "biome_ids.png",
+      "action": "regenerate",
+      "reason": "raster id map must be regenerated with the same land/sea composition semantics"
+    },
+    {
+      "path": "region_ids.png",
+      "action": "regenerate",
+      "reason": "raster id map must be regenerated with the same land/sea composition semantics"
+    }
+  ],
+  "coordinateMatrix": [
+    {
+      "path": "points.json",
+      "dataset": "points+wonder",
+      "coordinateSpaces": "world-px point anchors",
+      "action": "transform-central-or-fixed-by-land-rule",
+      "rawPointLikePairs": 74,
+      "worldClassificationCounts": {
+        "central": 68,
+        "fixed": 6
+      },
+      "samples": [
+        {
+          "x": 509.0,
+          "y": 1058.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 873.0,
+          "y": 521.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 2226.0,
+          "y": 890.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 335.0,
+          "y": 1170.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 480.0,
+          "y": 717.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "regions.json",
+      "dataset": "regions",
+      "coordinateSpaces": "region bounds, normalized centers, neighbors",
+      "action": "regenerate",
+      "rawPointLikePairs": 41,
+      "worldClassificationCounts": {
+        "local-or-nonworld": 1,
+        "central": 40
+      },
+      "samples": [
+        {
+          "x": 0.5185,
+          "y": 0.1961,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 916.0,
+          "y": 44.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 0.4733,
+          "y": 0.2918,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1082.0,
+          "y": 250.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 0.3314,
+          "y": 0.3699,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "biomes.json",
+      "dataset": "biomes",
+      "coordinateSpaces": "biome bounds/regions",
+      "action": "regenerate",
+      "rawPointLikePairs": 13,
+      "worldClassificationCounts": {
+        "central": 13
+      },
+      "samples": [
+        {
+          "x": 916.0,
+          "y": 44.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 1082.0,
+          "y": 250.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 69.0,
+          "y": 5.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 848.0,
+          "y": 212.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1562.0,
+          "y": 174.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fauna.json",
+      "dataset": "takeoffs+exclusions",
+      "coordinateSpaces": "world-px bird takeoff/exclusion geometry",
+      "action": "transform-central-or-fixed-by-land-rule",
+      "rawPointLikePairs": 11,
+      "worldClassificationCounts": {
+        "local-or-nonworld": 4,
+        "central": 6,
+        "fixed": 1
+      },
+      "samples": [
+        {
+          "x": 5.0,
+          "y": 8.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 9.0,
+          "y": 13.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 60.0,
+          "y": 80.0,
+          "surface": "land",
+          "zone": "fixed",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 1105.0,
+          "y": 1112.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 950.0,
+          "y": 650.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "land-life-anchors.json",
+      "dataset": "anchors",
+      "coordinateSpaces": "world-px land-life anchors",
+      "action": "transform-central-or-fixed-by-land-rule",
+      "rawPointLikePairs": 38,
+      "worldClassificationCounts": {
+        "central": 23,
+        "fixed": 15
+      },
+      "samples": [
+        {
+          "x": 1575.0,
+          "y": 799.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 2693.0,
+          "y": 91.0,
+          "surface": "land",
+          "zone": "fixed",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 1106.0,
+          "y": 730.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1319.0,
+          "y": 622.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 925.0,
+          "y": 736.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "weather-anchors.json",
+      "dataset": "anchors",
+      "coordinateSpaces": "world-px weather anchors",
+      "action": "transform-central-or-fixed-by-land-rule",
+      "rawPointLikePairs": 24,
+      "worldClassificationCounts": {
+        "central": 24
+      },
+      "samples": [
+        {
+          "x": 1612.0,
+          "y": 245.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1604.0,
+          "y": 390.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1591.0,
+          "y": 515.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1720.0,
+          "y": 358.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1084.0,
+          "y": 410.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "ambient-director.json",
+      "dataset": "zones+routes",
+      "coordinateSpaces": "world-px sea/land ambient cells and headings",
+      "action": "transform-central; headings unchanged by uniform scale",
+      "rawPointLikePairs": 9,
+      "worldClassificationCounts": {
+        "local-or-nonworld": 2,
+        "central": 7
+      },
+      "samples": [
+        {
+          "x": 85.0,
+          "y": 160.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 2.0,
+          "y": 6.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 2208.0,
+          "y": 224.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 2336.0,
+          "y": 928.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 0.981,
+          "y": 0.193,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "secondary-water.json",
+      "dataset": "rivers+lakes+confluences+basin+seaPatches",
+      "coordinateSpaces": "world-px authored water geometry",
+      "action": "transform-central; widths scale by 0.90",
+      "rawPointLikePairs": 341,
+      "worldClassificationCounts": {
+        "central": 341
+      },
+      "samples": [
+        {
+          "x": 1175.0,
+          "y": 640.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1160.0,
+          "y": 675.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1249.0,
+          "y": 598.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1309.0,
+          "y": 737.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1382.0,
+          "y": 821.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fx/night/night-lights.json",
+      "dataset": "lights",
+      "coordinateSpaces": "world-px night light centres/radii",
+      "action": "transform-central; radii scale by 0.90",
+      "rawPointLikePairs": 9,
+      "worldClassificationCounts": {
+        "central": 9
+      },
+      "samples": [
+        {
+          "x": 1536.6668490827362,
+          "y": 748.8352409207711,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1484.8265053934683,
+          "y": 748.6973579824305,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1508.4682347334785,
+          "y": 708.7728101219158,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1581.2060657286822,
+          "y": 707.6991343640562,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1541.9927099619013,
+          "y": 678.6944926064732,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fx/volcano/crater.json",
+      "dataset": "crater",
+      "coordinateSpaces": "world-px crater rect/centre/semiAxes",
+      "action": "transform-central; dimensions scale by 0.90",
+      "rawPointLikePairs": 3,
+      "worldClassificationCounts": {
+        "central": 3
+      },
+      "samples": [
+        {
+          "x": 1714.0,
+          "y": 948.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 1755.5,
+          "y": 991.5,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 11.5,
+          "y": 4.6,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fx/village/village.json",
+      "dataset": "zone",
+      "coordinateSpaces": "world-px village zone; plate-local anchors separately",
+      "action": "transform-central zone; regenerate/recompose plate pixels",
+      "rawPointLikePairs": 217,
+      "worldClassificationCounts": {
+        "central": 169,
+        "fixed": 48
+      },
+      "samples": [
+        {
+          "x": 1260.0,
+          "y": 505.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 251.0,
+          "y": 58.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 461.0,
+          "y": 186.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 251.0,
+          "y": 314.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 41.0,
+          "y": 186.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fx/village/elements/elements.json",
+      "dataset": "slots",
+      "coordinateSpaces": "zone-local tower slots and element feet",
+      "action": "scale-local-layout-by-0.90 or regenerate plate",
+      "rawPointLikePairs": 6,
+      "worldClassificationCounts": {
+        "central": 6
+      },
+      "samples": [
+        {
+          "x": 202.0,
+          "y": 302.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 413.0,
+          "y": 294.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 21.4,
+          "y": 86.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 15.0,
+          "y": 21.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 12.8,
+          "y": 61.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    },
+    {
+      "path": "fx/village/parts/bastions.json",
+      "dataset": "parts",
+      "coordinateSpaces": "2x plate-local bastion feet/origins",
+      "action": "scale-local-layout-by-0.90 or regenerate plate",
+      "rawPointLikePairs": 6,
+      "worldClassificationCounts": {
+        "central": 4,
+        "fixed": 2
+      },
+      "samples": [
+        {
+          "x": 403.5551181102362,
+          "y": 640.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 378.0,
+          "y": 482.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 122.0,
+          "y": 166.0,
+          "surface": "land",
+          "zone": "fixed",
+          "fixedSemanticZone": true
+        },
+        {
+          "x": 825.775,
+          "y": 624.0,
+          "surface": "land",
+          "zone": "central",
+          "fixedSemanticZone": false
+        },
+        {
+          "x": 748.0,
+          "y": 429.0,
+          "surface": "sea",
+          "zone": "central",
+          "fixedSemanticZone": false
+        }
+      ],
+      "note": "raw recursive count includes local-space pairs where present; authoritative remap must use schema-aware extractors"
+    }
+  ],
+  "runtimeCoordinateSources": [
+    {
+      "path": "src/balancing/config/idleVillage/placesConfig.ts",
+      "coordinateSpaces": "world-px place anchors",
+      "action": "transform-central-or-fixed-by-land-rule"
+    },
+    {
+      "path": "src/balancing/config/idleVillage/questConfig.ts / poi config consumers",
+      "coordinateSpaces": "quest POI x/y world coordinates",
+      "action": "transform-central-or-fixed-by-land-rule"
+    },
+    {
+      "path": "src/ui/idleVillage/pixiSpike/feederRiver.ts",
+      "coordinateSpaces": "world-px painted river paths",
+      "action": "transform-central; widths scale by 0.90"
+    },
+    {
+      "path": "src/ui/idleVillage/pixiSpike/mountainStorm.ts",
+      "coordinateSpaces": "world-px storm crowns/offsets",
+      "action": "transform-central; dimensions scale by 0.90"
+    },
+    {
+      "path": "src/ui/idleVillage/pixiSpike/regionalWeatherOverlay.ts",
+      "coordinateSpaces": "world-px vents/crater effects",
+      "action": "transform-central; dimensions scale by 0.90"
+    },
+    {
+      "path": "src/ui/idleVillage/pixiSpike/PixiWorldMap.tsx",
+      "coordinateSpaces": "world-px effect constants and cloud anchors",
+      "action": "manual-review per effect; clouds/sky follow R-392 northern-sky rule"
+    }
+  ],
+  "counts": {
+    "assets": 538,
+    "assetsByAction": {
+      "recompose": 14,
+      "manual-review": 70,
+      "fixed-identity": 49,
+      "transform-central": 185,
+      "regenerate": 220
+    },
+    "coordinateDatasets": 13
+  }
+}

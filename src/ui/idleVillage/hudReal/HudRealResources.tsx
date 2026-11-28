@@ -7,11 +7,13 @@
  * Same data contract as the production `ResourceReadout`: `ResourceReadoutItem[]` built
  * by `buildResourceReadoutItems(selectResourceOutlook(...))`. A view only; mechanics untouched.
  * Item i goes in slot i (extra items are not drawn: the bar is generated for the real count).
- * Danger (halo-1): vermilion value + incised hourglass + full filet; trend/detail text goes
- * to the tooltip, never crammed into the slot.
+ * Danger (PLAN-137, Night-11 mockup + Director 2026-11-28): quiet vermilion keyline on the
+ * cell and a hairline vermilion underline running under most of the pill — socket
+ * included; the value itself stays ivory like the mockup. No warning triangle (Director
+ * 2026-11-28: «toglilo»). The incised hourglass survives only on the full chip's label
+ * row. Trend/detail text goes to the tooltip, never crammed into the slot.
  */
 import type { ReactNode } from 'react';
-import { HUD_TONE_COLOR } from '@/ui/idleVillage/components/gameFrame/hudTones';
 import type { ResourceReadoutItem } from '@/ui/idleVillage/components/gameFrame/ResourceReadout';
 import { ZanaraTooltip } from '@/ui/idleVillage/zanara/ZanaraTooltip';
 import { RESOURCES_BAR as BAR } from './resourcesBarGeometry';
@@ -25,6 +27,9 @@ const C = {
   shadow: '0 1px 2px rgba(3, 26, 30, 0.9)',
   emboss: '0 1px 0 rgba(255, 240, 200, 0.16), 0 1px 2px rgba(3, 26, 30, 0.9)',
   focus: '#e8c766',
+  /* Decisive vermilion of the Night-11 mockup alarm marks (sampled ~rgb(184,40,26));
+   *  the shared HUD tone is the quieter salmon #e07a5f — alarm marks want the harder red. */
+  dangerMark: '#b8281a',
 } as const;
 const G = { pad: 7, socket: 36, glyph: 22, gap: 7, valueSize: 19, labelSize: 12 } as const;
 /** R-339/T6: the slim bar's first slot is 65 design px — the compact chip keeps the
@@ -51,8 +56,13 @@ function Hourglass({ color, w = 9, h = 12 }: { color: string; w?: number; h?: nu
   );
 }
 
-/** Engraved brass socket — the icon's seat, same grammar as the nav round
- *  buttons: bronze rim, dark well, top sheen, inner shadow behind the glyph. */
+/** Painted round socket — the icon's seat. Director 2026-11-28: the resource
+ *  alcoves are the old Events panel's filter slot itself (`events-filter-round`,
+ *  the deterministic crop of a painted filter slot from `events/panel-bodytop.webp`,
+ *  provenance in `.mw/specs/hud-real/refs/plan137-events-filter-round-provenance.json`)
+ *  — full circle at natural size: the rim runs to 98% of the raster, no scaling
+ *  crop (a >100% background zoom bites the ring and reads as a square). */
+const SOCKET_ASSET = '/assets/ui/hud-real/controls/events-filter-round.webp';
 function IconSocket({ children, socket = G.socket, glyph = G.glyph }: { children: ReactNode; socket?: number; glyph?: number }) {
   return (
     <div
@@ -61,17 +71,13 @@ function IconSocket({ children, socket = G.socket, glyph = G.glyph }: { children
         width: socket,
         height: socket,
         flex: 'none',
-        borderRadius: '50%',
         display: 'grid',
         placeItems: 'center',
-        background: 'radial-gradient(circle at 34% 26%, #33514a 0%, #14302b 55%, #0a1f1c 100%)',
-        boxShadow: [
-          'inset 0 1px 1px rgba(255, 236, 180, 0.22)',
-          'inset 0 -2px 3px rgba(0, 0, 0, 0.6)',
-          '0 0 0 1.5px #7a6230',
-          '0 0 0 3px rgba(20, 12, 4, 0.9)',
-          '0 1px 3px rgba(0, 0, 0, 0.75)',
-        ].join(', '),
+        borderRadius: '50%',
+        backgroundImage: `url(${SOCKET_ASSET})`,
+        backgroundPosition: 'center',
+        backgroundSize: '100% 100%',
+        backgroundRepeat: 'no-repeat',
       }}
     >
       <div style={{ width: glyph, height: glyph, filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.8))' }}>{children}</div>
@@ -111,7 +117,6 @@ export function HudRealResources({ items, bar: BAR_LOCAL = BAR, asset: ASSET_LOC
         const item = items[i];
         if (!item) return null;
         const danger = item.tone === 'danger';
-        const toneColor = item.tone ? HUD_TONE_COLOR[item.tone] : C.label;
         const description = item.description ?? `${item.label}: ${item.value}`;
         const hint = [description !== item.label ? description : null, item.detail ? `${item.detail}` : null].filter(Boolean).join(' — ');
         return (
@@ -123,24 +128,24 @@ export function HudRealResources({ items, bar: BAR_LOCAL = BAR, asset: ASSET_LOC
                 /* R-376: the regenerated glass is a stadium — the chip (and the
                  *  danger enamel rim on it) is a pill, not a squarish rect. */
                 borderRadius: slot.h / 2,
-                /* Danger: vermilion enamel rim on the slice itself — the slot glows,
-                 *  the hourglass sits at the right edge as an emblem. No hairline. */
+                /* PLAN-137: danger is a state signal, not a second gold frame.
+                 *  The whole cell keeps only a quiet vermilion keyline; the readable
+                 *  alarm is the underline below, limited to this cell. */
                 ...(danger
-                  ? { boxShadow: `inset 0 0 0 1.5px ${HUD_TONE_COLOR.danger}d9, inset 0 0 9px ${HUD_TONE_COLOR.danger}40` }
+                  ? { boxShadow: `inset 0 0 0 1px ${C.dangerMark}59` }
                   : {}),
               }}>
               <IconSocket socket={S.socket} glyph={S.glyph}>{item.icon}</IconSocket>
-              <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', position: 'relative' }}>
-                <span style={{
+              <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                <span data-hr-value="" style={{
                   fontFamily: '"Cardo", serif', fontSize: hudPx(S.valueSize), fontWeight: danger ? 700 : 600, lineHeight: hudPx(18),
-                  fontVariantNumeric: 'tabular-nums', color: danger ? HUD_TONE_COLOR.danger : C.value, textShadow: C.emboss,
+                  fontVariantNumeric: 'tabular-nums', color: C.value, textShadow: C.emboss,
                   whiteSpace: 'nowrap', display: 'flex', alignItems: 'baseline', gap: 3,
                 }}>
                   {compactValue(item.value)}
                   {item.max !== undefined && String(item.value).length <= 3 && (
                     <span style={{ fontSize: hudPx(S.labelSize), fontWeight: 500, color: C.value, opacity: 0.85 }}>/{item.max}</span>
                   )}
-                  {compact && danger && <Hourglass color={toneColor} w={10} h={13} />}
                 </span>
                 {!compact && (
                   <span style={{
@@ -149,10 +154,20 @@ export function HudRealResources({ items, bar: BAR_LOCAL = BAR, asset: ASSET_LOC
                     display: 'flex', alignItems: 'center', gap: 5,
                   }}>
                     {item.label}
-                    {danger && <Hourglass color={toneColor} />}
+                    {danger && <Hourglass color={C.dangerMark} />}
                   </span>
                 )}
               </div>
+              {danger && (
+                /* Director 2026-11-28: a vermilion hairline runs under most of the
+                 *  pill, icon socket included, ends softly faded. */
+                <span data-danger-underline="" aria-hidden="true" style={{
+                  position: 'absolute', left: compact ? 10 : 14, right: compact ? 10 : 14, bottom: compact ? 4 : 5,
+                  height: 1, borderRadius: 1,
+                  background: `linear-gradient(90deg, transparent, ${C.dangerMark} 10%, ${C.dangerMark} 90%, transparent)`,
+                  boxShadow: `0 0 2px ${C.dangerMark}59`,
+                }} />
+              )}
             </div>
           </ZanaraTooltip>
         );

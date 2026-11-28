@@ -1,0 +1,7 @@
+{
+  "width": 4096,
+  "height": 560,
+  "wrapBoundaryMeanAbsDiff": 0.21845237910747528,
+  "profiles": "dawn/night sampled from night11-north-study.png; day from sky-wheel-base row means",
+  "note": "stars/events separate final-scale layers"
+}

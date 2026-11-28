@@ -77,8 +77,10 @@ invariants:
       di socket quadrati `square-socket-events-v1` nella stessa materia del controllo round Events;
       ogni `listitem` porta icona + badge ×N + nome/descrizione sr-only. I filtri kind NON stanno più
       sotto la griglia: siedono nella title row immediatamente a sinistra del close, come
-      `button[data-ctl=round]` sul socket canonico `round-socket-events-v1` (`stash-filter-{id}`,
-      `aria-pressed`, gruppo `stash-filters`). Ogni filtro filtra davvero lo scaffale; è view-only,
+      `button[data-ctl=round]` sui componenti filtro generati separatamente da Gemini dal reference Events
+      approvato dal Director (`stash-filter-pill-empty-gemini.webp` per `all`, che porta icona generata + testo live,
+      `stash-filter-round-gemini.webp` per i kind tondi, con metallo della base reso più golden in postprocess deterministico; `stash-filter-{id}`, `aria-pressed`,
+      gruppo `stash-filters`), senza socket di stato o bezel esterno aggiunto. Ogni filtro filtra davvero lo scaffale; è view-only,
       mai una mutation. Il contatore «N / M», gli helper visivi e ogni scritta nel footer sono ritirati;
       contatore riservati/hint restano solo sr-only quando semanticamente necessari.
     test_refs:
@@ -97,13 +99,30 @@ invariants:
     source: plan
     source_ref: R-353
     statement: >-
-      Backing pieno dello stash (catena R-353 → D-20261125-clean-frame → R-391/PLAN-136): la plaque
-      monta `stash-frame-no-grid.webp`, derivato deterministico pulito da `stash-frame-clean.webp`
-      senza pozzetti, track scroll o contenuto vivo dipinto. Il backing resta decoro aria-hidden;
-      alcove, controlli, scroll track/thumb e testi sono DOM vivo. Geometria 5×3, close/filtri in
-      testata e track laterale condizionale sono contratto runtime, non pixel cotti nel backing.
+      Backing pieno dello stash (catena R-353 → D-20261125-clean-frame → R-391/PLAN-136 → R-395):
+      la plaque monta `stash-frame-no-grid.webp`, rigenerato da Gemini senza pozzetti, track scroll
+      o contenuto vivo dipinto — niente inpaint/patch deterministico sul backing. Il backing resta
+      decoro aria-hidden; alcove, controlli, scroll track/thumb e testi sono DOM vivo. Geometria 5×3,
+      close/filtri in testata e track laterale condizionale sono contratto runtime. Quando lo scroll
+      serve, il controllo monta i componenti transparent reali `stash-scroll-track.webp` e
+      `stash-scroll-thumb.webp`, generati separatamente da Gemini e keyed da magenta sheet; la track corrente è la v4 ornamentale metal-dominant approvata dal Director dopo la bocciatura della v1 semplificata, della v2 green-dominant e della v3 ancora troppo verde sui terminali.
+      Ruling Director 2026-11-27 (PLAN-137/S5): la bandiera smeraldo `stash-center-ribbon.webp`
+      è un ornamento statico centrato nel pannello; resta ferma quando cambia il filtro e non è
+      correlata al highlight/selezione del filtro attivo.
     test_refs:
       - tests/unit/idleVillage/r353StashGrid.test.tsx
+  - id: village-stash-panel.INV-6
+    source: plan
+    source_ref: PLAN-137
+    statement: >-
+      Il close `data-panel-close` dello stash segue lo stesso standard Gemini Events-reference
+      dei filtri: `data-stash-control-art="gemini-round"`, asset `stash-filter-round-gemini.webp`,
+      30px e stesso asse verticale del gruppo `stash-filters`; il glifo X resta DOM live a 16px
+      warm-gold con glow comportamentale, senza socket di stato o asset swap. Questa è la
+      pilot-surface dello standard prima del porting HUD/UI più ampio.
+    test_refs:
+      - tests/unit/idleVillage/r353StashGrid.test.tsx
+      - tests/unit/idleVillage/skinScope.paintedCtl.test.ts
   - id: expedition-bag-assign.INV-1
     source: plan
     source_ref: PLAN-119
@@ -152,6 +171,23 @@ in skinScope.css.
 - `src/ui/idleVillage/components/gameFrame/VillageStashPanel.tsx`
 
 ## Decision history
+
+- 2026-11-28 PLAN-137 close harmonization (Director — «il pulsante chiudi nn è stato allienato cn i nuovi pulsanti. Ho detto che qeusto è il nuo standard, ma lo dobbiamo portare x tutta la HUD e UI. ma dobbiamo prima armonizzare dimensione e colori»): il close stash lascia il vecchio round-socket da 42px e monta lo stesso `stash-filter-round-gemini.webp` dei filtri, a 30px e sullo stesso asse verticale; glifo X ridotto a 16px e portato sul warm-gold della famiglia. Il porting dello standard al resto della HUD/UI resta un ambito successivo.
+
+- 2026-11-27 R-395 (Director — «nn voglio un lavoro raffanzonato, fattela rigenerare senza quel pezzo, e quel pezzo a parte, così possiamo usarlo davvero come compoentne vero»): il residuo della rotaia dipinta nel gutter destro non si rattoppa. `stash-frame-no-grid.webp` è stato rigenerato interamente da Gemini senza pozzetti né scrollbar (raw/prompt/provenance in `.mw/specs/hud-real/refs/plan137-stash-scroll-20261127/`); la rotaia è stata generata a parte come componente reale in due pezzi transparent — `stash-scroll-track.webp` e `stash-scroll-thumb.webp` — e il runtime li monta solo quando `scrollOverflow` è vero. Il vecchio approccio inpaint/patch di `clean-stash-backing.py` è ritirato.
+
+
+- 2026-11-27 R-395 addendum (Director — «stash-scroll-track.webp è sbaglaito, mancano molti pezzi, fattelo rigenerare da gemini»): la prima track estratta era troppo semplificata e viene sostituita dalla v2 Gemini `raw/scroll-track-v2-0.png`, keyed senza repaint/patch. La v1 è preservata solo come artifact respinto; il thumb resta quello già separato. Il comportamento runtime non cambia: stesso componente, stesso mounting condizionale in overflow.
+
+- 2026-11-28 R-395 addendum v3 (Director — «esaminala, vedi che problemi ha e chiedi che vengano risolti (il verde è al posto d buona parte del metallo)»): la v2 è stata diagnosticata come green-dominant e sostituita dalla v3 Gemini `raw/scroll-track-v3-0.png`, keyed senza repaint/patch. La v2 è preservata solo come artifact respinto; il thumb resta invariato. Il comportamento runtime non cambia: stesso componente, stesso mounting condizionale in overflow.
+
+- 2026-11-28 R-395 addendum v4: la v3 correggeva le rotaie ma lasciava placche verdi su capo/finial; secondo follow-up Gemini mirato ai terminali e sostituzione con `raw/scroll-track-v4-0.png`, keyed senza repaint/patch. v2/v3 restano artifact respinti/intermedi; thumb invariato; comportamento runtime invariato.
+
+- 2026-11-28 R-395 approval (Director — «approvo»): la v4 metal-dominant è approvata come baseline visiva corrente della track stash. Thumb e comportamento condizionale restano invariati.
+
+- 2026-11-27 PLAN-137 Events-reference filter components (Director): i filtri stash usano componenti generati separatamente da Gemini dal reference Events `ref-eventi-filter-components-2026-11-27.jpg` e ricomposti — `stash-filter-pill-empty-gemini.webp` per `all`, `stash-filter-round-gemini.webp` per i kind, icone keyed `stash-filter-icon-{all,equipment,consumable}-gemini.webp`. Il testo di `all` resta live/i18n; `all-pill-reference-keyed.png` è solo reference visiva. Nessun `round-selected`, socket di stato o bezel esterno aggiunto. La base metallica è più golden per richiesta Director 2026-11-27 (postprocess HSV deterministico nel builder, niente rigenerazione o asset swap). La selezione resta comportamento: glow esterno contenuto e bloom del glifo; i filtri inattivi restano senza glow funzionale; la bandiera centrale resta un ornamento statico indipendente. Supera la variante sintetica bocciata `events-filter-pill-empty.webp`/`events-filter-pillround-empty.webp` per lo stash.
+
+- 2026-11-27 PLAN-137/S5 (Director): la bandiera smeraldo Night 11 è portata come ornamento statico centrale (`stash-center-ribbon.webp`, script `scripts/hud-real/build-stash-center-ribbon.py`); non segue il filtro attivo né ne duplica l’highlight. Il micro-pennant geometrico dei round socket è soppresso solo dentro `stash-filters` per evitare la correlazione visiva.
 
 - PLAN-054 T-002: partizione generata meccanicamente da `componentInventory.ts`.
 - PLAN-043 WS-5 scheda `village-stash` (batch B2-panels, ratified); decisione — Director "approvo" 2026-10-18 — ratifica audit WS-5, disposizioni come proposte; proposta — keep (mock) — allineare plating a Roster.

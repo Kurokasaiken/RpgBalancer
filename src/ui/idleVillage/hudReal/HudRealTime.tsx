@@ -11,28 +11,37 @@ import { EngravedIcon } from '@/ui/idleVillage/components/gameFrame/engravedIcon
 import { HUD_TYPE, hudPx } from './hudType';
 import { TIME_BAR as BAR } from './timeGeometry';
 import { DEFAULT_GAME_FRAME_CONFIG, type GameFrameConfig } from '@/balancing/config/idleVillage/gameFrameConfig';
+import { skyWheelScrollPx } from '@/ui/idleVillage/config/timeOfDay';
 import { HudRealTimeShellLayers } from './HudRealTimeShell';
 
 const ASSET = '/assets/ui/hud-real/time/bar-controlless.webp';
-const ROUND_SOCKET = '/assets/ui/hud-real/controls/round-socket-normal.webp';
+/* The socket is extracted verbatim from the painted mockup (extract-time-socket.py):
+ *  thick bright rim + deep glass dome, identical to the pre-restyle art. */
+const ROUND_SOCKET = '/assets/ui/hud-real/controls/round-time-socket.webp';
+/** Painted state variants of the same socket — the state is painted on the
+ *  socket itself, never simulated with CSS rings (Director ruling: one socket,
+ *  no extra circles floating around it). */
+const ROUND_SOCKET_HOVER = '/assets/ui/hud-real/controls/round-time-socket-hover.webp';
+const ROUND_SOCKET_PRESSED = '/assets/ui/hud-real/controls/round-time-socket-pressed.webp';
 /** Sun / moon dial — every value (geometry measured on bar.webp, ticks, colours, art) from `gameFrameConfig.timeOfDay.dial`. */
 type DialConfig = GameFrameConfig['timeOfDay']['dial'];
 const C = { text: '#f3ead0', gold: '#f1d88a', dim: '#cdbf8e', shadow: '0 1px 2px rgba(3, 26, 30, 0.9)', focus: '#e8c766', glow: 'rgba(240, 201, 135, 0.55)', dayTint: '#f1d88a', nightTint: '#b9d2f0',
-  seatRing: '#b8933f', seatInk: '#f6e3a4' } as const;
+  seatInk: '#f6e3a4' } as const;
 const SCOPED_CSS = `
 [data-hudreal-time] button { background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 50%; user-select: none; }
 [data-hudreal-time] button:disabled { cursor: default; opacity: 0.5; }
 [data-hudreal-time] button:focus { outline: none; }
 [data-hudreal-time] button:focus-visible { outline: 2px solid ${C.focus}; outline-offset: 2px; }
-[data-hudreal-time] button:not(:disabled):hover { filter: brightness(1.25); }
+[data-hudreal-time] button:not(:disabled):hover { background-image: url('${ROUND_SOCKET_HOVER}') !important; }
+[data-hudreal-time] button:not(:disabled):active { background-image: url('${ROUND_SOCKET_PRESSED}') !important; }
 `;
 
-const roundSocketStyle = {
-  backgroundImage: `url(${ROUND_SOCKET})`,
+const socketStyle = (url: string) => ({
+  backgroundImage: `url(${url})`,
   backgroundRepeat: 'no-repeat',
   backgroundPosition: 'center',
   backgroundSize: '100% 100%',
-} as const;
+} as const);
 
 export interface HudRealTimeLabels {
   pause: string; resume: string; speedGroup: string; speed: (s: number) => string; spaceKey: string; paused: string;
@@ -45,28 +54,62 @@ export interface HudRealTimeProps extends TimeContract {
   bar?: typeof BAR;
   /** Bar art URL — `time/bar.webp` or the generated `time/bar-slim.webp`. */
   asset?: string;
+  /** PLAN-137: miniature of the same northern sky wheel, seated under the sun/moon symbol. */
+  skyWheel?: {
+    baseUrl: string;
+    starsUrl: string;
+    tileWidthPx: number;
+    heightPx: number;
+    scrollTilesPerCycle: number;
+    cycleFraction: number;
+    starOpacity: number;
+  };
 }
 
-export function HudRealTime({ dayLabel, isDayPhase, cycleProgress, isPaused, locked, speed, labels, dial: DIAL = DEFAULT_GAME_FRAME_CONFIG.timeOfDay.dial, bar: BAR_LOCAL = BAR, asset: ASSET_LOCAL = ASSET }: HudRealTimeProps) {
+export function HudRealTime({ dayLabel, isDayPhase, cycleProgress, isPaused, locked, speed, labels, dial: DIAL = DEFAULT_GAME_FRAME_CONFIG.timeOfDay.dial, bar: BAR_LOCAL = BAR, asset: ASSET_LOCAL = ASSET, skyWheel }: HudRealTimeProps) {
   const DC = DIAL.colors;
   const f = BAR_LOCAL.field;
-  const ring = (on: boolean) => (on ? { boxShadow: `0 0 0 2px ${C.gold}, 0 0 10px ${C.glow}` } : undefined);
-  /* The engaged speed wears a THICK BRASS RING with a warm halo — a marked
-   *  socket, no fill, so the running speed reads at full-frame distance.
-   *  Picked by the Director from the 2nd variant board (J — run
-   *  20261124-hud-critique-multi-ai/variants2/board.png; the recessed well
-   *  alone proved indistinguishable at full screen).
-   *  While the clock is paused the selected speed keeps only the armed ring —
-   *  it will resume at that speed; inactive speeds stay dim. */
-  const seat = (engaged: boolean) =>
-    engaged
+  /* The engaged speed reads through a soft gold halo hugging the socket —
+   *  echoing the bar's brass trim (Director pick 2026-11-28: variant C outer
+   *  gold, over emerald which sank into the green field; selected = soft glow,
+   *  no second circle, supersedes the earlier brass-ring pick J). While the
+   *  clock is paused the selected speed keeps the same armed halo — it will
+   *  resume at that speed; inactive speeds stay dim. */
+  const selectedGlow = (selected: boolean) =>
+    selected
       ? {
-          boxShadow: `0 0 0 3px ${C.seatRing}, 0 0 0 4px rgba(20, 12, 4, 0.7), 0 0 12px 2px ${C.glow}`,
+          filter: 'brightness(1.12) drop-shadow(0 0 2.5px rgba(255, 230, 160, 0.9)) drop-shadow(0 0 7px rgba(226, 169, 62, 0.65))',
         }
       : undefined;
-  const pos = (i: number) => ({ position: 'absolute' as const, left: BAR_LOCAL.slots[i].x, top: BAR_LOCAL.slots[i].y, width: BAR_LOCAL.slots[i].w, height: BAR_LOCAL.slots[i].h, display: 'grid', placeItems: 'center' });
-  const shown = speed.available.slice(0, BAR_LOCAL.slots.length - 1);
+  const glyphGlow = '0 0 1.2px rgba(255, 238, 170, 0.82), 0 0 4px rgba(224, 157, 45, 0.5)';
+  const glyphBloom = 'drop-shadow(0 0 1.25px rgba(255, 238, 170, 0.82)) drop-shadow(0 0 3.5px rgba(224, 157, 45, 0.48))';
+  /* Socket size confirmed on the positioning lab (Director 2026-11-28): the
+   *  painted gold rim is Ø35.5px design on both bars; the extracted socket's
+   *  rim sits at 71/90 of the asset, so the box is exactly 45px — the asset
+   *  is cut AT the rim (no ambient halo: the rim IS the socket's size).
+   *  Square box — also fixes the slim's non-square slots making elliptical
+   *  sockets. */
+  const rowD = 35.5 / (71 / 90);
+  /* x1 is the play/pause button itself (Director 2026-11-28): the remaining
+   *  controls occupy the LAST slots of the painted row — play on the second
+   *  seat, speeds after it — but their centres are spread outwards so the
+   *  rim-to-rim gap is ~8px design (Director 2026-11-28: the painted pitch
+   *  reads too tight once the halo is gone). */
+  const shown = speed.available.filter((s) => s !== 1).slice(0, BAR_LOCAL.slots.length - 1);
+  const slotOffset = BAR_LOCAL.slots.length - (shown.length + 1);
+  const slotCx = (i: number) => BAR_LOCAL.slots[i].x + BAR_LOCAL.slots[i].w / 2;
+  const lastSlot = BAR_LOCAL.slots.length - 1;
+  const cxMid = (slotCx(slotOffset) + slotCx(lastSlot)) / 2;
+  const pitch = (slotCx(lastSlot) - slotCx(slotOffset)) / (lastSlot - slotOffset);
+  const spread = (i: number) => cxMid + (slotCx(i + slotOffset) - cxMid) * (35.5 + 8) / pitch;
+  const pos = (i: number) => {
+    const s = BAR_LOCAL.slots[i + slotOffset];
+    return { position: 'absolute' as const, left: spread(i) - rowD / 2, top: s.y + s.h / 2 - rowD / 2, width: rowD, height: rowD, display: 'grid', placeItems: 'center' };
+  };
   const progress = Math.max(0, Math.min(1, cycleProgress));
+  const skyScale = skyWheel ? (DIAL.disc * 2) / skyWheel.heightPx : 1;
+  const skyTileCssPx = skyWheel ? skyWheel.tileWidthPx * skyScale : 0;
+  const skyOffset = skyWheel ? skyWheelScrollPx(skyWheel.cycleFraction, skyTileCssPx * skyWheel.scrollTilesPerCycle) : 0;
   return (
     <section data-hudreal-time="" data-paused={isPaused ? 'true' : 'false'} aria-label={dayLabel} style={{ position: 'relative', userSelect: 'none', width: BAR_LOCAL.w, height: BAR_LOCAL.h }}>
       <style>{SCOPED_CSS}</style>
@@ -96,6 +139,12 @@ export function HudRealTime({ dayLabel, isDayPhase, cycleProgress, isPaused, loc
       <div data-hr-time="phase" data-phase={isDayPhase ? 'day' : 'night'} aria-hidden="true"
         style={{ position: 'absolute', left: DIAL.cx - DIAL.disc, top: DIAL.cy - DIAL.disc, width: DIAL.disc * 2, height: DIAL.disc * 2, borderRadius: '50%', overflow: 'hidden', pointerEvents: 'none',
           boxShadow: DIAL.discFrame }}>
+        {skyWheel && (
+          <>
+            <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: `url(${skyWheel.baseUrl})`, backgroundRepeat: 'repeat-x', backgroundSize: `${skyTileCssPx}px ${DIAL.disc * 2}px`, backgroundPosition: `${-skyOffset}px 0` }} />
+            <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: `url(${skyWheel.starsUrl})`, backgroundRepeat: 'repeat-x', backgroundSize: `${skyTileCssPx}px ${DIAL.disc * 2}px`, backgroundPosition: `${-skyOffset}px 0`, opacity: skyWheel.starOpacity }} />
+          </>
+        )}
         {(['day', 'night'] as const).map((ph) => (
           <img key={ph} src={ph === 'day' ? DIAL.sunUrl : DIAL.moonUrl} alt="" draggable={false}
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: (ph === 'day') === isDayPhase ? 1 : 0, transition: `opacity ${DIAL.fadeMs}ms ease` }} />
@@ -109,8 +158,8 @@ export function HudRealTime({ dayLabel, isDayPhase, cycleProgress, isPaused, loc
       </div>
       <HudTooltip label={isPaused ? labels.resume : labels.pause} shortcut={labels.spaceKey} side="bottom" wrap>
         <button type="button" data-ctl="round" data-hr-time="pause" aria-pressed={isPaused} aria-label={isPaused ? labels.resume : labels.pause} disabled={locked} onClick={speed.onTogglePause}
-          style={{ ...pos(0), ...roundSocketStyle, color: isPaused ? C.seatInk : C.dim, textShadow: isPaused ? `0 0 6px ${C.glow}` : C.shadow, ...seat(isPaused) }}>
-          <EngravedIcon id={isPaused ? 'cmd-play' : 'cmd-pause'} size={16} />
+          style={{ ...pos(0), ...socketStyle(ROUND_SOCKET), color: isPaused ? C.seatInk : C.dim, textShadow: isPaused ? glyphGlow : C.shadow, ...selectedGlow(isPaused) }}>
+          <EngravedIcon id={isPaused ? 'cmd-play' : 'cmd-pause'} size={16} style={{ transform: 'translate(0.5px, 1px)', ...(isPaused ? { filter: glyphBloom } : {}) }} />
         </button>
       </HudTooltip>
       <div role="radiogroup" aria-label={labels.speedGroup}>
@@ -120,7 +169,7 @@ export function HudRealTime({ dayLabel, isDayPhase, cycleProgress, isPaused, loc
           return (
             <HudTooltip key={s} label={labels.speed(s)} shortcut={String(i + 1)} side="bottom" wrap>
               <button type="button" role="radio" data-ctl="round" data-hr-time={`x${s}`} aria-checked={selected} aria-label={labels.speed(s)} disabled={locked} onClick={() => speed.onChange(s)}
-                style={{ ...pos(i + 1), ...roundSocketStyle, color: engaged ? C.seatInk : selected ? C.gold : C.dim, fontFamily: '"Cardo", serif', fontWeight: 700, fontSize: hudPx(HUD_TYPE.secondary), textShadow: engaged ? `0 0 6px ${C.glow}` : C.shadow, ...seat(engaged), ...(selected && !engaged ? ring(true) : undefined) }}>×{s}</button>
+                style={{ ...pos(i + 1), ...socketStyle(ROUND_SOCKET), color: engaged ? C.seatInk : selected ? C.gold : C.dim, fontFamily: '"Cardo", serif', fontWeight: 700, fontSize: hudPx(HUD_TYPE.secondary), textShadow: selected ? glyphGlow : C.shadow, ...selectedGlow(selected) }}><span style={{ transform: 'translateY(1px)' }}>×{s}</span></button>
             </HudTooltip>
           );
         })}

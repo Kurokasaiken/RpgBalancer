@@ -1,0 +1,5 @@
+Modifica l'immagine allegata in modo minimale, come un paintover rispettoso. Mantieni esattamente la stessa mappa, composizione, continente, coste, colori, luce, prospettiva, stile pittorico e inquadratura. Non ridipingere il mare e non alterare le terre esistenti.
+
+Aggiungi solo piccoli scogli, reef e sea stack nel mare aperto: 5 elementi totali al massimo, molto piccoli. Devono sembrare rocce/reef naturali dipinti nella stessa maniera, con schiuma e acqua bassa coerenti. Al massimo una sola micro-isola verde; nessun altro elemento grande. Distribuiscili soprattutto nel bacino ovest/sud-ovest e nel bacino est, lasciando il nord quasi vuoto ed evitando la fascia bassa coperta da foreground/HUD.
+
+Niente navi, niente creature, niente faro, niente edifici, niente testo, niente cornici, niente arcipelaghi densi, niente marker UI. L'aggiunta deve essere discreta: geografia minore che arricchisce il mare senza sembrare interattiva.

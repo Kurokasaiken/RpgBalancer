@@ -1,0 +1,239 @@
+{
+  "schema": "open-sea-reefs-mask-proposals/v1",
+  "inputs": {
+    "baselineLandOut": {
+      "path": ".mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island/land-out.png",
+      "sha256": "e5cfef42c374715d3ba287f760f43868c1198397fafb6db352c611d6f7279a5e"
+    },
+    "reefLayer": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/v12manual-input/layer-open-sea-reefs.png",
+      "sha256": "400bbe6cc1db2e1b7433d48feb98eb7bc917c791f71b5ff65099ec1d25b3b117"
+    },
+    "composite": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v3-v12manual/candidate.png",
+      "sha256": "f08aae2d2704225bcab9194137a6af7b1ce137751fe15d05f0c03084724790fe"
+    },
+    "canonicalSurfZonesInterim": {
+      "path": "public/assets/world/mappa2/base/masks/surf_zones.webp",
+      "sha256": "dc90e8bb31e8b062b74104a9f8c4e6485b819386ef719d2c18825016d86c26e9"
+    }
+  },
+  "coordinateSpace": "recomposed-candidate-v12-manual-island final world pixels; canonical pack untouched",
+  "policyDecision": {
+    "allApprovedFragments": "solidObstacle",
+    "rationale": "all three approved pieces are emergent painted rock/island silhouettes with solid cores of 830–2073 px at alpha>0.35; none is a purely visual foam speck",
+    "directorMaskGate": "not a gameplay/POI activation decision; final maskPolicy is still metadata for T5/T6"
+  },
+  "components": [
+    {
+      "sourcePlacementId": "osr-west-north-reef",
+      "class": "decorativeReef",
+      "maskPolicy": "solidObstacle",
+      "solidThreshold": 0.35,
+      "solidPixels": 830,
+      "bbox": [
+        550,
+        473,
+        585,
+        515
+      ],
+      "centroid": [
+        564.882,
+        493.476
+      ],
+      "placementCenterDistance": 3.45
+    },
+    {
+      "sourcePlacementId": "osr-west-south-islet",
+      "class": "latentCandidate",
+      "maskPolicy": "solidObstacle",
+      "solidThreshold": 0.35,
+      "solidPixels": 1676,
+      "bbox": [
+        614,
+        962,
+        669,
+        1018
+      ],
+      "centroid": [
+        643.069,
+        991.542
+      ],
+      "placementCenterDistance": 3.434
+    },
+    {
+      "sourcePlacementId": "osr-east-sea-stack",
+      "class": "decorativeReef",
+      "maskPolicy": "solidObstacle",
+      "solidThreshold": 0.35,
+      "solidPixels": 2073,
+      "bbox": [
+        2363,
+        783,
+        2423,
+        836
+      ],
+      "centroid": [
+        2393.99,
+        813.332
+      ],
+      "placementCenterDistance": 8.393
+    }
+  ],
+  "diffAgainstSameV12BaseWithoutReefs": {
+    "land": {
+      "changedPixels": 4579,
+      "bbox": [
+        550,
+        473,
+        2423,
+        1018
+      ],
+      "maxDelta": 255
+    },
+    "sea": {
+      "changedPixels": 4579,
+      "bbox": [
+        550,
+        473,
+        2423,
+        1018
+      ],
+      "maxDelta": 255
+    },
+    "shallow": {
+      "changedPixels": 110489,
+      "bbox": [
+        455,
+        434,
+        2480,
+        1117
+      ],
+      "maxDelta": 241
+    },
+    "foam": {
+      "changedPixels": 13262,
+      "bbox": [
+        530,
+        453,
+        2443,
+        1038
+      ],
+      "maxDelta": 255
+    },
+    "coastDistance": {
+      "changedPixels": 111099,
+      "bbox": [
+        455,
+        434,
+        2480,
+        1117
+      ],
+      "maxDelta": 255
+    }
+  },
+  "validation": {
+    "landSeaComplement": {
+      "holes": 0,
+      "over": 0,
+      "overlap": 0,
+      "pass": true
+    },
+    "reefCores": {
+      "pixels": 4579,
+      "onLand": 4579,
+      "onSea": 0,
+      "pass": true
+    },
+    "seaZonesRoundtrip": {
+      "pass": true,
+      "interimGChannel": "canonical surf_zones copied unchanged; transformed biome territories not decidable in T4"
+    },
+    "pass": true
+  },
+  "consumerAudit": [
+    {
+      "consumer": "PixiWorldMap sea field/pattern/deep sea/sea marks",
+      "files": [
+        "sea_mask.webp alpha",
+        "sea_zones.webp R"
+      ],
+      "expectation": "sea must be 0 over solid reef cores or water effects continue above rock/land",
+      "proposalStatus": "covered: sea alpha is exact complement of proposed land; packed R round-trips losslessly"
+    },
+    {
+      "consumer": "PixiWorldMap coast foam shader uDist",
+      "files": [
+        "coast_distance.webp R/G/B"
+      ],
+      "expectation": "R distance-to-nearest-land drives contour/flow direction; G is sea flag; B is painted surf intensity",
+      "proposalStatus": "covered for R/G; B recomputed deterministically from v3 composite using the pipeline recipe, but final art pipeline must re-certify it"
+    },
+    {
+      "consumer": "PixiWorldMap coast foam whitelist uZones",
+      "files": [
+        "surf_zones.webp alpha",
+        "sea_zones.webp G"
+      ],
+      "expectation": "255 where surf may draw; exclusions depend on transformed biome/internal-water territories",
+      "proposalStatus": "interim only: all three reef centers are 255 in canonical surf_zones, but transformed PLAN-135 territories are not decidable here; G channel copied and flagged non-promotable"
+    },
+    {
+      "consumer": "PixiWorldMap rock whitewater climb",
+      "files": [
+        "land_distance.webp R/G/B"
+      ],
+      "expectation": "R distance into land, G land flag, B surf adjacency; needed for foam climbing reef/sea-stack rock faces",
+      "proposalStatus": "not produced: requires final integration mask pipeline, cannot be honestly derived only from reef footprints"
+    },
+    {
+      "consumer": "PixiWorldMap moving painted foam material",
+      "files": [
+        "foam_clean.webp",
+        "foam_strokes.webp"
+      ],
+      "expectation": "clean plate under painted surf plus extracted brush strokes from final painted composite",
+      "proposalStatus": "not produced: art-dependent; must be regenerated in the final pack pipeline after bake decision"
+    },
+    {
+      "consumer": "night/bioluminescence and atmosphere scripts",
+      "files": [
+        "shallow_mask.webp alpha",
+        "sea_mask.webp alpha",
+        "foam_clean.webp alpha"
+      ],
+      "expectation": "shallow follows distance-to-shore and remains only on sea; night effects use sea/shallow/foam plates",
+      "proposalStatus": "shallow covered deterministically; foam_clean-dependent night behavior awaits final art pipeline"
+    }
+  ],
+  "outputs": {
+    "coast_distance.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/coast_distance.webp",
+      "sha256": "19a51e3598b0b63f0718452a71771506127bcd2ac80ea7d7ee10035e908cebfa"
+    },
+    "foam_mask.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/foam_mask.webp",
+      "sha256": "7be85cc0ffd42d33022298e1974c0c5a3ebdb1e4db9fdcadde3da45c6972597e"
+    },
+    "land_mask.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/land_mask.webp",
+      "sha256": "3114f9425f2bf5cdf0c8764f45be3b66b556bee11a57ae461f7ea11ad5fc8411"
+    },
+    "sea_mask.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/sea_mask.webp",
+      "sha256": "dd179f25727b6908ff319021273c9a0fd74da98e3e3224c76a7d66b71ad320f6"
+    },
+    "sea_zones.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/sea_zones.webp",
+      "sha256": "40241233878f209df53835780bd1d5dfb1465e64b57f1c537cbe97a6cbf28f2b"
+    },
+    "shallow_mask.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/shallow_mask.webp",
+      "sha256": "6f73bb3824e19d57a417b9540580e4197e835bf060571f0b265c596038aa8c04"
+    },
+    "surf_zones.interim-copy.webp": {
+      "path": ".mw/specs/mappa2-apron/open-sea-reefs/masks-proposed/surf_zones.interim-copy.webp",
+      "sha256": "4bf8db947b483696417eb84579bf9cc7113d9e57e2a70cefef1eb894fd94f3fb"
+    }
+  }
+}

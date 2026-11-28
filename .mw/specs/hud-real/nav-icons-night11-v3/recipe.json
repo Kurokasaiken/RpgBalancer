@@ -1,0 +1,111 @@
+{
+  "id": "nav-icons-night11-v3",
+  "source": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+  "source_sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+  "crop_box": [
+    390,
+    710,
+    1285,
+    941
+  ],
+  "fix": "remove v2 upper-ring-fragment vertical veto that discarded the roster central head; constrain sample radius instead",
+  "outputs": {
+    "village": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v3/village.webp",
+      "sha256": "ef40b50cab599e0e666701c7c2b7646d6b5ad6e40e5185774be366bae73eca92",
+      "sampleRadius": 24,
+      "sourceCrop": [
+        220,
+        116,
+        284,
+        180
+      ],
+      "contentCrop": [
+        11,
+        9,
+        56,
+        55
+      ],
+      "canvasContent": [
+        5,
+        4,
+        91,
+        92
+      ],
+      "alphaPixels": 3410
+    },
+    "map": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v3/map.webp",
+      "sha256": "31861d9b178af694febdb0386fa5031fe77e3df03f3e82b6945161a25a58b42a",
+      "sampleRadius": 24,
+      "sourceCrop": [
+        302,
+        127,
+        366,
+        191
+      ],
+      "contentCrop": [
+        9,
+        12,
+        56,
+        55
+      ],
+      "canvasContent": [
+        4,
+        7,
+        92,
+        88
+      ],
+      "alphaPixels": 3891
+    },
+    "roster": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v3/roster.webp",
+      "sha256": "fb60d845b1ecccdde51c2c5d3a80f459490820a414c885cc7d1e3d0786e327de",
+      "sampleRadius": 24,
+      "sourceCrop": [
+        528,
+        127,
+        592,
+        191
+      ],
+      "contentCrop": [
+        8,
+        12,
+        57,
+        54
+      ],
+      "canvasContent": [
+        4,
+        10,
+        92,
+        85
+      ],
+      "alphaPixels": 3232
+    },
+    "stash": {
+      "path": "public/assets/ui/hud-real/nav/icons-night11-v3/stash.webp",
+      "sha256": "feaea253a33c62e2a0aad6ba22ba50e6491cd98fe7929fb1de2c202ef2deab87",
+      "sampleRadius": 24,
+      "sourceCrop": [
+        607,
+        118,
+        671,
+        182
+      ],
+      "contentCrop": [
+        9,
+        11,
+        58,
+        55
+      ],
+      "canvasContent": [
+        4,
+        8,
+        92,
+        87
+      ],
+      "alphaPixels": 4085
+    }
+  },
+  "contact_sheet": ".mw/specs/hud-real/nav-icons-night11-v3/icons-contact-sheet.png"
+}

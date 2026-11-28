@@ -31,7 +31,7 @@ test.describe('/game — mappa2 + signed HUD (2026-11-10)', () => {
     await expect(root).toHaveAttribute('data-view', 'map');
   });
 
-  test('camera: wheel clamps at the resting fit (max zoom-out), HUD stays fixed, no page zoom', async ({ page }) => {
+  test('camera: wheel-out reaches the manifest minZoom across the sea margin, HUD stays fixed, no page zoom', async ({ page }) => {
     test.setTimeout(300_000);
     await page.goto('/game', { waitUntil: 'domcontentloaded', timeout: 120_000 });
     const root = page.locator('[data-testid="game-mappa2"]');
@@ -44,13 +44,16 @@ test.describe('/game — mappa2 + signed HUD (2026-11-10)', () => {
     const navBox = await nav.boundingBox();
     expect(navBox).toBeTruthy();
 
-    // INV:pixi-world-map.INV-10 (ruling R-331): the resting cover fit is the widest
-    // allowed zoom — wheel-out clamps there, the sea margin is never shown.
+    // INV:pixi-world-map.INV-10 (ruling R-398, supersedes R-331 round-2): the zoom lock
+    // is off — wheel-out travels below the resting cover fit down to the manifest
+    // `minZoom`, across the procedural-sea margin.
+    const bounds = await page.evaluate(() => window.__worldCamBounds);
     await page.mouse.move(720, 450);
-    await page.mouse.wheel(0, 240);
+    await page.mouse.wheel(0, 3000);
     await page.waitForTimeout(150);
     const afterOut = await cam();
-    expect(afterOut.zoom, 'wheel-out must clamp at the resting cover fit').toBeCloseTo(resting.zoom, 3);
+    expect(afterOut.zoom, 'wheel-out must reach the manifest minZoom').toBeCloseTo(bounds.min, 3);
+    expect(afterOut.zoom, 'wheel-out must travel below the resting fit').toBeLessThan(resting.zoom);
     // The HUD must keep its screen rect while the world camera moves (R-331:
     // «la HUD deve rimanere fissa nella posizione e nelle proporzioni»).
     expect((await nav.boundingBox()), 'HUD rect must not move/scale on zoom').toEqual(navBox);

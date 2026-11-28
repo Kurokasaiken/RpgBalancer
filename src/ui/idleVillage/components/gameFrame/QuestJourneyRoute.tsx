@@ -230,6 +230,43 @@ export function QuestJourneyRoute({ run, canvas }: QuestJourneyRouteProps) {
         />
       </g>
       {/* No seal at the destination: the line runs to the POI and passes under its marker. */}
+      {phase === 'ritorno' && filledLength > 0 && (
+        <g data-testid="quest-journey-route-return-signal">
+          <path
+            d={path}
+            fill="none"
+            stroke="var(--skin-poi-halo-work)"
+            strokeOpacity={0.55}
+            strokeDasharray={`${filledLength} ${route.totalLength}`}
+            strokeWidth={QUEST_JOURNEY_ROUTE_CONFIG.returnSignalWidthWorldPx}
+            strokeLinecap="butt"
+          />
+          {[-1, 1].map((side) => {
+            const lanternProgress = Math.max(0, Math.min(1, progress + side * QUEST_JOURNEY_ROUTE_CONFIG.returnLanternGapProgress));
+            const lantern = pointAt(route, lanternProgress);
+            return (
+              <g
+                data-testid="quest-journey-route-return-lantern"
+                key={side}
+                transform={`translate(${lantern.x} ${lantern.y})`}
+              >
+                <circle
+                  r={QUEST_JOURNEY_ROUTE_CONFIG.returnLanternRadiusWorldPx * 2.2}
+                  fill="var(--skin-poi-halo-work)"
+                  opacity={0.13}
+                />
+                <circle
+                  r={QUEST_JOURNEY_ROUTE_CONFIG.returnLanternRadiusWorldPx}
+                  fill="var(--skin-poi-glint)"
+                  stroke="var(--skin-poi-halo-work)"
+                  strokeWidth={QUEST_JOURNEY_ROUTE_CONFIG.partyStrokeWidthWorldPx * 0.55}
+                  opacity={0.9}
+                />
+              </g>
+            );
+          })}
+        </g>
+      )}
       <PartyGlyph point={frontier} />
       {view.parked && (
         <MarkerBadge

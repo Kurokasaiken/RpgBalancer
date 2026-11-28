@@ -1,0 +1,18 @@
+{
+  "cutout": {
+    "x": 598,
+    "y": 0,
+    "width": 385,
+    "height": 276
+  },
+  "sourceComponents": [
+    3
+  ],
+  "referenceBBox": [
+    682,
+    14,
+    216,
+    170
+  ],
+  "baseline": ".mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix-snowcap"
+}

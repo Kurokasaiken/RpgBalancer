@@ -124,8 +124,8 @@ invariants:
       - tests/unit/idleVillage/mappa2ApprovedLook.test.ts
   - id: pixi-world-map.INV-10
     source: director-bug
-    source_ref: R-331
-    statement: 'su mappa2 il resting cover fit e il massimo zoom-out consentito (ruling Director): wheel-out clampa al resting, il margine mare procedurale non si mostra mai; wheel su chrome HUD non scrollabile delega lo zoom alla mappa e ctrl/meta+wheel non fa mai page-zoom'
+    source_ref: R-398
+    statement: 'R-398 (ruling Director 2026-11-28, supersedes il pin R-331 round-2): su mappa2 il blocco zoom-out e rimosso — wheel-out viaggia sotto il resting cover fit fino al `minZoom` del manifest attraverso il margine di mare procedurale (`seaMargin` 3600/1800), che il deep-sea shader rende come mare aperto; il resting fit resta il cover fit di partenza; wheel su chrome HUD non scrollabile delega lo zoom alla mappa e ctrl/meta+wheel non fa mai page-zoom'
     test_refs:
       - tests/e2e/idleVillage/gameMappa2.spec.ts
   - id: pixi-world-map.INV-11

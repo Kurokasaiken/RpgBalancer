@@ -13,6 +13,13 @@ Checks:
 - FORBIDDEN: no banned scene elements (skulls, people where banned…)
 - REGISTER: impasto + palette direction present
 - CANOPIES: forest scenes require varied canopies (A18)
+
+Profile `--profile hero-bar` (PLAN-138, Events hero bar, Director 2026-11-28): the same
+style/gem/life/zones vocabulary with lower minimums (the bar is a frieze, not a full scene),
+no forest/canopy/green-tone checks, plus the clauses of the prompt guide
+`.mw/specs/composition-system/hero-prompt-guide.md` (left half kept, golden reference as the
+model, dark start, first element, above/below, bottom line end, parchment brushstrokes,
+magenta background, no text). The default profile `scene` is unchanged.
 """
 import re, sys, pathlib, argparse
 
@@ -31,7 +38,7 @@ def check(txt):
         hits = len(re.findall(pat, t))
         out.append((name, hits, ok(hits)))
     need(GEMS, 'gems', lambda h: h >= D['gems'])
-    need(LIFE, 'life', lambda h: h >= D['life'])
+    need(LIFE[:-3] + r')(?:s|es)?\b' if HERO else LIFE, 'life', lambda h: h >= D['life'])   # hero-bar: plurals count (crows, birds)
     need(FX, 'fx', lambda h: h >= 1)
     need(ZONES, 'zones', lambda h: h >= D['zones'])
     need(STYLE, 'style', lambda h: h >= 1)
@@ -40,6 +47,7 @@ def check(txt):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('file')
+ap.add_argument('--profile', default='scene', choices=['scene', 'hero-bar'])
 ap.add_argument('--domain', default='rude-beauty',
   choices=['rude-beauty','impero-solare','prismatic','dark-wasteland'])
 ap.add_argument('--moment', default='day',
@@ -64,11 +72,19 @@ DOM = {
  'dark-wasteland': dict(gems=1, life=1, zones=2, canopy=True),
 }
 D = DOM[a.domain]
+HERO = a.profile == 'hero-bar'
+if HERO:
+    D = dict(gems=1, life=1, zones=2, canopy=False)
 p = pathlib.Path(a.file); txt = p.read_text()
 EDIT = bool(re.search(r'\bsame (image|composition|scene|layout|painting|plate)\b', txt.lower()))
 rows, banned, is_forest = check(txt)
 ok = True
 for name, hits, good in rows:
+    if HERO and name == 'forest?':
+        continue
+    if HERO and EDIT:
+        print(f'SKIP {name}: hero-bar edit prompt (e.g. the black-background request), the content is anchored')
+        continue
     if EDIT and name in ('zones','forest?'):
         print(f'SKIP {name}: edit prompt, scene anchored by the base image')
         continue
@@ -80,14 +96,14 @@ if banned:
     print(f'FAIL banned terms present: {banned}')
 mom_ok = True
 mom_ok = True
-if is_forest and not EDIT:
+if is_forest and not EDIT and not HERO:
     lum = len(re.findall(LUM_GREENS[a.moment], txt.lower()))
     dark = len(re.findall(DARK_GREENS, txt.lower()))
     good = lum >= 1 and dark == 0
     if not good: ok = False
     print(f'{"OK " if good else "FAIL"} green-tone({a.moment}): luminous-greens {lum}, banned-dark {dark}')
     mom_ok = good
-if is_forest and not EDIT and D['canopy']:
+if is_forest and not EDIT and D['canopy'] and not HERO:
     c = len(re.findall(CANOPY, txt.lower()))
     if c < 1:
         ok = False
@@ -105,12 +121,32 @@ for m in re.finditer(LIFE_ELS, t):
     ctx = t[max(0, m.start()-60):m.end()+60]
     if not re.search(COLOR, ctx):
         bare.append(m.group(1))
+if HERO and EDIT:
+    bare = []
 if bare:
     print(f'WARN bare life-elements: {sorted(set(bare))}')
     if len(set(bare)) >= 2:
         ok = False
         print('FAIL strict: life-elements need color adjectives (A16 gemma)')
-else:
+elif not (HERO and EDIT):
     print('OK  strict: every life-element carries a color adjective')
+if HERO and not EDIT:
+    HERO_CLAUSES = [
+        ('hero:keep-left', r'image 1 exactly|exactly as it is'),
+        ('hero:golden-model', r'golden reference'),
+        ('hero:dark-start', r'almost black'),
+        ('hero:first-element', r'first element'),
+        ('hero:above', r'above the bar'),
+        ('hero:below', r'below the bar'),
+        ('hero:bottom-line', r'bottom line'),
+        ('hero:parchment-brush', r'brushstrokes?.{0,80}parchment|parchment.{0,80}brushstrokes?'),
+        ('hero:magenta', r'#ff00ff'),
+        ('hero:no-text', r'no text'),
+    ]
+    for name, pat in HERO_CLAUSES:
+        good = re.search(pat, t, re.S) is not None
+        if not good:
+            ok = False
+        print(f'{"OK " if good else "FAIL"} {name}')
 print('PROMPT-GATE:', 'PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)

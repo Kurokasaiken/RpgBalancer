@@ -1,0 +1,15 @@
+This latest correction is closer: the long side rails now read as metal. Keep those long aged-metal rails and the narrow dark recessed groove essentially unchanged.
+
+However the end fittings still have too much green enamel where the reference reads as metal. Generate ONE SINGLE further-corrected isolated game-UI asset on flat solid magenta #ff00ff: the EMPTY vertical scrollbar TRACK only, no thumb/slider.
+
+Correct specifically the ends:
+- Top cap: make it a slender aged silver-gold metal spearhead/cap with small metal shoulder brackets and the small crossed branch-like fitting. Only a thin dark emerald inset may remain. Remove the broad green shield-like shoulder plates.
+- Bottom end: make the filigree/end cap compact and predominantly aged silver-gold metal. The green must be only small inset enamel inside the metal mount, not a large green shield shell.
+- Bottom finial: keep it short and integrated into the metal end cap; no long dagger-like spike.
+- Reduce the visual bulk/width of the top and bottom fittings so the rail stays slim like the reference.
+- Keep the lower leaf/filigree detail small, delicate and metal; do not let it cover the groove.
+- Preserve the continuous long metal side rails, pin/segment marks, layered metal borders, deep narrow dark emerald groove, vertical orthographic front view, crisp edges.
+- Use aged silver with subtle warm gold oxidation, not flat white plastic. Dark emerald only as narrow recessed enamel/inlay.
+- Isolated on solid magenta, centered, very long and slim, high resolution, no backing panel, no thumb, no extra object, no text, no watermark, no cast shadow.
+
+The goal is not to remove the emerald groove: it is to make the structural/end metal visibly dominant instead of green plates.

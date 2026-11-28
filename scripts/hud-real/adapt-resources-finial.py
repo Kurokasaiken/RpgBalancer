@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Rebuild the resource bar's end caps from the time bar's signed finial.
 
+NOTE (2026-11-28): this graft is folded into the deterministic pipeline —
+`build-slim-bars.py::build_resources` applies `graft_time_finials` on the
+R-396 teal body before measuring the painted pills, so the live
+`resources/bar-slim.webp` is emitted whole by that script. This file stays as
+the reference implementation for the finial seam constants
+(`TIME_FINIAL_LEFT`, `BLEND_WIDTH`, slot-mask inset/feather); its `--check`
+compares against the pre-finial recipe and no longer describes the live art.
+
 R-379 direction correction: the small Time terminal is the keeper; the older
 ornate Resources caps are the pieces being replaced. The sources are preserved
 references, not generated bars: the Time reference already includes the

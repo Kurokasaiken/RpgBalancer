@@ -1,0 +1,23 @@
+Image 1 is the left part of our game HUD bar on flat magenta. Image 2 (the golden reference) shows exactly how the finished bar must look on the right side: the scene, the way it rises from the dark panel, how it overflows above and below, and how it frays into brushstrokes at the end. Use image 2 as the model for everything to the right of the cut, but keep OUR bar from image 1: do not copy the gem, the ornate frame or the text of image 2. Image 3 is a layout guide for the right side: six numbered coloured frames show exactly where each part goes, and the faint grey shape inside each frame marks the kind of content for that spot. Frame 1 (cyan, inside the bar right after the cut) is the near-dark start; frame 2 (yellow, inside the bar) is the first element emerging, still half in shadow; frame 3 (red, inside the bar) is the fully lit subject; frame 4 (green, above the bar) is the meaningful element rising over the top edge; frame 5 (orange, below the bar) is the heavy mass spilling under the bottom edge; frame 6 (violet, at the right end) is the dry brushstrokes. The frames, the numbers and the grey shapes are guides, not content: never paint them.
+
+Keep everything in image 1 exactly as it is: the emerald gem, the lacquered green panel and the gold lines — same shapes, same colours, same position. Do not redraw or decorate them. Continue the bar to the right of the cut on the same canvas; the finished bar ends at about five sixths of the canvas width.
+
+The scene: a golden wheat field ready for harvest, bound sheaves standing, the far edge of the village behind.
+
+From left to right:
+- Right after the cut, the dark panel turns into the shadowed near part of the scene: almost black silhouettes in faint mist. No sudden jump from dark to bright.
+- At about two thirds of the bar, the first element emerges, still half in shadow: a bound sheaf standing in silhouette.
+- In the last third of the bar, the subject, fully visible and lit: the golden wheat field with bound sheaves, the distant edge of the village, in full light. It is not oversized, as in image 2.
+- At the right end the painting frays into loose dry brushstrokes the colour of parchment, fanning slightly upward, going past the end of the bar by about one bar height. No straight edge, no vertical cut, no rectangle.
+
+Above the bar, from the cut to the end: swallows darting and golden chaff rising in the warm air. It is solid and clearly visible, not faded, rising at most half the bar height above the bar. The top edge is soft and irregular, made of plumes of different heights — taller on the left, lower on the right.
+
+Below the bar, in its last quarter and a little beyond its end: cut stubble with a wicker basket and a leaning sickle spills over the bottom edge, bigger and nearer than the subject, at most a quarter of the bar height below it. Its edge is crisp and heavy. Top and bottom must look different and asymmetric.
+
+The frame lines: the top gold line continues from the cut and is swallowed by what rises above the bar; it stays faintly visible through it, then disappears. The bottom line continues clean under the scene — gold edge, green channel, thin gold line, with no dark outline above or below — and the scene sits directly on it. Where the heavy mass begins, the bottom line ends in a leaf-shaped tip that curves upward and thins out, its tail hidden under the mass. After that there is no frame at all.
+
+Light and colour: golden afternoon sun, the warm field against cool distant hills. Depth in 3-4 planes with a jump in scale: a big near foreground, the subject, the far background, the sky; a dark jagged skyline against a brighter sky, readable even when the bar is shown very small. One small saturated accent only: the vermilion poppies in the wheat. A small sign of life: small brown birds among the sheaves, red poppy flowers.
+
+Style: our hand-painted style — broad oil brushwork with thick impasto, Jaime Jones-like confident strokes, Rude Beauty palette. Image 4 is our approved style reference: match its brushwork and colour handling, not its content.
+
+Everything outside the painting is flat pure magenta #FF00FF: no gradient, no shadow on the magenta. No text, no letters, no logos anywhere. No second medallion, no round portal, no rainbow light, no new decorative frame.

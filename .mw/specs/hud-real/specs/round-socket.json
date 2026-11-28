@@ -1,12 +1,13 @@
 {
   "id": "round-socket-events-v1",
-  "status": "candidate",
+  "status": "canonical",
   "source": "public/assets/ui/hud-real/events/panel-bodytop.webp",
   "output": "public/assets/ui/hud-real/controls/round-socket-normal.webp",
   "cropSourcePx": [276, 10, 392, 126],
   "shape": "circle-alpha-feather-0.7px",
-  "usage": "data-ctl=round shared control socket for filters, sort, close and small round HUD commands",
+  "usage": "data-ctl=round shared control socket for filters, sort, close and small round HUD commands; ALSO the canonical source of the time-control sockets (round-time-socket{,-hover,-pressed}.webp) via scripts/hud-real/build-time-socket-canonical.py",
   "generator": "scripts/hud-real/build-round-socket-control.py",
   "reference": ".mw/specs/hud-real/refs/ref-round-filter-sockets-2026-11-26.png",
-  "plan": "PLAN-136"
+  "plan": "PLAN-136",
+  "ruling": "Director 2026-11-28: «B è quello canonico da usare» — every round HUD socket derives from this asset; mockup-extracted and AI-redrawn (Gemini/ChatGPT) socket variants were tried and rejected (pixel-art facets, seams, ambient rings) and must not be reintroduced"
 }

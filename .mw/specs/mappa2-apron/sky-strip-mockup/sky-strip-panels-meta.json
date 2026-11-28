@@ -1,0 +1,27 @@
+{
+  "width": 4096,
+  "height": 560,
+  "wrapBoundaryMeanAbsDiff": 0.37261903285980225,
+  "innerAdjacentMeanDiff": 0.47001132369041443,
+  "phases": [
+    {
+      "t": 0.02,
+      "panel": "dawn"
+    },
+    {
+      "t": 0.3,
+      "panel": "day"
+    },
+    {
+      "t": 0.62,
+      "panel": "dusk"
+    },
+    {
+      "t": 0.85,
+      "panel": "night"
+    }
+  ],
+  "influence": 0.16,
+  "source": "Gemini-generated painterly panels (.mw/runs/sky-gen/panel-*.png)",
+  "note": "stars/moon/sun separate final-scale layers; clouds painted into panels"
+}

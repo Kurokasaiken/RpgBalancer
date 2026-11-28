@@ -23,7 +23,9 @@ EVENTS_INTERIOR = ROOT / "public/assets/ui/hud-real/events/bar.webp"
 
 # Clean inner enamel of the previous production Events bar. The crop avoids
 # rails, medallions, red gem and ornaments.
-EVENTS_INTERIOR_CROP = (205, 50, 795, 134)
+EVENTS_INTERIOR_CROP = (102, 42, 746, 132)
+EVENTS_INNER_ICON_CROP = (86, 47, 178, 141)
+EVENTS_INNER_ICON_OUTPUT = ROOT / "public/assets/ui/hud-real/events/inner-icon.webp"
 
 # Source-space anatomy of the painted capsule end. Only the outer terminal rim
 # is preserved; the inner parenthesis-shaped ornament is part of the removed
@@ -99,7 +101,22 @@ def events_interior_texture(size: tuple[int, int], rect: tuple[int, int, int, in
     return texture
 
 
+def extract_inner_icon() -> None:
+    """Extract the old Events compass/medallion as a separate transparent asset."""
+    from PIL import ImageFilter
+
+    source = Image.open(EVENTS_INTERIOR).convert("RGBA")
+    icon = source.crop(EVENTS_INNER_ICON_CROP).convert("RGBA")
+    mask = Image.new("L", icon.size, 0)
+    draw = ImageDraw.Draw(mask)
+    draw.ellipse((3, 1, icon.width - 3, icon.height - 1), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.2))
+    icon.putalpha(mask)
+    icon.save(EVENTS_INNER_ICON_OUTPUT, "WEBP", lossless=True)
+
+
 def regenerate() -> dict:
+    extract_inner_icon()
     im = Image.open(SOURCE).convert("RGBA")
     arr = np.array(im).astype(np.float32)
     h, w = arr.shape[:2]
@@ -172,6 +189,7 @@ def regenerate() -> dict:
     return {
         "output": str(OUTPUT.relative_to(ROOT)),
         "ornament_output": str(ORNAMENT_OUTPUT.relative_to(ROOT)),
+        "inner_icon_output": str(EVENTS_INNER_ICON_OUTPUT.relative_to(ROOT)),
         "source": str(SOURCE.relative_to(ROOT)),
         "rect": [x0, y0, x1, y1],
         "changed_pixels": int((diff > 0).sum()),

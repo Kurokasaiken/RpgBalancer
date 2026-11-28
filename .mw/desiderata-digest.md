@@ -3,10 +3,10 @@
 > File in read-list AGENTS.md. Generato meccanicamente da
 > `npx tsx scripts/ledgerSplit.ts desiderata digest` — deterministico,
 > non editare a mano. Il canonico `.mw/desiderata.md` (sha256
-> eae71073ebb8326f…, 38 sezioni v1–v38)
+> 6bae7a2eba75708e…, 39 sezioni v1–v39)
 > resta BYTE-INTATTO ed è l'unica fonte per lo slice tooling
 > (`mw-desiderata-slice`/`desiderata_slice`).
-> Questo digest: indice completo + corpo verbatim di v27–v38
+> Questo digest: indice completo + corpo verbatim di v28–v39
 > (suffisso più grande ≤ 50000 char).
 
 ## Indice delle versioni
@@ -49,62 +49,9 @@
 - **v36** — Sistema vivo di contratti per-componente, integrazioni e test sincronizzati su `/game` — *User-stated*
 - **v37** — Astrolabio: silhouette a famiglia uniforme per board, morph accoppiato — sulle soglie 10%/35% e sulla copertura qualitativa)
 - **v38** — Expedition planning UI: assorbimento strutturale del mockup approvato — dopo il dibattito multi-AI `20261115-wanderlust-ui-plan` e i ruling D6 edge-tab /
+- **v39** — Mare aperto PLAN-135: scogli/isolette/faro come geografia e luoghi latenti — dopo il chiarimento *"anche potenziali luoghi alcuni"*)
 
-## Corpo verbatim — v27–v38
-
-## v27 — `QuestTheatre`: la quest nel gioco reale è una storia a nodi che aspetta ai bivi
-
-**Status:** `FROZEN`
-**Date:** 2026-10-06
-**Authorized by:** Fausto
-**Reason:** avallo via «avallo» in sessione esplorativa (R-088), dopo discussione della proposta ChatGPT «Presentazione della quest» (share `6ac5017a`).
-
-**Relazione con altre desiderata:** non modifica il gameplay — la catena S1 (`PARTY → QUEST → PHASE → SITUATION → APPROACH → CHECK/CHOICE → CONSEQUENCE`) e QUEST_RULES restano invariate. Definisce **presentazione e semantica temporale** della quest sulla superficie canonica `/game`. v3/v4 restano fonte per il contratto dei pannelli (FloatingPanel: spostabile, riducibile a icona, non bloccante); il teatro eredita il container e ne cambia contenuto e scala. Il lab S1 resta sperimentale e fuori scope.
-
-### User-stated
-
-1. Scelte e skill check **non si risolvono automaticamente**. Solo il tempo scorre.
-2. La quest si ferma alla prima fase che richiede il giocatore e **aspetta ai bivi** — *"una storia a nodi che mi aspetta ai bivi"*.
-3. Il tempo reale pre-paga le durate: chi apre in ritardo gioca le fasi pendenti una dopo l'altra senza attese; *"il gameplay è identico"*.
-4. Direzione **B**: `QuestTheatre` come componente nuovo — stage renderer (narrative / choice / check / consequence / reward) che **ospita** i contenuti esistenti (chronicle, skill check, reward panel, kit, log) dentro `FloatingPanel`, con modalità **expanded**.
-5. **Scartati dalla proposta ChatGPT:** stato narrativo (`IN DANGER` / `RETURNING`) e livello di pericolo implicito — *"nn mi interessa"*.
-
-### AI inference (derivata, marcata come tale — interpretazione avallata con il punto 3)
-
-- Una fase **senza decisione** (puro viaggio, puro evento narrativo) si auto-completa allo scadere del suo tempo: la quest si ferma solo davanti a un bivio, un check o un checkpoint.
-- Se il giocatore guarda *live*, le fasi arrivano man mano che i loro timer completano; i bivi lo aspettano.
-- «Il mondo continua a esistere» resta un requisito percettivo (Pillar 1): il teatro non deve coprire lo stato del mondo più del necessario — coerente con v4 (nessun backdrop).
-
-### Candidate dalla proposta (da validare nel piano)
-
-- **Timeline narrativa** = traccia dei nodi passati + prossimo nodo noto; il futuro ignoto non si mostra, nemmeno come `?` — coerente con QUEST_RULES §2 (stat primaria sempre rivelata, resto intel-gated).
-- **Party strip** sempre leggibile; **decision panel** per check/scelte (probabilità, conseguenze, assistenza disponibile).
-- **Expedition kit** come drawer (non sempre visibile); **chronicle/log** con timestamp narrativi.
-- **Retreat** sempre presente ma distinto, con **anteprima delle conseguenze** al click.
-- **Art cinematografica** che porta il peso emotivo; UI sobria, quasi da libro illustrato.
-- **Header** con titolo + obiettivo (e deadline se esiste).
-
-### Cosa questo NON autorizza
-
-- Nessuna auto-risoluzione di scelte, skill check o checkpoint — nessun default policy silenzioso.
-- Nessun pannello modale bloccante né backdrop: vale v4 integralmente.
-- Nessun duplicato di `QuestChronicle` / `MilestoneCheckModal` / `QuestRewardPanel`: il teatro *ospita*, non rifà (invariante Component Reuse).
-- Nessuna implementazione prima del planner: v27 è desiderata, non mandato di esecuzione.
-- Nessuna applicazione al lab S1 (sperimentale) né alla superficie deprecata.
-
-### Still unresolved
-
-- Forma esatta della modalità expanded (quanto del mondo resta visibile; docked vs floating massimizzato).
-- Se più quest contemporanee = più teatri, o una quest attiva alla volta.
-- Come il teatro segnala "la quest chiede attenzione" quando è ridotto a icona (halo POI, tick sul day-clock, entrambi).
-- Destino del modello v3 (fasi temporizzate auto-risolte) quando il teatro arriva sulla superficie: convergenza o coesistenza.
-
-### Emendamenti approvati
-
-- **Deroga R-199 (2026-10-16):** la schermata di esito/ricompensa NON è ospitata nel teatro (contravviene al punto 4 «ospita… reward panel») — `QuestRewardPopup` è una placca page-level non-modale montata fuori dal DOM della finestra; il teatro conserva la narrativa di chiusura. Richiesta verbatim del Director: *"quando la quest finisce la schermata di reward deve essere un componente /popup esterno, nn all'interno della quest stessa"*. Valgono comunque v4 (niente backdrop/modali) e Component Reuse (corpo = `QuestEpilogue` condiviso).
-- **Deroga R-199 (2026-10-16):** i companion opzionali (party/belt/log) partono **chiusi di default** (`questWindow.companionsDefaultOpen: false`) — revoca il «tutto visibile» di R-196, richiesta verbatim *"i componenti opzionali devono essere chiusi d default"*.
-
----
+## Corpo verbatim — v28–v39
 
 ## v28 — Luce dinamica 2D sulla mappa dipinta: ombre nuvole, god rays, luci su POI/landmark
 
@@ -575,3 +522,64 @@ alla futura Chronicle docked (niente tab pendente);<!-- REQ:v38-states --> stati
 minimi: CTA disabilitata+motivo, slot party vuoto/pieno, empty-state edge-tab,
 journey "N days"+totale;<!-- REQ:v38-invariants --> tutto via skinConfigRegistry,
 config-first, i18n EN/IT, primitivi esistenti; niente overlay sulla mappa.
+
+## v39 — Mare aperto PLAN-135: scogli/isolette/faro come geografia e luoghi latenti
+
+**Status:** `FROZEN`
+**Date:** 2026-11-27
+**Authorized by:** Fausto — *"approv"* (avallo sulla candidata R-394 presentata in sessione,
+dopo il chiarimento *"anche potenziali luoghi alcuni"*)
+
+### User-stated (parole del Director)
+
+1. «guarda questa mappa, adesso che abbiamo + mare aperto, cosa facciamo? aggiungiamo
+   qualche scoglio in +? qualche isoletta? il faro?» — il problema esplorato è la
+   popolazione/geografia del mare aperto dopo il reframe 0.90.
+2. «anche potenziali luoghi alcuni» — alcuni elementi aggiunti possono essere luoghi
+   futuri, non solo decorazione visiva.
+
+### AI inference (derivata, marcata come tale)
+
+3. La fork texture-only del mare interno non è materiale a riposo: non è la direzione
+   principale e non va promossa di per sé.
+4. Il mare aperto deve restare leggibile: pochi elementi, gerarchia chiara, nessun
+   affollamento da arcipelago.
+5. Gli elementi vanno distinti in due classi:
+   - **scogli/reef decorativi** — piccoli, non interattivi, senza affordance da POI;
+   - **luoghi latenti** — micro-isola e/o faro-isola visualmente memorabili, attivabili
+     in futuro da quest/eventi/stato reale.
+6. Un luogo latente è geografia dipinta, non un medaglione velato: resta coerente con il
+   ruling PLAN-135 che scarta il POI ignoto come icona bloccata/velata.
+7. Le navi restano un sistema dinamico separato: nessuna nave cotta nel dipinto.
+8. Nord/cielo non sono il terreno giusto per spendere dettagli importanti finché la fase
+   cielo resta aperta.
+
+### Cosa questo NON autorizza
+
+- nessuna modifica a pack canonico, runtime `/game`, maschere, rotte navali o POI reali;
+- nessun batch di nuovi POI o meccanica gameplay;
+- nessun affordance visivo cliccabile/velato per luoghi non ancora attivi;
+- nessun affollamento del mare aperto;
+- nessuna nave cotta nel dipinto;
+- nessuna implementazione senza visual-fork offline e ruling esplicito.
+
+### Still unresolved
+
+- numero, posizioni e dimensioni precise dei reef/scogli;
+- se il faro entra nel primo batch o dopo;
+- quale micro-isola può diventare luogo latente;
+- metodo costruttivo: compositing da mare/coste esistenti, paintover o generazione mirata;
+- riflessi futuri su maschere mare/terra, rotte navali, coordinate gameplay e POI reali.
+
+**Formulazione approvata (FROZEN):**
+<!-- REQ:v39-sparse-open-sea -->L'arricchimento del mare aperto deve essere rado e
+gerarchico: pochi scogli/reef e al massimo 1–2 luoghi latenti, mai un mare affollato;
+<!-- REQ:v39-two-classes -->scogli/reef decorativi e luoghi latenti sono classi visive
+distinte — i primi non devono sembrare interattivi, i secondi devono essere memorabili;
+<!-- REQ:v39-latent-no-affordance -->un luogo latente è geografia dipinta senza affordance
+UI finché una quest, un evento o uno stato reale non lo attiva — nessun medaglione
+velato o falso POI;<!-- REQ:v39-fork-first -->prima di qualsiasi produzione serve una
+visual-fork offline con mare pulito, reef sparsi e reef+luoghi latenti;
+<!-- REQ:v39-no-baked-ships -->nessuna nave viene cotta nel dipinto: navi e rotte restano
+dinamiche.
+

@@ -1,0 +1,15 @@
+Using the attached images only as visual reference, regenerate ONLY the central astrolabe medallion of the navigation bar.
+
+Do not redraw the navigation bar, the sockets, icons, map, or any background. Output one single square image containing only the isolated medallion, perfectly centered, on a pure black background.
+
+Design target:
+- ornate front-facing astrolabe / compass medallion;
+- antique gold concentric rings, precise symmetrical metalwork, elegant art-nouveau/fantasy craftsmanship;
+- deep emerald-green enamel and dark glass center;
+- four cardinal emerald dagger-shaped gems, especially a clean top and bottom point;
+- crisp silhouette, clean edges, high-end game UI asset quality;
+- no text, no letters, no watermark, no chain, no extra ornaments outside the medallion;
+- medallion fills about 90–94% of the square canvas, with a small black margin on all sides;
+- match the materials and palette of the reference: antique gold, emerald green, dark glass, subtle highlights.
+
+This must be a production-ready replacement for the central medallion only, not a full navbar redesign.

@@ -83,12 +83,54 @@ describe('stash shelf grid (INV-3)', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(CFG.items.length);
   });
 
-  it('seats filters in the header before close, keeps empty alcoves visible, and hides the scroll control at capacity', () => {
+  it('marks only the active filter for the shared warm Night 11 glow behaviour', () => {
+    renderPanel();
+    const all = screen.getByTestId('stash-filter-all');
+    const consumable = screen.getByTestId('stash-filter-consumable');
+    expect(all).toHaveAttribute('aria-pressed', 'true');
+    expect(all).toHaveAttribute('data-state', 'selected');
+    expect(consumable).not.toHaveAttribute('data-state', 'selected');
+    expect(all.style.backgroundImage).toBe('');
+    expect(all.style.boxShadow).toBe('');
+    expect(all.querySelector('img')?.getAttribute('src')).toBe('/assets/ui/hud-real/controls/stash-filter-icon-all-gemini.webp');
+
+    fireEvent.click(consumable);
+    expect(all).not.toHaveAttribute('data-state', 'selected');
+    expect(consumable).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('stash-filter-all')).toHaveAttribute('data-stash-filter-shape', 'pill');
+    expect(screen.getByTestId('stash-filter-all').textContent).not.toBe('');
+    expect(consumable).toHaveAttribute('data-stash-filter-shape', 'round');
+    expect(consumable).toHaveAttribute('data-state', 'selected');
+    expect(consumable.style.backgroundImage).toBe('');
+    expect(consumable.style.boxShadow).toBe('');
+    expect(consumable.querySelector('img')?.getAttribute('src')).toBe('/assets/ui/hud-real/controls/stash-filter-icon-consumable-gemini.webp');
+  });
+
+  it('keeps the emerald ribbon fixed at panel centre when the active filter changes', () => {
+    renderPanel();
+    const before = screen.getByTestId('stash-center-ribbon');
+    expect(before).toHaveStyle({ left: '50%', transform: 'translateX(-50%)' });
+    const rect = before.getBoundingClientRect();
+    fireEvent.click(screen.getByTestId('stash-filter-consumable'));
+    const after = screen.getByTestId('stash-center-ribbon');
+    expect(after).toBe(before);
+    expect(after.getBoundingClientRect().x).toBe(rect.x);
+    expect(screen.getByTestId('stash-filter-consumable')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  // INV:village-stash-panel.INV-6 — the close joins the Gemini Events-reference
+  // round family at the same 30px/header axis before the HUD-wide port.
+  it('seats filters and the Gemini-standard close in the header, keeps empty alcoves visible, and hides the scroll control at capacity', () => {
     renderPanel();
     const group = screen.getByTestId('stash-filters');
+    const close = document.querySelector<HTMLButtonElement>('button[data-panel-close]');
     expect(group.style.position).toBe('absolute');
     expect(group.style.right).not.toBe('');
     expect(group.style.left).toBe('');
+    expect(close).toHaveAttribute('data-stash-control-art', 'gemini-round');
+    expect(close?.style.top).toBe(group.style.top);
+    expect(close?.style.getPropertyValue('--round-size')).toBe('30px');
+    expect(close?.querySelector('svg')?.getAttribute('width')).toBe('16');
     expect(screen.getAllByTestId('stash-empty-alcove')).toHaveLength(Math.max(0, 15 - CFG.items.length));
     expect(screen.queryByTestId('stash-scroll-track')).toBeNull();
     expect(screen.queryByTestId('stash-mode-hint')).toBeNull();
@@ -106,8 +148,10 @@ describe('stash shelf grid (INV-3)', () => {
     const clientHeight = vi.spyOn(HTMLDivElement.prototype, 'clientHeight', 'get').mockImplementation(function () {
       return this.getAttribute('data-testid') === 'stash-shelf' ? 320 : 0;
     });
-    render(<VillageStashPanel config={overflowConfig} left={0} top={0} widthPx={320} zIndex={12} onClose={() => {}} />);
+    const { container } = render(<VillageStashPanel config={overflowConfig} left={0} top={0} widthPx={320} zIndex={12} onClose={() => {}} />);
     expect(screen.getByTestId('stash-scroll-track')).toBeInTheDocument();
+    expect(container.querySelector('img[src*="stash-scroll-track"]')).toBeTruthy();
+    expect(container.querySelector('img[src*="stash-scroll-thumb"]')).toBeTruthy();
     fireEvent.click(screen.getByTestId('stash-filter-all'));
     scrollHeight.mockRestore();
     clientHeight.mockRestore();

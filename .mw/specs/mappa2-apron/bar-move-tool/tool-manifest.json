@@ -1,0 +1,65 @@
+{
+  "baseline": ".mw/specs/mappa2-apron/recomposed-candidate-v12-manual-island",
+  "pieces": [
+    {
+      "id": "scoglio-barra",
+      "label": "A \u2014 scoglio sotto la barra (libero)",
+      "components": [
+        1,
+        6
+      ],
+      "cutout": {
+        "x": 1996,
+        "y": 0,
+        "width": 333,
+        "height": 179
+      }
+    },
+    {
+      "id": "roccia-est",
+      "label": "B \u2014 roccia est sotto la barra (libero)",
+      "components": [
+        9
+      ],
+      "cutout": {
+        "x": 2262,
+        "y": 68,
+        "width": 253,
+        "height": 245
+      }
+    },
+    {
+      "id": "massa-ne",
+      "label": "C \u2014 massa laterale NE (ferma per ruling 26/11)",
+      "components": [
+        2
+      ],
+      "cutout": {
+        "x": 2184,
+        "y": 0,
+        "width": 568,
+        "height": 765
+      }
+    }
+  ],
+  "barRects": {
+    "v1440x900": {
+      "rect": [
+        1806.9,
+        -6.7,
+        2522.9,
+        149.7
+      ],
+      "color": "#ffb02e"
+    },
+    "v2000x1024": {
+      "rect": [
+        2108.7,
+        58.1,
+        2686.0,
+        184.2
+      ],
+      "color": "#3ee6ff"
+    }
+  }
+}

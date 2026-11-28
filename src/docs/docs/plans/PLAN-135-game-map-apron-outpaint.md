@@ -414,7 +414,7 @@ Questa sezione prevale su ogni frase precedente in conflitto, incluse le parti d
 
 ## 16. Piano esecutivo sostitutivo — same-canvas `0.90 bottom-match` (handoff 2026-11-26)
 
-Questa sezione prevale su §15 e su tutta la traiettoria apron/outpaint precedente. È il resume point operativo per la prossima sessione: non riaprire il dibattito geometrico già chiuso, salvo nuovo ruling Director.
+**Nota 2026-11-27:** la geometria di §16.1 resta valida; la deroga nord (cielo) e il metodo di composizione di §16.3/§16.6 (candidate v2–v7) sono superati da §17. Questa sezione prevale su §15 e su tutta la traiettoria apron/outpaint precedente. È il resume point operativo per la prossima sessione: non riaprire il dibattito geometrico già chiuso, salvo nuovo ruling Director.
 
 ### 16.1 Visual ruling congelato
 
@@ -443,8 +443,8 @@ La mappa in `/game` non è una singola immagine piatta: il runtime usa il pack `
 
 1. **T16-A — Freeze macchina della geometria.** Creare `.mw/specs/mappa2-apron/final-composition-spec.json` con: dimensioni canvas, scala centro `0.90`, centro di scaling, shift `+58`, poligoni semantici Director, reference point isolotto basso, classificazione provvisoria `central|fixed|transition` e baseline sha256 sopra. Test permanente sul parsing/invarianti della spec. **Stato 2026-11-26:** spec minima creata e validata come JSON round-trip (2 pezzi semantici); mancano ancora classificazione `transition` raffinata e test permanente.
 2. **T16-B — Inventory asset/coordinate.** Produrre una matrice asset-by-asset e coordinate-by-coordinate: `regenerate`, `transform-central`, `fixed-identity`, `manual-review`. Coprire almeno layer base/nocanopy/hi/v2, `Foreground.webp`, canopy, sea/surf masks, `sea_zones`, tiles, grade, sea pattern/foam, region ids/territories, POI demo/reali, villages, invasion land/path, spawn/journey e qualunque config normalizzata. Nessuna integrazione prima che questa matrice esista.
-3. **T16-C — Compositore offline base.** Implementare `scripts/plan135/build-mappa2-recomposed-base.py` (o nome equivalente) che legge la spec, usa gli asset sorgenti produzione, separa le masse laterali tramite maschere authored/raffinate — non i soli poligoni grossolani — ricompone il centro scalato+shifted, preserva i fixed pixel e riempie il vuoto con mare pulito. Output in una directory candidata versionata, non overwrite diretto del pack canonico.
-4. **T16-D — Sea fill quality gate.** Prima strategia: ricostruzione procedurale/patch/inpaint controllato dai pixel mare esistenti, vincolata a non trascinare terra. Se la review human-eye mostra ghosting o mare troppo sintetico, STOP e decisione Director su generazione assistita mirata del solo mare. Nessuna generazione AI implicita.
+3. **T16-C — Compositore offline base.** Implementare `scripts/plan135/build-mappa2-recomposed-base.py` (o nome equivalente) che legge la spec, usa gli asset sorgenti produzione, separa le masse laterali tramite maschere authored/raffinate — non i soli poligoni grossolani — ricompone il centro scalato+shifted, preserva i fixed pixel e riempie il vuoto secondo la ownership della zona: mare pulito nello spazio marino, cielo nel nord esposto oltre la cresta secondo R-392. Output in una directory candidata versionata, non overwrite diretto del pack canonico.
+4. **T16-D — Mare+cielo quality gate.** Prima strategia mare: ricostruzione procedurale/patch/inpaint controllato dai pixel mare esistenti, vincolata a non trascinare terra. Prima strategia cielo: uso dei layer cielo/nuvole/cresta esistenti o di un cielo dipinto coerente, mai mare ricolorato che faccia sembrare le isole sospese. Il primo artefatto obbligatorio è il confronto a pari scala con la baseline approvata; se la review human-eye mostra ghosting, cuciture rette/orizzontali, transizioni sintetiche, isole sospese o mare troppo artificiale, STOP e decisione Director su correzione procedurale/generazione assistita mirata. Nessuna generazione AI implicita.
 5. **T16-E — Rigenerazione derivati.** Rigenerare o trasformare coerentemente tutti i derivati marcati `regenerate`/`transform-central` in T16-B: maschere, canopy, tiles, sea zones, grade, territory/region data e asset hi/standard necessari. Il criterio preferito è derivare dal base ricomposto, non patchare a mano ogni derivato.
 6. **T16-F — Coordinate gameplay remap.** Implementare una funzione di mapping documentata: punti `central` → scala `0.90` + shift `+58`; punti `fixed` → identità; punti `transition` → classificazione manuale registrata. Applicarla a POI, villages, invasion, spawn/path e config world-normalized. Test permanenti devono fallire senza remap.
 7. **T16-G — Integrazione candidata.** Collegare il pack candidato al manifest/runtime in modo config-first e reversibile. Non rompere `/mappa2-lab` e route esistenti; se serve una modalità side-by-side, resta dev-only e headless.
@@ -471,4 +471,208 @@ Obbligazioni blocking minime da tradurre in `verification.json` quando il task v
 
 **Resume point immediato:** iniziare da T16-A/T16-B, non dal compositing. Non usare più il crop-plan strip/Gemini di §§12-15 come traiettoria produzione.
 
-**Raccordo esecutivo R-392 (nord):** in T16-B classificare separatamente cielo, profilo della cresta, acqua e nuvole di contorno; T16-C/D applicano il sea fill solo alla maschera marina. T16-H verifica anche cime libere dal chrome e continuità ai lati del cielo. Geometria e remap di §16 invariati. Ruota diurna, moto delle nuvole, opzioni A/B e verifica visiva vivono in [PLAN-137, revisione nord](../../../../plans/PLAN-137-hud-night-11.md#revisione-nord-la-mappa-come-orologio).
+**Raccordo esecutivo R-392 (nord):** in T16-B classificare separatamente cielo, profilo della cresta, acqua e nuvole di contorno; T16-C/D applicano il sea fill solo alla maschera marina. T16-H verifica anche cime libere dal chrome e continuità ai lati del cielo. Geometria e remap di §16 invariati. Ruota diurna, moto delle nuvole e opzioni A/B: spostati in §18 (2026-11-27); direzione corrente §17.6.
+
+### 16.6 Micro-slice congiunta mare+cielo — handoff 2026-11-27
+
+Decisione operativa: **nessun nuovo piano**. Il lavoro mare+cielo resta dentro questa sezione di PLAN-135, con il comportamento cielo/clock governato da PLAN-137/R-392. La separazione degli owner è:
+
+- **PLAN-135 possiede** geometria `0.90/+58`, composizione offline, masse laterali, mare pulito, asset pack/derivati e remap coordinate;
+- **PLAN-137 possiede** comportamento temporale del cielo, ruota giorno/notte, nuvole lente, scia sole/luna e witness HUD;
+- **nessuno dei due** autorizza una seconda camera, un secondo apron o una candidate integrata prima del quality gate visivo.
+
+Stato reale da cui ripartire:
+
+- T16-A/B esistono in prima forma: `.mw/specs/mappa2-apron/final-composition-spec.json`, `src/ui/idleVillage/pixiSpike/finalCompositionTransform.ts`, test `tests/unit/idleVillage/finalCompositionTransform.test.ts` 7/7, inventario `.mw/specs/mappa2-apron/final-composition-inventory.json`;
+- compositore offline esistente: `scripts/plan135/build-mappa2-recomposed-base.py`;
+- candidate v4: `.mw/specs/mappa2-apron/recomposed-candidate-v4/mappa2-recomposed-candidate.webp`;
+- confronto obbligatorio creato solo dopo richiesta Director: `test-results/plan137-night11/plan135-candidate-vs-approved-board.png`;
+- esito della v4: **respinta** per cuciture rette/orizzontali, transizioni sintetiche, rischio isole sospese nel cielo, ghosting/sagoma triangolare e assenza di fit `/game` con HUD.
+
+Prossima slice esecutiva, in ordine:
+
+1. **MS-1 — diagnosi layer/maschere.** Non iterare alla cieca sulla v4: leggere compositore, spec e inventario; produrre una mappa delle zone `central/fixed/transition/sky/sea` e delle maschere realmente usate. Separare esplicitamente base mare/terra, backing statico del cielo, futura ruota dinamica, cresta e nuvole: il cielo animato di PLAN-137 non deve essere cotto nel layer sbagliato. Il difetto va attribuito al layer corretto prima di correggerlo.
+2. **MS-2 — candidate v5 offline.** Correggere il compositore: masse laterali preservate, centro `0.90/+58`, cielo solo nel nord esposto, mare pulito dove il mare resta, nessun mare ricolorato come cielo, nessuna linea di cucitura retta. Output nuovo in `.mw/specs/mappa2-apron/recomposed-candidate-v5/`, mai overwrite del pack canonico. L'output non è solo il composito dimostrativo: deve produrre/registrare anche maschere e layer separati necessari al runtime, così la ruota cielo dinamica può vivere dietro cresta/nuvole senza essere cotta nel mare o nella terra.
+3. **MS-3 — comparison gate prima di qualunque integrazione.** Produrre e leggere inline una tavola quadrata con: baseline geometrica approvata, candidate v5, diff/annotazioni, fit `/game` con HUD o crop equivalente. Se non è possibile fare fit runtime prima dell'integrazione, dichiarare che il fit è simulato. Il confronto dell'orizzonte deve rispettare il gate già registrato in PLAN-137: variante A cielo diretto contro la cresta e variante B sottile lama di mare solo ai fianchi dietro le nuvole; non decidere silenziosamente una delle due.
+4. **MS-4 — derivati/remap solo dopo gate verde.** Rigenerare derivati marcati e applicare il mapping coordinate central/fixed/transition; test permanenti devono fallire senza remap.
+5. **MS-5 — integrazione reversibile + witness runtime.** Collegamento config-first/reversibile, poi probe headless `/game` 1440×900 giorno/notte e confronto con baseline. Non mostrare una candidate isolata come prova finale.
+
+Blocco duro: se MS-3 non passa a occhio, fermarsi e presentare il problema; non integrare, non “migliorare” con effetti decorativi e non spostare il lavoro su Voce/nav/stash.
+
+## 17. Ruling Director 2026-11-27 — 0.90 solo continente, angoli fermi, nord a mare (metodo v8); cielo dopo
+
+Questa sezione prevale sulla deroga nord di §16.1/§16.6 («il vuoto oltre la cresta serve al cielo»), sul metodo di composizione di §16.3 T16-C/D e §16.6 MS-2 (candidate v2–v7), e sulla «Correzione geometrica esplicita» di R-392 per la sola parte «sopra invece di aggiungere mare aggiungiamo il cielo». **La geometria di §16.1 resta valida** (continente 0.90 +58, masse laterali stessa dimensione e posizione). Da oggi PLAN-135 è l'unico proprietario di tutto ciò che sta **dentro la mappa**, cielo compreso; PLAN-137 resta solo HUD (§18 raccoglie il materiale spostato).
+
+### 17.1 Parole del Director (verbatim, 2026-11-27)
+
+- «in basso, a destra e a sinistra vorrei lasciare gli tessi elementi come "bordi", quindi quelli e il "continente" andrebbero scalati separatamente allo stesso modo [...] questo lascerebbe qualche buco d mare tra le 3 terre che andrebbe rimepito correttamente, e sopra mettiamo qualche nuvola e se riusciamo cielo.» → prova v8 «a pezzi» (angoli scalati).
+- «aggiungi nuvole e cielo stellato del mockup» → prova cielo/nuvole a 0.90 e 0.82 (§17.6).
+- «0,9 e dietro le montagne mettiamo il cielo e nn il mare, se volessi lasciare solo la sera invece?»
+- «quindi direi: intanto lo facciamo cm il plan precedente e poi in caso proviamo ad aggiungere nuvole e cielo»
+- «quello ha senso se facciamo il cielo sopra, senza cielo la versione precedente era meglio» (riferito agli angoli scalati).
+
+**Esito:** geometria **§16.1** (solo il continente 0.90 +58; angoli fermi, coerente con R-387 «gli elementi ai 4 angoli devono essere mantenuti dove sono»), costruita con il **metodo v8** (§17.2); nord a **mare**. Angoli scalati, nuvole e cielo serale appartengono alla fase opzionale §17.6. Scala 0.82 scartata (continente ≈67% della superficie attuale).
+
+### 17.2 Geometria e metodo
+
+`visual-fork: skipped — geometria approvata dal Director (§16.1 «corretto», confermata 2026-11-27 «la versione precedente era meglio»), nessuna scelta estetica dell'agente; baseline prova v8 angoli fermi candidate.png sha256 62264178b1738f4a95a4b47d684dfc8f03d7bea27da3621539302df13f88fecb, da riconfermare al gate P2 — puntatore: .mw/specs/mappa2-apron/recomposed-candidate-v8-fixedcorners/candidate-meta.json`
+
+Canvas invariato `2752×1536`. Trasformazioni (`p' = a + (p − a)·s + d`):
+
+| pezzo | contenuto | trasformazione |
+|---|---|---|
+| continente | componenti terra non assegnate agli angoli | `s = 0.90` attorno a `(1376, 768)`, `d = (0, +58)` |
+| angolo sinistro | componenti terra >50% dentro il poligono Director `piece-1` + `Foreground.webp` sinistro | identità |
+| angolo destro | componenti terra >50% dentro `piece-2` + `Foreground.webp` destro | identità |
+
+Metodo v8 (`scripts/plan135/build-mappa2-pieces-candidate.py --corner-scale 1.0`), che sostituisce il compositore delle candidate v2–v7:
+- **Mare = un unico fondo NON scalato.** Si ritagliano solo terra + alone di acqua bassa (44 px, sfumatura 22 px); il fondo viene ripulito di terra + alone originali (+22 px) e riempito con campo colore a bassa risoluzione + dettaglio preso dal mare dipinto reale a offset deterministici (niente tile, niente rumore sintetico).
+- Il continente sfuma sui quattro lati del sorgente (120 px) per non produrre tagli dritti; gli angoli fermi non sfumano.
+- Ordine di disegno: fondo mare → continente → angoli → `Foreground`.
+- POI e coordinate world seguono la trasformazione del pezzo di appartenenza (P4).
+
+### 17.3 Evidenza (offline, mappa simulata; camera e HUD reali)
+
+- Prova angoli fermi: `.mw/specs/mappa2-apron/recomposed-candidate-v8-fixedcorners/`; tavole `test-results/plan135-pieces/board-cielo-fixedcorners-2000.png` e `-1440.png` (attuale a sinistra, prova a destra). Letto inline: cime libere dalla barra risorse a 2000×1024 e 1440×900; angoli identici a oggi; canali di mare fra continente e angoli senza cuciture rette, isole sospese o motivi ripetuti.
+- Prova angoli scalati (riferimento per §17.6): `.mw/specs/mappa2-apron/recomposed-candidate-v8-pieces/`, tavole `board-pezzi-*.png`.
+- Strumenti: cattura HUD `scripts/plan135/capture-hud-alpha-v2.mjs` (headless; aspetta fine boot e titolo, nasconde canvas e POI); tavola `scripts/plan135/build-pieces-board.py`. Limite: il fondo HUD è tolto per colore, bagliori ai bordi approssimati.
+- **Scoperta sui testimoni:** `scripts/plan135/capture-hud-alpha.mjs` (v1) fotografava il **velo di caricamento**; le tavole «fit HUD simulated» v6/v7 in `test-results/plan135-ms3/` non avevano la HUD vera.
+- **Difetti residui** (P1):
+  - **D2** ombre sott'acqua dipinte vicino alle coste del continente restano al vecchio posto quando la costa si sposta: allargare la ripulitura del fondo alle forme scure sommerse.
+  - **D3** mare riempito un po' più uniforme e meno turchese dell'originale.
+  - **D4** `masks/land_mask.webp` ha un tratto dritto con punta verticale sulla cima del continente (preesistente; produce un triangolo turchese se un layer usa la maschera come protezione). Verificare i consumatori runtime prima di correggerla.
+- **Non verificato:** 21:9, 1280×720, 1672×941; grade/notte/POI/chiome reali; navbar finale (SP-6).
+
+### 17.4 Task
+
+Ogni passo richiede lo stato garantito dal precedente. Tutto headless/background; nessuna finestra in primo piano.
+
+1. **P1 — Candidate v9 offline.** Correggere D2/D3, decidere D4. Output in `.mw/specs/mappa2-apron/recomposed-candidate-v9/`, mai overwrite del pack canonico. Esporre **fondo mare e pezzi terra come layer separati**, così §17.6 potrà inserire il cielo senza rifare la geometria.
+2. **P2 — Gate occhio (STOP se fallisce).** Tavola stessa camera/HUD reali a 2000×1024, 1440×900, 1280×720, 1672×941 e 21:9, con la **navbar finale** (`.mw/specs/hud-real/navbar-footprint.json` v2, SP-6). Pre-registrare regioni e condizioni: cime libere dai tre componenti alti; gap isolotto basso/navbar ≈24 px viewport (tolleranza da registrare); nessuna cucitura retta, ombra fantasma o isola sospesa. `NOT_COMPARABLE` non passa. Ruling Director.
+3. **P3 — Derivati.** Aggiornare `final-composition-inventory.json` (T16-B) con l'appartenenza per componente (continente / angolo fermo / fondo mare). Rigenerare **per script** ogni derivato con la stessa regola: layer base/hi/v2/nocanopy, chiome+manifest, `Mare*`, maschere terra/mare/costa/schiuma/`sea_zones`, tasselli, fogli grade, mountain shade/clarity, notte, bioluminescenza, `region_ids`/`biome_ids`. Mai ritocchi a mano per derivato (§2.6).
+4. **P4 — Remap coordinate.** `src/ui/idleVillage/pixiSpike/finalCompositionTransform.ts` già fa central→0.90+58 / fixed→identità: sostituire la classificazione `transition` manuale con l'appartenenza per componente di P3 e applicarla a POI, villaggi, invasione, spawn/path, `points.json`, `regions.json`, ancore meteo/land-life/sea-life e config world-normalized. Test permanenti che falliscono senza remap.
+5. **P5 — Integrazione reversibile.** Nuova versione del pack + switch config-first; `/mappa2-lab` e route esistenti intatte. **Stato 2026-11-28: fatto (R-399).** Builder `scripts/plan135/build-recomposed-pack.py` → pack `world/mappa2/rc/` (maschere rigenerate, 13 dataset coordinata rimappati, arte via symlink) + layer `base/layers/rc_*` (canonici intoccati) + `manifest.rc.json`; switch `MAPPA2_RECOMPOSED` in `mappa2ApprovedLook.ts`. Deferred: tile hi-res streaming (off), sway canopy (cotto nel base), sky-wheel disabilitata. Witness `witness/R399-rc-live.png` + board `board-rc-vs-reference.png`. **REVERTED 2026-11-30 (Director ruling):** *«nn t ho mai chiesto d rigenerarla … pieno d errori, pezzi mangiati dalla mappa … devi trovare la versione corretta»* — `MAPPA2_RECOMPOSED = false`, /game tornato al pack canonico (unico corretto: le tre versioni git di `base_flat` sono lo stesso dipinto). Artifacts rc/ dormienti in attesa di cleanup.
+6. **P6 — Witness runtime.** `/game` headless sulle viewport di P2, giorno e notte, pan/zoom/fit; confronto con la tavola approvata in P2; human-eye Director side-by-side.
+
+### 17.5 Contratto di chiusura (R-387, parte mappa)
+
+- `state` blocking: `npm run test -- tests/unit/idleVillage/finalCompositionTransform.test.ts` esteso all'appartenenza per componente (red-first: fallisce con la classificazione `transition` attuale) + test remap POI/coordinate (R-247).
+- `state` blocking: compositore deterministico (stesso input → stesso sha256) e validazione asset (dimensioni, manifest, nessun canonico sovrascritto).
+- Contratto `pixi-world-map`: INV-10/INV-11 Mode B-amend e INV-12 Mode B-add come da front matter, con `R-387` + questo ruling a BASE.
+- `human-eye` blocking: tavola P2 e witness P6, letti inline, stessa viewport.
+- Trappole ereditate: T-01, T-04, T-13, T-25..T-28, T-32..T-34; `expected_checks` di `.mw/surface-map.json` per `PixiWorldMap`.
+- `npm run lint -- <scope>`, `npm run build:check`, `npm run closure:lint`, `npm run governance:check`, `verify:bundle` (debito preesistente registrato, non aggirato).
+
+### 17.6 Fase successiva opzionale — nuvole e cielo serale (non battezzata)
+
+Si apre solo dopo P6 e su richiesta del Director. Idea registrata: **di giorno il nord resta mare; la sera il mare lontano si scurisce e diventa cielo stellato; di notte stelle dietro le cime.** Di notte mare lontano e cielo non si distinguono, quindi non contraddice la vista dall'alto; basta un solo cielo notturno con opacità dal clock esistente (`continuousDayFraction`), niente ruota a quattro fasi. Le nuvole restano tutto il giorno.
+
+**Se si fa il cielo, gli angoli si scalano** («quello ha senso se facciamo il cielo sopra»): angoli 0.90 verso il proprio spigolo basso (prova v8 «a pezzi», `--corner-scale` = scala) per liberare spazio in alto. Difetto noto di quella variante: **D1** scogliera in alto a destra tagliata dal bordo del dipinto, che scendendo sfuma come un fantasma → la coprirebbero le nuvole.
+
+Prove già fatte (offline): `scripts/plan135/build-mappa2-sky-clouds-layer.py` (sprite `fx/clouds/mappa2_cloud_01..13`, stelle `fx/sky/sky-wheel-stars.webp`; RGBA separati `sky-layer*.png`, `clouds-layer*.png`); tavole `test-results/plan135-pieces/board-cielo-*.png`. Esito: a 0.90 la fascia di cielo è sottile e in parte dietro le barre (effetto discreto); a 0.82 si legge come il mockup ma la mappa rimpicciolisce troppo. Orizzonte basso al centro (cime contro il cielo) leggibile; orizzonte alto al centro produce un alone ovale da evitare.
+
+Vincoli: stack fondo-mare → cielo (α × fase notte) → terra → nuvole; pausa/reload tornano allo stesso istante; reduced-motion = posa stabile; nessun pixel di cielo su terra; principio di reattività §18 invariato.
+
+### 17.7 Decisioni aperte
+
+- **D4** correzione di `land_mask.webp` e consumatori interessati.
+- **D-proto** cosa fare del prototipo già in `/game` dalla notte del 2026-11-27 (cielo nella vecchia maschera mare + stelle, `fx/sky/sea-glint.webp`, board SP-0e/SP-0f): spegnerlo subito via config o lasciarlo fino a P5. Non deciso dall'agente.
+- **SP-1** (candidate v5→v7): stessa geometria di §17 ma metodo superato e cielo nel nord non più richiesto; la sessione va informata (riga board non toccata da questa sincronizzazione).
+
+## 18. Appendice — materiale mappa/cielo spostato da PLAN-137 (2026-11-27)
+Spostato verbatim da `plans/PLAN-137-hud-night-11.md` su richiesta del Director («sposta»), link riallineati. **§17 prevale su tutto ciò che segue.** In particolare: il cielo nel nord liberato è superato da §17 (nord a mare); la ruota a quattro fasi resta materiale di riferimento, la direzione registrata è il cielo serale opzionale di §17.6. Principio di reattività, scarti e faro restano decisioni Director valide.
+
+### 18.1 — Sequenza esecutiva di PLAN-137, passi 6 e 6bis
+
+6. **Orizzonte nord, separato dalla HUD.** Usare la ricomposizione approvata in PLAN-135 §16, non il vecchio outpainting. Il vuoto nord diventa cielo dietro la cresta; nessuna seconda trasformazione di terra, POI o camera. Nuvole di contorno quasi ferme. Per il disegno del cielo in movimento, le alternative di raccordo e i gate, vedi la revisione sotto.
+6bis. **Scia sole/luna sul mare — aggiunta esplicita Director.** Dopo la prova del cielo, studiare una scia luminosa sulle zone mare legata al clock: oro/pesca spezzato ad alba e tramonto, argento controllato di notte. Non è una simulazione fisica né un riflesso speculare completo: una maschera/gradiente animato sopra l'acqua, tagliato fuori da terra, schiuma, rotte e oggetti navali. Deve seguire il pan/zoom come mondo, non schermo; intensità e posizione derivano dalla fase, senza introdurre una seconda fonte oraria. Prima prova in lab con tre stati (alba, tramonto, notte) e verifica con nuvole/rotte attive; reduced-motion = posa stabile. I cammei POI non entrano come nuovo lavoro perché il Director li segnala già esistenti; le tracce eventi restano collegate ai piani esistenti, non duplicate qui.
+
+### 18.2 — Revisione nord
+
+#### Revisione nord: la mappa come orologio
+
+**Deciso:** cielo al posto del riempimento marino a nord; cime libere dalla HUD; nuvole laterali ancorate con moto piccolo e lento. **Da provare, non battezzato:** ruota figurativa, eventuale lama di mare e fenomeni celesti. **Non richiesto:** cambiare la durata della giornata, illuminare i pannelli della HUD, aggiungere eventi di gameplay o aprire notifiche.
+
+1. **Geometria prima dell'arte.** Con T16-A/B del PLAN-135 identificare la maschera `cielo` separata da `mare`, `terra`, `nuvole` e `HUD`. Canvas 2752×1536, continente ×0.90/+58 world px, masse laterali ferme, gap dell'isolotto invariato. Niente schiuma, shader del mare o ombre marine proiettati sulle stelle. Testare il taglio con le barre montate, non solo sul dipinto libero.
+2. **Gate orizzonte (`selected: null`).** A: cielo direttamente contro la cresta, nuvole discontinue solo alle spalle. Più nitido; rischia una montagna ritagliata. B: stessa geometria, una lama lontana di mare visibile **solo ai fianchi**, in parte nascosta dalle nuvole. Dà distanza; una linea continua fa sembrare la mappa un diorama tagliato a metà. [Studio preliminare 2×2](../../../../.mw/specs/mappa2-apron/visual-fork/night11-north-study.png), A/B alla stessa scala in alba/notte: maschera di studio, non un golden. Prima della produzione: prova sul fit con HUD a 1440×900, 2000×1024 e 21:9. Nessuna opzione scelta dall'agente.
+3. **Una ruota dipinta, non quattro fondali.** Un solo giro contiene alba, giorno, tramonto, notte. Mostrare una porzione dell'arco dietro la cresta: ruota il cielo, mai nuvole di contorno, mare, montagne o HUD. Dipingere il raccordo 360°/0° come parte della stessa pennellata. Angolo = funzione monotona del progresso assoluto del clock esistente; archi e pendenze configurabili per fase, tangenti raccordate senza scatti. Le accelerazioni cambiano il ritmo apparente del cielo, non quello della simulazione. `ambientForPhase` resta la fonte di luce/calore; `nightShownAt` mantiene il giorno stabile alle velocità alte previste. Pausa, cambio velocità, tab inattiva, load e riapertura ritornano allo stesso istante senza rincorsa. La ruota è un principio pittorico: all'utente non devono apparire né mozzo né bordo del disco.
+4. **Luce e moto.** All'alba una lama pesca sulla faccia alta della neve, poi sul bordo superiore di un banco; al tramonto più rame sulle cime e ombre viola fredde nella valle; di notte neve blu leggibile, senza filtro blu sul testo o sulle risorse. Niente pulsazione globale. Per le nuvole laterali partire in lab da 2–4 px di escursione complessiva a 1440×900 in 25–45 s (ipotesi da tarare), sagoma grande stabile, lembi sfalsati. Nessun attraversamento della mappa o del picco. Queste non sono la tempesta di vetta né le ombre nuvolose già presenti. Reduced motion: pose stabili per fase, niente deriva, scie o bagliori rapidi.
+5. **Lessico astronomico, per gradi.** Ordinario: una costellazione riconoscibile anche senza linee, un pianeta non scintillante, nebulosità blu confinata a poche stelle. Occasionale: congiunzione sopra una sella; raro: luna blu di lore oppure luna piena ramata in eclissi. Una falce non diventa rossa per simulare un'eclissi lunare: il quadrante Time resta un simbolo di notte, non un secondo astro sulla mappa. **Cometa multi-notte — idea aggiunta dal Director:** una striscia chiara quasi impercettibile appare per più notti, cresce, passa vicino alla costellazione e poi sparisce; il ricordo nasce dal cambiamento progressivo, non da un flash. Deve restare dentro il cielo/ruota, mai sopra cresta, nuvole, mare o HUD. **Pioggia di stelle cadenti — idea aggiunta dal Director:** brevi scie rare e divergenti, non una grandinata di particelle; più credibile come ricorrenza nello stesso periodo dell'anno di gioco. Il progetto non mostra oggi un calendario/stagioni canonico abbastanza forte da governarla: fino ad allora resta candidata lab/seed o dipendente da una futura nozione di anno, non una feature di produzione già impegnata. Scegliere un solo evento pilota dopo la prova del giorno ordinario; valutare cadenza, esclusione reciproca e calendario persistente/seed prima di estendere `AmbientDirector`. Niente tiro casuale a ogni frame, ricompensa implicita, pop-up o nuova valuta.
+6. **Prova che il moto funziona.** Test permanente: stesso istante → stesso angolo e stesso evento dopo reload; monotonia e continuità ai quattro confini e al wrap; pausa immobile; high-speed/reduced-motion; maschera cielo fuori dal mare. Per cometa/pioggia di stelle: traiettoria e fase derivate da seed/calendario, mai casuali frame-per-frame; nessun pixel fuori dalla maschera cielo; reduced-motion le sostituisce con pose statiche o le disattiva. Clip headless WebGL a velocità reale per le nuvole + giro completo accelerato per leggere le fasi, senza ricavarne giudizi sulla velocità normale. Misurare spostamento dei lembi, frame time e texture rispetto alla baseline; confrontare gioco con/senza montaggio, nessuna intersezione cresta/chrome. Se si nota prima la rotazione che il cambio della luce, o il cielo compete con un allarme risorse, la prova non passa.
+
+**Ricerca per art direction, non texture da importare.** [Rare/SIGGRAPH, *The Technical Art of Sea of Thieves*](https://dl.acm.org/doi/10.1145/3214745.3214820): forme delle nuvole controllabili dagli artisti senza impegnarsi in una simulazione costosa. [Sucker Punch, VFX di *Ghost of Tsushima*](https://blog.playstation.com/2021/01/12/how-stunning-visual-effects-bring-ghost-of-tsushima-to-life/): più materiali concordi sulla direzione del vento rendono credibile il mondo; non serve più densità di particelle. [NASA, Merope](https://science.nasa.gov/missions/hubble/reflecting-merope/): prendere il ritmo dei filamenti, non trasporre una fotografia spaziale nel fondale. [NASA, eclissi](https://science.nasa.gov/moon/eclipses/) e [Blue Moon](https://science.nasa.gov/science-research/planetary-science/27jul_bluemoon/): distinguere il rame di un'eclissi dal blu fantastico del nostro mondo.
+
+### 18.3 — Critica della tavola — voci mappa
+
+- «Night 11» sopra una pianura gialla e nuvole bianche: la scritta dice notte ma il paesaggio dice mezzogiorno. Prima prova: nascondere il quadrante e chiedere di distinguere alba e tramonto dalla direzione della luce sulla neve, non solo dal colore del cielo.
+- Tre candidati non celesti: **meridiana di neve** (il primo sole percorre due creste, non tutto il continente); **il ponte racconta il ritorno** (due lumi varcano il ponte solo quando rientra davvero una spedizione, non traffico casuale); **la notte del borgo** (al tramonto si accendono prima le finestre sulla strada, poi quelle della piazza; l'osteria resta l'ultima luce sull'acqua). Tutti leggibili anche senza interazione, nessun segnale importante affidato alla sola animazione. Valutare un candidato alla volta. Non rivendere come novità arcobaleno della cascata, lucciole, fauna o rotte navali: già coperti da PLAN-089/092/101/103.
+
+### 18.4 — Censimento idee 2026-11-26 — parte mappa
+
+#### Censimento idee 2026-11-26 — audit implementato / previsto / nuovo
+
+Verifica su codice e indice piani (titoli/config, non audit di rendering completo).
+
+**Già implementato — non aggiungere:**
+- Percorso spedizione su /game: overlay continuo con linea percorsa, glint, marker del gruppo (`questJourneyRouteConfig.ts`). L'idea "fila di lumi" sarebbe un upgrade estetico di questo, non una feature nuova.
+- Hover territorio: la regione si illumina con bordo inchiostro e nome dopo 1 s (`PixiWorldMap.tsx`). L'idea "pozza di luce calda al passaggio sui POI" è una variazione di stile di qualcosa che esiste.
+- Fumo vulcano, cenere/braci con fase, meteo regionale, fauna, stormi, navi, cascata, suono di zona (PLAN-089…101).
+
+**Già previsto in altri piani — non duplicare:**
+- Fulmine delle corone temporalesche: già in PLAN-105 («fulmine da base della corona»).
+- Faro: valutato e rimandato in PLAN-089 («Faro: non per ora»). Il fascio notturno del faro richiede una ri-decisione esplicita del Director, non entra di default.
+- Finestre del borgo che si accendono al tramonto: già candidata in questo piano («la notte del borgo»).
+
+**Principio Director (2026-11-26):** «la mappa deve essere reattiva a cosa succede al giocatore, nn casualmente» — cambiamenti della mappa ammessi solo se legati a quest, eventi, scoperte o stato reale del gioco. Unica eccezione strutturale: il ciclo alba/giorno/tramonto/notte del cielo, che è il clock di gioco già approvato (la ruota), non decorazione ambientale. Alba e tramonto nel cielo sono quindi già previsti: sono le fasi della ruota stessa.
+
+**Scartati dal Director (2026-11-26):** respiro lento del vulcano; fumo dei camini del villaggio; raggi di luce all'alba dalle creste; POI ignoto come medaglione velato; cronaca miniata; cascata/linea di neve reattive al meteo. Motivo: cambiamenti ambientali o casuali, non reattivi. Possono rientrare solo se riproposti legati a eventi reali del gioco (es. il vulcano che si intensifica durante una minaccia attiva da quella regione).
+
+**Candidati confermati (mappa; i candidati HUD 1, 2, 7, 11 restano in PLAN-137):**
+3. **Lanterna a poppa delle navi di notte** (produzione, upgrade PLAN-101): un punto luce caldo sulle navi delle rotte esistenti dopo il tramonto.
+4. **Vento come unica variabile di config** (produzione): fumo vulcanico, lembi di nuvola, drappo di Voce, neve ventosa leggono la stessa direzione/intensità da config.
+5. **Sfocatura diorama cotta nell'arte dell'apron** (produzione, costo zero runtime): nuvole e quinte degli angoli leggermente sfocate nel dipinto, mai sfocatura in tempo reale.
+6. **Aurora boreale rara nel cielo nord** (lab): due texture a bande in scorrimento lento dentro la maschera cielo; in esclusione con gli altri eventi celesti e preferibilmente agganciata a calendario/evento, mai tiro casuale.
+8. **Stelle riflesse nel lago** (lab): pochi punti fermi della costellazione sul lago della cascata di notte; dispositivo che rende scopribile l'eclissi (il riflesso si spegne prima che si noti la luna).
+9. **Nebbia mattutina nelle valli** (lab, estensione PLAN-098): banco basso sul fiume all'alba che si dissolve in 30–60 s; candidata più debole per il principio di reattività — valutare in lab se legarla a condizioni di gioco reali o scartarla.
+10. **Faro sulla costa** (lab→produzione, ri-decisione Director 2026-11-26 «Potremmo aggiungere un faro in effetti» — supera il rinvio PLAN-089 «non per ora»): di notte un fascio lento spazza il mare e tocca le navi delle rotte esistenti. Dipendenza: serve un edificio/torre faro sulla costa — verificare se nella mappa esiste già una struttura adatta o se va dipinta come scenario addition prima del fascio.
+
+Regole di famiglia: un solo evento celeste raro per notte (aurora, cometa, pioggia di stelle, eclissi in esclusione reciproca); gli upgrade entrano uno alla volta, mai in batch; ogni candidato deve dichiarare a quale stato di gioco è agganciato prima di entrare in produzione.
+
+### 18.5 — Villaggio
+
+#### Villaggio: prima la lettura, poi la luce
+
+Decisione registrata come riferimento, non ancora direzione di produzione: anche proporzioni e disegno delle case di Night 11 sono preferibili; la luce probabilmente contribuisce ma non spiega tutto. Il primo confronto era errato (cascata invece del borgo). Studio corretto 2×2 sul plate reale `cottages-none-none-none.webp` contro il crop di Night 11: [colore e valori](../../../../.mw/specs/mappa2-apron/visual-fork/night11-village-read.png). La differenza non è solo luce: le case attuali sono tre casette isolate quasi identiche; nel riferimento i volumi si aggregano in cortili, i tetti hanno pendenze e luci diverse, sentieri e radure chiudono la composizione. Però il riferimento è anche più denso: non copiare densità o disposizione senza la matrice dello stage.
+
+1. **Gate di lettura (`selected: null`) — gerarchia, non architettura.** A: mantenere posizioni/orientamenti del borgo e correggere valori, tetti, direzionalità. B: rifare le forme volume/tetto/annesso ripensando la gerarchia delle masse. Ogni variante: di giorno e al tramonto, alla distanza di lettura normale di /game; confronto anche in bianco e nero. Non sono scelte layout riqualificanti perché la matrice T16-B governa posizioni e coordinate.
+2. **Misura delle forme, non una copia.** Estrarre in un crop hi della produzione: quante case, rapporto fronte/tetto, angoli dei tetti, direzioni delle ombre, quanto terreno tra case e strade. Registrare per ogni edificio volume principale, annessi, orientamento del tetto, faccia illuminata e contatto col suolo (nella stessa matrice). Fare una prova speculare in Night 11, senza copiarne una casa specifica.
+3. **Ipotesi di luce da verificare.** L'illuminazione del progetto sembra più piatta perché il sole non bacia i tetti come una faccia dominante, l'ombra delle case non chiude verso il suolo, chiome e case non condividono una stessa direzione. Verificare separatamente: illuminazione diretta, contatto col terreno, unità fra edifici/vegetazione. Il campo in bianco e nero rivela se bastava la luce o serve forma.
+4. **Vincoli.** Le famiglie `village_stage_0..N` e il pilot T-012 restano la direzione evolutiva; questo gate vale sullo stage esistente prima di aggiungere stadi. Nessuna trasformazione arbitraria di edifici o POI: tutto passa dalla matrice T16-B e dal remap di PLAN-135. Lavoro headless, budget e profilo materiale invariati.
+5. **Esito.** Red-first su borgo luce/valori nel file owner appropriato (`tests/unit/idleVillage/mappa2ApprovedLook.test.ts` oppure `timeOfDay.test.ts` se resta una proprietà del clock) e human-eye sulla tavola 2×2 decisiva. Il gate non produce produzione prima del ruling.
+
+### 18.6 — Battesimo operativo 2026-11-27, punti 5 e 6 (storico)
+
+5. **Cielo nord.** Prima produzione: cielo dipinto dentro la maschera mare nord, dietro cresta e nuvole, con base giorno oscurata dal sistema notte esistente e stelle che emergono solo di notte. Il moto è una rotazione/scorrimento lento deterministica dal clock, non camera né secondo orizzonte. La scia sole/luna sul mare entra solo come velo controllato clock-driven se non compromette layer/performance; altrimenti resta fuori dal bundle.
+6. **Incremento 1, non riduzione del mandato.** La sostituzione pittorica integrale di Voce/nav/trio, il rifacimento S1–S9 dello stash e il gate villaggio non sono chiusi nel primo incremento e restano lavoro obbligatorio successivo. In più il Director ha corretto esplicitamente la traiettoria: il lavoro sul cielo va **unito** al reframe della mappa di PLAN-135 §16 — centro mare+continente a scala `0.90` con shift `+58px` world — e lo spazio liberato a nord non va riempito con mare sintetico ma con **cielo**. Il cielo dentro la maschera mare esistente realizzato nella notte 2026-11-27 è quindi solo un prototipo parziale: non soddisfa il mandato finché non esiste la ricomposizione/coordinate remap di PLAN-135 e il nord esposto diventa cielo.
+
+### 18.7 — Confronto candidate e handoff mare+cielo (storico, superato da §17)
+
+#### Confronto candidate reframe/cielo contro mockup approvato (2026-11-27)
+
+Prima tavola di confronto, richiesta dal Director perché mancava: `test-results/plan137-night11/plan135-candidate-vs-approved-board.png`. La cella A è il mockup approvato PLAN-135 `0.90 bottom-match` (ancora con mare a nord, quindi riferimento geometrico, non direzione finale del cielo); la cella B è la candidate offline v4; la cella C la differenza amplificata; la cella D il fit HUD approvato. Esito: candidate **respinta al quality gate visivo** — cuciture orizzontali/rette, transizioni sintetiche, isole che rischiano di leggersi sospese nel cielo, sagoma triangolare/ghosting e nessuna verifica nel fit `/game` con HUD. La candidate resta offline e non va integrata in produzione in questo stato.
+
+#### Handoff congiunto mare+cielo — nessun nuovo piano (2026-11-27)
+
+La direzione corretta è eseguire una micro-slice dentro PLAN-135 §16.6, non aprire un terzo piano. Per questo piano restano proprietà di PLAN-137 solo: ruota giorno/notte, cielo reattivo/clock-driven, moto lento delle nuvole, scia sole/luna, integrazione percettiva con HUD e witness giorno/notte. Geometria, asset pack, composizione offline, mare pulito e coordinate restano proprietà di PLAN-135.
+
+Il lavoro già presente in `/game` — cielo nella vecchia maschera mare, stelle, scia mare e clock — è prototipo/incremento parziale. Non va rimosso automaticamente, ma non conta come completamento del mandato `0.90/+58 + cielo nord` finché la candidate ricomposta non passa il quality gate e il remap coordinate non è integrato.
+
+Ordine obbligatorio per la prossima sessione:
+
+1. diagnosticare layer/maschere prima di modificare il compositore, separando base, backing cielo, futura ruota dinamica, cresta e nuvole;
+2. costruire candidate v5 offline, non distruttiva, con layer/maschere runtime utilizzabili e non solo un composito dimostrativo;
+3. confrontarla a pari scala con baseline approvata e fit HUD prima di integrare, includendo il gate A/B già previsto: cielo diretto contro cresta oppure lama di mare solo ai fianchi dietro le nuvole;
+4. solo dopo gate verde rigenerare derivati, rimappare coordinate e integrare in modo reversibile;
+5. chiudere con witness `/game` headless 1440×900 giorno/notte letti inline.
+
+È vietato ripetere l'errore appreso in P-018: niente decorazioni/effetti nuovi prima della geometria, niente candidate isolata senza confronto, niente claim visivo senza immagine effettivamente letta.

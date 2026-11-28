@@ -37,11 +37,19 @@ export function HudRealRoundButton({ label, children, onClick, active = false, d
       <button type="button" data-hudreal-round="" aria-label={label} aria-pressed={active} {...buttonProps} disabled={disabled} onClick={onClick}
         style={{
           position: 'relative', width: size, height: size, padding: 0, border: 0, borderRadius: '50%', userSelect: 'none',
-          background: `url(${ASSET}) center / 100% 100% no-repeat`, cursor: 'pointer', display: 'grid', placeItems: 'center',
+          background: `url(${ASSET}) center / 100% 100% no-repeat`, cursor: 'pointer', display: 'grid', placeItems: 'center', overflow: 'visible',
           color: active ? '#f1d88a' : '#d8c68a', boxShadow: active ? '0 0 0 2px #e8c766, 0 0 12px rgba(240, 201, 135, 0.5)' : undefined,
         }}>
         <style>{SCOPED_CSS}</style>
         <span style={{ display: 'grid', placeItems: 'center', filter: 'drop-shadow(0 1px 2px rgba(3, 26, 30, 0.9))' }}>{children}</span>
+        {active && (
+          <span data-round-selected-pennant="" aria-hidden="true" style={{
+            position: 'absolute', left: '50%', bottom: -6, width: 10, height: 8, transform: 'translateX(-50%)',
+            background: 'linear-gradient(180deg, #6ee7b7, #1f8f68 72%, #b8933f 73%, #f1d88a)',
+            clipPath: 'polygon(50% 0, 100% 38%, 72% 100%, 28% 100%, 0 38%)',
+            filter: 'drop-shadow(0 1px 1px rgba(0,0,0,.75))', pointerEvents: 'none',
+          }} />
+        )}
       </button>
     </HudTooltip>
   );

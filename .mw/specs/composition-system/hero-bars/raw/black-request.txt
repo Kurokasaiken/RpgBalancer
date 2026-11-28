@@ -1,0 +1,1 @@
+Same image, change nothing else: replace only the magenta background with flat pure black #000000.

@@ -1,0 +1,38 @@
+{
+  "plan": "PLAN-136",
+  "ruling": "Director 2026-11-28: rim to edge, thin dark keyline, no dark annulus",
+  "cut": {
+    "center": [
+      58,
+      58
+    ],
+    "r": 43,
+    "featherPx": 1.5
+  },
+  "artifacts": [
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-socket-normal.webp",
+      "sha256": "8b4b9665f29cb698b645d837d4a56f20943d43d4152efaaf7ecfb6d32d7230e2"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-socket-normal-emerald.webp",
+      "sha256": "e3e90047f97ed88e2704b2be72c481d319490fe1bd727fa007f43a78a58f5a76"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-hover.webp",
+      "sha256": "1d17f181c0f079f107e21bf2836a8b4695062bda02424fc1a88c63f7d9237565"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-hover-emerald.webp",
+      "sha256": "fb8927547b62a2d9073f5527ac8352741e5b1c7d346e632de952e4b3b4683396"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-pressed.webp",
+      "sha256": "aac56de056b92d4feb886815c5c2d4218e53ecb42325f9ed351714ba5ec74624"
+    },
+    {
+      "artifact": "public/assets/ui/hud-real/controls/round-pressed-emerald.webp",
+      "sha256": "cca75cb40610eca7613e619e278afdd445d8a1c70136fe3ecbdb063eed2caf26"
+    }
+  ]
+}

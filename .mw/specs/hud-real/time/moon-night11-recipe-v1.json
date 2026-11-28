@@ -1,0 +1,47 @@
+{
+  "id": "moon-night11-v1",
+  "source": {
+    "path": ".mw/specs/hud-real/refs/ref-hud-night-11.png",
+    "sha256": "27a4ec7b8e1ed7dcc679d2bb6e830fc0af9f13039624b4ebc3ba8a434ed3e271",
+    "size": [
+      1672,
+      941
+    ],
+    "authority": "R-392 / PLAN-137 passo 4 — ref-hud-night-11.png battezzato dal Director"
+  },
+  "measurement": {
+    "cropBox": [
+      81,
+      31,
+      157,
+      107
+    ],
+    "centerInCrop": [
+      37.5,
+      37.5
+    ],
+    "sourceRadiusPx": 36.5,
+    "note": "radius stops inside the painted gold bezel; no overlapping astrolabe ornament enters the circular extraction"
+  },
+  "output": {
+    "runtimePath": "public/assets/ui/hud-real/time/moon-night11-v1.webp",
+    "masterPath": ".mw/specs/hud-real/time/moon-night11-extraction-v1.png",
+    "size": [
+      164,
+      164
+    ],
+    "alpha": "circular, feathered edge; runtime also clips to border-radius 50%",
+    "radiusPx": 79.0,
+    "runtimeSha256": "2228bf280679307fe2fefb314096233e289085ff4416ee4b7270c5b8ea856b5f",
+    "masterSha256": "315a0eaea35c83643c4db59dab4872a74e7704d1b3b13d9b89c9a2e1d31b17e2"
+  },
+  "process": [
+    "crop exact source pixels",
+    "Lanczos resize 76×76 → 164×164",
+    "apply circular alpha; no inpainting, cloning, generative fill, or drawn replacement"
+  ],
+  "runtimeSizesCssPx": {
+    "slimDiameter": 59.0,
+    "normalDiameter": 36.0
+  }
+}

@@ -1,0 +1,12 @@
+Use the attached image as the exact visual reference for the ornamental vertical scrollbar rail inside the fantasy stash panel. Generate ONE SINGLE isolated game-UI asset on a flat solid magenta background #ff00ff: the EMPTY vertical scrollbar TRACK only, with no thumb/slider inside.
+
+This must be the complete ornamental rail, not a simplified bar. Preserve every small construction detail visible in the reference:
+- very long, slim vertical dark emerald recessed groove;
+- continuous fine pale silver-metal edge lines running down both sides of the groove;
+- subtle segmented/pin-like metal marks along those side lines, not a smooth featureless tube;
+- pointed silver-metal top cap with the small crossed/branch-like fitting beneath it;
+- pointed bottom finial/cap in aged pale metal;
+- the ornate aged-gold/silver filigree and small leaf-like pieces clustered around the lower end of the rail;
+- narrow layered metallic borders and dark green enamel sides matching the reference.
+
+The rail must be perfectly vertical, front orthographic, centered, filling most of the image height, high resolution, crisp clean edges, isolated on the magenta background. No backing panel, no inventory grid, no emerald thumb, no extra object, no chain, no text, no watermark, no cast shadow on the magenta. Do not simplify it into a plain rod: the small caps, pins, edge lines and lower filigree are required parts of the asset.

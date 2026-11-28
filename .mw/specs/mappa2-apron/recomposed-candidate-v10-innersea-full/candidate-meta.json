@@ -1,0 +1,170 @@
+{
+  "schema": "mappa2-pieces-candidate/v2",
+  "scale": 0.9,
+  "cornerScale": 1.0,
+  "anchors": {
+    "continent": [
+      1376.0,
+      768.0,
+      0,
+      58.0
+    ],
+    "left": [
+      0,
+      1536
+    ],
+    "right": [
+      2752,
+      1536
+    ]
+  },
+  "halo": 44,
+  "removalExtra": 22,
+  "submergedExtra": 36,
+  "feather": 22.0,
+  "edgeTaper": 120.0,
+  "components": {
+    "continent": 26,
+    "left": 23,
+    "right": 17
+  },
+  "backdrop": {
+    "detailDonorOffsetsUsed": 11,
+    "detailCoverageInRemoval": 1.0,
+    "detailStrength": 0.75,
+    "colourDiffusion": {
+      "size": [
+        344,
+        192
+      ],
+      "iterations": 600,
+      "validCoverage": 0.1434,
+      "donorMeanRGB": [
+        12.82,
+        101.4,
+        124.6
+      ]
+    },
+    "donorLowfreq": false,
+    "detailTile": {
+      "source": [
+        456,
+        192,
+        200,
+        200
+      ],
+      "sourceCoverage": 1.0,
+      "mirrorTiled": true
+    },
+    "detailPatches": {
+      "patchSize": 192,
+      "spacing": 128,
+      "candidateSquares": 46,
+      "nodes": 286,
+      "coverage": 1.0
+    },
+    "detailRms": {
+      "rmsScale": 2.941,
+      "rawRmsScale": 2.941,
+      "capped": false,
+      "donorRms": 4.3657,
+      "synthRmsBefore": 1.4844
+    },
+    "midDetail": {
+      "strength": 0.35,
+      "patches": {
+        "patchSize": 192,
+        "spacing": 128,
+        "candidateSquares": 46,
+        "nodes": 286,
+        "coverage": 1.0
+      },
+      "rms": {
+        "rmsScale": 2.2593,
+        "rawRmsScale": 2.2593,
+        "capped": false,
+        "donorRms": 5.7956,
+        "synthRmsBefore": 2.5653
+      }
+    },
+    "spatialSea": {
+      "enabled": true,
+      "shelfStrength": 0.85,
+      "deepStrength": 0.6,
+      "broadStrength": 0.65,
+      "detailBoost": 0.35,
+      "distancePxInRemoval": {
+        "p10": 7.39,
+        "p50": 53.2,
+        "p90": 134.55,
+        "max": 228.91
+      },
+      "shelfBandPx": [
+        8,
+        30,
+        95,
+        165
+      ],
+      "deepBandPx": [
+        110,
+        210
+      ],
+      "tonalP90": 10.7349,
+      "broadPatches": {
+        "patchSize": 224,
+        "spacing": 168,
+        "candidateSquares": 15,
+        "nodes": 170,
+        "coverage": 1.0
+      },
+      "broadRms": {
+        "rmsScale": 1.8363,
+        "rawRmsScale": 1.8363,
+        "capped": false,
+        "donorRms": 7.6336,
+        "synthRmsBefore": 4.1569
+      },
+      "colourModel": "shelf +[3,20,18]; deep -[0,18,25]; tonal donor residual direction [0.15,0.75,1.0]"
+    },
+    "removalCoverage": 0.5408,
+    "removalRadius": 102,
+    "movingPiecesOnly": true,
+    "donorMargin": 70
+  },
+  "d4Decision": {
+    "composerLocalSanitize": true,
+    "canonicalMaskTouched": false,
+    "d4SeaLikePixelsRemoved": 5637,
+    "reviewWindow": [
+      850,
+      0,
+      1900,
+      270
+    ]
+  },
+  "layers": {
+    "seaBacking": "layer-sea-backing.png",
+    "continent": "layer-continent.png",
+    "leftCorner": "layer-left-corner.png",
+    "rightCorner": "layer-right-corner.png",
+    "foregroundLeft": "layer-foreground-left-corner.png",
+    "foregroundRight": "layer-foreground-right-corner.png"
+  },
+  "inputs": [
+    "layers/base_flat.webp",
+    "layers/Mare.webp",
+    "layers/Foreground.webp",
+    "masks/land_mask.webp",
+    "masks/sea_mask.webp",
+    "final-composition-spec.json#fixedSemanticZones"
+  ],
+  "notIncluded": [
+    "sky",
+    "clouds",
+    "grade",
+    "night",
+    "POI",
+    "canopy split",
+    "derived masks"
+  ]
+}

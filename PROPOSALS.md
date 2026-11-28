@@ -199,3 +199,16 @@ Fonte: `.mw/runs/r309-village-plates/pattern-candidate.md`
 1. `all: 'unset'` inline NON neutralizza gli pseudo-elementi: le regole su `::before/::after` sopravvivono sempre allo strip.
 2. `all:unset` riporta anche `position` a `static` → il `::before` assoluto del materiale base si ancora all'antenato posizionato più vicino (zona scroll `position:absolute`) e dipinge una fascia fuori dal bottone — un "rettangolo strano" visibile solo in runtime.
 3. Sotto `.skin-scope`, interattivi che non devono portare struck-bronze vanno esentati via attributo di scope (convenzione `[data-belt-rows]`/`[data-victory-report]`), mai affidandosi a `all:unset`.
+
+## P-018 — Decorazione prima della geometria: «incremento» che manca il mandato spaziale centrale (2026-11-27)
+
+**Stato:** proposta/pattern-candidate — istanza PLAN-137/R-392, collegata alle istanze storiche T-04/T-05/T-30 di falsa chiusura visiva.
+**Pattern:** `.mw/runs/learn-plan137-reframe-sky/pattern-candidate.md` §`geometry-before-atmosphere`.
+
+**Istanza.** Il Director aveva chiesto di unire reframe mappa e cielo («diminuire a 0,9 il continente, e sopra invece di aggiungere mare aggiungiamo il cielo»). L'esecuzione ha prima implementato cielo/stelle/scia nella maschera mare esistente e solo dopo ha iniziato T16-A/B + compositore offline. Il primo confronto col mockup approvato non era stato prodotto; quando creato, la candidate v4 è risultata respinta per cuciture, transizioni sintetiche, isole sospese, ghosting e assenza di fit `/game` con HUD.
+
+**Cosa si propone (trappola candidata o estensione T-04/T-05):**
+1. Se il mandato è geometrico/strutturale, nessun effetto decorativo conta come avanzamento del mandato finché geometria, ownership layer e remap coordinate non sono almeno congelati.
+2. Il primo witness visivo di una candidate strutturale deve essere il confronto con baseline/mockup approvato a pari scala; una candidate isolata è incompleta per definizione.
+3. «Primo incremento» deve elencare i mandati espliciti scoperti nella stessa risposta in cui si dichiara completato.
+4. Quando due piani canonici si intersecano, scrivere una sezione/contratto ponte con owner e acceptance prima di implementare; non improvvisare il confine.

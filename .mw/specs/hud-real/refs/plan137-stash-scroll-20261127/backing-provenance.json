@@ -1,0 +1,14 @@
+{
+  "artifact": "public/assets/ui/hud-real/stash-frame-no-grid.webp",
+  "sha256": "b76df44642912cb5149be2cbb043b0ee13710a96048e81e653c5f0f1fb36f253",
+  "rawGeneration": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/raw/backing-no-scroll-0.png",
+  "rawSha256": "9abbfd99d4c7bf57c76dcaea214e6b23bf5f238950f976ee99ada1ca6ad245d2",
+  "prompt": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/prompts/backing-no-scroll.txt",
+  "sourceReference": ".mw/specs/hud-real/refs/plan137-stash-scroll-20261127/stash-frame-clean-reference.png",
+  "method": "Gemini regeneration; deterministic flood-fill alpha cut from flat navy, crop, resize to runtime geometry. No inpainting or patch reconstruction.",
+  "targetSize": [
+    1146,
+    831
+  ],
+  "request": "R-395"
+}

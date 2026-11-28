@@ -156,18 +156,13 @@ export const cassettoLayoutSchema = z
        *  bannerMarginPx − sunTipOverhangPx × fit so both components read at
        *  the same distance from their window edge. */
       sunTipOverhangPx: z.number().nonnegative(),
-      /** R-352: capsule heights measured on the signed slim art (design px —
-       *  the plain parallel band only, medallions/filigree/pendant ignored).
-       *  The resource bar renders scaled by `capsulePx.time /
-       *  capsulePx.resources` so the pair's bands read as one height. */
-      capsulePx: z.object({
-        time: z.number().positive(),
-        resources: z.number().positive(),
-      }),
-      /** R-376-bis (Director ruling 2026-11-21 sera — «sembra troppo piccolo
-       *  in proporzione al componente tempo… ingradiscilo in proporzione»):
-       *  multiplier on the capsule-pair ratio; at 1.2 the bar lands ~420×68.6,
-       *  width ≈ the banner's. */
+      /** R-396 (Director 2026-11-28, ruling C on the resources-bar fork): the
+       *  resource bar renders at the banner's band height
+       *  (`TIME_SLIM_BAR.h / RESOURCES_SLIM_BAR.h` — parity read from the
+       *  generated geometry, not from hand-measured capsule px). This
+       *  multiplier stays as the Director's proportion knob: 1.0 = exact
+       *  height parity, the bar lands ~330×54 (R-376-bis's 1.2 gave
+       *  ~420×68.6, retired with the teal fork). */
       resourcesBoost: z.number().positive().max(2),
 
     }),
@@ -209,12 +204,8 @@ const RAW_CASSETTO_LAYOUT_CONFIG: CassettoLayoutConfig = {
     chronicleReservePx: 468,
     sunTipOverhangPx: 10,
     minFitScale: 0.55,
-    /* Measured on the signed `bar-slim.webp` art (opaque band height at
-     *  interior columns): time 105/2 = 52.5, resources 114/2 = 57.0 (R-376
-     *  pointed-cap bar) — resources scales by ~0.921. */
-    capsulePx: { time: 52.5, resources: 57.0 },
-    /* R-376-bis: 1.2 × (52.5/57) ≈ 1.105 → barra ~419×68.5 a fit 1. */
-    resourcesBoost: 1.2,
+    /* R-396: 1.0 = esatta parità di banda col Tempo — barra ~330×54 a fit 1. */
+    resourcesBoost: 1.0,
   },
 };
 
