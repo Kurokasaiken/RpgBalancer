@@ -1,5 +1,67 @@
 # Session Handoff — 2026-10-14 (ultima voce: 2026-11-19)
 
+## 2026-11-28 — PLAN-138 composition system: T0+T1 committati, T4 board v2 in attesa pick Director
+
+- **PLAN-138 battezzato** (`status: in_progress`, commit `bc8b92da3`); dibattito multi-AI converged su artifact-r019 sha `b5db5c18f5e0d6b71a5b3545857b21d41dae8ac9a373414d12e074990debfb30`, run `.mw/runs/20261127-plan138-composition/`.
+- **T0 chiuso** (`.mw/specs/composition-system/t0-spike-result.json`): verdict **GO-B-only** — spike cv2 su totem-goblin pulito sul bordo (haloRatio 0.98) ma background painterly non separabile; Mode A layered rinviato al successore. Budget misurati su `/game` headless: `B_max`≈820 css px (libero sotto la barra), `headroomTop`≈18.4 design px, `F_min`=4; `frameRectPx` authored `{x:113,y:23,w:1284,h:225}` (shell 1534×250). Baseline 49 debiti closure:lint congelata in `known-baseline-failures.json`.
+- **T1 chiuso** (`.mw/specs/composition-system/materials-inventory.json`): 36 dipinti × 2 finestre 6:1 (w=min(1534,W)), rubrica D5, gate PASS — 33 dipinti con ≥2 bande strong. Script `scripts/plan138/t1-band-inventory.py` (fix per-image window size dopo bug x negativo sui 1024px).
+- **T4 board — iterazione in corso, pick Director in sospeso.** Dipinto pilota scelto dal Director: `incalzare-v2.png` (1024×434). Lezioni visive dal confronto con la reference `ref-eventi-bar-battle-empty-2026-11-27.jpeg` (v1 board bocciata): (1) il dipinto va nella **vignetta destra** (~x640→1335 raster), pannello ornato + zona testo a sinistra INTATTI; (2) lo strabordo richiesto dal Director è **3D**: elementi discreti ridisegnati **sopra** i binari oro (sopra E sotto), non pittura che continua dietro né rettangoli; (3) attenzione al residuo della scena d'assedio nel guscio — il campo interno è già dipinto, non vuoto.
+- Stato attuale: `scripts/plan138/bake-v2-3d.py` (canvas 1534×450 PAD=100; INNER 205,42,1130,190; VIGN_X0=640; overlay ellittici on-top + contact shadow; rail top ~y123-140 canvas, bottom ~y345-352). Board v2 `test-results/plan138-t4-board-v2/board-2x2.jpg` con 4 candidati (P-A gob-top+floor-bot, P-B bird+shrooms, P-C hive+ferns, Q totem-spears) — meccanismo 3D funzionante ma maschere ellittiche ancora "blob": next step = **maschere authored poligonali** attorno all'elemento scelto (maskability `con intervento` da inventario), poi mount in `eventsBarConfig.emptyHorizon` (nuova chiave, seam R-386, INV-15: `insets.top` mai modificato) + verifica bound per-candidato (k_c, candFrameRectPx, alphaBBox) + witness headless.
+- Ruling Director in sospeso: pick tra P-A/P-B/P-C/Q oppure nuova iterazione. Confronto reference-vs-candidati: `test-results/plan138-t4-board/reference-vs-candidates.jpg`.
+
+## 2026-11-28 — Island move tool offline
+
+Creato `.mw/specs/mappa2-apron/island-move-tool/index.html`: tool self-contained per trascinare il cluster isola ovest sopra una base senza isola, con originale sotto e export JSON/PNG. Script reproducibile `scripts/plan135/build-island-move-tool.py`; witness headless `tool-headless-witness.png` PASS (`images true`, coords iniziali x478 y698). Verifica overlay `tool-verification-2x2.png`: niente bordi rettangolari dopo fade/subtraction alpha; resta una piccola approssimazione di halo, quindi il posizionamento scelto va poi ribakato deterministicamente, non usare il PNG export come produzione finale senza review.
+
+## 2026-11-28 — v10snow baseline + reef v2 pronti per gate
+
+Fixati offline ownership isola e snowcap transparency. Baseline `.mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix-snowcap/candidate.png` sha `8998284ba9803aa8d9c6d296070f1866eb3d48d02940f1056b7f0772311cfbde`; validator PASS deterministico. Reef ribasati: `osr-west-south-islet` spostato a `(640,990)`; layer sha `b280c543a714f47b629d03748bbbb47f5587fc76c628264e33eb6ff72f6d737a`; composite `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v2-v10snow/candidate.png` sha `12b825e423610d77acfe8194c96bbedfa3107621878777f14eb5dc45b7e149ca`; validazione zero overlap, diff fuori layer 0, determinismo PASS. Witness inline `open-sea-reefs-v2-v10snow`. Resume: solo gate visivo Director; niente T4 prima del ruling.
+
+## 2026-11-28 — Snowcap transparency diagnostic, fix non iniziato
+
+Confermato artifact cima innevata trasparente in v9/v10. Non è v10-specifico: diff montagne v9→v10 = 0. Alpha layer continente sulla cima 10–57/255, `land_out=0`; causa composta: land_mask canonica non copre calotta alta + sanitizer sea-like può mangiare neve/roccia bluastra + edgeTaper attenua halo/terra vicino al top edge. Resume in thread nuovo: fix composer-local (nessuna mask canonica) separando solid land da taper e proteggendo snowcap ownership; rebuild candidate e board. Dettagli `.mw/bugs/20261128-island-ownership/.work/snowpeak-note.json`.
+
+## 2026-11-28 — Bug ownership isola: v10-islandfix offline pronto
+
+Director ha segnalato che l'isola vegetata ovest/sud-ovest non seguiva il continente. Root cause: ownership basata su overlap geometrico coi fixed polygons; componenti 18/19/21/24 erano `left`. Fix offline con `--continent-centroids` in `build-mappa2-pieces-candidate.py` + validator. Candidate `.mw/specs/mappa2-apron/recomposed-candidate-v10-islandfix/candidate.png` sha `245c125b62519180237978d47e782edbf5411155c73296c81f0537e287a74b6a`; validate PASS/deterministico; diff v9→v10 bbox `(265,573,787,967)` solo ovest.
+
+Resume: chiedere ruling Director su v10-islandfix. Se approvata, ribasare PLAN-139 reef composite da v9 a v10 e rivedere `osr-west-south-islet` perché ora troppo vicino all'isola corretta. Witness inline in `.mw/bugs/20261128-island-ownership/`. Nessun canonical pack/runtime/mask toccato.
+
+## 2026-11-28 — PLAN-139 T2 PASS; T3 visual gate richiesto
+
+- Reef layer deterministico `.mw/specs/mappa2-apron/open-sea-reefs/layer-open-sea-reefs.png` sha `471634e2e70e225655a49defce4f036d6f9bd99044c677bc2f8995f5d73c34e5`; rebuild hash-stable; validation PASS (3 approved, 1 latent, zero overlap land). Composite offline `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v1/candidate.png` sha `b87d87f3028a53cefe03dfcd654c84f637535fbd9262273574b4e1ef1499ae73`; diff fuori layer alpha = 0.
+- Witness full `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v1/board-open-sea-reefs-full-2x2.png` sha `39c1992fb06f708c2a19477bc4d2163b8bd08423d9bd0bfeea6867c6905c2a7e`; detail `.mw/specs/mappa2-apron/open-sea-reefs/open-sea-reefs-v1/board-open-sea-reefs-detail-3x3.png` sha `c91163f3b7dc9ab75716a0f9e627ec2f602f365d37553c89ca8a00a315f7190a`. La prima build aveva bordi rettangolari da bug float/uint8, corretta; donor singoli largest-component + foam attenuata.
+- Resume: chiedere Director se approva metodo deterministico/reef v1, vuole ridurre salienza/conteggio, oppure boccia e attiva fallback AI max 2 iterazioni. Non iniziare T4 maschere prima del ruling; nessun runtime/pack/canonico toccato.
+
+## 2026-11-28 — Ruling backing PLAN-139
+
+- Director ha scelto **A v9 baseline** per il backing mare dopo il confronto v11: preferisce la texture attuale nonostante il noise verticale/cloudy; offsetdetail/offsetmid restano varianti respinte/non scelte per ora. Resume: T2 reef può partire in thread nuovo usando v9 come base, senza ulteriore backing fix salvo nuovo ruling.
+
+## 2026-11-28 — PLAN-139 backing v11: resume critico prima di T2
+
+- Candidate offline v11 testate, nessuna integrazione. stablesea `9e8cc0aa19aa267aa9de1e69001847a1da5d4746bab6073e505e75f2c37d237b` quasi inutile (`coverageInRemoval 3.04%`); largepatch `88d71ead2267978e7430db9f7cac2dd88e94974ebdb6fbe5d81a83b656ab2f00` troppo graffiante; offsetdetail `94ba12e283dca7149785afaa039afe935333884dfb6b310bd847db92f3456fc6` promettente; offsetmid `81a0f24a3c53c70403f29e386ff456f1e1940ea98763977af95926967fcb784a` pulita ma forse troppo piatta.
+- Witness board: `.mw/specs/mappa2-apron/open-sea-reefs/east-open-water-review/board-backing-variants-2x2.png` sha `06f1b4a11eff8dffac87c369ce632b99bb1594e236ab83ae1213c7415805f26a`, `.mw/specs/mappa2-apron/open-sea-reefs/east-open-water-review/board-offsetmid-decision-2x2.png` sha `52a370b0f09b72a76edee7fd8d0ded32cbc1dac8a1515e252677149307b2a5aa`. La scelta non è fatta: chiedere Director A v9 / B offsetdetail / C offsetmid / blend futuro.
+- Script compositore parametrizzato con `detail-mode`, patch size/spacing, stable-sea margins; `py_compile` PASS. Non verificato full-map offsetmid/canali ovest/runtime/HUD. **Non iniziare T2 reef finché il backing non è scelto.**
+
+
+## 2026-11-28 — PLAN-139 T1 gate chiuso + mare est artifact backing
+
+- Placement approvati: `osr-west-north-reef`, `osr-west-south-islet` (latentCandidate), `osr-east-sea-stack` (ridurre salienza in produzione). `osr-east-north-reef` rejected. Catalogo gated `.mw/specs/mappa2-apron/open-sea-reefs/placement-catalog.json` sha `8a7842db9421bc91d9c1dc9764fc18d47351b7d4ee73a2d1445329236be8778c`; board dettaglio sha `f26c76f88766bc61961d9b8077dfa8b3ff3a0ef59903f6e9f412acd785c27748`.
+- Nuova evidenza mare est: `.mw/specs/mappa2-apron/open-sea-reefs/east-open-water-review/east-open-water-source-vs-backing-2x2.png` sha `9248de0d0979754474e4222f202d151f896b793ddfe579c9211717f11c76ff0a` e probe `.mw/specs/mappa2-apron/open-sea-reefs/east-open-water-review/east-open-water-space-probes.png` sha `59f89cdb23a8a65f9ccbd7f21173f5515c8a4729bd8cd7059749b761354dc199`. Il mare originale non ha la texture verticale/ripetuta; il backing isolato sì. Punti `(2380,570)`/`(2350,500)` sono mare finale ma dentro removal; `(2500,650)` fuori removal resta più naturale.
+- Resume point consigliato: decidere se testare offline un micro-fix backing “stable-sea preservation” prima di T2, oppure procedere T2 reef accettando il backing. Se si testa: modificare solo compositore offline, niente canonical pack/masks/runtime. Non è ancora autorizzato alcun asset production.
+
+## 2026-11-28 — PLAN-139 open-sea reefs battezzato; T1 in attesa ruling placement
+
+- Director ha detto «procedi» dopo il draft/evidence sheet: **PLAN-139 battezzato** come `plans/PLAN-139-open-sea-reefs.md`; spec sha256 `4f64e583db0715452e53b8660cd62b9cc0649a51507f84564188f716ae8fb61d`. Prima del battesimo sono stati incorporati i claim challenge: G2 solo prior qualitativo, deterministic-first come pilota, niente blanket-rule maschere, niente leaf runtime duplicato senza consumatore.
+- T1 prodotto offline: catalogo `.mw/specs/mappa2-apron/open-sea-reefs/placement-catalog.json` sha `ef60ba0ef00a744f378a0b02027dcd51428ce1575767301cec86e6e36f418b72`; board annotata `.mw/specs/mappa2-apron/open-sea-reefs/placement-annotated-full-half.png` sha `cc40132f06f7882a2d3e0cf992f2a1078eb054d4764dae640680701271be73ac`; board dettaglio `.mw/specs/mappa2-apron/open-sea-reefs/placement-detail-board-3x3.png` sha `f32e5c311d8d0e3127cb00b4d5eae56658d99ebc0c8342cb684a2e1797ba030a`. Script `scripts/plan135/build-open-sea-placement-catalog.py` exit 0; `py_compile` PASS.
+- Resume point: chiedere ruling Director su placement 1 `osr-west-north-reef`, 2 `osr-west-south-islet` (latentCandidate), 3 `osr-east-sea-stack` (ridurre salienza), 4 `osr-east-north-reef` (`needsDirector`, raccomandazione agente reject). Non iniziare T2 finché il catalogo non è approvato. Nessun runtime/pack/maschera toccato.
+
+## 2026-11-27 — R-395 addendum: stash scroll track v2
+
+- Director ha bocciato la prima `stash-scroll-track.webp` perché troppo semplificata («mancano molti pezzi») e ha chiesto rigenerazione Gemini. Nuova track v2 generata da reference x4, estratta senza repaint/patch e montata nello stesso path runtime; thumb invariato. Hash track v2 `358f2a50cca0751405ec0e2e5f2e5dfee407d605a0bfca08bcbfea03e1ee596d` (179×1948).
+- Witness/evidenza: `test-results/plan137-stash-rail/track-v2-comparison-board.png`, `witness-overflow-scroll-component-v2.png`, `witness-overflow-scroll-zoom-v2-x3.png`, `witness-scroll-r395-v2-report.json`. Test stash/skin 41/41 PASS, build:check PASS; closure/governance restano da rieseguire e ci sono debiti globali preesistenti.
+- Provenance completa: `.mw/specs/hud-real/refs/plan137-stash-scroll-20261127/scroll-components-provenance.json`; v1 respinta preservata in `rejected/stash-scroll-track-v1-simplified.webp`.
+
 ## 2026-11-25 — R-384: Lego board dei pezzi HUD
 
 - Director propone una pagina che mostri i pezzi dei componenti approvati/battezzati, divisi per tipo (background, pulsanti, cornici ecc.), con nomi identificativi e selezione sì/no per costruire un vocabolario LEGO. Registrata in `RICHIESTE.md` come R-384 (`in corso`).
@@ -1164,3 +1226,123 @@ con `config.mode`=verdetto forzato; bottone «continua» appare solo dopo `onRes
 
 Implementazione completata e verificata: cursor painted `game-point-disabled` su CTA disabled (rev4), pozzi ricetta C velluto+vignettatura (rev6), floor caption 12px + oro peso 600 + copy «Leader» EN/IT (rev5, amend INV `cassetto-v2-captions-floor-12`). Witness: `.mw/runs/20261125-cassetto-final-witness/` (1280×800 valido: empty REPROBE + full; 1440 parziale per timeout boot sotto carico). Test r374+locale+r357 verdi; build:check PASS.
 NON chiuso: closure:lint rosso su debt foreign (slice-kit cassetto receipts + piece-kit schema — pipeline PLAN-130 parallela, non nostro); 6 stringhe stale goblin.it-IT (flavor gob-stealth/gob-tracce-per editati in EN senza overlay — pre-esistente a HEAD); R-378 resta `in corso` in attesa di waiver/atterraggio parallelo. Conferma occhio Director pendente sulla ricetta C in produzione. — rev7 marmo C3 implementato e verificato (witness `test-results/cassetto-rev7-marmo-c3.png`: venature ben visibili in tutti i pozzi, 18/18 test, build:check PASS). Conferma occhio live pendente. Rev8: ombra dietro il pill viaggio rimossa (journey-pill-keyed.webp GrabCut), witness verde.
+
+## 2026-11-28 — checkpoint critico PLAN-135/137 mare+cielo MS-2
+
+Contesto sessione quasi esaurito durante MS-2. Stato esatto di ripresa:
+
+- MS-1 completata: diagnosi layer/maschere già prodotta in `test-results/plan135-ms1/`; causa v4 attribuita a ownership layer errata: fallback del dipinto non trasformato, halo fixed 150px, riuso maschera sea-only come cielo, alpha/RGB non corrispondenti alla materia visibile.
+- `scripts/plan135/build-mappa2-recomposed-base.py` è stato riscritto/esteso per v5. Output corrente: `.mw/specs/mappa2-apron/recomposed-candidate-v5/mappa2-recomposed-candidate.webp` + `layer-*.webp` + `diagnostic-*.png` + `candidate-meta.json`. Non è stato toccato il pack canonico.
+- Modifiche compositore già presenti: backing mare ricostruito low-res inpaint + noise; fixed land esclusa dal warp e riapplicata identity una sola volta; remap premultiplied per evitare bleed; taglio dei soli pixel mare al bordo canvas; sky backing generato da `sky-wheel-base` a scala nativa; maschera cielo procedurale con distanza organica da fixed land; sky ora usato come backing sotto il contenuto centrale usando alpha centrale modulata da `central_land_warped`.
+- Verdetto visivo inline della v5 corrente: **quality gate ancora FALLITO — non integrare**. Rimangono artefatti geometrici verticali/triangolari dietro/ai fianchi della cresta (forme scure/ciano, non più solo ghosting nero v4), una linea orizzontale sottile a destra/lati e transizioni cielo-mare troppo sintetiche. Il mare centrale e la ricomposizione 0.90/+58 invece sono migliorate rispetto v4: niente ghosting triplo evidente e masse laterali più pulite.
+- Ipotesi tecnica successiva: il crest-following basato su `land_mask`/`central_land_warped` NON è affidabile perché la maschera land non coincide con la silhouette dipinta; produce colonne/sagome verticali. La prossima iterazione dovrebbe semplificare: orizzonte cielo ampio, orizzontale ma rumoroso/organico, NON crest-following per colonne; lasciare che il contenuto centrale sopra il backing crei il contatto naturale con la cresta. Valutare poi la variante B con lama mare ai fianchi. Diagnosticare anche la sottile linea orizzontale: probabilmente edge/source seam o discontinuità backing/warp, non accettarla.
+- Non sono ancora stati fatti MS-3/MS-4/MS-5. Non ci sono commit né push. Non integrare la candidate corrente. Prima di riprendere leggere questa nota, la candidate v5 inline e i diagnostics in `.mw/specs/mappa2-apron/recomposed-candidate-v5/`.
+
+## 2026-11-28 (2) — v7-skyA primo candidato promettente
+
+Dopo il checkpoint critico: il Director ha riordinato il lavoro — prima geometria pura con striscia nord vuota alpha-0 (v6, direttorio `.mw/specs/mappa2-apron/recomposed-candidate-v6-halo90/`, halo fixed 90px molto migliore di 26px), poi cielo. Decisioni Director: vuoto nord = "quella più facile da sostituire col cielo" (alpha-0 reale); scala 0.90 non congelata al pixel, il vincolo è HUD non copre mare/terra e va spostata; mare ricostruito dove serve; navbar Night 11 sostituita PRIMA dell'integrazione — fit MS-3 marcato PROVVISORIO in basso; nuvole posizione decisa dopo; «dietro le montagne innevate metterei direttamente il cielo» (direzione variante A).
+
+Prodotti: v6 geometrica (alpha-0 nord) + v7-skyA (`.mw/specs/mappa2-apron/recomposed-candidate-v7-skya/`) — architettura cielo backing sotto contenuto centrale, orizzonte ampio smooth+noise, NO crest-following per colonna (quello causava shaft v5). Tavola `test-results/plan135-ms3/ms3-comparison-board-v7skya.png` letta inline: primo risultato visivamente coerente, niente shaft/ghosting. Residui: banda lattea/haze ai fianchi, linea sottile orizzontale al bordo striscia in zona laterale, mare ricostruito liscio in mare aperto. Fit simulato con chrome da cattura reale `test-results/plan137-night11/final-day-1440.png` (probe live instabile: reload vite ripetuti). Camera live confermata = proiezione approvata (zoom 0.5859, panX 147.2).
+
+In attesa di verdict Director su v7-skyA. NON integrato, NON committato. MS-4/MS-5 non iniziati. Compositore: `scripts/plan135/build-mappa2-recomposed-base.py` modi geometric/sky/skya. Script cattura HUD: `scripts/plan135/capture-hud-alpha.mjs`.
+
+---
+
+## Ripresa 2026-11-27 — sky strip dal mockup Night 11 (post-compaction)
+
+**Stato**: la striscia cielo orizzontale in loop ora usa i profili verticali
+**campionati pixel per pixel** dallo studio approvato `night11-north-study.png`
+(alba/notte) + row means di `sky-wheel-base` per il giorno. Bug risolti: colori
+inventati → campionati; mappatura verticale (fascia visibile = solo 35% basso
+del profilo) → profilo completo compresso in y135→330 world.
+
+**File chiave**:
+- generatore: `scripts/plan135/build-sky-strip-mockupgraded.py`
+- striscia: `.mw/specs/mappa2-apron/sky-strip-mockup/sky-strip-mockupgraded-loop.webp` (4096×560, wrap diff 0.22)
+- confronto mockup-vs-striscia letto inline: `test-results/plan135-ms3/mockup-vs-strip-v4-comparison.png`
+- compositing di prova usa: v7 base `.mw/specs/mappa2-apron/recomposed-candidate-v7-skya/` + `diagnostic-skyAlpha.png`, WINDOW=0.18, SKY_TOP=135, SKY_HORIZON=330
+
+**Decisioni architetturali registrate**:
+- stelle/costellazione/luna/eventi (cometa, pioggia stelle) = layer separati a scala finale, MAI cotti nella striscia (la compressione x ingrandisce gli sprite);
+- nuvole posizione rimandata a scelta Director dopo; cielo diretto dietro cime innevate;
+- finestra visibile ~18% del ciclo (parametro).
+
+**Residui noti**: banda pesca alba da stringere verso orizzonte; blu notte
+leggermente più saturo nel mockup; stelle/luna da implementare come layer
+finale; manca prova di moto (clip scorrimento); nessuna integrazione runtime.
+
+**Prossimo passo naturale**: tuning profili (stringere glow alba, saturare
+notte) → layer stelle/luna a scala finale nella prova → clip di moto del loop
+→ verdict Director su v7-skya (mai registrato) → eventuale integrazione runtime.
+Nessun commit/push fatto. Verdetto umano su v7-skya e sulla striscia v4 PENDENTE.
+
+---
+
+## CHIUSURA SP-1 — 2026-11-27 ruling §17 (notifica Director ricevuta in sessione)
+
+**Questa sessione è SP-1.** Il Director ha notificato: geometria corretta ma
+metodo superato, cielo nel nord superato come direzione primaria.
+
+### Stato finale del lavoro SP-1
+- Candidate v5/v6/v7: archiviate, metodo superato dal **metodo v8** (mare unico
+  non scalato, ritaglio terra+alone, riempimento con mare dipinto reale —
+  `scripts/plan135/build-mappa2-pieces-candidate.py`, prova in
+  `.mw/specs/mappa2-apron/recomposed-candidate-v8-fixedcorners/`).
+- **Nord a mare**, non cielo. Il cielo è fase opzionale §17.6 (mare di giorno,
+  sera scurisce in cielo stellato, nuvole sempre, un solo cielo notturno con
+  opacità dal clock — niente ruota a quattro fasi).
+
+### Materiale SP-1 riutilizzabile per §17.6 (NON buttare)
+- 4 pannelli cielo dipinti Gemini: `.mw/runs/sky-gen/panel-{dawn,day,dusk,night}.png`
+  (alba/giorno/tramonto/notte, wide, solo cielo, stile mockup — letti inline e buoni);
+  il **panel-night** è il candidato naturale per il "cielo serale unico" di §17.6.
+- Driver generazione immagini Gemini web: `scripts/plan135/gemini-image-gen.mjs`
+  (CDP 127.0.0.1:9222, retry su browser occupato; attach reference spesso fallisce ma non serve).
+- Striscia loop anello: `scripts/plan135/build-sky-strip-panels.py` +
+  `.mw/specs/mappa2-apron/sky-strip-mockup/sky-strip-panels-loop.webp` (wrap diff 0.37).
+- Stelle: `fx/sky/sky-wheel-stars.webp` usato come layer separato a scala NATIVA
+  (mai cotto in striscia — la compressione x ingrandisce gli sprite).
+- Nuvole divisorie: sprite `fx/clouds/mappa2_cloud_02..06` stirate orizzontalmente
+  (squash ~0.42), trasparenti 0.38-0.55, SOLO ai fianchi — mai davanti alla cresta
+  (errore fatto e corretto: coprivano le punte innevate).
+- Grade di fase procedurale dimostrato: notte mult(0.30,0.38,0.55) sat 0.75,
+  tramonto (0.85,0.68,0.62), alba (0.82,0.78,0.82) — coerenza di luce mondo/cielo
+  è IL fattore critico ("brutto" era quasi tutto mancato grade del mondo).
+- Composer riusabile: `scripts/plan135/compose-sky-full.py`.
+- Ultime tavole lette: `test-results/plan135-ms3/mockup-vs-v7c-comparison.png`,
+  `night-final-v7c.png`, `sky-panels-v6-graded-4phases.png`.
+
+### Lezioni registrate
+- Le tavole "fit HUD simulated" v6/v7 NON avevano la HUD vera (cattura del velo
+  di caricamento — confermato da §17.3); witness validi solo con `capture-hud-alpha-v2.mjs`.
+- D4: `masks/land_mask.webp` ha punta verticale/artefatto preesistente sulla cima.
+- Gemini web generation: flaky, ~2-4 min/immagine, retry necessari; prompt in
+  italiano con "Crea un'immagine." + SOLO CIELO/no elementi puntiformi funziona.
+
+### Cosa SP-1 NON deve più fare
+- Non iterare il compositore v5-v7 né la fascia cielo-nord come direzione.
+- Non aprire P1-P6 di §17.4 (altra sessione/assegnazione).
+- Nessun commit/push fatto in questa sessione.
+
+### 2026-11-28 — R-395 track v3 correction in corso
+Ripresa post-compaction: Director ha detto verbatim «esaminala, vedi che problemi ha e chiedi che vengano risolti (il verde è al posto d buona parte del metallo)». Addendum registrato in `RICHIESTE.md`. Diagnosi scritta in `.mw/specs/hud-real/refs/plan137-stash-scroll-20261127/track-v2-defect-diagnosis.md`; evidenza `test-results/plan137-stash-rail/track-v2-four-band-comparison.png`. Misure supporto: ~79.5% pixel visibili verdi nella v2. Prompt correttivo pronto in `prompts/scroll-track-v3-correction.txt`. Prossimo passo: inviare follow-up alla chat Gemini `7f9d5fac32c2139f` in background/headless, mai foreground; catturare solo dopo incremento immagini; poi valutare ed estrarre se valido.
+
+### 2026-11-28 — R-395 track v3 integrata
+Diagnosi v2 completata e follow-up Gemini inviato nella chat esistente. Nuova track v3 estratta e montata: sha256 `b7451fe59d21e87f8f978f8ec9b0acc0c5ca676c23ef15c3b439c2c69e6f3561`, 197×2192; thumb invariato. Witness principali: `test-results/plan137-stash-rail/witness-overflow-panel-v3.png`, `witness-overflow-scroll-zoom-v3-x2.png`, report `witness-scroll-r395-v3-report.json`. Safeguard v3 in corso/al completamento: vedere `unit-tests-v3.log`, `build-check-v3.log`, `closure-lint-v3.log` se presente.
+Nota di ripresa: dopo il primo witness v3 ho giudicato ancora residuo il problema sulle placche verdi dei terminali; prima di chiudere ho inviato un secondo follow-up mirato (`prompts/scroll-track-v4-end-metal-correction.txt`) per rendere metallici capo e finial senza perdere le rotaie metalliche v3. Se il thread riprende qui: controllare `raw/scroll-track-v4-0.png`, confrontarlo con v3/reference, integrarlo solo se migliora davvero; altrimenti restare su v3 già montata.
+
+### 2026-11-28 — R-395 track v4 finale candidata
+Il secondo follow-up Gemini ha prodotto v4 metal-dominant. Asset corrente `stash-scroll-track.webp` sha256 `d6976f103d42ee4c8c009bd10a172226c7d4d2c9b987fe3adf18598c000aa99b` (197×2227); thumb invariato. Witness: `witness-overflow-panel-v4.png`, `witness-overflow-scroll-zoom-v4-x2.png`, report `witness-scroll-r395-v4-report.json`. Test stash/skin 41/41 PASS, build:check PASS, py_compile PASS. Governance/closure restano rossi per debito baseline/parallel lane; vedi log v3/v4 in `test-results/plan137-stash-rail/`.
+
+### 2026-11-28 — R-395 track v4 approvata
+Director verbatim: «approvo». La v4 metal-dominant diventa baseline visiva corrente della scrollbar stash. Docs aggiornati: contratto, REGISTERED, REG-003, PLAN-136, master index, witness INDEX. La voce R-395 non è stata marcata `fatta` perché il workflow richiede chiusura con bundle/gate formali; closure/governance restano rossi per debito baseline/parallel lane.
+## Resume point — island move tool retarget NW (2026-11-28)
+- Il Director ha chiarito con crop che l’isola da spostare è quella **nord-ovest** vicino alle montagne, non il cluster sud-ovest corretto prima. Componente target: `3` (`bbox 682,14,216x170`), attualmente classificato `left` nel compositore e quindi fermo.
+- Tool offline corretto: `.mw/specs/mappa2-apron/island-move-tool/index.html`. Ora estrae/rimuove `component 3` da `layer-left-corner` con transform identità, mostra la mappa senza isola sopra e l’originale sotto; export JSON/PNG disponibile.
+- Witness tecnico: `.mw/specs/mappa2-apron/island-move-tool/tool-verification-nw-2x2.png`; base senza isola ora rimuove anche il ghost nella sea-backing; witness `tool-verification-nw-2x2.png`. Ricostruzione mare solo authoring/approx: residui di shallow e texture sintetica possono essere visibili. Smoke headless PASS, coords `x=598 y=0 dx=0 dy=0`.
+- Il tool è solo authoring/visuale. Quando il Director dà la posizione, ribakare deterministicamente dai layer sorgenti; non usare il PNG export come produzione finale.
+- La precedente correzione del cluster sud-ovest resta valida ma era **non richiesta** come risposta al bug segnalato dal Director.
+- Causa tool NW: component `3` è in `layer-left-corner`, ma il suo ghost è anche nella `sea-backing` perché il compositore cancella solo terre mobili. Il tool ora ricostruisce localmente il mare nella footprint. Produzione futura: aggiungere ownership + removal nel compositore, non bastano layer overlay.
+
+### 2026-11-28 — PLAN-137 close stash armonizzato
+Director verbatim: «il pulsante chiudi nn è stato allienato cn i nuovi pulsanti. Ho detto che qeusto è il nuo standard, ma lo dobbiamo portare x tutta la HUD e UI. ma dobbiamo prima armonizzare dimensione e colori». Implementato solo nel perimetro stash: `data-panel-close` ora usa `data-stash-control-art="gemini-round"`, `stash-filter-round-gemini.webp`, 30px, stesso asse verticale dei filtri, glifo X DOM 16px warm-gold, nessun socket di stato/asset swap. Nuovo invariant `village-stash-panel.INV-6`; test aggiornati. Witness `test-results/plan137-stash-close/` (`witness-stash-close-gemini-header.png`, report sameAsset/sameVerticalAxis true). Test mirati 20/20 PASS; lint scoped exit 0 con warnings "file ignored"; `build:check` PASS. `closure:lint` e `governance:check` restano rossi per debito baseline/parallel lane; `village-stash-panel.INV-3/INV-5` erano già mutati da lavoro precedente. Prossimo ambito possibile, non ancora eseguito: porting dello standard Gemini round al resto della HUD/UI.
