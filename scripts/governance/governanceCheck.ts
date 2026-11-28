@@ -125,7 +125,7 @@ const CHECKS: CheckDef[] = [
   {
     id: 'probe-launch-lint',
     cmd: ['scripts/governance/checks/probeLaunchLint.ts'],
-    stagedGlobs: ['scripts/**/*.{mjs,cjs,js,ts,tsx}'],
+    stagedGlobs: ['scripts/**/*.mjs', 'scripts/**/*.cjs', 'scripts/**/*.js', 'scripts/**/*.ts', 'scripts/**/*.tsx'],
     scopedFiles: true,
     fixtures: 'probe-launch-lint',
     note: 'PLAN-076 T-003 — raw browser launches must go through scripts/lib/probe-launch.mjs',
