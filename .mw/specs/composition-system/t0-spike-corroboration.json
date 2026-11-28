@@ -1,0 +1,20 @@
+{
+  "task": "PLAN-138 T0 — spike corroborante (seconda estrazione indipendente)",
+  "date": "2026-11-28",
+  "relation": "conferma t0-spike-result.json (commit 507a64712): stesso dipinto scelto indipendentemente, stesso verdetto",
+  "go": "GO-B-only",
+  "verdict": {
+    "EXTRACTION_PASS": "FAIL — poligono+GrabCut (8 iter, erode 15, feather 1.6) trattiene cunei di sfondo nelle concavita' della silhouette (cielo tra le orecchie, sotto la mascella) visibili a DPR1 e DPR2; non alone di feather ma alpha errato. Conferma che cv2 mask non separa l'elemento su materiale painterly.",
+    "COMPOSITION_PASS": "PASS parziale — a scala reale (56 css px su barra 68) l'elemento si legge e lo strabordo sopra il rail si integra; il difetto visibile resta l'alpha, non la scala.",
+    "decision": "GO-B-only (concordante): produzione pilota Mode B baked."
+  },
+  "spike": {
+    "src": "public/assets/scene-library/totem-goblin.jpg",
+    "element": "maschera totem (testa+orecchie)",
+    "evidence": ".mw/runs/plan138-t0/ (spike-cutout.png, composite-dsf1/dsf2.png, zoom-*.png, probe-budgets.json, game-dsf1.png) — copia witness in test-results/plan138-t0/"
+  },
+  "budgetDelta": {
+    "note": "probe indipendente trova una hit-area POI (map-quest-poi, top 282.4 css) nella fascia X dello slot events -> bound conservativo B_max=202.5 css px invece di 820 (viewport). POI e' camera-dipendente quindi il bound statico committed resta corretto come riferimento; registrato per la verifica PER-CANDIDATO r013: uno strabordo bottom generoso puo' coprire visivamente POI hit-area a certi pan/zoom.",
+    "B_maxConservativeCss": 202.539
+  }
+}
