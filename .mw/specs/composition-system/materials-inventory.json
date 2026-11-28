@@ -1,0 +1,1957 @@
+{
+ "task": "PLAN-138 T1",
+ "date": "2026-11-28",
+ "window": "6:1, w=min(1534,srcW) raster px; downscale to 419.5 >= 0.27x ref (W_min)",
+ "rubric": "D5: strong = max(scoreTop,scoreBottom)>=0.30 (edge energy x edge continuity); weak>=0.15",
+ "gate": "P with >=2 strong bands at distinct bandRefs + Q!=P with >=1 strong band",
+ "paintings": [
+  {
+   "file": "accampamento-raider.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "accampamento-raider.jpg#w0@817,816",
+     "candidateRegion": [
+      817,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1141,
+     "edgeBottom": 0.1055,
+     "bakeTop": 0.479,
+     "bakeBottom": 0.458,
+     "scoreTop": 0.437,
+     "scoreBottom": 0.387,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1158,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-accampamento-raider-w0.jpg"
+    },
+    {
+     "bandRef": "accampamento-raider.jpg#w1@817,678",
+     "candidateRegion": [
+      817,
+      678,
+      1534,
+      255
+     ],
+     "edgeTop": 0.061,
+     "edgeBottom": 0.1235,
+     "bakeTop": 0.35,
+     "bakeBottom": 0.602,
+     "scoreTop": 0.171,
+     "scoreBottom": 0.595,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0547,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-accampamento-raider-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "accampamento-v2.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "accampamento-v2.png#w0@0,63",
+     "candidateRegion": [
+      0,
+      63,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1902,
+     "edgeBottom": 0.2617,
+     "bakeTop": 0.739,
+     "bakeBottom": 0.756,
+     "scoreTop": 0.739,
+     "scoreBottom": 0.756,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2104,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-accampamento-v2-w0.jpg"
+    },
+    {
+     "bandRef": "accampamento-v2.png#w1@0,164",
+     "candidateRegion": [
+      0,
+      164,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2508,
+     "edgeBottom": 0.2872,
+     "bakeTop": 0.769,
+     "bakeBottom": 0.719,
+     "scoreTop": 0.769,
+     "scoreBottom": 0.719,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2426,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-accampamento-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "agguato-foresta-revealed.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "agguato-foresta-revealed.jpg#w0@0,816",
+     "candidateRegion": [
+      0,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.086,
+     "edgeBottom": 0.0821,
+     "bakeTop": 0.563,
+     "bakeBottom": 0.441,
+     "scoreTop": 0.387,
+     "scoreBottom": 0.29,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1283,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-foresta-revealed-w0.jpg"
+    },
+    {
+     "bandRef": "agguato-foresta-revealed.jpg#w1@817,816",
+     "candidateRegion": [
+      817,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0502,
+     "edgeBottom": 0.0692,
+     "bakeTop": 0.521,
+     "bakeBottom": 0.653,
+     "scoreTop": 0.209,
+     "scoreBottom": 0.362,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0561,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-foresta-revealed-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "agguato-foresta.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "agguato-foresta.jpg#w0@817,527",
+     "candidateRegion": [
+      817,
+      527,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0842,
+     "edgeBottom": 0.1089,
+     "bakeTop": 0.301,
+     "bakeBottom": 0.468,
+     "scoreTop": 0.203,
+     "scoreBottom": 0.408,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0916,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-foresta-w0.jpg"
+    },
+    {
+     "bandRef": "agguato-foresta.jpg#w1@817,730",
+     "candidateRegion": [
+      817,
+      730,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1114,
+     "edgeBottom": 0.1139,
+     "bakeTop": 0.349,
+     "bakeBottom": 0.295,
+     "scoreTop": 0.311,
+     "scoreBottom": 0.269,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.102,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-foresta-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "agguato-panel.png",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "agguato-panel.png#w0@0,54",
+     "candidateRegion": [
+      0,
+      54,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1561,
+     "edgeBottom": 0.1791,
+     "bakeTop": 0.696,
+     "bakeBottom": 0.772,
+     "scoreTop": 0.696,
+     "scoreBottom": 0.772,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1521,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-panel-w0.jpg"
+    },
+    {
+     "bandRef": "agguato-panel.png#w1@0,678",
+     "candidateRegion": [
+      0,
+      678,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1862,
+     "edgeBottom": 0.1965,
+     "bakeTop": 0.773,
+     "bakeBottom": 0.598,
+     "scoreTop": 0.773,
+     "scoreBottom": 0.598,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1552,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-panel-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "agguato-v2-revealed.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "agguato-v2-revealed.png#w0@0,198",
+     "candidateRegion": [
+      0,
+      198,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1696,
+     "edgeBottom": 0.1957,
+     "bakeTop": 0.645,
+     "bakeBottom": 0.706,
+     "scoreTop": 0.645,
+     "scoreBottom": 0.706,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.159,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-v2-revealed-w0.jpg"
+    },
+    {
+     "bandRef": "agguato-v2-revealed.png#w1@0,63",
+     "candidateRegion": [
+      0,
+      63,
+      1024,
+      170
+     ],
+     "edgeTop": 0.0987,
+     "edgeBottom": 0.1716,
+     "bakeTop": 0.547,
+     "bakeBottom": 0.846,
+     "scoreTop": 0.432,
+     "scoreBottom": 0.846,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1028,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-v2-revealed-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "agguato-v2.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "agguato-v2.png#w0@0,164",
+     "candidateRegion": [
+      0,
+      164,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1257,
+     "edgeBottom": 0.1744,
+     "bakeTop": 0.706,
+     "bakeBottom": 0.858,
+     "scoreTop": 0.706,
+     "scoreBottom": 0.858,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1248,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-v2-w0.jpg"
+    },
+    {
+     "bandRef": "agguato-v2.png#w1@0,63",
+     "candidateRegion": [
+      0,
+      63,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1052,
+     "edgeBottom": 0.1564,
+     "bakeTop": 0.593,
+     "bakeBottom": 0.863,
+     "scoreTop": 0.499,
+     "scoreBottom": 0.863,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1235,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-agguato-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "assalto-goblin.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "assalto-goblin.jpg#w0@408,816",
+     "candidateRegion": [
+      408,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1069,
+     "edgeBottom": 0.1025,
+     "bakeTop": 0.339,
+     "bakeBottom": 0.55,
+     "scoreTop": 0.29,
+     "scoreBottom": 0.451,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0879,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-assalto-goblin-w0.jpg"
+    },
+    {
+     "bandRef": "assalto-goblin.jpg#w1@817,608",
+     "candidateRegion": [
+      817,
+      608,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0416,
+     "edgeBottom": 0.1063,
+     "bakeTop": 0.237,
+     "bakeBottom": 0.527,
+     "scoreTop": 0.079,
+     "scoreBottom": 0.448,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "clear",
+     "textZoneEdge": 0.0344,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-assalto-goblin-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "bivacco.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "bivacco.jpg#w0@408,798",
+     "candidateRegion": [
+      408,
+      798,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0985,
+     "edgeBottom": 0.0947,
+     "bakeTop": 0.451,
+     "bakeBottom": 0.568,
+     "scoreTop": 0.355,
+     "scoreBottom": 0.43,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0993,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bivacco-w0.jpg"
+    },
+    {
+     "bandRef": "bivacco.jpg#w1@408,663",
+     "candidateRegion": [
+      408,
+      663,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0561,
+     "edgeBottom": 0.1071,
+     "bakeTop": 0.373,
+     "bakeBottom": 0.545,
+     "scoreTop": 0.167,
+     "scoreBottom": 0.467,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "clear",
+     "textZoneEdge": 0.0361,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bivacco-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "bosco-occhi-teal.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "bosco-occhi-teal.png#w0@0,97",
+     "candidateRegion": [
+      0,
+      97,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1925,
+     "edgeBottom": 0.1619,
+     "bakeTop": 0.805,
+     "bakeBottom": 0.8,
+     "scoreTop": 0.805,
+     "scoreBottom": 0.8,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1989,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bosco-occhi-teal-w0.jpg"
+    },
+    {
+     "bandRef": "bosco-occhi-teal.png#w1@0,198",
+     "candidateRegion": [
+      0,
+      198,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1571,
+     "edgeBottom": 0.2576,
+     "bakeTop": 0.643,
+     "bakeBottom": 0.633,
+     "scoreTop": 0.643,
+     "scoreBottom": 0.633,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1587,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bosco-occhi-teal-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "bottino-v2.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "bottino-v2.png#w0@0,147",
+     "candidateRegion": [
+      0,
+      147,
+      1024,
+      170
+     ],
+     "edgeTop": 0.206,
+     "edgeBottom": 0.2361,
+     "bakeTop": 0.752,
+     "bakeBottom": 0.654,
+     "scoreTop": 0.752,
+     "scoreBottom": 0.654,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1693,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bottino-v2-w0.jpg"
+    },
+    {
+     "bandRef": "bottino-v2.png#w1@0,13",
+     "candidateRegion": [
+      0,
+      13,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1647,
+     "edgeBottom": 0.2075,
+     "bakeTop": 0.644,
+     "bakeBottom": 0.742,
+     "scoreTop": 0.644,
+     "scoreBottom": 0.742,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1714,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bottino-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "bottino.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "bottino.jpg#w0@408,470",
+     "candidateRegion": [
+      408,
+      470,
+      1534,
+      255
+     ],
+     "edgeTop": 0.141,
+     "edgeBottom": 0.1176,
+     "bakeTop": 0.79,
+     "bakeBottom": 0.616,
+     "scoreTop": 0.79,
+     "scoreBottom": 0.58,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2126,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bottino-w0.jpg"
+    },
+    {
+     "bandRef": "bottino.jpg#w1@0,54",
+     "candidateRegion": [
+      0,
+      54,
+      1534,
+      255
+     ],
+     "edgeTop": 0.15,
+     "edgeBottom": 0.1899,
+     "bakeTop": 0.504,
+     "bakeBottom": 0.783,
+     "scoreTop": 0.504,
+     "scoreBottom": 0.783,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1152,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-bottino-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "carica-goblin.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "carica-goblin.png#w0@0,198",
+     "candidateRegion": [
+      0,
+      198,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2232,
+     "edgeBottom": 0.1822,
+     "bakeTop": 0.816,
+     "bakeBottom": 0.792,
+     "scoreTop": 0.816,
+     "scoreBottom": 0.792,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2235,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-carica-goblin-w0.jpg"
+    },
+    {
+     "bandRef": "carica-goblin.png#w1@0,46",
+     "candidateRegion": [
+      0,
+      46,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1538,
+     "edgeBottom": 0.2181,
+     "bakeTop": 0.457,
+     "bakeBottom": 0.813,
+     "scoreTop": 0.457,
+     "scoreBottom": 0.813,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.167,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-carica-goblin-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "carro-nascosto.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "carro-nascosto.jpg#w0@817,331",
+     "candidateRegion": [
+      817,
+      331,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1519,
+     "edgeBottom": 0.1216,
+     "bakeTop": 0.782,
+     "bakeBottom": 0.573,
+     "scoreTop": 0.782,
+     "scoreBottom": 0.557,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1169,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-carro-nascosto-w0.jpg"
+    },
+    {
+     "bandRef": "carro-nascosto.jpg#w1@408,747",
+     "candidateRegion": [
+      408,
+      747,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1162,
+     "edgeBottom": 0.1382,
+     "bakeTop": 0.605,
+     "bakeBottom": 0.756,
+     "scoreTop": 0.562,
+     "scoreBottom": 0.756,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1047,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-carro-nascosto-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "fuga-goblin.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 1,
+   "windows": [
+    {
+     "bandRef": "fuga-goblin.jpg#w0@817,816",
+     "candidateRegion": [
+      817,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0747,
+     "edgeBottom": 0.1259,
+     "bakeTop": 0.3,
+     "bakeBottom": 0.634,
+     "scoreTop": 0.179,
+     "scoreBottom": 0.634,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "clear",
+     "textZoneEdge": 0.0393,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-fuga-goblin-w0.jpg"
+    },
+    {
+     "bandRef": "fuga-goblin.jpg#w1@817,539",
+     "candidateRegion": [
+      817,
+      539,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0829,
+     "edgeBottom": 0.06,
+     "bakeTop": 0.442,
+     "bakeBottom": 0.461,
+     "scoreTop": 0.293,
+     "scoreBottom": 0.221,
+     "horizonScore": "weak",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0591,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-fuga-goblin-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "gola-raider.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 1,
+   "windows": [
+    {
+     "bandRef": "gola-raider.jpg#w0@817,798",
+     "candidateRegion": [
+      817,
+      798,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0614,
+     "edgeBottom": 0.1212,
+     "bakeTop": 0.254,
+     "bakeBottom": 0.497,
+     "scoreTop": 0.125,
+     "scoreBottom": 0.482,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0462,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-gola-raider-w0.jpg"
+    },
+    {
+     "bandRef": "gola-raider.jpg#w1@408,392",
+     "candidateRegion": [
+      408,
+      392,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0576,
+     "edgeBottom": 0.0155,
+     "bakeTop": 0.431,
+     "bakeBottom": 0.378,
+     "scoreTop": 0.199,
+     "scoreBottom": 0.047,
+     "horizonScore": "weak",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0464,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-gola-raider-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "incalzare-v2.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "incalzare-v2.png#w0@0,147",
+     "candidateRegion": [
+      0,
+      147,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2023,
+     "edgeBottom": 0.2711,
+     "bakeTop": 0.8,
+     "bakeBottom": 0.772,
+     "scoreTop": 0.8,
+     "scoreBottom": 0.772,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2402,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-incalzare-v2-w0.jpg"
+    },
+    {
+     "bandRef": "incalzare-v2.png#w1@0,13",
+     "candidateRegion": [
+      0,
+      13,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1628,
+     "edgeBottom": 0.2055,
+     "bakeTop": 0.773,
+     "bakeBottom": 0.797,
+     "scoreTop": 0.773,
+     "scoreBottom": 0.797,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1782,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-incalzare-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "incalzare.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "incalzare.jpg#w0@0,816",
+     "candidateRegion": [
+      0,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0864,
+     "edgeBottom": 0.086,
+     "bakeTop": 0.543,
+     "bakeBottom": 0.456,
+     "scoreTop": 0.375,
+     "scoreBottom": 0.314,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1305,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-incalzare-w0.jpg"
+    },
+    {
+     "bandRef": "incalzare.jpg#w1@817,816",
+     "candidateRegion": [
+      817,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0551,
+     "edgeBottom": 0.0735,
+     "bakeTop": 0.498,
+     "bakeBottom": 0.656,
+     "scoreTop": 0.22,
+     "scoreBottom": 0.386,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0574,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-incalzare-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "intrusi.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "intrusi.jpg#w0@817,459",
+     "candidateRegion": [
+      817,
+      459,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1001,
+     "edgeBottom": 0.0852,
+     "bakeTop": 0.583,
+     "bakeBottom": 0.496,
+     "scoreTop": 0.467,
+     "scoreBottom": 0.338,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1185,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-intrusi-w0.jpg"
+    },
+    {
+     "bandRef": "intrusi.jpg#w1@817,663",
+     "candidateRegion": [
+      817,
+      663,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0736,
+     "edgeBottom": 0.1145,
+     "bakeTop": 0.39,
+     "bakeBottom": 0.562,
+     "scoreTop": 0.23,
+     "scoreBottom": 0.515,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.083,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-intrusi-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "marcia-crinale-loop.jpg",
+   "size": [
+    1024,
+    285
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "marcia-crinale-loop.jpg#w0@0,64",
+     "candidateRegion": [
+      0,
+      64,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1517,
+     "edgeBottom": 0.2583,
+     "bakeTop": 0.524,
+     "bakeBottom": 0.7,
+     "scoreTop": 0.524,
+     "scoreBottom": 0.7,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1694,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-loop-w0.jpg"
+    },
+    {
+     "bandRef": "marcia-crinale-loop.jpg#w1@0,86",
+     "candidateRegion": [
+      0,
+      86,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2012,
+     "edgeBottom": 0.2643,
+     "bakeTop": 0.403,
+     "bakeBottom": 0.745,
+     "scoreTop": 0.403,
+     "scoreBottom": 0.745,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2018,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-loop-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "marcia-crinale-v2.png",
+   "size": [
+    4096,
+    1736
+   ],
+   "strongWindows": 1,
+   "windows": [
+    {
+     "bandRef": "marcia-crinale-v2.png#w0@1281,1110",
+     "candidateRegion": [
+      1281,
+      1110,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0677,
+     "edgeBottom": 0.0854,
+     "bakeTop": 0.28,
+     "bakeBottom": 0.476,
+     "scoreTop": 0.152,
+     "scoreBottom": 0.325,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0716,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-v2-w0.jpg"
+    },
+    {
+     "bandRef": "marcia-crinale-v2.png#w1@1281,828",
+     "candidateRegion": [
+      1281,
+      828,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0579,
+     "edgeBottom": 0.0586,
+     "bakeTop": 0.525,
+     "bakeBottom": 0.223,
+     "scoreTop": 0.243,
+     "scoreBottom": 0.105,
+     "horizonScore": "weak",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.049,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "marcia-crinale.jpg",
+   "size": [
+    1024,
+    285
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "marcia-crinale.jpg#w0@0,64",
+     "candidateRegion": [
+      0,
+      64,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1403,
+     "edgeBottom": 0.2602,
+     "bakeTop": 0.481,
+     "bakeBottom": 0.698,
+     "scoreTop": 0.481,
+     "scoreBottom": 0.698,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1518,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-w0.jpg"
+    },
+    {
+     "bandRef": "marcia-crinale.jpg#w1@0,86",
+     "candidateRegion": [
+      0,
+      86,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1949,
+     "edgeBottom": 0.2632,
+     "bakeTop": 0.324,
+     "bakeBottom": 0.739,
+     "scoreTop": 0.324,
+     "scoreBottom": 0.739,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1982,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-marcia-crinale-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "mercante-strada.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "mercante-strada.jpg#w0@817,608",
+     "candidateRegion": [
+      817,
+      608,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1109,
+     "edgeBottom": 0.092,
+     "bakeTop": 0.586,
+     "bakeBottom": 0.499,
+     "scoreTop": 0.52,
+     "scoreBottom": 0.367,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0917,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-mercante-strada-w0.jpg"
+    },
+    {
+     "bandRef": "mercante-strada.jpg#w1@817,262",
+     "candidateRegion": [
+      817,
+      262,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0765,
+     "edgeBottom": 0.1166,
+     "bakeTop": 0.361,
+     "bakeBottom": 0.642,
+     "scoreTop": 0.221,
+     "scoreBottom": 0.599,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1104,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-mercante-strada-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "ritorno-v2.png",
+   "size": [
+    1024,
+    426
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "ritorno-v2.png#w0@0,126",
+     "candidateRegion": [
+      0,
+      126,
+      1024,
+      170
+     ],
+     "edgeTop": 0.131,
+     "edgeBottom": 0.1976,
+     "bakeTop": 0.687,
+     "bakeBottom": 0.8,
+     "scoreTop": 0.687,
+     "scoreBottom": 0.8,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1143,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-ritorno-v2-w0.jpg"
+    },
+    {
+     "bandRef": "ritorno-v2.png#w1@0,29",
+     "candidateRegion": [
+      0,
+      29,
+      1024,
+      170
+     ],
+     "edgeTop": 0.1137,
+     "edgeBottom": 0.1427,
+     "bakeTop": 0.499,
+     "bakeBottom": 0.796,
+     "scoreTop": 0.454,
+     "scoreBottom": 0.796,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1058,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-ritorno-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "saccheggio.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "saccheggio.jpg#w0@817,816",
+     "candidateRegion": [
+      817,
+      816,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1824,
+     "edgeBottom": 0.1198,
+     "bakeTop": 0.654,
+     "bakeBottom": 0.566,
+     "scoreTop": 0.654,
+     "scoreBottom": 0.542,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1697,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-saccheggio-w0.jpg"
+    },
+    {
+     "bandRef": "saccheggio.jpg#w1@408,539",
+     "candidateRegion": [
+      408,
+      539,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0954,
+     "edgeBottom": 0.136,
+     "bakeTop": 0.497,
+     "bakeBottom": 0.694,
+     "scoreTop": 0.379,
+     "scoreBottom": 0.694,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0996,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-saccheggio-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "santuario-fg.png",
+   "size": [
+    2112,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "santuario-fg.png#w0@289,331",
+     "candidateRegion": [
+      289,
+      331,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0865,
+     "edgeBottom": 0.0755,
+     "bakeTop": 0.621,
+     "bakeBottom": 0.503,
+     "scoreTop": 0.43,
+     "scoreBottom": 0.304,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0897,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-fg-w0.jpg"
+    },
+    {
+     "bandRef": "santuario-fg.png#w1@289,54",
+     "candidateRegion": [
+      289,
+      54,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0632,
+     "edgeBottom": 0.1112,
+     "bakeTop": 0.431,
+     "bakeBottom": 0.569,
+     "scoreTop": 0.218,
+     "scoreBottom": 0.506,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.066,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-fg-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "santuario-panel.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "santuario-panel.jpg#w0@408,331",
+     "candidateRegion": [
+      408,
+      331,
+      1534,
+      255
+     ],
+     "edgeTop": 0.086,
+     "edgeBottom": 0.0764,
+     "bakeTop": 0.625,
+     "bakeBottom": 0.478,
+     "scoreTop": 0.43,
+     "scoreBottom": 0.292,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0848,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-panel-w0.jpg"
+    },
+    {
+     "bandRef": "santuario-panel.jpg#w1@408,54",
+     "candidateRegion": [
+      408,
+      54,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0584,
+     "edgeBottom": 0.1092,
+     "bakeTop": 0.414,
+     "bakeBottom": 0.568,
+     "scoreTop": 0.193,
+     "scoreBottom": 0.496,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0715,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-panel-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "santuario-valle.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "santuario-valle.jpg#w0@408,747",
+     "candidateRegion": [
+      408,
+      747,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1111,
+     "edgeBottom": 0.1115,
+     "bakeTop": 0.672,
+     "bakeBottom": 0.515,
+     "scoreTop": 0.597,
+     "scoreBottom": 0.459,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.15,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-valle-w0.jpg"
+    },
+    {
+     "bandRef": "santuario-valle.jpg#w1@0,539",
+     "candidateRegion": [
+      0,
+      539,
+      1534,
+      255
+     ],
+     "edgeTop": 0.094,
+     "edgeBottom": 0.1157,
+     "bakeTop": 0.45,
+     "bakeBottom": 0.592,
+     "scoreTop": 0.338,
+     "scoreBottom": 0.548,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1053,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-santuario-valle-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "sentiero-tracce-v2.png",
+   "size": [
+    1578,
+    672
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "sentiero-tracce-v2.png#w0@0,153",
+     "candidateRegion": [
+      0,
+      153,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1318,
+     "edgeBottom": 0.141,
+     "bakeTop": 0.667,
+     "bakeBottom": 0.799,
+     "scoreTop": 0.667,
+     "scoreBottom": 0.799,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1109,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-v2-w0.jpg"
+    },
+    {
+     "bandRef": "sentiero-tracce-v2.png#w1@11,286",
+     "candidateRegion": [
+      11,
+      286,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1014,
+     "edgeBottom": 0.1874,
+     "bakeTop": 0.673,
+     "bakeBottom": 0.752,
+     "scoreTop": 0.546,
+     "scoreBottom": 0.752,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0845,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "sentiero-tracce-v3.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "sentiero-tracce-v3.png#w0@0,164",
+     "candidateRegion": [
+      0,
+      164,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2548,
+     "edgeBottom": 0.2789,
+     "bakeTop": 0.787,
+     "bakeBottom": 0.719,
+     "scoreTop": 0.787,
+     "scoreBottom": 0.719,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2594,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-v3-w0.jpg"
+    },
+    {
+     "bandRef": "sentiero-tracce-v3.png#w1@0,46",
+     "candidateRegion": [
+      0,
+      46,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2265,
+     "edgeBottom": 0.2626,
+     "bakeTop": 0.738,
+     "bakeBottom": 0.749,
+     "scoreTop": 0.738,
+     "scoreBottom": 0.749,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2389,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-v3-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "sentiero-tracce.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "sentiero-tracce.jpg#w0@0,470",
+     "candidateRegion": [
+      0,
+      470,
+      1534,
+      255
+     ],
+     "edgeTop": 0.21,
+     "edgeBottom": 0.2159,
+     "bakeTop": 0.774,
+     "bakeBottom": 0.739,
+     "scoreTop": 0.774,
+     "scoreBottom": 0.739,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2058,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-w0.jpg"
+    },
+    {
+     "bandRef": "sentiero-tracce.jpg#w1@0,54",
+     "candidateRegion": [
+      0,
+      54,
+      1534,
+      255
+     ],
+     "edgeTop": 0.1283,
+     "edgeBottom": 0.1616,
+     "bakeTop": 0.679,
+     "bakeBottom": 0.823,
+     "scoreTop": 0.679,
+     "scoreBottom": 0.823,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1276,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-sentiero-tracce-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "spoglie-v2.png",
+   "size": [
+    1024,
+    434
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "spoglie-v2.png#w0@0,80",
+     "candidateRegion": [
+      0,
+      80,
+      1024,
+      170
+     ],
+     "edgeTop": 0.2026,
+     "edgeBottom": 0.2839,
+     "bakeTop": 0.827,
+     "bakeBottom": 0.784,
+     "scoreTop": 0.827,
+     "scoreBottom": 0.784,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.2266,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-spoglie-v2-w0.jpg"
+    },
+    {
+     "bandRef": "spoglie-v2.png#w1@0,198",
+     "candidateRegion": [
+      0,
+      198,
+      1024,
+      170
+     ],
+     "edgeTop": 0.274,
+     "edgeBottom": 0.2779,
+     "bakeTop": 0.78,
+     "bakeBottom": 0.766,
+     "scoreTop": 0.78,
+     "scoreBottom": 0.766,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.3069,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-spoglie-v2-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "totem-goblin.jpg",
+   "size": [
+    3168,
+    1344
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "totem-goblin.jpg#w0@817,608",
+     "candidateRegion": [
+      817,
+      608,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0722,
+     "edgeBottom": 0.0951,
+     "bakeTop": 0.554,
+     "bakeBottom": 0.539,
+     "scoreTop": 0.32,
+     "scoreBottom": 0.41,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0745,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-totem-goblin-w0.jpg"
+    },
+    {
+     "bandRef": "totem-goblin.jpg#w1@817,400",
+     "candidateRegion": [
+      817,
+      400,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0875,
+     "edgeBottom": 0.077,
+     "bakeTop": 0.578,
+     "bakeBottom": 0.479,
+     "scoreTop": 0.405,
+     "scoreBottom": 0.295,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.1196,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-totem-goblin-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "viaggio-andata.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "viaggio-andata.jpg#w0@817,730",
+     "candidateRegion": [
+      817,
+      730,
+      1534,
+      255
+     ],
+     "edgeTop": 0.082,
+     "edgeBottom": 0.0889,
+     "bakeTop": 0.478,
+     "bakeBottom": 0.66,
+     "scoreTop": 0.314,
+     "scoreBottom": 0.469,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0771,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-andata-w0.jpg"
+    },
+    {
+     "bandRef": "viaggio-andata.jpg#w1@817,595",
+     "candidateRegion": [
+      817,
+      595,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0915,
+     "edgeBottom": 0.0674,
+     "bakeTop": 0.479,
+     "bakeBottom": 0.463,
+     "scoreTop": 0.351,
+     "scoreBottom": 0.25,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0778,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-andata-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "viaggio-ritorno-prev.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "viaggio-ritorno-prev.jpg#w0@817,798",
+     "candidateRegion": [
+      817,
+      798,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0676,
+     "edgeBottom": 0.1318,
+     "bakeTop": 0.538,
+     "bakeBottom": 0.46,
+     "scoreTop": 0.291,
+     "scoreBottom": 0.46,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0517,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-ritorno-prev-w0.jpg"
+    },
+    {
+     "bandRef": "viaggio-ritorno-prev.jpg#w1@0,730",
+     "candidateRegion": [
+      0,
+      730,
+      1534,
+      255
+     ],
+     "edgeTop": 0.043,
+     "edgeBottom": 0.0878,
+     "bakeTop": 0.365,
+     "bakeBottom": 0.723,
+     "scoreTop": 0.126,
+     "scoreBottom": 0.508,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0404,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-ritorno-prev-w1.jpg"
+    }
+   ]
+  },
+  {
+   "file": "viaggio-ritorno.jpg",
+   "size": [
+    3168,
+    1320
+   ],
+   "strongWindows": 2,
+   "windows": [
+    {
+     "bandRef": "viaggio-ritorno.jpg#w0@817,798",
+     "candidateRegion": [
+      817,
+      798,
+      1534,
+      255
+     ],
+     "edgeTop": 0.0676,
+     "edgeBottom": 0.1318,
+     "bakeTop": 0.538,
+     "bakeBottom": 0.46,
+     "scoreTop": 0.291,
+     "scoreBottom": 0.46,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0517,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-ritorno-w0.jpg"
+    },
+    {
+     "bandRef": "viaggio-ritorno.jpg#w1@0,730",
+     "candidateRegion": [
+      0,
+      730,
+      1534,
+      255
+     ],
+     "edgeTop": 0.043,
+     "edgeBottom": 0.0878,
+     "bakeTop": 0.365,
+     "bakeBottom": 0.723,
+     "scoreTop": 0.126,
+     "scoreBottom": 0.508,
+     "horizonScore": "strong",
+     "maskability": "con intervento",
+     "usableAsExtractable": false,
+     "textWellCompatibility": "conflict-left",
+     "textZoneEdge": 0.0404,
+     "evidenceRef": "test-results/plan138-t1-inventory/band-viaggio-ritorno-w1.jpg"
+    }
+   ]
+  }
+ ],
+ "gateResult": {
+  "qualifyingP": [
+   "accampamento-raider.jpg",
+   "accampamento-v2.png",
+   "agguato-foresta-revealed.jpg",
+   "agguato-foresta.jpg",
+   "agguato-panel.png",
+   "agguato-v2-revealed.png",
+   "agguato-v2.png",
+   "assalto-goblin.jpg",
+   "bivacco.jpg",
+   "bosco-occhi-teal.png",
+   "bottino-v2.png",
+   "bottino.jpg",
+   "carica-goblin.png",
+   "carro-nascosto.jpg",
+   "incalzare-v2.png",
+   "incalzare.jpg",
+   "intrusi.jpg",
+   "marcia-crinale-loop.jpg",
+   "marcia-crinale.jpg",
+   "mercante-strada.jpg",
+   "ritorno-v2.png",
+   "saccheggio.jpg",
+   "santuario-fg.png",
+   "santuario-panel.jpg",
+   "santuario-valle.jpg",
+   "sentiero-tracce-v2.png",
+   "sentiero-tracce-v3.png",
+   "sentiero-tracce.jpg",
+   "spoglie-v2.png",
+   "totem-goblin.jpg",
+   "viaggio-andata.jpg",
+   "viaggio-ritorno-prev.jpg",
+   "viaggio-ritorno.jpg"
+  ],
+  "qualifyingQ": [
+   "accampamento-raider.jpg",
+   "accampamento-v2.png",
+   "agguato-foresta-revealed.jpg",
+   "agguato-foresta.jpg",
+   "agguato-panel.png",
+   "agguato-v2-revealed.png",
+   "agguato-v2.png",
+   "assalto-goblin.jpg",
+   "bivacco.jpg",
+   "bosco-occhi-teal.png",
+   "bottino-v2.png",
+   "bottino.jpg",
+   "carica-goblin.png",
+   "carro-nascosto.jpg",
+   "fuga-goblin.jpg",
+   "gola-raider.jpg",
+   "incalzare-v2.png",
+   "incalzare.jpg",
+   "intrusi.jpg",
+   "marcia-crinale-loop.jpg",
+   "marcia-crinale-v2.png",
+   "marcia-crinale.jpg",
+   "mercante-strada.jpg",
+   "ritorno-v2.png",
+   "saccheggio.jpg",
+   "santuario-fg.png",
+   "santuario-panel.jpg",
+   "santuario-valle.jpg",
+   "sentiero-tracce-v2.png",
+   "sentiero-tracce-v3.png",
+   "sentiero-tracce.jpg",
+   "spoglie-v2.png",
+   "totem-goblin.jpg",
+   "viaggio-andata.jpg",
+   "viaggio-ritorno-prev.jpg",
+   "viaggio-ritorno.jpg"
+  ],
+  "PASS": true
+ }
+}
