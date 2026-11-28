@@ -37,6 +37,7 @@ State management: Zustand for shared domain state, Context for local UI state
 JSDoc: Every new function/interface gets JSDoc
 Node version: Use pinned version from .nvmrc (source ~/.nvm/nvm.sh && nvm use)
 Foreground windows: never open a window/app/browser in the foreground automatically — automated browser/test runs are headless or background; headed only via explicit Director opt-in (.windsurf/rules/16-no-foreground-windows.md)
+Probe browser launches: any script that launches a browser (probes, screenshots, diagnostics) MUST use `launchProbeBrowser()` from `scripts/lib/probe-launch.mjs` (or `mw-pw` for standalone probes) — raw `chromium.launch`/`puppeteer.launch`/`launchPersistentContext` elsewhere FAILs `probe-launch-lint` in `governance:check` and is flagged `_tmp-advisory` by `mw-reap` in throwaway files (.windsurf/rules/17-resource-lifecycle.md)
 4. Safeguard Execution
 Before marking task complete, MUST run and pass:
 

@@ -88,6 +88,7 @@
     "storage:test:balancer": "npm run test:unit -- tests/unit/storage/BalancerConfigStore.storage.test.ts",
     "closure:lint": "tsx scripts/closureLint.ts",
     "governance:check": "tsx scripts/governance/governanceCheck.ts",
+    "tmp:prune": "node scripts/tmp-prune.mjs",
     "richeste:check": "tsx scripts/richesteSplit.ts check --cap 150000",
     "ledger:check": "tsx scripts/ledgerSplit.ts check --cap 50000",
     "agents:lint": "tsx scripts/agentsLint.ts",

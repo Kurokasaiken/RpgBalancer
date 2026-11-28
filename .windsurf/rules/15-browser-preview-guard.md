@@ -43,3 +43,12 @@ A harness or an explicit user instruction may override the port. If the override
 ## Rationale
 
 Vite transforms `.tsx` modules on the fly. A server that returns `index.html` for `/src/main.tsx` prevents React from mounting and causes a blank white screen. This guard applies to all skills so no agent can accidentally show a broken preview.
+
+## Probe browser launches (PLAN-076)
+
+Any script that launches a browser (probes, screenshots, diagnostics) MUST use
+`launchProbeBrowser()` from `scripts/lib/probe-launch.mjs` — or `mw-pw` for standalone
+probes. Raw `chromium.launch` / `puppeteer.launch` / `launchPersistentContext`
+outside `scripts/lib/` FAILs `probe-launch-lint` in `governance:check` and is
+flagged `_tmp-advisory` by `mw-reap` in throwaway `_tmp-*` files. Full contract:
+`.windsurf/rules/17-resource-lifecycle.md`.

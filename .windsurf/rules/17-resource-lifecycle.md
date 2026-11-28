@@ -35,6 +35,16 @@ Anything else is a leak — a defect, not a style choice.
   browser-test, CPU-first pressure gate. **Never** a raw `node -e` with
   `chromium.launch` — that exact pattern leaked 10 headless trees for ~6h
   (incident 2026-11-13).
+- `launchProbeBrowser()` (`scripts/lib/probe-launch.mjs`, PLAN-076 T-003) —
+  the only sanctioned way an RPG script launches a browser: writes a
+  `kind: probe` lease (≤30min TTL, capped 3/cwd), shared pressure gate,
+  guaranteed `browser.close()`, `reap-notices` cooldown refusal. Opt-in
+  hard cap: `MW_PROBE_SHIM=1` wraps via `mw-chrome-shim` (SIGXCPU).
+  Enforced by `probe-launch-lint` in `governance:check` — raw
+  `chromium.launch`/`puppeteer.launch`/`launchPersistentContext` FAILs
+  outside `scripts/lib/` (existing files allowlisted, migrate on-touch).
+  `_tmp-*` files evade husky: `mw-reap` scans recently-modified throwaways
+  each tick and reports raw launches (`_tmp-advisory`, deduped).
 - `mw-provider-tabs --dry-run` / `mw-provider-tabs --apply` — Canary provider
   tab inventory/close automation; never use it outside the automation Canary
   perimeter.
@@ -105,7 +115,50 @@ Anything else is a leak — a defect, not a style choice.
   browser trees may be killed; registered/kept roots are protected.
 - L7 orphan workers matching explicit agent/automation patterns: kill only
   when the safe-list and project/cwd rules allow it.
+- L8 rogue browsers: live-parented automation browser roots with no
+  `mw-pw`/`mw-run`/`mw-res` ancestor AND a positive agent lineage
+  (`(agy|devin) acp` in ancestors — unknown lineage is report-only forever,
+  lineage inversion PLAN-076 r003), no test-runner in self/ancestors
+  (playwright test|vitest|jest|pytest|npx|npm|…), under pressure
+  (2 consecutive ticks), older than `MW_REAP_ROGUE_AGE` (120s) with tree
+  delta-cpu over the hog bar on 2 consecutive ticks → **clamped**
+  (taskpolicy/renice), killed only when the clamp TTL expires under
+  pressure on the PRE-clamp delta. Raw `node probe.mjs` launches bypassing
+  the mw-pw gate no longer get an unbounded burn budget; legit
+  playwright/vitest browser runs are runner-excluded, never rogues.
+- L9 runaway scripts: node/python/ruby/java/deno/bun whose script arg
+  basename matches `_tmp-*` or `*probe*` (or path under
+  `scripts/_tmp*`/`test-results/` — positive identification only), with a
+  live parent, project cwd, agent lineage, no wrapper/runner ancestor,
+  lifetime cpu over the 30% prefilter + delta-cpu over
+  `MW_REAP_RUNAWAY_CPU` (60) on 2 consecutive ticks past
+  `MW_REAP_RUNAWAY_AGE` (300s), under pressure → clamped, killed at TTL.
+  npm/vitest/build are deliberately excluded — the mandatory safeguards
+  are never reaper targets.
+- Kill budget: max 1 L8/L9 tree-kill per tick + max 3 per spawner-path per
+  10min → tripped goes report-only 30min + macOS banner + cooldown notice
+  in `~/.mw/reap-notices/` (the probe helper refuses relaunch).
+- `mw-human --pid N [--for ≤30m]`: audited human override lease shielding
+  one tree — the only sanctioned way to run a long manual rogue-shaped
+  probe; TTY is never an exemption.
+- Registry corrupt entries are quarantined to `registry/corrupt/` and make
+  the tick L8/L9 report-only (fail-closed toward never-kill).
+- `kind: probe` leases are capped at 3 per spawner-path (rejected at
+  write-time by `mw-keep`); `kind: human` is exempt.
+- Registered-lease budgets (phase 1, observational): every live lease's
+  tree cpu/rss is sampled into `~/.mw/reap-state.json` (`lease_budget`);
+  over-hog-bar under pressure emits a `lease-budget` ADVISORY — registered
+  trees are never killed (phase 2 = persistent clamp + non-renewal).
 - `unregistered-live` parent-alive dev servers are report-only, never killed.
+- The provider-tabs sweep is decoupled from the reap tick — `mw-maintenance`
+  task `provider-tabs every@10` (flock, deferred-under-pressure, 20s cap).
+- Hog advisor: sustained hogs the ladders can't touch (out-of-project burners,
+  in-project RSS>2GB) get a one-shot ADVISORY after 5 ticks + a daily digest —
+  never killed; manual restart is a Director action.
+- `npm run tmp:prune` (dry-run default, `--apply` to move): `scripts/_tmp-*`
+  older than 7d and `test-results/` dirs older than 14d move to
+  `~/.mw/trash/<day>/` (7d recovery, then purged); git-tracked files are never
+  touched. Runs daily via `mw-maintenance` (`tmp-prune` task).
 
 Detail: canonical contracts `mind-weaver/.mw/contracts/resource-lifecycle.md` /
 `mind-weaver/.mw/contracts/provider-tab-lifecycle.md`. Tool implementations live

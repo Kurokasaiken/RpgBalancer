@@ -122,6 +122,14 @@ const CHECKS: CheckDef[] = [
     stagedGlobs: null,
     note: 'full-only — pre-existing missing-keys debt would block unrelated commits',
   },
+  {
+    id: 'probe-launch-lint',
+    cmd: ['scripts/governance/checks/probeLaunchLint.ts'],
+    stagedGlobs: ['scripts/**/*.{mjs,cjs,js,ts,tsx}'],
+    scopedFiles: true,
+    fixtures: 'probe-launch-lint',
+    note: 'PLAN-076 T-003 — raw browser launches must go through scripts/lib/probe-launch.mjs',
+  },
 ];
 
 // ---------------------------------------------------------------------------
