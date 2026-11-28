@@ -1,0 +1,17 @@
+{
+ "asset": "public/assets/ui/hud-real/events/bar-battle-empty.webp",
+ "assetSha256": "58b0ada8",
+ "rasterSizePx": {
+  "w": 1534,
+  "h": 250
+ },
+ "frameRectPx": {
+  "x": 113,
+  "y": 23,
+  "w": 1284,
+  "h": 225
+ },
+ "authoredAt": "2026-11-28",
+ "method": "alpha-bbox + rail coverage: top gold rail y≈23, bottom rail y≈248, left structural edge x≈113 (gem protrudes left), right structural edge x≈1397 (shield/rocks protrude right)",
+ "note": "Rect della silhouette nominale del manufatto: esclude le estensioni decorative preesistenti (gemma sx, scena+stendardi sopra, scudo/rocce dx-basso) che SONO lo strabordo di riferimento del mockup."
+}

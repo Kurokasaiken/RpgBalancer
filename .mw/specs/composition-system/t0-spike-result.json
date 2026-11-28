@@ -1,0 +1,49 @@
+{
+ "task": "PLAN-138 T0",
+ "date": "2026-11-28",
+ "go": "GO-B-only",
+ "verdict": {
+  "EXTRACTION_PASS": "partial — alpha edge halo-clean (haloRatio 0.979 @DPR1-2, erode+feather su GrabCut), MA il cutout trascina ~40-60% di background su materiale painterly a palette condivisa: cv2 mask (poligono o GrabCut seeded) NON separa l'elemento. Per Mode A layered serve maschera authored per elemento o un modello di segmentazione.",
+  "COMPOSITION_PASS": "FAIL — a 419.5 design px il blob composito si legge come macchia colore (cielo+fogliame inclusi), non come elemento integrato nel guscio.",
+  "decision": "GO-A richiede ENTRAMBI → GO-B-only registrato. Coerente con D1: Mode B baked è la via produttiva; questo dato informa solo il successore Mode A."
+ },
+ "spike": {
+  "src": "public/assets/scene-library/totem-goblin.jpg (3168x1344)",
+  "method": "cv2 poligono → GrabCut(GC_PR_FGD inside, seed GC_FGD, 5 iter) → morphology open → feather σ1.6",
+  "elapsedSec": 9.1,
+  "haloRatio": 0.9791,
+  "evidence": "test-results/plan138-t0-spike/ (cutout-totem.png, composite-raster.png, composite-dpr1-419px.png, composite-dpr2-839px.png, metrics.json)"
+ },
+ "budgets": {
+  "measuredAt": "2026-11-28 /game headless 1440x900 + 2000x1024 (witness test-results/plan138-t0-spike/shell-geometry.json)",
+  "eventsFit": 1.0,
+  "imgRectCss": {
+   "x": 972.5,
+   "y": 12.08,
+   "w": 419.5,
+   "h": 68.34
+  },
+  "shellFrameRectPx": {
+   "x": 113,
+   "y": 23,
+   "w": 1284,
+   "h": 225,
+   "source": ".mw/specs/composition-system/shell-frame-rect.json (authored T0)"
+  },
+  "k": 0.2734,
+  "shellFrameTopCss": 18.37,
+  "shellFrameBottomCss": 79.88,
+  "occupancyTopCss": 0,
+  "occupancyBottomCss": 80.5,
+  "headroomTopCss": 18.37,
+  "headroomTopDesignPx": 18.37,
+  "nextChromeTopCss": 900,
+  "nextChromeNote": "nessun chrome/hit-area nella colonna della barra (x 972-1392): sotto c'è solo stage+overlay fino a viewport; @voce e @nav fuori colonna",
+  "B_max": 820.1,
+  "B_maxDesignPx": 820.1,
+  "B_maxNote": "bottom bound di fatto libero in questo contesto — il vincolo reale per il pilota è il TOP (headroom 18.37 design px dentro occupancy pubblicata)",
+  "F_min": 4,
+  "guard": "B_max(820) >> F_min(4): strabordo bottom ammissibile; headroom 18.37 >= F_min: anche top ammissibile"
+ },
+ "baseline": ".mw/specs/composition-system/known-baseline-failures.json (frozen, commit bc8b92da3, 49 failure closure:lint preesistenti)"
+}
