@@ -1,0 +1,368 @@
+{
+ "frozenAt": "2026-11-28",
+ "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c",
+ "planId": "PLAN-138",
+ "rule": "CONGELATO: aggiunte vietate, rimozioni ammesse",
+ "commands": {
+  "closure:lint": {
+   "exit": 1,
+   "failures": 49
+  },
+  "lint_scoped(events+topChrome)": {
+   "exit": 0,
+   "note": "4 ignore-pattern warnings"
+  },
+  "test r339TopChrome": {
+   "exit": 0,
+   "passed": "29/29"
+  },
+  "build:check": {
+   "exit": 0
+  }
+ },
+ "failures": [
+  {
+   "command": "closure:lint",
+   "file": "anti-glob piece-kit",
+   "errorHash": "817577407111c7f1",
+   "error": "anti-glob piece-kit: entry copre 8 file (> K=5) — richiede anti_glob_confirmed per-entry",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-events-filter-round.py",
+   "errorHash": "d7bd1c2731d7d75b",
+   "error": "scripts/hud-real/build-events-filter-round.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-navbar-footprint.py",
+   "errorHash": "8005070bd3733409",
+   "error": "scripts/hud-real/build-navbar-footprint.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-stash-filter-components.py",
+   "errorHash": "deb0a72fc6046c82",
+   "error": "scripts/hud-real/build-stash-filter-components.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-voce-plaque-only.py",
+   "errorHash": "aa0de88b87900adf",
+   "error": "scripts/hud-real/build-voce-plaque-only.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-voce-time-palette-v3.py",
+   "errorHash": "dd43792a2e96342e",
+   "error": "scripts/hud-real/build-voce-time-palette-v3.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/build-voce-time-palette-v4.py",
+   "errorHash": "6f914da348f5d242",
+   "error": "scripts/hud-real/build-voce-time-palette-v4.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/clean-nav-socket-shadows.py",
+   "errorHash": "e0963a77ac878ed1",
+   "error": "scripts/hud-real/clean-nav-socket-shadows.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/compose-nav-medallion.py",
+   "errorHash": "0ea5bc1e3038e231",
+   "error": "scripts/hud-real/compose-nav-medallion.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/extract-nav-icons-night11-v3.py",
+   "errorHash": "af80395cdccc2ed4",
+   "error": "scripts/hud-real/extract-nav-icons-night11-v3.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/extract-nav-night11-v2.py",
+   "errorHash": "7ff1dcabd34f5fb0",
+   "error": "scripts/hud-real/extract-nav-night11-v2.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/extract-nav-night11.py",
+   "errorHash": "02b31cda704da2d9",
+   "error": "scripts/hud-real/extract-nav-night11.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/extract-voce-night11-v2.py",
+   "errorHash": "ea57619a3cada2df",
+   "error": "scripts/hud-real/extract-voce-night11-v2.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/fast_hsv.py",
+   "errorHash": "4dc472fff395ff9c",
+   "error": "scripts/hud-real/fast_hsv.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/grade-voce-bust-v4final.py",
+   "errorHash": "da9890a8f48df4c6",
+   "error": "scripts/hud-real/grade-voce-bust-v4final.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/grade-voce-bust-v5.py",
+   "errorHash": "77472e2e1a2255eb",
+   "error": "scripts/hud-real/grade-voce-bust-v5.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/recolor-socket-emerald.py",
+   "errorHash": "53a52f1119847825",
+   "error": "scripts/hud-real/recolor-socket-emerald.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/recolor-trio-timeenamel.py",
+   "errorHash": "bdf06f71580adcd6",
+   "error": "scripts/hud-real/recolor-trio-timeenamel.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/hud-real/retouch-voce-time-palette.py",
+   "errorHash": "5d2899258f953d7a",
+   "error": "scripts/hud-real/retouch-voce-time-palette.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-final-composition-inventory.py",
+   "errorHash": "cdfe4a887edf8ed5",
+   "error": "scripts/plan135/build-final-composition-inventory.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-mappa2-pieces-candidate.py",
+   "errorHash": "fecc6019aa3ad067",
+   "error": "scripts/plan135/build-mappa2-pieces-candidate.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-mappa2-recomposed-base.py",
+   "errorHash": "9f7191c233eb6270",
+   "error": "scripts/plan135/build-mappa2-recomposed-base.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-mappa2-sky-clouds-layer.py",
+   "errorHash": "e60d87ed295a7662",
+   "error": "scripts/plan135/build-mappa2-sky-clouds-layer.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-open-sea-gemini-board.py",
+   "errorHash": "e341fff8c3534204",
+   "error": "scripts/plan135/build-open-sea-gemini-board.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-open-sea-landmark-fork.py",
+   "errorHash": "e324594c1dae9cd7",
+   "error": "scripts/plan135/build-open-sea-landmark-fork.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-open-sea-placement-catalog.py",
+   "errorHash": "b048a1dd4fd02848",
+   "error": "scripts/plan135/build-open-sea-placement-catalog.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-open-sea-reef-layer.py",
+   "errorHash": "2adf208ace301794",
+   "error": "scripts/plan135/build-open-sea-reef-layer.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-pieces-board.py",
+   "errorHash": "3f365ff1f7bf2ba7",
+   "error": "scripts/plan135/build-pieces-board.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-sky-strip-mockup.py",
+   "errorHash": "f2e3c8702b6ba28c",
+   "error": "scripts/plan135/build-sky-strip-mockup.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-sky-strip-mockupgraded.py",
+   "errorHash": "b02293d689471c88",
+   "error": "scripts/plan135/build-sky-strip-mockupgraded.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-sky-strip-painted.py",
+   "errorHash": "b62466b135bfb514",
+   "error": "scripts/plan135/build-sky-strip-painted.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/build-sky-strip-panels.py",
+   "errorHash": "071f5b235bf93748",
+   "error": "scripts/plan135/build-sky-strip-panels.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/capture-hud-alpha-v2.mjs",
+   "errorHash": "b3d98e3b104b06bb",
+   "error": "scripts/plan135/capture-hud-alpha-v2.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/capture-hud-alpha.mjs",
+   "errorHash": "345796b91f0147bb",
+   "error": "scripts/plan135/capture-hud-alpha.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/compare-east-sea-texture.py",
+   "errorHash": "eb9a3a27f12d9945",
+   "error": "scripts/plan135/compare-east-sea-texture.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/compose-sky-full.py",
+   "errorHash": "43ada8090eeb1758",
+   "error": "scripts/plan135/compose-sky-full.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/compose-sky-test.py",
+   "errorHash": "31afb53cb3ee9cf4",
+   "error": "scripts/plan135/compose-sky-test.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/composite-open-sea-reefs.py",
+   "errorHash": "e5bf75e9a882c4d7",
+   "error": "scripts/plan135/composite-open-sea-reefs.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/probe-game-quick.mjs",
+   "errorHash": "83f5972c870bcf16",
+   "error": "scripts/plan135/probe-game-quick.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/probe-net.mjs",
+   "errorHash": "053cf1f980e7baec",
+   "error": "scripts/plan135/probe-net.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/plan135/validate-mappa2-pieces-candidate.py",
+   "errorHash": "f6ee9ae7fd4561e5",
+   "error": "scripts/plan135/validate-mappa2-pieces-candidate.py: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/probes/nav-night11-behavior.mjs",
+   "errorHash": "c1c0e7278e64094b",
+   "error": "scripts/probes/nav-night11-behavior.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "scripts/probes/nav-night11-witness.mjs",
+   "errorHash": "343edc0fae5a98f9",
+   "error": "scripts/probes/nav-night11-witness.mjs: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "src/ui/idleVillage/hudReal/HudRealNav.tsx",
+   "errorHash": "63658db7683161d2",
+   "error": "src/ui/idleVillage/hudReal/HudRealNav.tsx: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "src/ui/idleVillage/hudReal/HudRealRoundButton.tsx",
+   "errorHash": "51fe3986fd910fc6",
+   "error": "src/ui/idleVillage/hudReal/HudRealRoundButton.tsx: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "src/ui/idleVillage/hudReal/navNight11Geometry.ts",
+   "errorHash": "9256abb5f88e9a7c",
+   "error": "src/ui/idleVillage/hudReal/navNight11Geometry.ts: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt. 3)",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "src/ui/idleVillage/pixiSpike/finalCompositionTransform.ts",
+   "errorHash": "2aaffdde2603f0ee",
+   "error": "src/ui/idleVillage/pixiSpike/finalCompositionTransform.ts: file toccato senza superficie mappata — serve mapping-proposal approvato o coverage_exception (v32 pt",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "visual-fork",
+   "errorHash": "6aee638f6721f440",
+   "error": "visual-fork: marker senza puntatore verificabile in plans/PLAN-136-stash-round-sockets.md — \"`visual-fork: skipped — il Director ha già fornito la baseline vinc",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  },
+  {
+   "command": "closure:lint",
+   "file": "piece-kit(dial-frame-v1)",
+   "errorHash": "481b5955f0aaee75",
+   "error": "piece-kit(dial-frame-v1): sha256(assets.master) ≠ provenance.sha256",
+   "baseSha": "c2b3bfd2207b71a5a5a3074cc3f90bdaff062e7c"
+  }
+ ]
+}
