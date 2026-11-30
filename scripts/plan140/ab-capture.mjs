@@ -54,7 +54,12 @@ const T0 = Date.UTC(2026, 10, 30, 12, 0, 0); // fixed virtual epoch for every ca
 
 const run = async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const manifest = { created: new Date().toISOString(), out: OUT, looks: LOOKS, windows: WINDOWS, tods: TODS, frames: FRAMES, frameMs: FRAME_MS, layers: args.layers ?? null, captures: [] };
+  const manifestPath = path.join(OUT, 'capture-manifest.json');
+  const prev = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { captures: [] };
+  const manifest = { created: new Date().toISOString(), out: OUT, looks: LOOKS, windows: WINDOWS, tods: TODS, frames: FRAMES, frameMs: FRAME_MS, layers: args.layers ?? null, captures: prev.captures ?? [] };
+  const flush = () => fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
+  const seen = new Set();
+  for (const c of manifest.captures) seen.add(`${c.look}|${c.window}|${c.tod}|${c.view}|${c.frame}`);
   const { browser } = await launchProbeBrowser({ purpose: 'plan140 ab-capture', args: ['--use-angle=metal'] });
   for (const look of LOOKS) {
     for (const win of WINDOWS) {
@@ -73,14 +78,26 @@ const run = async () => {
         await page.clock.install();
         await page.clock.setFixedTime(T0);
         const restCam = await page.evaluate(() => ({ ...window.__worldCam }));
+        const slots = await page.evaluate(() => {
+          const el = document.querySelector('[data-hudslot="resources"]');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { resources: { l: r.left, r: r.right, t: r.top, b: r.bottom } };
+        });
+        manifest.captures = manifest.captures.filter((c) => !(c.look === look && c.window === win && c.restCam));
+        manifest.captures.push({ look, window: win, restCam, slots });
+        flush();
         const dir = path.join(OUT, look, win);
         fs.mkdirSync(dir, { recursive: true });
         const shoot = async (view) => {
           for (let f = 0; f < FRAMES; f++) {
-            await page.clock.runFor(FRAME_MS);
+            const key = `${look}|${win}|${tod}|${view}|${f}`;
             const file = path.join(dir, `${view}-${tod}-f${f}.png`);
+            if (args['skip-existing'] && fs.existsSync(file)) { if (!seen.has(key)) { manifest.captures.push({ look, window: win, tod, view, frame: f, file }); seen.add(key); } continue; }
+            await page.clock.runFor(FRAME_MS);
             await page.screenshot({ path: file });
-            manifest.captures.push({ look, window: win, tod, view, frame: f, file });
+            if (!seen.has(key)) { manifest.captures.push({ look, window: win, tod, view, frame: f, file }); seen.add(key); }
+            flush();
           }
         };
         const center = async (cx, cy, zoom) =>
@@ -101,15 +118,15 @@ const run = async () => {
               await shoot(`max-${zone}`);
             }
           }
-          manifest.captures.push({ look, window: win, restCam });
         } finally {
           await page.close();
         }
         console.log(`${look}/${win}/${tod} done`);
+        flush();
       }
     }
   }
-  fs.writeFileSync(path.join(OUT, 'capture-manifest.json'), JSON.stringify(manifest, null, 1));
+  flush();
   await browser.close();
   console.log(`ab-capture complete → ${OUT} (${manifest.captures.length} records)`);
 };
