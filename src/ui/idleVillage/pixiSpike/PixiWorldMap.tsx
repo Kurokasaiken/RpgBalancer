@@ -263,6 +263,13 @@ export interface PixiWorldMapProps {
    */
   hiLand?: { baseFile: string; canopySuffix: string; revealSeaFile?: string; fullBaseFile?: string };
   /**
+   * PLAN-140 F1: base URL for `rc_*` painted layer files when the recomposed
+   * pack is active (`<rcRoot>/layers/`). Files not prefixed `rc_` keep
+   * resolving against `base/layers/` (canopy cut-outs, canonical names), so
+   * canonical art is never repointed. Omit on the canonical look.
+   */
+  layersBase?: string;
+  /**
    * PLAN-115 F3: hi-res cells streamed over the resident base where the camera magnifies it (`./baseTiles`). Read once
    * at boot; omitted = no tiles (the map stays on the resident base).
    */
@@ -975,6 +982,7 @@ export function PixiWorldMap({
   skyWheel,
   gpuLight,
   hiLand,
+  layersBase,
   baseTiles,
   seabed,
   regions,
@@ -994,6 +1002,11 @@ export function PixiWorldMap({
   anchors = [],
 }: PixiWorldMapProps) {
   const { manifest, cameraConfig } = useWorldSurface(manifestPath);
+  /* PLAN-140 F1: `rc_*` painted layers resolve under the single rc root
+   * (`layersBase`); canonical names (canopy cut-outs, plain layers) keep the
+   * `base/layers/` path — identical semantics for both roots. */
+  const resolvedLayerUrl = (world: string, file: string) =>
+    layersBase && file.startsWith('rc_') ? `${layersBase.replace(/\/$/, '')}/${encodeURIComponent(file)}` : layerUrl(world, file);
   const pack = manifest?.pack;
   const seaMaskUrl = pack ? packAssetUrl(pack.packRoot, pack.maskFiles.sea) : '/assets/atmosphere/terrain/sea_mask.webp';
   const coastDistanceUrl = pack ? packAssetUrl(pack.packRoot, pack.maskFiles.coastDistance) : '/assets/atmosphere/terrain/coast_distance.webp';
@@ -1252,10 +1265,10 @@ export function PixiWorldMap({
           const stem = l.file.replace('.webp', '');
           let tex: Texture | null = null;
           if (fxOn.canopyDetail) {
-            tex = await load(layerUrl(manifest.world, `${stem}.canopy.detail.webp`)).catch(() => null);
+            tex = await load(resolvedLayerUrl(manifest.world, `${stem}.canopy.detail.webp`)).catch(() => null);
           }
-          if (!tex && hiLand && !variant) tex = await load(layerUrl(manifest.world, `${stem}.canopy${hiLand.canopySuffix}.webp`)).catch(() => null);
-          if (!tex) tex = await load(layerUrl(manifest.world, `${stem}.canopy${variant}.webp`));
+          if (!tex && hiLand && !variant) tex = await load(resolvedLayerUrl(manifest.world, `${stem}.canopy${hiLand.canopySuffix}.webp`)).catch(() => null);
+          if (!tex) tex = await load(resolvedLayerUrl(manifest.world, `${stem}.canopy${variant}.webp`));
           if (disposed) return;
           const r = l.rect;
           const scale = ((r.width / r.sourceWidth) * canvas.width) / tex.width;
@@ -1296,10 +1309,10 @@ export function PixiWorldMap({
         const swapBase = canopyOn && layer.id === 'base_flat';
         if (layer.id === 'sea' && hiLand?.revealSeaFile && !fxOn.hiRes) {
           // mirrors the build below: the reveal-only sea is fetched only when the seabed can show it
-          if (fxOn.seabed && seabed && seabed.opacity > 0) wantAsset(layerUrl(manifest.world, hiLand.revealSeaFile));
+          if (fxOn.seabed && seabed && seabed.opacity > 0) wantAsset(resolvedLayerUrl(manifest.world, hiLand.revealSeaFile));
           continue;
         }
-        wantAsset(layerUrl(manifest.world, swapBase ? (hiLand && !fxOn.hiRes ? hiLand.baseFile : layer.file.replace('.webp', '.nocanopy.webp')) : hiLand?.fullBaseFile && layer.id === 'base_flat' ? hiLand.fullBaseFile : layer.file));
+        wantAsset(resolvedLayerUrl(manifest.world, swapBase ? (hiLand && !fxOn.hiRes ? hiLand.baseFile : layer.file.replace('.webp', '.nocanopy.webp')) : hiLand?.fullBaseFile && layer.id === 'base_flat' ? hiLand.fullBaseFile : layer.file));
       }
       wantAsset(seaFieldUrl);
       if (skyWheel?.enabled !== false) {
@@ -1426,7 +1439,7 @@ export function PixiWorldMap({
               // previously this enumerated the 2752 `.canopy.webp` while the build
               // loaded the heavy `.canopy.v2hi.webp` lazily mid-build.
               const stem = l.file.replace('.webp', '');
-              const url = layerUrl(manifest.world, fxOn.canopyDetail
+              const url = resolvedLayerUrl(manifest.world, fxOn.canopyDetail
                 ? `${stem}.canopy.detail.webp`
                 : hiLand && !variant ? `${stem}.canopy${hiLand.canopySuffix}.webp` : `${stem}.canopy${variant}.webp`);
               if (bootUrls.has(url)) continue;
@@ -1459,7 +1472,7 @@ export function PixiWorldMap({
         const revealOnlySea = Boolean(hiLand?.revealSeaFile && (canopyOn || hiLand.fullBaseFile) && !hiRes && layer.id === 'sea');
         // reveal-only sea with no seabed (e.g. touch profile: the Alt glass globe is unreachable) = never drawn: no load
         const seabedOn = Boolean(fxOn.seabed && seabed && seabed.opacity > 0);
-        const texture = revealOnlySea && !seabedOn ? Texture.EMPTY : await load(layerUrl(manifest.world, revealOnlySea ? hiLand!.revealSeaFile! : fileName));
+        const texture = revealOnlySea && !seabedOn ? Texture.EMPTY : await load(resolvedLayerUrl(manifest.world, revealOnlySea ? hiLand!.revealSeaFile! : fileName));
         if (disposed) return;
         const place = (sprite: Sprite) => {
           const rect = layer.rect;
@@ -1655,7 +1668,7 @@ export function PixiWorldMap({
         // With painted flipbook poses the shader mesh is never shown (see `usePainted`), so skip it: its
         // mask is a full-world 2752x1536 decode and its base_flat load is a second copy of the painting.
         if (meshOk && wf.flowMask && !wf.paintedFlowFrames?.length) {
-          const baseTex = await load(layerUrl(manifest.world, 'base_flat.webp'));
+          const baseTex = await load(resolvedLayerUrl(manifest.world, 'base_flat.webp'));
           const wfMaskTex = await load(packAssetUrl(pack.packRoot, wf.flowMask));
           wfShader = Shader.from({
             gl: { vertex: VERT, fragment: WATERFALL_FLOW_FRAG },

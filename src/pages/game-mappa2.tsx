@@ -48,7 +48,7 @@ import { playLevelUpCue } from '@/ui/idleVillage/rosterV2/heroLevelCue';
 import { EXPIRE_FADE_MS, MAP_QUEST_POI_TARGET, MapQuestPoi } from '@/ui/idleVillage/components/gameFrame/MapQuestPoi';
 import { POI_ZANARA_CONFIG } from '@/balancing/config/idleVillage/poiZanaraConfig';
 import { PixiWorldMap, type PixiBootProgress, type PixiMapAnchor } from '@/ui/idleVillage/pixiSpike/PixiWorldMap';
-import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_MANIFEST_PATH, MAPPA2_RECOMPOSED, MAPPA2_REGIONS_BASE, MAPPA2_RC_LAND, MAPPA2_RC_MANIFEST_PATH, MAPPA2_RC_REGIONS_BASE, MAPPA2_V2_LAND, MAPPA2_V2_TILES, rcTransformPoint } from '@/ui/idleVillage/config/mappa2ApprovedLook';
+import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_MANIFEST_PATH, MAPPA2_RECOMPOSED, MAPPA2_REGIONS_BASE, MAPPA2_RC_LAND, MAPPA2_RC_REGIONS_BASE, MAPPA2_RC_ROOT, MAPPA2_V2_LAND, MAPPA2_V2_TILES, rcTransformPoint } from '@/ui/idleVillage/config/mappa2ApprovedLook';
 import { detectTier, readTierEnv, TIER_PROFILES, tierForQuality, type TierProfile } from '@/ui/idleVillage/config/mappa2Tiers';
 import { getGameSettings, subscribeGameSettings } from '@/ui/idleVillage/state/gameSettings';
 import { mountainClarityLive, mountainShadeLive, seaGradeLive } from './mappa2-grade';
@@ -153,6 +153,20 @@ const LOOK_V1 = DEV_Q.get('look') === 'v1';
 /** Recomposed pack active in this context: shared by the component wiring and
  * the module-level POI re-basing so both read the same geography. */
 const RC_ACTIVE = MAPPA2_RECOMPOSED && !LOOK_V1 && LAND === null;
+/* PLAN-140 F1: single root for every rc asset. `?rcRoot=staging` (dev only,
+ * DEV_Q is empty in production → the seam is Auto-Neutral) repoints the whole
+ * stack at `/rc-staging`, the dev-server mount of `.mw/runs/plan140/staging/`.
+ * Any other value keeps the served root. */
+const RC_STAGING = DEV_Q.get('rcRoot') === 'staging';
+const RC_ROOT = RC_STAGING ? '/rc-staging' : MAPPA2_RC_ROOT;
+/* PLAN-140 F1: dev seam `?layers=a,b,c` — mounts ONLY the listed engine layers
+ * (identical semantics on canonical and rc) for layer-by-layer attribution
+ * (F2/T-33). Layer names: every `effects` key, plus `waterfall`, `rivers`,
+ * `life` (ambient director), `night`, `grade`, `regions`, `tiles`, `poi`,
+ * `routes`. Absent param = everything on; `?layers=` empty = all layers off. */
+const LAYERS_Q = DEV_Q.get('layers');
+const LAYER_SET = LAYERS_Q === null ? null : new Set(LAYERS_Q.split(',').filter((s) => s.length > 0));
+const layerOn = (name: string) => LAYER_SET === null || LAYER_SET.has(name);
 const NO_CLARITY = DEV_Q.get('grade') === 'noclarity';
 
 /* Goblin invasion theatre (R-325 slice 4, ported from /gameOld): shroud → announcement
@@ -256,17 +270,28 @@ function mapOptionsFor(profile: TierProfile) {
     : profile.grade;
   // The grade plates are geography-aligned: under the recomposed pack they must
   // load the warped rc copies, else the OLD coastline multiplies over the map.
-  const grade = useRc
-    ? { ...gradeBase, multUrl: gradeBase.multUrl.replace('/base/fx/', '/rc/fx/'), addUrl: gradeBase.addUrl.replace('/base/fx/', '/rc/fx/') }
+  /* PLAN-140 F1: every rc plate resolves under the single RC_ROOT — the grade
+   * and night plates live at `<root>/fx/…` (rc `-staging` root included). */
+  const rcFx = (url: string) => `${RC_ROOT}/fx/${url.split('/base/fx/')[1]}`;
+  const grade = !layerOn('grade') ? undefined : useRc
+    ? { ...gradeBase, multUrl: rcFx(gradeBase.multUrl), addUrl: rcFx(gradeBase.addUrl) }
     : gradeBase;
   // Same for the baked night plates (`fx/night/*`): recomposed copies live in the rc pack.
-  const nightLight = useRc && TOD.plates
-    ? Object.fromEntries(Object.entries(TOD.plates).map(([k, v]) => [k, typeof v === 'string' ? v.replace('/base/fx/', '/rc/fx/') : v]))
+  const nightLight = !layerOn('night') ? undefined : useRc && TOD.plates
+    ? Object.fromEntries(Object.entries(TOD.plates).map(([k, v]) => [k, typeof v === 'string' ? rcFx(v) : v]))
     : TOD.plates;
-  const effects = { ...MAPPA2_APPROVED_MAP_PROPS.effects, seabed: MAPPA2_APPROVED_MAP_PROPS.effects.seabed && profile.seabed, ...(HI_RES ? { hiRes: true } : {}) };
+  const effects = Object.fromEntries(Object.entries(
+    { ...MAPPA2_APPROVED_MAP_PROPS.effects, seabed: MAPPA2_APPROVED_MAP_PROPS.effects.seabed && profile.seabed, ...(HI_RES ? { hiRes: true } : {}) },
+  ).map(([k, on]) => [k, on && layerOn(k)])) as typeof MAPPA2_APPROVED_MAP_PROPS.effects;
+  const P = MAPPA2_APPROVED_MAP_PROPS;
   return { gpuLight, tiles, hiLand, grade, nightLight, effects,
-    manifestPath: useRc ? MAPPA2_RC_MANIFEST_PATH : MAPPA2_MANIFEST_PATH,
-    regionsBase: useRc ? MAPPA2_RC_REGIONS_BASE : MAPPA2_REGIONS_BASE };
+    manifestPath: useRc ? `${RC_ROOT}/manifest.json` : MAPPA2_MANIFEST_PATH,
+    regionsBase: useRc ? RC_ROOT : MAPPA2_REGIONS_BASE,
+    layersBase: useRc ? `${RC_ROOT}/layers` : undefined,
+    waterfallConfig: { ...P.waterfallConfig, enabled: P.waterfallConfig.enabled && layerOn('waterfall') },
+    secondaryWaterConfig: { ...P.secondaryWaterConfig, riversOn: P.secondaryWaterConfig.riversOn && layerOn('rivers') },
+    landLifeConfig: { ...P.landLifeConfig, enabled: P.landLifeConfig.enabled && layerOn('landLife') },
+    ambientDirectorConfig: { ...P.ambientDirectorConfig, enabled: P.ambientDirectorConfig.enabled && layerOn('life') } };
 }
 
 const barStyle = (b: BarPlacement, hidden = false): React.CSSProperties => ({
@@ -1484,19 +1509,24 @@ export default function GameMappa2Page() {
            *  remains wired (`enabled: false` hides it without rebuilding the world). */
           skyWheel={{ ...TOD.skyWheel, enabled: false, cycleFraction: skyCycleFraction, starOpacity: skyStarOpacity }}
           hiLand={map.hiLand}
-          baseTiles={map.tiles}
+          layersBase={map.layersBase}
+          baseTiles={layerOn('tiles') ? map.tiles : undefined}
           gpuLight={map.gpuLight}
+          waterfallConfig={map.waterfallConfig}
+          secondaryWaterConfig={map.secondaryWaterConfig}
+          landLifeConfig={map.landLifeConfig}
+          ambientDirectorConfig={map.ambientDirectorConfig}
           recenterSignal={recenterSignal}
           wonderRequest={wonderRequest}
           focusRequest={focusRequest}
           zoomRequest={zoomRequest}
           onCameraState={handleCameraState}
-          regions={{ assetBase: map.regionsBase, onHover: setRegionHover }}
+          regions={layerOn('regions') ? { assetBase: map.regionsBase, onHover: setRegionHover } : undefined}
           /* Hide-HUD (Director ruling): everything that is not the painted map
            * leaves with the chrome — POI markers, journey routes, world cards. */
-          anchors={hudHidden ? [] : anchorsWithGhosts}
+          anchors={hudHidden || !layerOn('poi') ? [] : anchorsWithGhosts}
           worldOverlay={
-            !hudHidden && journeyRouteRuns.length
+            !hudHidden && layerOn('routes') && journeyRouteRuns.length
               ? (canvas) =>
                   journeyRouteRuns.map((run) => (
                     <QuestJourneyRoute key={runIdOf(run)} run={run} canvas={canvas} />

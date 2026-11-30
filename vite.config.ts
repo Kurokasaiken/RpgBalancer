@@ -41,6 +41,32 @@ function devPublicMiddleware(req: { url?: string }, res: { setHeader: (k: string
     next();
   }
 }
+/* PLAN-140 F1: dev-only mount of the rc staging tree. `?rcRoot=staging` on
+ * /game repoints every rc asset under `/rc-staging` →
+ * `.mw/runs/plan140/staging/` so the rebuilt stack is capturable before the
+ * single F5 switch. `apply:'serve'` only — nothing of this reaches the
+ * production bundle, and the seam itself is dead in prod (DEV_Q empty). */
+const PLAN140_STAGING_DIR = path.resolve(dirname, '.mw/runs/plan140/staging');
+function plan140StagingPlugin(): Plugin {
+  return {
+    name: 'plan140-rc-staging',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/rc-staging', (req, res, next) => {
+        try {
+          const pathname = decodeURIComponent((req.url || '').split('?')[0]);
+          if (!pathname || pathname.includes('..')) return next();
+          const file = path.join(PLAN140_STAGING_DIR, pathname);
+          if (!file.startsWith(PLAN140_STAGING_DIR) || !existsSync(file) || !statSync(file).isFile()) return next();
+          res.setHeader('Content-Type', DEV_PUBLIC_MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream');
+          res.end(readFileSync(file));
+        } catch {
+          next();
+        }
+      });
+    },
+  };
+}
 const devPublicPlugin = {
   name: 'dev-public-serving',
   configureServer(server: { middlewares: { use: (m: typeof devPublicMiddleware) => void } }) {
@@ -440,6 +466,7 @@ export default defineConfig(({ mode }) => ({
     seaPatternDefaultsPlugin(),
     hudTuningDefaultsPlugin(),
     mappa2LabDefaultsPlugin(),
+    plan140StagingPlugin(),
     questEditorTranslatePlugin(),
     ...(process.env.GUARDIAN_BUILD_STATS === 'true' ? [guardianStatsPlugin()] : [])
   ],

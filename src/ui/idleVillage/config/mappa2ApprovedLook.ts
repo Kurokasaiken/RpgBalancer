@@ -187,8 +187,16 @@ export const MAPPA2_V2_TILES = {
  * the ruled geometry: continent 0.91/+75 (peak clears the resources bar ~11px), corners
  * identity, sea-filled north (sky band deferred). `MAPPA2_RECOMPOSED = false` → canonical. */
 export const MAPPA2_RECOMPOSED = true;
-export const MAPPA2_RC_MANIFEST_PATH = '/assets/world/mappa2/rc/manifest.json';
-export const MAPPA2_RC_REGIONS_BASE = '/assets/world/mappa2/rc';
+/* PLAN-140 F1: ONE root under which every rc asset resolves when the recomposed
+ * look is active — the manifest, the regions base, the painted layers (under
+ * `<root>/layers/`), the grade/night plates (under `<root>/fx/`) and every
+ * pack-relative file (manifest `pack.packRoot`, `secondary-water.json`,
+ * `fx/sea_pattern_tile.half.png`, `atmosphere-marks.json`). The dev seam
+ * `?rcRoot=staging` repoints the whole stack at `/rc-staging`, the dev-server
+ * alias of `.mw/runs/plan140/staging/` — production ignores it (DEV_Q empty). */
+export const MAPPA2_RC_ROOT = '/assets/world/mappa2/rc';
+export const MAPPA2_RC_MANIFEST_PATH = `${MAPPA2_RC_ROOT}/manifest.json`;
+export const MAPPA2_RC_REGIONS_BASE = MAPPA2_RC_ROOT;
 /** Forward transform of the moved continent piece (canonical → recomposed world px):
  * scale S about canvas centre, then +DY. Used to re-anchor DOM overlays (POIs,
  * quest markers) authored on canonical geography when the rc pack is active. */
