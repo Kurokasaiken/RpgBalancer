@@ -50,28 +50,44 @@ def canonical_painted():
 
 
 def sea_detail_field(canon_rgb, sea_mask):
-    """Tiled HF residual of canonical painted sea — a seam-free detail field.
+    """Tiled residual of canonical painted sea — a seam-free detail field.
 
-    Source HF comes only from open-sea pixels (>250px from land) so coral/
-    coast textures do not bleed in. Mirror-tiling kills the tile edge."""
+    The residual cutoff is sigma=20 (was 3.0): brushwork lives in the mid
+    bands (canon sea p95: fine 9.9 / mid 14.3 / coarse 16.8) — a sigma-3
+    residual carried only the fine band and the fill read as flat plastic.
+    Field = overlap-quilted 192px patches sampled from random open-sea centers
+    (a single inscribed-circle tile lands in the flattest basin — residual
+    p95 3.4 — and a percentile rect contains land/island pixels). Each patch
+    carries genuine painted brushwork; 50% linear-feathered overlap kills
+    seams; random centers give spatial variety instead of a repeated tile."""
     g = canon_rgb.astype(np.float32)
-    hf = g - cv2.GaussianBlur(g, (0, 0), 3.0)
+    det = g - cv2.GaussianBlur(g, (0, 0), 20.0)
     land = mask_alpha('land_mask.webp') > 127
     dist_land = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5)
     # mappa2's sea never exceeds ~240px from land — gate on the far quartile
     open_thr = float(np.percentile(dist_land[sea_mask], 70))
-    open_sea = sea_mask & (dist_land > max(120.0, open_thr))
-    ys, xs = np.where(open_sea)
-    # largest open-sea rect as texture source (west basin is clean in canonical)
-    y0, y1 = np.percentile(ys, [20, 80]).astype(int)
-    x0, x1 = np.percentile(xs, [20, 80]).astype(int)
-    tile = hf[y0:y1, x0:x1]
-    # mirror-tile to canvas
-    reps_y = H // tile.shape[0] + 2
-    reps_x = W // tile.shape[1] + 2
-    row = np.concatenate([tile if i % 2 == 0 else tile[:, ::-1] for i in range(reps_x)], axis=1)
-    field = np.concatenate([row if i % 2 == 0 else row[::-1] for i in range(reps_y)], axis=0)
-    return field[:H, :W]
+    open_sea = (sea_mask & (dist_land > max(120.0, open_thr))).astype(np.uint8)
+    d_in = cv2.distanceTransform(open_sea, cv2.DIST_L2, 5)
+    half = int(min(96, d_in.max() * 0.45))  # adaptive: open sea is a narrow band
+    step = half
+    ys, xs = np.where(d_in > half)
+    edge = (ys >= half) & (ys < H - half) & (xs >= half) & (xs < W - half)
+    ys, xs = ys[edge], xs[edge]
+    rng = np.random.default_rng(1403)
+    wy = np.clip(np.minimum(np.arange(2 * half) + 1, np.arange(2 * half)[::-1] + 1)
+                 / (half * 0.6), 0, 1).astype(np.float32)
+    wp = np.outer(wy, wy)[..., None]
+    field = np.zeros((H, W, 3), np.float32)
+    wsum = np.zeros((H, W, 1), np.float32)
+    for y in range(0, H, step):
+        for x in range(0, W, step):
+            i = int(rng.integers(len(ys)))
+            cy, cx = int(ys[i]), int(xs[i])
+            patch = det[cy - half:cy + half, cx - half:cx + half]
+            y1, x1 = min(y + 2 * half, H), min(x + 2 * half, W)
+            field[y:y1, x:x1] += patch[:y1 - y, :x1 - x] * wp[:y1 - y, :x1 - x]
+            wsum[y:y1, x:x1] += wp[:y1 - y, :x1 - x]
+    return field / np.maximum(wsum, 1e-6)
 
 
 def main():
@@ -120,15 +136,18 @@ def main():
     canon = canonical_painted()
     detail = sea_detail_field(canon, orig_sea)
     fill = diffuse_fill(sea, fill_region | orig_land)
-    # luminance-match the detail into the local fill: detail is zero-mean by
-    # construction (HF residual); scale so fill+texture HF p95 ≈ painted sea.
+    # Calibrate gain on the sigma-20 residual itself: p95 of the all-sea tile
+    # vs canonical open sea measured the same way — same-source ratio lands
+    # gain near 1.0 = native brushwork strength.
     g = canon.astype(np.float32)
-    canon_hf = g - cv2.GaussianBlur(g, (0, 0), 3.0)
+    canon_det = g - cv2.GaussianBlur(g, (0, 0), 20.0)
     dist_land0 = cv2.distanceTransform((~orig_land).astype(np.uint8), cv2.DIST_L2, 5)
     open_sea0 = orig_sea & (dist_land0 > max(120.0, float(np.percentile(dist_land0[orig_sea], 70))))
-    sea_hf_p95 = float(np.percentile(np.abs(canon_hf[open_sea0]), 95))
+    sea_det_p95 = float(np.percentile(np.abs(canon_det[open_sea0]), 95))
     det_p95 = float(np.percentile(np.abs(detail[fill_region]), 95)) if fill_region.any() else 1.0
-    gain = args.detail_gain * sea_hf_p95 / max(det_p95, 1e-6)
+    # overlap-averaging attenuates the residual ~4x — the cap must allow the
+    # renormalization (needed gain ~3.7, was clipped at 1.5 → flat fill)
+    gain = float(np.clip(args.detail_gain * sea_det_p95 / max(det_p95, 1e-6), 0.3, 5.0))
     textured = np.clip(fill + detail * gain, 0, 255)
     # Low-frequency equalization: the harmonic interior settles at a cyan-shifted
     # mean vs the boundary ring (the A1 lighter-rect seam: -15R/+10B). A constant
@@ -165,7 +184,7 @@ def main():
     except Exception:
         tgt_land = cv2.remap(orig_land.astype(np.uint8), mxe, mye,
                              cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT) > 0
-    canon_hf_abs = np.abs(canon_hf).max(axis=2)
+    canon_hf_abs = np.abs(g - cv2.GaussianBlur(g, (0, 0), 3.0)).max(axis=2)
     local = canon_hf_abs
     thr = float(np.percentile(local[orig_sea], 82))
     dist_land = cv2.distanceTransform((~orig_land).astype(np.uint8), cv2.DIST_L2, 5)
@@ -195,10 +214,11 @@ def main():
     Image.fromarray((preserve.astype(np.uint8) * 255)).save(os.path.join(diag_dir, 'preserve-coral.png'))
     Image.fromarray(np.clip(vmask[..., 0] * 255, 0, 255).astype(np.uint8)).save(os.path.join(diag_dir, 'vmask.png'))
     Image.fromarray(base_rgb).save(os.path.join(diag_dir, 'composite.png'))
-    meta = {'attempt': 2, 'fixes': ['textured diffuse fill (gain %.3f)' % gain,
-                                    'coral preserve identity paste', 'noise-modulated boundary'],
+    meta = {'attempt': 3, 'fixes': ['multi-band textured fill sigma20 (gain %.3f)' % gain,
+                                    'coral preserve identity paste', 'noise-modulated boundary',
+                                    'open-sea-masked gain calibration'],
             'fillRegionPx': int(fill_region.sum()), 'preservePx': int(preserve.sum()),
-            'detailGain': float(gain), 'seaHFp95': sea_hf_p95}
+            'detailGain': float(gain), 'seaDetP95': sea_det_p95, 'detP95': det_p95}
     json.dump(meta, open(os.path.join(args.out, 'meta.json'), 'w'), indent=1)
     print(json.dumps(meta))
 
