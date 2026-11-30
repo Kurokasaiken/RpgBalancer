@@ -183,11 +183,20 @@ export const MAPPA2_V2_TILES = {
  * sea-filled margins. The pack lives at `world/mappa2/rc/` (regenerated masks, remapped coordinate
  * JSONs, symlinks to unchanged art); painted layers ship as `rc_*` files inside `base/layers/` so
  * the canonical pack is untouched. `MAPPA2_RECOMPOSED = false` restores the previous look.
- * Director ruling 2026-11-30: recomposed pack REJECTED («pezzi mangiati dalla mappa») — the
- * canonical pack is the correct version; rc artifacts left dormant pending cleanup. */
-export const MAPPA2_RECOMPOSED = false;
+ * Director ruling 2026-11-30: v12 pack REJECTED («pezzi mangiati dalla mappa») — rebuilt on
+ * the ruled geometry: continent 0.91/+75 (peak clears the resources bar ~11px), corners
+ * identity, sea-filled north (sky band deferred). `MAPPA2_RECOMPOSED = false` → canonical. */
+export const MAPPA2_RECOMPOSED = true;
 export const MAPPA2_RC_MANIFEST_PATH = '/assets/world/mappa2/rc/manifest.json';
 export const MAPPA2_RC_REGIONS_BASE = '/assets/world/mappa2/rc';
+/** Forward transform of the moved continent piece (canonical → recomposed world px):
+ * scale S about canvas centre, then +DY. Used to re-anchor DOM overlays (POIs,
+ * quest markers) authored on canonical geography when the rc pack is active. */
+export const MAPPA2_RC_TRANSFORM = { s: 0.91, cx: 1376, cy: 768, dy: 75 } as const;
+export const rcTransformPoint = (x: number, y: number): { x: number; y: number } => ({
+  x: MAPPA2_RC_TRANSFORM.cx + (x - MAPPA2_RC_TRANSFORM.cx) * MAPPA2_RC_TRANSFORM.s,
+  y: MAPPA2_RC_TRANSFORM.cy + (y - MAPPA2_RC_TRANSFORM.cy) * MAPPA2_RC_TRANSFORM.s + MAPPA2_RC_TRANSFORM.dy,
+});
 export const MAPPA2_RC_LAND = {
   baseFile: 'rc_base_flat.nocanopy.v2.webp',
   canopySuffix: '.v2hi',

@@ -92,7 +92,11 @@ function hashMulberry32(seed: number) {
   };
 }
 
-function buildMarksFromPoints(
+/** Seed shared by the canonical marks and the recomposed-pack rebuild so the
+ * same deterministic sprite family/flip/delay per anchor index is preserved. */
+export const SEA_MARKS_SEED = 0x9e3779b9;
+
+export function buildMarksFromPoints(
   points: { x: number; y: number }[],
   seed: number,
 ): SeaMark[] {
@@ -123,15 +127,15 @@ export const defaultSeaMarksConfig: SeaMarksConfig = SeaMarksConfigSchema.parse(
   visibleFraction: 0.45,
   opacity: 0.75,
   mask: '/assets/atmosphere/terrain/sea_mask.webp',
-  marks: buildMarksFromPoints([...COAST_POINTS, ...OPEN_POINTS], 0x9e3779b9),
+  marks: buildMarksFromPoints([...COAST_POINTS, ...OPEN_POINTS], SEA_MARKS_SEED),
 });
 
 export const coastOnlySeaMarksConfig: SeaMarksConfig = SeaMarksConfigSchema.parse({
   ...defaultSeaMarksConfig,
-  marks: buildMarksFromPoints(COAST_POINTS, 0x9e3779b9),
+  marks: buildMarksFromPoints(COAST_POINTS, SEA_MARKS_SEED),
 });
 
 export const openOnlySeaMarksConfig: SeaMarksConfig = SeaMarksConfigSchema.parse({
   ...defaultSeaMarksConfig,
-  marks: buildMarksFromPoints(OPEN_POINTS, 0x9e3779b9),
+  marks: buildMarksFromPoints(OPEN_POINTS, SEA_MARKS_SEED),
 });

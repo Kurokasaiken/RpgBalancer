@@ -55,7 +55,7 @@ const mergeAmbientDirectorConfig = (over?: Partial<AmbientDirectorConfig>): Ambi
 });
 import { useWorldSurface } from '@/ui/idleVillage/hooks/useWorldSurface';
 import { atmosphereAssets } from '@/ui/idleVillage/config/atmosphereAssets';
-import { defaultSeaMarksConfig } from '@/ui/idleVillage/config/seaMarksConfig';
+import { buildMarksFromPoints, defaultSeaMarksConfig, SEA_MARKS_SEED } from '@/ui/idleVillage/config/seaMarksConfig';
 import { seaWonderCatalog, wonderSpawnDefaults } from '@/ui/idleVillage/config/seaWonders';
 import { DEFAULT_SEA_PATTERN_CONFIG, type SeaPatternConfig } from '@/ui/idleVillage/components/WorldSurfaceSeaPatternOverlay';
 import { DEFAULT_COAST_FOAM_CONFIG, type CoastFoamConfig } from '@/ui/idleVillage/components/WorldSurfaceCoastFoam';
@@ -3090,16 +3090,33 @@ export function PixiWorldMap({
         }
         world.addChild(layer);
       };
+      // Recomposed packs ship `atmosphere-marks.json`: the same authored mark
+      // anchors remapped onto the new geography, so painted waves/foam play on
+      // the recomposed coasts instead of ghosting on the canonical shoreline.
+      const atmosphereMarks = pack
+        ? await fetchJson<{
+            seaMarks?: { coast?: { x: number; y: number }[]; open?: { x: number; y: number }[] };
+            waves?: { marks?: { x: number; y: number }[] };
+          }>(packAssetUrl(pack.packRoot, 'atmosphere-marks.json')).catch(() => null)
+        : null;
       if (fxOn.seaMarks && defaultSeaMarksConfig.enabled) {
         const cfg = defaultSeaMarksConfig;
-        await addMarks(cfg.marks, cfg.cycleSeconds, cfg.visibleFraction, cfg.opacity, (p, visible, m) => ({
+        const points = atmosphereMarks?.seaMarks;
+        const marks = points
+          ? buildMarksFromPoints([...(points.coast ?? []), ...(points.open ?? [])], SEA_MARKS_SEED)
+          : cfg.marks;
+        await addMarks(marks, cfg.cycleSeconds, cfg.visibleFraction, cfg.opacity, (p, visible, m) => ({
           dx: track(p, [[0, 0], [visible * 0.78, 0], [visible, m.driftX ?? 0], [1, m.driftX ?? 0]]),
           dy: track(p, [[0, m.driftY ?? 0], [visible * 0.22, 0], [visible * 0.78, 0], [visible, -(m.driftY ?? 0)], [1, -(m.driftY ?? 0)]]),
         }));
       }
       if (fxOn.waves) {
         const cfg = atmosphereAssets.waves;
-        await addMarks(cfg.marks, cfg.cycleSeconds, cfg.visibleFraction, cfg.opacity, (p, visible) => ({
+        const overrides = atmosphereMarks?.waves?.marks;
+        const marks = overrides?.length === cfg.marks.length
+          ? cfg.marks.map((m, i) => ({ ...m, x: overrides[i].x, y: overrides[i].y }))
+          : cfg.marks;
+        await addMarks(marks, cfg.cycleSeconds, cfg.visibleFraction, cfg.opacity, (p, visible) => ({
           dx: 0,
           dy: track(p, [[0, cfg.bobWorldPx], [visible, -cfg.bobWorldPx], [1, -cfg.bobWorldPx]]),
         }));

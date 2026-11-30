@@ -48,7 +48,7 @@ import { playLevelUpCue } from '@/ui/idleVillage/rosterV2/heroLevelCue';
 import { EXPIRE_FADE_MS, MAP_QUEST_POI_TARGET, MapQuestPoi } from '@/ui/idleVillage/components/gameFrame/MapQuestPoi';
 import { POI_ZANARA_CONFIG } from '@/balancing/config/idleVillage/poiZanaraConfig';
 import { PixiWorldMap, type PixiBootProgress, type PixiMapAnchor } from '@/ui/idleVillage/pixiSpike/PixiWorldMap';
-import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_MANIFEST_PATH, MAPPA2_RECOMPOSED, MAPPA2_REGIONS_BASE, MAPPA2_RC_LAND, MAPPA2_RC_MANIFEST_PATH, MAPPA2_RC_REGIONS_BASE, MAPPA2_V2_LAND, MAPPA2_V2_TILES } from '@/ui/idleVillage/config/mappa2ApprovedLook';
+import { MAPPA2_APPROVED_MAP_PROPS, MAPPA2_GAME_GRADE, MAPPA2_MANIFEST_PATH, MAPPA2_RECOMPOSED, MAPPA2_REGIONS_BASE, MAPPA2_RC_LAND, MAPPA2_RC_MANIFEST_PATH, MAPPA2_RC_REGIONS_BASE, MAPPA2_V2_LAND, MAPPA2_V2_TILES, rcTransformPoint } from '@/ui/idleVillage/config/mappa2ApprovedLook';
 import { detectTier, readTierEnv, TIER_PROFILES, tierForQuality, type TierProfile } from '@/ui/idleVillage/config/mappa2Tiers';
 import { getGameSettings, subscribeGameSettings } from '@/ui/idleVillage/state/gameSettings';
 import { mountainClarityLive, mountainShadeLive, seaGradeLive } from './mappa2-grade';
@@ -150,6 +150,9 @@ const HI_RES = DEV_Q.get('hires') === '1';
 const LAND = DEV_Q.get('land');
 /* Look v2 is the default (PLAN-115 ruling 2026-11-10); dev seams: `?look=v1` the previous 2752 look, `?tiles=0` no tiles. */
 const LOOK_V1 = DEV_Q.get('look') === 'v1';
+/** Recomposed pack active in this context: shared by the component wiring and
+ * the module-level POI re-basing so both read the same geography. */
+const RC_ACTIVE = MAPPA2_RECOMPOSED && !LOOK_V1 && LAND === null;
 const NO_CLARITY = DEV_Q.get('grade') === 'noclarity';
 
 /* Goblin invasion theatre (R-325 slice 4, ported from /gameOld): shroud → announcement
@@ -184,12 +187,19 @@ const MAPPA2_VILLAGE_ORIGIN = { x: 1515, y: 700 } as const;
  *  south-west edge and concurrent jobs fan out sideways so they never stack. */
 const JOB_POI_VILLAGE_OFFSET = { x: -95, y: 110 } as const;
 const JOB_POI_CLUSTER_SPACING = 92;
-/** Returns the config POI re-based on the Mappa2 canvas, or undefined when unmapped. */
+/** Returns the config POI re-based on the Mappa2 canvas, or undefined when unmapped.
+ * Under the recomposed pack the continent piece moved, so authored anchors ride
+ * the same forward transform to stay on their painted spot. */
 const mappa2Poi = (id: string): QuestPoi | undefined => {
   const p = questPoiById(id);
   const pos = MAPPA2_POI_POS[id];
-  return p && pos ? { ...p, ...pos } : undefined;
+  if (!p || !pos) return undefined;
+  return { ...p, ...rcWorldPoint(pos) };
 };
+/** World point under the active geography: canonical → rc-transformed when the
+ * recomposed pack is live (continent piece moved); identity otherwise. */
+const rcWorldPoint = (p: { x: number; y: number }): { x: number; y: number } =>
+  RC_ACTIVE ? rcTransformPoint(p.x, p.y) : p;
 const SLOT_MAGNET = createMagneticSlotCollision(getCurrentDragConfig().magnetism.slotRadiusPx);
 const EMPTY_QUEST_RUN_TIME: { progress: number; label: string; overrunFrom?: number } = { progress: 0, label: '' };
 /** Field-wise equality for the quest-window time model (R-265). */
@@ -241,11 +251,20 @@ function mapOptionsFor(profile: TierProfile) {
     : LAND === 'hisea' ? { baseFile: 'base_flat.nocanopy.hi.seahi.webp', canopySuffix: '.hi', revealSeaFile: 'Mare.hisea.webp' }
     : LAND === 'hirawsea' ? { baseFile: 'base_flat.nocanopy.hiraw.seahi.webp', canopySuffix: '.hiraw', revealSeaFile: 'Mare.hisea.webp' }
     : undefined;
-  const grade = NO_CLARITY
+  const gradeBase = NO_CLARITY
     ? { ...MAPPA2_GAME_GRADE, multUrl: MAPPA2_GAME_GRADE.multUrl.replace('game-grade-', 'game-grade-noclarity-'), addUrl: MAPPA2_GAME_GRADE.addUrl.replace('game-grade-', 'game-grade-noclarity-') }
     : profile.grade;
+  // The grade plates are geography-aligned: under the recomposed pack they must
+  // load the warped rc copies, else the OLD coastline multiplies over the map.
+  const grade = useRc
+    ? { ...gradeBase, multUrl: gradeBase.multUrl.replace('/base/fx/', '/rc/fx/'), addUrl: gradeBase.addUrl.replace('/base/fx/', '/rc/fx/') }
+    : gradeBase;
+  // Same for the baked night plates (`fx/night/*`): recomposed copies live in the rc pack.
+  const nightLight = useRc && TOD.plates
+    ? Object.fromEntries(Object.entries(TOD.plates).map(([k, v]) => [k, typeof v === 'string' ? v.replace('/base/fx/', '/rc/fx/') : v]))
+    : TOD.plates;
   const effects = { ...MAPPA2_APPROVED_MAP_PROPS.effects, seabed: MAPPA2_APPROVED_MAP_PROPS.effects.seabed && profile.seabed, ...(HI_RES ? { hiRes: true } : {}) };
-  return { gpuLight, tiles, hiLand, grade, effects,
+  return { gpuLight, tiles, hiLand, grade, nightLight, effects,
     manifestPath: useRc ? MAPPA2_RC_MANIFEST_PATH : MAPPA2_MANIFEST_PATH,
     regionsBase: useRc ? MAPPA2_RC_REGIONS_BASE : MAPPA2_REGIONS_BASE };
 }
@@ -632,7 +651,7 @@ export default function GameMappa2Page() {
     currentTick,
     onOpenRun: openRunWindow,
     onOpenStash: openQuestStash,
-    journeyOrigin: MAPPA2_VILLAGE_ORIGIN,
+    journeyOrigin: rcWorldPoint(MAPPA2_VILLAGE_ORIGIN),
     detailPosition: questDetailPosition,
     wrapDetail: wrapQuestDetail,
   });
@@ -643,7 +662,7 @@ export default function GameMappa2Page() {
     currentTick,
     onOpenRun: openRunWindow,
     onOpenStash: openQuestStash,
-    journeyOrigin: MAPPA2_VILLAGE_ORIGIN,
+    journeyOrigin: rcWorldPoint(MAPPA2_VILLAGE_ORIGIN),
     detailPosition: questDetailPosition,
     wrapDetail: wrapQuestDetail,
   });
@@ -1102,7 +1121,7 @@ export default function GameMappa2Page() {
     }
     /* Job anchor = the authored village Place worldPoint (placesConfig) — the
      *  marker is a child of the Place, not a free coordinate. */
-    const jobAnchor = placeById('place_village_start')?.worldPoint ?? MAPPA2_VILLAGE_ORIGIN;
+    const jobAnchor = rcWorldPoint(placeById('place_village_start')?.worldPoint ?? MAPPA2_VILLAGE_ORIGIN);
     [...jobsByActivity.entries()].forEach(([activityId, job], i, all) => {
       const fraction = Math.min(1, Math.max(0, 1 - job.minRemaining / job.duration));
       list.push({
@@ -1459,7 +1478,7 @@ export default function GameMappa2Page() {
           mountainClarity={SPLIT_GRADE ? mountainClarityLive : undefined}
           seaGrade={SPLIT_GRADE ? seaGradeLive : map.grade}
           ambient={ambient}
-          nightLight={TOD.plates}
+          nightLight={map.nightLight}
           /* R-398 (ruling Director 2026-11-28): the northern sky wheel stays OFF on /game until the
            *  sky art is finished — the live map keeps the painted sea behind the peaks; the layer
            *  remains wired (`enabled: false` hides it without rebuilding the world). */
@@ -1473,9 +1492,11 @@ export default function GameMappa2Page() {
           zoomRequest={zoomRequest}
           onCameraState={handleCameraState}
           regions={{ assetBase: map.regionsBase, onHover: setRegionHover }}
-          anchors={anchorsWithGhosts}
+          /* Hide-HUD (Director ruling): everything that is not the painted map
+           * leaves with the chrome — POI markers, journey routes, world cards. */
+          anchors={hudHidden ? [] : anchorsWithGhosts}
           worldOverlay={
-            journeyRouteRuns.length
+            !hudHidden && journeyRouteRuns.length
               ? (canvas) =>
                   journeyRouteRuns.map((run) => (
                     <QuestJourneyRoute key={runIdOf(run)} run={run} canvas={canvas} />
@@ -1556,7 +1577,7 @@ export default function GameMappa2Page() {
               }
               setView(id === 'village' ? 'village' : 'map');
               if (id === 'map') {
-                const vp = placeById('place_village_start')?.worldPoint ?? MAPPA2_VILLAGE_ORIGIN;
+                const vp = rcWorldPoint(placeById('place_village_start')?.worldPoint ?? MAPPA2_VILLAGE_ORIGIN);
                 const fit = Math.max(innerWidth / MAPPA2_CANVAS.w, innerHeight / MAPPA2_CANVAS.h);
                 setFocusRequest((prev) => ({ x: vp.x / MAPPA2_CANVAS.w, y: vp.y / MAPPA2_CANVAS.h, n: (prev?.n ?? 0) + 1, zoom: fit }));
               }
