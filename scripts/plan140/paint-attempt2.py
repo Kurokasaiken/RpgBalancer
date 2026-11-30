@@ -55,13 +55,12 @@ def sea_detail_field(canon_rgb, sea_mask):
     The residual cutoff is sigma=20 (was 3.0): brushwork lives in the mid
     bands (canon sea p95: fine 9.9 / mid 14.3 / coarse 16.8) — a sigma-3
     residual carried only the fine band and the fill read as flat plastic.
-    Field = overlap-quilted 192px patches sampled from random open-sea centers
-    (a single inscribed-circle tile lands in the flattest basin — residual
-    p95 3.4 — and a percentile rect contains land/island pixels). Each patch
-    carries genuine painted brushwork; 50% linear-feathered overlap kills
-    seams; random centers give spatial variety instead of a repeated tile."""
+    Field = overlap-quilted FULL-COLOR patches sampled from random open-sea
+    centers (Director eye: boosted residual = "macchiato"). Real paint quilts
+    to real paint — the caller re-imposes the harmonic fill's low-frequency
+    gradient on top, so brushwork lands at native amplitude, no gain hack.
+    50% linear-feathered overlap kills seams; random centers give variety."""
     g = canon_rgb.astype(np.float32)
-    det = g - cv2.GaussianBlur(g, (0, 0), 20.0)
     land = mask_alpha('land_mask.webp') > 127
     dist_land = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5)
     # mappa2's sea never exceeds ~240px from land — gate on the far quartile
@@ -83,7 +82,7 @@ def sea_detail_field(canon_rgb, sea_mask):
         for x in range(0, W, step):
             i = int(rng.integers(len(ys)))
             cy, cx = int(ys[i]), int(xs[i])
-            patch = det[cy - half:cy + half, cx - half:cx + half]
+            patch = g[cy - half:cy + half, cx - half:cx + half]
             y1, x1 = min(y + 2 * half, H), min(x + 2 * half, W)
             field[y:y1, x:x1] += patch[:y1 - y, :x1 - x] * wp[:y1 - y, :x1 - x]
             wsum[y:y1, x:x1] += wp[:y1 - y, :x1 - x]
@@ -134,21 +133,14 @@ def main():
 
     # ---------- FIX A: textured fill + dissolved boundary ----------
     canon = canonical_painted()
-    detail = sea_detail_field(canon, orig_sea)
+    quilt = sea_detail_field(canon, orig_sea)  # full-color quilted paint
     fill = diffuse_fill(sea, fill_region | orig_land)
-    # Calibrate gain on the sigma-20 residual itself: p95 of the all-sea tile
-    # vs canonical open sea measured the same way — same-source ratio lands
-    # gain near 1.0 = native brushwork strength.
-    g = canon.astype(np.float32)
-    canon_det = g - cv2.GaussianBlur(g, (0, 0), 20.0)
-    dist_land0 = cv2.distanceTransform((~orig_land).astype(np.uint8), cv2.DIST_L2, 5)
-    open_sea0 = orig_sea & (dist_land0 > max(120.0, float(np.percentile(dist_land0[orig_sea], 70))))
-    sea_det_p95 = float(np.percentile(np.abs(canon_det[open_sea0]), 95))
-    det_p95 = float(np.percentile(np.abs(detail[fill_region]), 95)) if fill_region.any() else 1.0
-    # overlap-averaging attenuates the residual ~4x — the cap must allow the
-    # renormalization (needed gain ~3.7, was clipped at 1.5 → flat fill)
-    gain = float(np.clip(args.detail_gain * sea_det_p95 / max(det_p95, 1e-6), 0.3, 5.0))
-    textured = np.clip(fill + detail * gain, 0, 255)
+    # Real paint at native amplitude: quilt minus its own low frequency gives
+    # brushwork residual ~1.0x; the harmonic fill supplies the large-scale
+    # gradient anchored at the fill boundary. No gain term at all.
+    quilt_hf = quilt - cv2.GaussianBlur(quilt, (0, 0), 40.0)
+    textured = np.clip(fill + quilt_hf, 0, 255)
+    gain = 1.0
     # Low-frequency equalization: the harmonic interior settles at a cyan-shifted
     # mean vs the boundary ring (the A1 lighter-rect seam: -15R/+10B). A constant
     # per-channel shift preserves the Laplace gradient while fixing the mean —
@@ -184,7 +176,7 @@ def main():
     except Exception:
         tgt_land = cv2.remap(orig_land.astype(np.uint8), mxe, mye,
                              cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT) > 0
-    canon_hf_abs = np.abs(g - cv2.GaussianBlur(g, (0, 0), 3.0)).max(axis=2)
+    canon_hf_abs = np.abs(canon - cv2.GaussianBlur(canon, (0, 0), 3.0)).max(axis=2)
     local = canon_hf_abs
     thr = float(np.percentile(local[orig_sea], 82))
     dist_land = cv2.distanceTransform((~orig_land).astype(np.uint8), cv2.DIST_L2, 5)
@@ -214,11 +206,9 @@ def main():
     Image.fromarray((preserve.astype(np.uint8) * 255)).save(os.path.join(diag_dir, 'preserve-coral.png'))
     Image.fromarray(np.clip(vmask[..., 0] * 255, 0, 255).astype(np.uint8)).save(os.path.join(diag_dir, 'vmask.png'))
     Image.fromarray(base_rgb).save(os.path.join(diag_dir, 'composite.png'))
-    meta = {'attempt': 3, 'fixes': ['multi-band textured fill sigma20 (gain %.3f)' % gain,
-                                    'coral preserve identity paste', 'noise-modulated boundary',
-                                    'open-sea-masked gain calibration'],
-            'fillRegionPx': int(fill_region.sum()), 'preservePx': int(preserve.sum()),
-            'detailGain': float(gain), 'seaDetP95': sea_det_p95, 'detP95': det_p95}
+    meta = {'attempt': 4, 'fixes': ['full-color paint quilt (native amplitude)',
+                                    'coral preserve identity paste', 'noise-modulated boundary'],
+            'fillRegionPx': int(fill_region.sum()), 'preservePx': int(preserve.sum())}
     json.dump(meta, open(os.path.join(args.out, 'meta.json'), 'w'), indent=1)
     print(json.dumps(meta))
 
