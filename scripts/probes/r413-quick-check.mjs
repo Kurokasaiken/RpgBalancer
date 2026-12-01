@@ -8,9 +8,9 @@
  *     own position (no rail);
  *  5. zero page errors.
  */
-import { chromium } from 'playwright';
+import { launchProbeBrowser } from '../lib/probe-launch.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
-const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const { browser: b } = await launchProbeBrowser({ purpose: 'r413-quick-check', args: ['--enable-unsafe-swiftshader'] });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 p.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
