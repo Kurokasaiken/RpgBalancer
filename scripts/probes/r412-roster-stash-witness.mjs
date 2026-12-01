@@ -3,37 +3,42 @@
  *
  * Headless/background probe. Captures the roster + stash stack at 1440×900
  * and 1280×800, measures the asset-derived rows zone against the live rows,
- * and fails on page errors or a collapsed/missing roster.
+ * and fails on page errors or a collapsed/missing roster. WebGL uses ANGLE
+ * Metal on this machine: still real WebGL2, without the SwiftShader CPU burn.
  */
 import fs from 'node:fs';
 import { launchProbeBrowser } from '../lib/probe-launch.mjs';
 
 const outDir = 'test-results/roster-stash-panel-r412';
 fs.mkdirSync(outDir, { recursive: true });
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length) ?? null;
 
 const { browser } = await launchProbeBrowser({
   purpose: 'r412 roster stash shell witness',
-  args: ['--enable-unsafe-swiftshader'],
+  args: ['--use-angle=metal'],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push('[pageerror] ' + String(e).slice(0, 300)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('[console.error] ' + m.text().slice(0, 250)); });
 
-await page.goto('http://localhost:5173/game?layers=', { waitUntil: 'domcontentloaded', timeout: 60000 });
-let bootReady = false;
-for (let i = 0; i < 150; i++) {
-  bootReady = await page.evaluate(() => !!document.querySelector('[data-map-ready]'));
-  if (bootReady) break;
+async function bootOpen(tag, width, height) {
+  await page.setViewportSize({ width, height });
+  await page.goto('http://localhost:5173/game?layers=', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let bootReady = false;
+  for (let i = 0; i < 150; i++) {
+    bootReady = await page.evaluate(() => !!document.querySelector('[data-map-ready]'));
+    if (bootReady) break;
+    await page.waitForTimeout(1000);
+  }
+  if (!bootReady) throw new Error(`map never became ready at ${tag}`);
   await page.waitForTimeout(1000);
+  await page.keyboard.press('r');
+  await page.waitForTimeout(500);
+  await page.keyboard.press('v');
+  await page.waitForTimeout(1400);
+  await page.evaluate(() => document.fonts?.ready).catch(() => undefined);
 }
-if (!bootReady) throw new Error('map never became ready');
-await page.waitForTimeout(1000);
-await page.keyboard.press('r');
-await page.waitForTimeout(500);
-await page.keyboard.press('v');
-await page.waitForTimeout(1400);
-await page.evaluate(() => document.fonts?.ready).catch(() => undefined);
 
 async function measure(tag) {
   const data = await page.evaluate(() => {
@@ -98,11 +103,13 @@ async function measure(tag) {
   return { viewport: tag, ...data };
 }
 
+const requested = only ? [only] : ['1440x900', '1280x800'];
 const results = [];
-results.push(await measure('1440x900'));
-await page.setViewportSize({ width: 1280, height: 800 });
-await page.waitForTimeout(1200);
-results.push(await measure('1280x800'));
+for (const tag of requested) {
+  const [w, h] = tag.split('x').map(Number);
+  await bootOpen(tag, w, h);
+  results.push(await measure(tag));
+}
 await browser.close();
 
 const summary = results.map((r) => ({ ...r, errors }));
