@@ -1,52 +1,48 @@
 /**
- * PLAN-043 WS-2 — BV-09 + BV-G4: the stage arithmetic invariant.
+ * R-413 — free-windows docking contract.
  *
- * The contract pins the budget arithmetic at the 1280px contract viewport:
+ * The zone-budget arithmetic invariant (BV-09) died with the zone system
+ * (Director ruling 2026-12-01): zones no longer allocate anything, so their
+ * widths fund nothing. What deserves a permanent guard now is the DOCKING
+ * contract — the Director's «punto specifico di default» per panel:
  *
- *     2*E + 2*G + left.min + center.min + right.min <= 1280
+ *   roster → top-left, villageStash → bottom-left, quest/questDetail → center
  *
- * Both floor presets (floorA 236/640/340, floorB 260/616/340) are exact — the
- * committed `floorConfig` choice only decides which preset `zones.minPx`
- * mirrors. Anyone who raises a margin or a zone floor gets a failing test that
- * prints the arithmetic — the budget point is where air trades against wing
- * width, never silently.
+ * plus the shape rules every dock entry must satisfy. Provisional docks
+ * (events top-right, merchant bottom-right) are pinned as committed TODAY —
+ * when the Director picks them case-by-case this test is the diff surface.
  */
 import { describe, it, expect } from 'vitest';
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
 
 const { stageZones } = DEFAULT_GAME_FRAME_CONFIG;
 
-const arithmetic = (e: number, g: number, l: number, c: number, r: number, vp: number) =>
-  `2E+2G+${l}+${c}+${r} ≤ ${vp} — got ${2 * e + 2 * g + l + c + r} (E=${e}, G=${g})`;
-
-describe('stageZones config — BV-09 arithmetic invariant', () => {
-  it('committed zones fit the contract viewport exactly at budget', () => {
-    const { outer, zones, contractViewportPx } = stageZones;
-    const total = 2 * outer.edgePx + 2 * outer.gutterPx + zones.leftWing.minPx + zones.centerStage.minPx + zones.rightWing.minPx;
-    expect(
-      total <= contractViewportPx,
-      // Canonical reference (floorA): `2E+2G+236+640+340 ≤ 1280` with E=24, G=8.
-      `${arithmetic(outer.edgePx, outer.gutterPx, zones.leftWing.minPx, zones.centerStage.minPx, zones.rightWing.minPx, contractViewportPx)} | canonical: 2E+2G+236+640+340 ≤ 1280`,
-    ).toBe(true);
+describe('stageZones config — free-windows docking (R-413)', () => {
+  // INV:CTR-game-006.INV-1
+  it('Director-assigned docks: roster top-left, stash bottom-left, quest/questDetail center', () => {
+    expect(stageZones.panels.roster.dock?.anchor).toBe('top-left');
+    expect(stageZones.panels.villageStash.dock?.anchor).toBe('bottom-left');
+    expect(stageZones.panels.questDetail.dock?.anchor).toBe('center');
+    expect(stageZones.panels.quest.dock?.anchor).toBe('center');
   });
 
-  it('every floor preset is 1280-exact (budgetPx + overhead)', () => {
-    const { outer, floorPresets, contractViewportPx } = stageZones;
-    for (const [id, f] of Object.entries(floorPresets)) {
-      const total = 2 * outer.edgePx + 2 * outer.gutterPx + f.left + f.center + f.right;
-      expect(total, `${id}: ${arithmetic(outer.edgePx, outer.gutterPx, f.left, f.center, f.right, contractViewportPx)}`).toBe(contractViewportPx);
+  it('every zone-managed panel declares a valid dock anchor (overlay exempt)', () => {
+    const legal = ['top-left', 'bottom-left', 'center', 'top-right', 'bottom-right'];
+    for (const [id, panel] of Object.entries(stageZones.panels)) {
+      if (panel.overlay) continue;
+      expect(panel.dock, `${id} missing dock`).toBeDefined();
+      expect(legal, `${id} anchor`).toContain(panel.dock!.anchor);
     }
   });
 
-  it('zones.minPx mirrors the committed floorConfig preset', () => {
-    const f = stageZones.floorPresets[stageZones.floorConfig];
-    expect(stageZones.zones.leftWing.minPx).toBe(f.left);
-    expect(stageZones.zones.centerStage.minPx).toBe(f.center);
-    expect(stageZones.zones.rightWing.minPx).toBe(f.right);
+  it('provisional case-by-case docks: events top-right, merchant bottom-right (TBD Director)', () => {
+    expect(stageZones.panels.events.dock?.anchor).toBe('top-right');
+    expect(stageZones.panels.merchant.dock?.anchor).toBe('bottom-right');
   });
 
-  it('budgetPx = contractViewportPx − (2E + 2G)', () => {
-    const { outer, budgetPx, contractViewportPx } = stageZones;
-    expect(budgetPx).toBe(contractViewportPx - (2 * outer.edgePx + 2 * outer.gutterPx));
+  it('chrome bands stay declared — the envelope clamp reads them', () => {
+    expect(stageZones.chrome.topPx).toBeGreaterThan(0);
+    expect(stageZones.chrome.bottomPx).toBeGreaterThan(0);
+    expect(stageZones.outer.edgePx).toBeGreaterThan(0);
   });
 });

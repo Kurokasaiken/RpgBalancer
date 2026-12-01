@@ -36,7 +36,7 @@ Unità `ui-component` (tier 2, default) — contratto vivo PLAN-054. Root: `src/
 
 ## Scopo
 
-Infra tre-zone stage: occupancy, strip, drag claim, suspension.
+Infra free-windows stage (R-413): open/close bookkeeping, floating minimized tabs, drag claim, z-order click-to-front. La semantica a zone (suspension, strip rail, regime run) è ritirata per ruling Director 2026-12-01.
 
 ## Scope
 

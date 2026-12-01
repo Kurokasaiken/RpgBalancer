@@ -1,24 +1,26 @@
 /**
- * useGameStageZones — PLAN-043 WS-2 (artifact-r005 §B/§C): the React surface
- * of the three-zone stage. One hook owns the reducer commit cycle; a Context
- * distributes the solved `StageLayout` and the api to frames, strips and the
- * page. Presentation state lives in Context (invariant: presentation = React
- * Context, domain stays in the existing stores — no new Zustand store).
+ * useGameStageZones — PLAN-043 WS-2, rewritten for the FREE-WINDOWS stage
+ * (Director ruling 2026-12-01): no zone competition, no strip rails, no run
+ * regime. Every open panel is a free window spawned at its declarative dock,
+ * draggable anywhere without snap; minimized panels collapse to a floating
+ * tab at their own position; overlapping windows stack by `openSeq`
+ * (click-to-front). One hook owns the reducer commit cycle; a Context
+ * distributes the solved `StageLayout` and the api. Presentation state lives
+ * in Context (invariant: presentation = React Context, domain stays in the
+ * existing stores — no new Zustand store).
  *
  * Layers:
  *  - `useGameStageZonesState` — state owner: reducer + viewport feed +
  *    revision-guarded layout effects (pointercancel fan-out, focus redirect).
  *  - `GameStageContext` / `useGameStage` — distribution.
  *  - `useStagePanel` — one panel's `PanelResolution`.
- *  - `StagePanelFrame` — the per-panel shell: solver rect, suspension
- *    treatment (hidden + inert + aria-hidden + pointer-events none — the
- *    visibility/pointer pair is the WKWebView fallback for `inert`), and the
- *    capture-phase drag claim.
- *  - `StageStripsLayer` — wing rails + strip tabs (click expands, drag moves
- *    the occupancy to another zone or back onto a rail).
+ *  - `StagePanelFrame` — the per-panel shell: solver rect, hidden/inert
+ *    treatment for non-expanded presentations, z-order by openSeq rank,
+ *    and the capture-phase drag claim + click-to-front raise.
+ *  - `StageStripsLayer` — the floating minimized tabs (click expands in
+ *    place, drag re-expands at the drop point).
  *  - `useStageOverlayEscape` — overlay-stack registration gated on the
- *    panel's live presentation, so a suspended panel deregisters in the same
- *    commit that hides it (BV-08: Escape never reaches it).
+ *    panel's live presentation (Escape never reaches a hidden panel).
  */
 import React, {
   createContext,
@@ -37,7 +39,6 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
-import { trackTelemetryEvent } from '@/analytics/telemetry/telemetryProvider';
 import { registerOverlay, unregisterOverlay } from '../overlayStack';
 import { getHudZoomFactor } from '../hudScale';
 import {
@@ -66,20 +67,18 @@ export interface GameStageApi {
   unpin: (panelId: StagePanelId) => void;
   /** Start the single stage drag — ignored while another drag is live. */
   beginDrag: (panelId: StagePanelId, pointerId: number) => void;
-  /** Commit a drop: reducer picks free placement (the committed point +
-   *  size, no snap — Director ruling 2026-11-20) or strip collapse (pointer
-   *  on the target's rail/tab region). `zones`/`nominalZones`/revision come
-   *  from the committed layout snapshot the drag saw — callers never
-   *  supply them. */
+  /** Commit a drop: the reducer commits the free rect the drag painted —
+   *  no snap, no resize, no zone transfer (Director ruling 2026-11-20). */
   drop: (panelId: StagePanelId, pointer: { x: number; y: number }, point: { x: number; y: number }, size?: { w: number; h: number }) => void;
+  /** Click-to-front: bumps the panel's openSeq so it stacks above every
+   *  other open window. No-op when already on top. */
+  raise: (panelId: StagePanelId) => void;
   cancelDrag: () => void;
   /** Double-click reset: the panel returns to its zone home. */
   resetPlacement: (panelId: StagePanelId) => void;
   /** F5 cluster drag intent — the strip row and the run cluster's window anchor.
    *  `null` clears the intent (double-click reset). */
   stageDrag: (userCenterX: number | null, userTopY?: number | null) => void;
-  /** Consumes `rejectedAtRevision` after the toast has painted. */
-  consumeRejection: () => void;
 }
 
 /** The distributed value: committed state + the solved layout + the api. */
@@ -89,9 +88,11 @@ export interface GameStage {
   /** Monotone commit counter — revision-guarded effects key on it. */
   revision: number;
   api: GameStageApi;
-  /** True while the panel holds a zone occupancy entry (open, strip or suspended). */
+  /** True while the panel holds an occupancy entry (open or minimized). */
   isOpen: (panelId: StagePanelId) => boolean;
   resolution: (panelId: StagePanelId) => PanelResolution;
+  /** Stacking rank among open panels (0 = bottom) — openSeq order. */
+  zRank: (panelId: StagePanelId) => number;
 }
 
 const GameStageContext = createContext<GameStage | null>(null);
@@ -125,7 +126,7 @@ const clientToUnits = (x: number, y: number) => {
 export function useGameStageZonesState(): GameStage {
   const config = DEFAULT_GAME_FRAME_CONFIG.stageZones;
   const reducer = useMemo(() => (s: StageZonesState, a: Parameters<typeof stageZonesReducer>[2]) => stageZonesReducer(config, s, a), [config]);
-  const [state, dispatch] = useReducer(reducer, undefined, () => initStageZones(config, viewportNow(), 'generic'));
+  const [state, dispatch] = useReducer(reducer, undefined, () => initStageZones(config, viewportNow()));
   const stateRef = useRef(state);
   stateRef.current = state;
 
@@ -133,15 +134,11 @@ export function useGameStageZonesState(): GameStage {
     () =>
       solveStageLayout(config, {
         viewport: state.viewport,
-        regime: state.regime,
         occupancy: state.occupancy,
-        collapsed: state.collapsed,
         intent: { placements: state.placements, userCenterX: state.userCenterX },
       }),
     [config, state],
   );
-  const layoutRef = useRef(layout);
-  layoutRef.current = layout;
 
   /* Viewport feed — every resize commits (the solver is pure and cheap; the
    *  hysteresis lives in the reducer, not in throttle logic). */
@@ -220,13 +217,11 @@ export function useGameStageZonesState(): GameStage {
           pointer,
           point,
           size,
-          zones: layoutRef.current.zones,
-          nominalZones: layoutRef.current.nominalZones,
         }),
+      raise: (panelId) => dispatch({ type: 'RAISE', panelId }),
       cancelDrag: () => dispatch({ type: 'DRAG_CANCEL' }),
       resetPlacement: (panelId) => dispatch({ type: 'RESET_PLACEMENT', panelId }),
       stageDrag: (userCenterX, userTopY = null) => dispatch({ type: 'STAGE_DRAG', userCenterX, userTopY }),
-      consumeRejection: () => dispatch({ type: 'REJECTION_CONSUMED' }),
     }),
     [],
   );
@@ -234,9 +229,21 @@ export function useGameStageZonesState(): GameStage {
   const isOpen = useCallback((panelId: StagePanelId) => occupantZones(state, panelId), [state]);
   const resolution = useCallback((panelId: StagePanelId) => layout.panels[panelId], [layout]);
 
+  /* Stacking ranks — openSeq order across every open panel, dense small
+   *  integers so a long session never inflates z-index into other layers. */
+  const zRanks = useMemo(() => {
+    const all = (['leftWing', 'centerStage', 'rightWing'] as const)
+      .flatMap((z) => state.occupancy[z])
+      .sort((a, b) => a.openSeq - b.openSeq);
+    const map = new Map<StagePanelId, number>();
+    all.forEach((o, i) => map.set(o.panelId, i));
+    return map;
+  }, [state.occupancy]);
+  const zRank = useCallback((panelId: StagePanelId) => zRanks.get(panelId) ?? 0, [zRanks]);
+
   return useMemo(
-    () => ({ state, layout, revision: state.revision, api, isOpen, resolution }),
-    [state, layout, api, isOpen, resolution],
+    () => ({ state, layout, revision: state.revision, api, isOpen, resolution, zRank }),
+    [state, layout, api, isOpen, resolution, zRank],
   );
 }
 
@@ -313,8 +320,8 @@ function useStagePanelDragClaim(
   const endLiveRef = useRef(endLive);
   endLiveRef.current = endLive;
 
-  /* Abort on the reducer's abort stamp: a DRAG_CANCEL / regime flip lands in
-   *  one commit and every live drag discards its uncommitted movement. */
+  /* Abort on the reducer's abort stamp: a DRAG_CANCEL lands in one commit
+   *  and every live drag discards its uncommitted movement. */
   useEffect(() => {
     const stamp = stage.state.pendingEffects.dragAbortedAt;
     if (stamp !== abortedAt.current) {
@@ -329,13 +336,10 @@ function useStagePanelDragClaim(
   const onPointerDownCapture = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
       if (resolution.presentationEffective !== 'expanded' || !resolution.rect) return;
+      /* Click-to-front (Director ruling 2026-12-01): ANY press inside an
+       *  expanded window raises it above the others — handle or not. */
+      stage.api.raise(panelId);
       if (stage.state.activeDrag || live.current) return;
-      /* Run regime: the quest cluster is the only expanded occupant and its
-       *  window keeps its own `useHudPanelDrag` gesture — a stage claim here
-       *  would commit a DROP against zero-width nominal zones (they collapse
-       *  under run), corrupting occupancy. F5 cluster intent (STAGE_DRAG)
-       *  arrives with the WS-4 columns. */
-      if (stage.state.regime === 'run') return;
       const target = event.target as HTMLElement;
       if (target.closest(DRAG_EXCLUDE_SELECTOR)) return;
       if (!target.closest(DRAG_HANDLE_SELECTOR)) return;
@@ -443,15 +447,18 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
   const drag = useStagePanelDragClaim(panelId, frameRef, res);
 
   const expanded = res.presentationEffective === 'expanded' && !!res.rect;
+  const baseZ = zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels;
   const frameStyle: CSSProperties = {
     position: 'fixed',
-    zIndex: zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels,
+    /* Click-to-front stacking: openSeq rank among open windows. The rank is
+     *  a small dense integer — z-index never drifts into other layers. */
+    zIndex: baseZ + stage.zRank(panelId),
     visibility: expanded ? 'visible' : 'hidden',
     pointerEvents: expanded ? 'auto' : 'none',
     ...(positioned && res.rect
       ? { left: res.rect.x, top: res.rect.y, width: res.rect.w, maxHeight: res.rect.h, overflowY: 'auto' as const }
       : { left: 0, top: 0 }),
-    ...(drag.dragging ? { zIndex: (zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels) + 1000 } : null),
+    ...(drag.dragging ? { zIndex: baseZ + stage.zRank(panelId) + 1000 } : null),
     ...style,
   };
 
@@ -476,14 +483,15 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
 }
 
 /* ------------------------------------------------------------------ */
-/* Strip chrome — wing rails + tabs.                                     */
+/* Floating minimized tabs — free-windows strip chrome.                  */
 /* ------------------------------------------------------------------ */
 
 /**
- * The strip layer: one tab per strip-presented panel, painted at the solver's
- * `stripRect`, plus the wing rails themselves (the zone's collapsed edge). A
- * click expands the panel in place; a drag carries the occupancy to the drop
- * zone (the reducer decides expanded vs strip vs clamp-back).
+ * The minimized-tab layer: one small floating tab per minimized panel,
+ * painted at the solver's `stripRect` — the panel's OWN position, never a
+ * rail or a zone edge (Director ruling 2026-12-01). A click re-expands the
+ * panel in place; a drag re-expands it at the drop point (the reducer
+ * commits the free rect, no snap).
  */
 export function StageStripsLayer({ zIndex }: { zIndex?: number }) {
   const stage = useGameStage();
@@ -553,38 +561,17 @@ export function StageStripsLayer({ zIndex }: { zIndex?: number }) {
     };
   }, [stage, endTabDrag]);
 
-  /* R-215: the rail marks the collapsed edge of a zone that holds strips —
-   * a zero-width zone owns no edge. `w <= wingRailPx` alone also matched
-   * `w === 0`: on an empty stage the solver centres three zero-width zones
-   * (`bandLeft + residual/2`), painting two phantom filet lines at the stage
-   * centre — and in `run` regime (every zone {x:0,w:0}) two stacked at x=0. */
-  const rails = (['leftWing', 'rightWing'] as const).filter((zone) => {
-    const w = layout.zones[zone].w;
-    return w > 0 && w <= DEFAULT_GAME_FRAME_CONFIG.stageZones.strip.wingRailPx;
-  });
+  if (tabs.length === 0) return null;
 
   return (
-    <div data-stage-strips="" aria-hidden={tabs.length === 0 || undefined} style={{ position: 'fixed', inset: 0, zIndex: zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels, pointerEvents: 'none' }}>
-      {rails.map((zone) => {
-        const r = layout.zones[zone];
-        return (
-          <div
-            key={zone}
-            data-stage-rail={zone}
-            aria-hidden="true"
-            style={{ position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, borderInlineStart: zone === 'rightWing' ? undefined : '1px solid var(--skin-hud-row-filet)', borderInlineEnd: zone === 'rightWing' ? '1px solid var(--skin-hud-row-filet)' : undefined }}
-          />
-        );
-      })}
+    <div data-stage-strips="" style={{ position: 'fixed', inset: 0, zIndex: zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels, pointerEvents: 'none' }}>
       {tabs.map(([panelId, res]) => {
         const r = res.stripRect!;
-        const wing = res.zone !== 'centerStage';
         return (
           <button
             key={panelId}
             type="button"
             data-hud-strip-tab={panelId}
-            data-stage-zone={res.zone}
             aria-label={t('gameFrame.stage.expandPanel', { name: t(`gameFrame.panels.names.${panelId}`) })}
             title={t(`gameFrame.panels.names.${panelId}`)}
             onPointerDown={onTabPointerDown(panelId, r)}
@@ -595,11 +582,12 @@ export function StageStripsLayer({ zIndex }: { zIndex?: number }) {
               top: r.y,
               width: r.w,
               height: r.h,
+              /* Minimized tabs stack with their panel's rank too — a tab never
+               *  hides under another window. */
+              zIndex: stage.zRank(panelId),
               pointerEvents: 'auto',
               cursor: 'grab',
               touchAction: 'none',
-              writingMode: wing ? 'vertical-rl' : undefined,
-              textOrientation: wing ? 'mixed' : undefined,
               fontFamily: 'var(--skin-font-display)',
               fontSize: 'var(--skin-hud-caps-size)',
               letterSpacing: 'var(--skin-hud-caps-tracking)',
@@ -623,8 +611,8 @@ export function StageStripsLayer({ zIndex }: { zIndex?: number }) {
 
 /**
  * `useOverlayEscape` for stage-managed panels: the overlay registration is
- * gated on `presentationEffective === 'expanded'`, so a panel suspended or
- * stripped by a commit deregisters in the SAME commit — Escape can never
+ * gated on `presentationEffective === 'expanded'`, so a panel minimized or
+ * closed by a commit deregisters in the SAME commit — Escape can never
  * reach a hidden panel.
  */
 export function useStageOverlayEscape(panelId: StagePanelId, onEscape: () => void): void {
@@ -649,51 +637,4 @@ export function useStageOverlayEscape(panelId: StagePanelId, onEscape: () => voi
 export function StagePanelEscape({ panelId, onEscape }: { panelId: StagePanelId; onEscape: () => void }): null {
   useStageOverlayEscape(panelId, onEscape);
   return null;
-}
-
-/* ------------------------------------------------------------------ */
-/* Rejection toast — §D.3's "not now" affordance.                        */
-/* ------------------------------------------------------------------ */
-
-/**
- * Renders the localized "available after the quest" toast while
- * `state.rejectedAtRevision` is set, then consumes the marker (the reducer
- * clears it so a stale rejection never re-shows).
- */
-export function StageRejectedToast() {
-  const stage = useGameStage();
-  const { t } = useTranslation('idleVillage');
-  const rejected = stage.state.rejectedAtRevision;
-  const [shownAt, setShownAt] = useState<number | null>(null);
-  useEffect(() => {
-    if (!rejected) return undefined;
-    setShownAt(rejected.revision);
-    trackTelemetryEvent('stage_open_rejected', { panelId: rejected.panelId, regime: stage.state.regime });
-    const timer = globalThis.setTimeout(() => stage.api.consumeRejection(), 2400);
-    return () => globalThis.clearTimeout(timer);
-  }, [rejected, stage.state.regime, stage.api]);
-  if (!rejected || shownAt !== rejected.revision) return null;
-  return (
-    <div
-      role="status"
-      data-stage-toast="open-rejected"
-      style={{
-        position: 'fixed',
-        top: DEFAULT_GAME_FRAME_CONFIG.stageZones.chrome.topPx + 8,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: DEFAULT_GAME_FRAME_CONFIG.zLayers.panels + 10,
-        fontFamily: 'var(--skin-font-display)',
-        fontSize: 'var(--skin-hud-caps-size)',
-        color: 'var(--skin-title-color)',
-        background: 'var(--skin-surface-bg)',
-        border: '1px solid var(--skin-hud-row-filet)',
-        borderRadius: 'var(--skin-hud-row-radius)',
-        padding: 'var(--skin-hud-row-padding)',
-        pointerEvents: 'none',
-      }}
-    >
-      {t('gameFrame.stage.openRejected', { name: t(`gameFrame.panels.names.${rejected.panelId}`) })}
-    </div>
-  );
 }

@@ -30,12 +30,16 @@ invariants:
     source: plan
     source_ref: PLAN-043
     statement: >-
-      Il solver dello stage a 3 zone è deterministico e non ammette vicoli ciechi: zero overlap e zero collisione col
-      chrome su tutti i viewport contrattati, replay di intent stream identici bit-identico, l'apertura sospende
-      l'occupante espanso in conflitto (top-of-stack), il flip di regime ritira gli occupanti di sessione in un solo
-      commit e le liste di occupazione restano ordinate per openSeq e uniche tra le zone. (R-253, ruling Director
-      2026-10-22: in regime `run` il cluster quest è modal-grade e può dipingere SOPRA le bande chrome entro
-      `stageZones.questChromeOverlap` — il vincolo chrome-clear resta pieno in regime `generic`.)
+      EMENDATO R-413 (ruling Director 2026-12-01 — ritira la semantica a zone di PLAN-043): lo stage è free-windows.
+      Il solver è deterministico (replay di intent stream identici bit-identico) e chrome-clear su tutti i viewport
+      contrattati; ogni pannello aperto risolve SEMPRE un rect (niente suspension, niente demotion LRU, niente
+      overlap proibito — le finestre possono sovrapporsi e lo z-order segue openSeq/click-to-front); la posizione è
+      il placement committato verbatim (no snap, no resize) oppure il dock dichiarato in config (roster top-left,
+      stash bottom-left, quest/questDetail center); minimizzare produce una tab flottante alla posizione del
+      pannello (niente rail); il regime run non esiste — la quest è una finestra come le altre e ogni apertura è
+      ammessa sempre. (R-253 preservato: clusterEnvelope si estende sul chrome per questChromeOverlap, ora sempre
+      computato.) La semantica precedente — apertura che sospende il conflitto, flip di regime, zone occupancy —
+      è RITIRATA.
     test_refs:
       - tests/unit/idleVillage/stageZonesSolver.test.ts
   - id: CTR-game-006.INV-2
@@ -66,7 +70,7 @@ invariants:
 **state:** `/game` caricato con pannelli HUD e planner/teatro orchestrati dal solver delle 3 zone (`resolveQuestShellLayout`, stageZonesReducer) — desktop e regime run.
 
 **invariant:**
-1. `INV-1` — Il solver dello stage a 3 zone è deterministico e non ammette vicoli ciechi: zero overlap e zero collisione col chrome su tutti i viewport contrattati, replay di intent stream identici bit-identico, l'apertura sospende l'occupante espanso in conflitto (top-of-stack), il flip di regime ritira gli occupanti di sessione in un solo commit e le liste di occupazione restano ordinate per openSeq e uniche tra le zone. (R-253, ruling Director 2026-10-22: in regime `run` il cluster quest è modal-grade e può dipingere SOPRA le bande chrome entro `stageZones.questChromeOverlap` — il vincolo chrome-clear resta pieno in regime `generic`.)
+1. `INV-1` — EMENDATO R-413 (ruling Director 2026-12-01): stage free-windows — solver deterministico e chrome-clear; ogni pannello aperto risolve sempre un rect (niente suspension/demotion/overlap proibito; z-order openSeq click-to-front); posizione = placement committato verbatim oppure dock config (roster top-left, stash bottom-left, quest/questDetail center); minimize → tab flottante in loco (niente rail); niente regime run. R-253 preservato (clusterEnvelope sempre computato con overlap chrome). La semantica a zone PLAN-043 è ritirata.
 2. `INV-2` — Il placement della scheda eroe (heroSheet) non copre mai la carta che descrive né il planner; resta dentro lo schermo col margine e fuori dal chrome fisso HUD (barra top, navigazione); a parità di scelta sacrifica prima il roster che il planner, e in assenza di posti liberi minimizza la copertura.
 3. `INV-3` — Il planner (Dispatch Table / QuestExpeditionDetail) su `/game` non ha overflow interno a viewport ≥720px, tiene CTA e sidecar sullo schermo, si clampa dentro il viewport anche su drag verso gli angoli (l'ala pinnata non si muove) e mantiene la parità tastiera completa (tray pick, reorder token, bag pick, CTA reason senza pointer).
 

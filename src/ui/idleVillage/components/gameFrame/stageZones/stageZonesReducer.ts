@@ -1,29 +1,31 @@
 /**
- * stageZonesReducer — PLAN-043 WS-2 (artifact-r005 §B.1): the deterministic
- * state machine behind `useGameStageZones`. Owns occupancy stacks, `openSeq`
- * (assigned INSIDE the reducer so same-tick double-opens produce one
- * deterministic stack), the single global `activeDrag`, hysteresis memory,
- * committed placements and the `{state, revision}` commit protocol — every
- * transition bumps `revision`, and revision-guarded layout effects key their
- * side effects to it (§A.5).
+ * stageZonesReducer — PLAN-043 WS-2, rewritten for the FREE-WINDOWS stage
+ * (Director ruling 2026-12-01). The deterministic state machine behind
+ * `useGameStageZones`: owns open/close bookkeeping, `openSeq` (assigned
+ * INSIDE the reducer — it doubles as the z-order key for click-to-front),
+ * the single global `activeDrag`, committed placements and the
+ * `{state, revision}` commit protocol — every transition bumps `revision`.
  *
- * Visibility is never stored: whether a panel is expanded/suspended/strip is
- * DERIVED by `solveStageLayout` from occupancy + regime + collapsed.
+ * Gone with the zone system: zone competition, LRU demotion to strip,
+ * suspension, strip rails, the run regime and its open rejection, wing
+ * collapse hysteresis. Every open panel renders; panels overlap freely;
+ * stacking follows `openSeq` (RAISE bumps it). Visibility is never stored:
+ * whether a panel is expanded or a floating tab is DERIVED by
+ * `solveStageLayout` from occupancy + `presentationIntent`.
  */
 
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
-import { dropTargetZone, wingCollapseThresholds, type PanelPresentation, type StageOccupant, type StagePanelId, type StageRegime, type StageZoneId } from './solveStageLayout';
-import type { StageLayout } from './solveStageLayout';
+import type { StageOccupant, StagePanelId, StageZoneId } from './solveStageLayout';
 
 type StageZonesConfig = (typeof DEFAULT_GAME_FRAME_CONFIG)['stageZones'];
 
 export interface StageZonesState {
-  regime: StageRegime;
   /** Monotone commit counter owned by the reducer (§A.5). */
   revision: number;
   /** Allocation order counter — assigned inside the reducer, never by callers. */
   openSeqCounter: number;
-  /** All open zone-managed panels per zone, ascending openSeq. */
+  /** All open panels per zone key, ascending openSeq. The zone key is pure
+   *  bookkeeping (the panel's declarative home) — it allocates nothing. */
   occupancy: Record<StageZoneId, StageOccupant[]>;
   pinned: ReadonlySet<StagePanelId>;
   /** Committed drop rects, raw px — never clamped, never overwritten by
@@ -38,20 +40,13 @@ export interface StageZonesState {
    *  `startRevision` is the revision the DRAG_START itself landed on — a drop
    *  is stale iff any other commit happened during the drag. */
   activeDrag: { panelId: StagePanelId; pointerId: number; startRevision: number } | null;
-  /** Wing collapse flags — the hysteresis memory (the contract's `prevCollapsed`). */
-  collapsed: { leftWing: boolean; rightWing: boolean };
   viewport: { w: number; h: number };
-  /** Session occupants retired at run start — never reappear at run end (BV-06). */
-  retiredThisRun: ReadonlySet<StagePanelId>;
-  /** Open/expand requests rejected because a run owns the stage (§D.3 — the
-   *  page renders the "Available after the quest" toast off this). */
-  rejectedAtRevision: { panelId: StagePanelId; revision: number } | null;
   /** Effect hints consumed by the provider's revision-guarded layout effects. */
   pendingEffects: {
     /** Panels whose live pointer capture must be cancelled (pointer + id so
      *  window listeners can match the event). */
     pointerCancel: Array<{ panelId: StagePanelId; pointerId: number }>;
-    /** Revision a DRAG_CANCEL/REGIME_CHANGED landed on — drag hooks abort on it. */
+    /** Revision a DRAG_CANCEL landed on — drag hooks abort on it. */
     dragAbortedAt: number;
   };
 }
@@ -63,24 +58,22 @@ export type StageZonesAction =
   | { type: 'UNPIN'; panelId: StagePanelId }
   | { type: 'MINIMIZE'; panelId: StagePanelId }
   | { type: 'EXPAND'; panelId: StagePanelId }
-  | { type: 'DROP'; panelId: StagePanelId; pointer: { x: number; y: number }; point: { x: number; y: number }; size?: { w: number; h: number }; zones: StageLayout['zones']; nominalZones: StageLayout['nominalZones'] }
+  /** Click-to-front: bumps the panel's openSeq without touching its
+   *  presentation — stacking order is openSeq order. */
+  | { type: 'RAISE'; panelId: StagePanelId }
+  | { type: 'DROP'; panelId: StagePanelId; pointer: { x: number; y: number }; point: { x: number; y: number }; size?: { w: number; h: number } }
   | { type: 'VIEWPORT_CHANGED'; w: number; h: number }
-  | { type: 'REGIME_CHANGED'; regime: StageRegime }
   | { type: 'DRAG_START'; panelId: StagePanelId; pointerId: number }
   | { type: 'DRAG_MOVE' }
   | { type: 'DRAG_CANCEL' }
   | { type: 'STAGE_DRAG'; userCenterX: number | null; userTopY: number | null }
-  | { type: 'RESET_PLACEMENT'; panelId: StagePanelId }
-  | { type: 'REJECTION_CONSUMED' };
+  | { type: 'RESET_PLACEMENT'; panelId: StagePanelId };
 
 const ZONE_IDS: readonly StageZoneId[] = ['leftWing', 'centerStage', 'rightWing'];
 
-/** Initial state — wings derive their collapse flag from the first viewport
- *  so the very first committed state is already coherent (no flash). */
-export function initStageZones(config: StageZonesConfig, viewport: { w: number; h: number }, regime: StageRegime): StageZonesState {
-  const t = wingCollapseThresholds(config);
+/** Initial state. */
+export function initStageZones(_config: StageZonesConfig, viewport: { w: number; h: number }): StageZonesState {
   return {
-    regime,
     revision: 0,
     openSeqCounter: 0,
     occupancy: { leftWing: [], centerStage: [], rightWing: [] },
@@ -89,16 +82,13 @@ export function initStageZones(config: StageZonesConfig, viewport: { w: number; 
     userCenterX: null,
     userTopY: null,
     activeDrag: null,
-    collapsed: { leftWing: viewport.w < t.leftWing, rightWing: viewport.w < t.rightWing },
     viewport,
-    retiredThisRun: new Set(),
-    rejectedAtRevision: null,
     pendingEffects: { pointerCancel: [], dragAbortedAt: -1 },
   };
 }
 
 /** Remove a panel from every zone's occupancy list (occupancy is unique —
- *  a panel lives in exactly one zone at a time). */
+ *  a panel lives in exactly one zone key at a time). */
 function removeOccupant(occupancy: StageZonesState['occupancy'], panelId: StagePanelId): StageZonesState['occupancy'] {
   return {
     leftWing: occupancy.leftWing.filter((o) => o.panelId !== panelId),
@@ -112,73 +102,12 @@ function findOccupant(state: StageZonesState, panelId: StagePanelId): StageOccup
   return undefined;
 }
 
-/** Strips per zone are capped (§A.3b): the reducer checks capacity for a new
- *  arrival before landing it; the solver enforces the cap at render (the most
- *  recently activated strips keep their slots — LRU demotion). */
-function stripCapacityFree(config: StageZonesConfig, state: StageZonesState, zone: StageZoneId): boolean {
-  const strips = state.occupancy[zone].filter((o) => o.presentationIntent === 'strip');
-  return strips.length < config.strip.maxPerZone;
-}
-
-/**
- * "Drag to strip" (§A.3b): a drop whose POINTER lands on the target's strip
- * chrome region collapses the panel there — wings take the outer `wingRailPx`
- * edge of the NOMINAL zone (the rail's projected column, droppable even while
- * no strip paints it); centerStage takes the projected tab row — one
- * `centerTab` rect at zone top aligned to `userCenterX` (envelope center when
- * unset), the same spot the tab will paint. Anywhere else inside the zone the
- * normal expanded/strip landing rules apply.
- */
-function pointerOnStripTarget(
-  config: StageZonesConfig,
-  state: StageZonesState,
-  nominalZones: StageLayout['nominalZones'],
-  zone: StageZoneId,
-  pointer: { x: number; y: number },
-): boolean {
-  const nom = nominalZones[zone];
-  if (pointer.y < nom.y || pointer.y > nom.y + nom.h) return false;
-  if (zone === 'leftWing') return pointer.x >= nom.x && pointer.x <= nom.x + config.strip.wingRailPx;
-  if (zone === 'rightWing') return pointer.x >= nom.x + nom.w - config.strip.wingRailPx && pointer.x <= nom.x + nom.w;
-  const envCenterX = state.userCenterX ?? state.viewport.w / 2;
-  const { wPx, hPx } = config.strip.centerTab;
-  return pointer.y <= nom.y + hPx && pointer.x >= envCenterX - wPx / 2 && pointer.x <= envCenterX + wPx / 2;
-}
-
-
-/**
- * §A.4/§D.2 run entry, applied to an already-bumped state (the SAME commit):
- * a live drag cancels (pointer capture released via `pointerCancel`, its
- * uncommitted movement discarded) and `runPolicy: 'retire'` occupants leave
- * occupancy — placements/intent are kept, they never reappear at run end
- * (BV-06). `suspend` occupants stay in occupancy; the solver derives their
- * hidden presentation for the run regime.
- */
-function enterRunRegime(config: StageZonesConfig, next: StageZonesState): StageZonesState {
-  const pointerCancel = [...next.pendingEffects.pointerCancel];
-  if (next.activeDrag) pointerCancel.push({ panelId: next.activeDrag.panelId, pointerId: next.activeDrag.pointerId });
-  const retiredThisRun = new Set(next.retiredThisRun);
-  const occupancy = { ...next.occupancy };
-  for (const zone of ZONE_IDS) {
-    occupancy[zone] = occupancy[zone].filter((o) => {
-      if (config.panels[o.panelId]?.runPolicy === 'retire') {
-        retiredThisRun.add(o.panelId);
-        return false;
-      }
-      return true;
-    });
-  }
-  /* WS-4: a fresh run re-centres the cluster — the previous run's drag
-   *  intent must not leak into the new theatre (artifact-r003 §4.1.3). */
-  return { ...next, regime: 'run', occupancy, activeDrag: null, retiredThisRun, userCenterX: null, userTopY: null, pendingEffects: { pointerCancel, dragAbortedAt: next.revision } };
-}
-
-/** §A.4 generic re-entry, same-commit: live drags cancel; the retired set is
- *  cleared (it is per-run bookkeeping, not memory of what to restore). */
-function enterGenericRegime(next: StageZonesState): StageZonesState {
-  const pointerCancel = [...next.pendingEffects.pointerCancel];
-  if (next.activeDrag) pointerCancel.push({ panelId: next.activeDrag.panelId, pointerId: next.activeDrag.pointerId });
-  return { ...next, regime: 'generic', activeDrag: null, retiredThisRun: new Set(), pendingEffects: { pointerCancel, dragAbortedAt: next.revision } };
+/** The highest openSeq currently allocated — RAISE is a no-op when the
+ *  panel already sits on top (avoids a useless commit per click). */
+function topOpenSeq(state: StageZonesState): number {
+  let top = 0;
+  for (const zone of ZONE_IDS) for (const o of state.occupancy[zone]) top = Math.max(top, o.openSeq);
+  return top;
 }
 
 /** The atomic transition. Every action bumps `revision` — even a rejected
@@ -194,34 +123,23 @@ export function stageZonesReducer(config: StageZonesConfig, state: StageZonesSta
     case 'OPEN': {
       const panel = config.panels[action.panelId];
       if (!panel || panel.overlay) return state;
-      /* §D.3: zone-managed opens during `run` are REJECTED, not queued — the
-       *  run window itself (`quest`) is the regime's owner and always
-       *  admitted. The provider renders the localized toast off
-       *  `rejectedAtRevision`. */
-      if (state.regime === 'run' && action.panelId !== 'quest') {
-        return bump({ rejectedAtRevision: { panelId: action.panelId, revision: state.revision + 1 } });
-      }
       const existing = findOccupant(state, action.panelId);
       const seq = state.openSeqCounter + 1;
-      /* Re-open of an already-open panel = re-activation: new openSeq, same
-       *  zone, expanded intent restored (a strip re-expands on open). */
+      /* Re-open of an already-open panel = re-activation: new openSeq (it
+       *  lands on top), same zone key, expanded intent restored — a
+       *  minimized panel re-expands on open. */
       const zone = existing ? existingZone(state, action.panelId)! : panel.zone;
       const occupant: StageOccupant = { panelId: action.panelId, presentationIntent: 'expanded', openSeq: seq };
       const occupancy = removeOccupant(state.occupancy, action.panelId);
       occupancy[zone] = [...occupancy[zone], occupant];
-      /* `quest` opening flips the regime in the SAME commit — the run cluster
-       *  never renders as a generic zone occupant for even one frame (§A.4). */
-      const base = bump({ occupancy, openSeqCounter: seq });
-      return action.panelId === 'quest' && state.regime !== 'run' ? enterRunRegime(config, base) : base;
+      return bump({ occupancy, openSeqCounter: seq });
     }
 
     case 'CLOSE': {
-      /* Close active and suspended alike — occupancy entry removed; committed
-       *  placement intent is kept so a later open restores position (§D.4). */
+      /* Committed placement intent is kept so a later open restores the
+       *  position the user chose (§D.4). */
       if (!findOccupant(state, action.panelId)) return state;
-      const base = bump({ occupancy: removeOccupant(state.occupancy, action.panelId) });
-      /* Closing the run window returns the stage to `generic` atomically. */
-      return action.panelId === 'quest' && state.regime === 'run' ? enterGenericRegime(base) : base;
+      return bump({ occupancy: removeOccupant(state.occupancy, action.panelId) });
     }
 
     case 'PIN':
@@ -242,106 +160,54 @@ export function stageZonesReducer(config: StageZonesConfig, state: StageZonesSta
     case 'EXPAND': {
       const occupant = findOccupant(state, action.panelId);
       if (!occupant) return state;
-      if (state.regime === 'run') {
-        /* Expand-vs-flip race (§D.1): expand dispatched after the regime
-         *  commit is rejected with toast, never queued. */
-        return bump({ rejectedAtRevision: { panelId: action.panelId, revision: state.revision + 1 } });
-      }
-      const zone = existingZone(state, action.panelId)!;
+      /* Expand in place — no demotion cascade, no zone competition: every
+       *  other panel keeps exactly what it had. The expander rises on top. */
       const seq = state.openSeqCounter + 1;
-      /* Activate the expander on top, then demote every expanded-intent
-       *  occupant that cannot co-expand with it (§D.1: LRU → strip, never a
-       *  dead end). The authorized-pair partner keeps expanded intent — the
-       *  solver co-expands it; a pinned conflict keeps its intent and the
-       *  solver suspends it (pin resists demotion, not the stack). */
-      let occupancy = mapOccupant(state.occupancy, action.panelId, (o) => ({ ...o, presentationIntent: 'expanded' as const, openSeq: seq }));
-      const conflicts = occupancy[zone]
-        .filter((o) => o.panelId !== action.panelId && o.presentationIntent === 'expanded')
-        .sort((a, b) => a.openSeq - b.openSeq);
-      const partnerKept = { done: false };
-      for (const conflict of conflicts) {
-        const isPartner =
-          zone === 'leftWing' &&
-          !partnerKept.done &&
-          config.authorizedPairs.some(([a, b]) => (a === action.panelId && b === conflict.panelId) || (b === action.panelId && a === conflict.panelId));
-        if (isPartner) {
-          partnerKept.done = true;
-          continue;
-        }
-        /* Pin resists drop-displacement, not an explicit expand — every
-         *  conflicting expanded intent demotes to strip. */
-        occupancy = mapOccupant(occupancy, conflict.panelId, (o) => ({ ...o, presentationIntent: 'strip' as const }));
-      }
+      const occupancy = mapOccupant(state.occupancy, action.panelId, (o) => ({ ...o, presentationIntent: 'expanded' as const, openSeq: seq }));
+      return bump({ occupancy, openSeqCounter: seq });
+    }
+
+    case 'RAISE': {
+      const occupant = findOccupant(state, action.panelId);
+      if (!occupant) return state;
+      if (occupant.openSeq === topOpenSeq(state)) return state;
+      const seq = state.openSeqCounter + 1;
+      const occupancy = mapOccupant(state.occupancy, action.panelId, (o) => ({ ...o, openSeq: seq }));
       return bump({ occupancy, openSeqCounter: seq });
     }
 
     case 'DROP': {
       /* Stale-drag guard: the drop is valid only if no commit landed between
-       *  DRAG_START and now (a viewport change, another open, a regime flip
-       *  would make the zone math the drag saw obsolete). Checking the drag's
-       *  own start revision — not a caller-supplied snapshot — keeps a quick
-       *  down/up inside one React batch from self-rejecting. */
+       *  DRAG_START and now (a viewport change, another open would make the
+       *  geometry the drag saw obsolete). */
       if (!state.activeDrag || action.panelId !== state.activeDrag.panelId || state.revision !== state.activeDrag.startRevision) {
         return bump({ activeDrag: null });
       }
       const panel = config.panels[action.panelId];
       const occupant = findOccupant(state, action.panelId);
       if (!panel || !occupant || panel.overlay) return bump({ activeDrag: null });
-      const sourceZone = existingZone(state, action.panelId)!;
-      const targetZone = dropTargetZone(config, action.nominalZones, action.pointer.x);
-
-      /* Drop onto the strip chrome region: collapse to strip — in place when
-       *  the rail belongs to the source zone, into the target's rail across
-       *  zones. Capacity is the only veto (full rail → clamp-back). */
-      if (pointerOnStripTarget(config, state, action.nominalZones, targetZone, action.pointer)) {
-        if (!stripCapacityFree(config, state, targetZone)) return bump({ activeDrag: null });
-        const occupancy = removeOccupant(state.occupancy, action.panelId);
-        const seq = state.openSeqCounter + 1;
-        occupancy[targetZone] = [...occupancy[targetZone], { ...occupant, presentationIntent: 'strip', openSeq: seq }];
-        return bump({ occupancy, openSeqCounter: seq, placements: { ...state.placements, [action.panelId]: action.point }, activeDrag: null });
-      }
 
       /* Director ruling 2026-11-20 «tutti si può spostare ovunque senza
        *  snap, senza cambiare di dimensioni»: a drop commits the free rect
-       *  the drag painted — the panel keeps its home zone and its size, it
-       *  never snaps into another zone. A strip dragged onto the stage
-       *  re-expands in place at the drop point (same gesture as before,
-       *  without the cross-zone transfer). */
+       *  the drag painted — no snap, no resize, no zone transfer. A
+       *  minimized tab dragged anywhere re-expands in place at the drop
+       *  point (same gesture as before). */
       const placement = action.size
         ? { x: action.point.x, y: action.point.y, w: action.size.w, h: action.size.h }
         : action.point;
       const placements = { ...state.placements, [action.panelId]: placement };
+      /* A drop is also an activation — the dragged panel rises on top. */
+      const seq = state.openSeqCounter + 1;
       if (occupant.presentationIntent === 'strip') {
-        const occupancy = {
-          ...state.occupancy,
-          [sourceZone]: state.occupancy[sourceZone].map((o) =>
-            o.panelId === action.panelId ? { ...o, presentationIntent: 'expanded' as const } : o,
-          ),
-        };
-        return bump({ occupancy, placements, activeDrag: null });
+        const occupancy = mapOccupant(state.occupancy, action.panelId, (o) => ({ ...o, presentationIntent: 'expanded' as const, openSeq: seq }));
+        return bump({ occupancy, placements, openSeqCounter: seq, activeDrag: null });
       }
-      return bump({ placements, activeDrag: null });
+      const occupancy = mapOccupant(state.occupancy, action.panelId, (o) => ({ ...o, openSeq: seq }));
+      return bump({ occupancy, placements, openSeqCounter: seq, activeDrag: null });
     }
 
-    case 'VIEWPORT_CHANGED': {
-      const t = wingCollapseThresholds(config);
-      const hyst = config.hysteresisPx;
-      /* Hysteresis (§B): collapse when vw < threshold, re-expand at
-       *  threshold + hysteresisPx — inside the band the committed flag
-       *  holds, so a slow sweep never flaps. */
-      const wing = (current: boolean, threshold: number) =>
-        action.w < threshold ? true : action.w >= threshold + hyst ? false : current;
-      const collapsed = { leftWing: wing(state.collapsed.leftWing, t.leftWing), rightWing: wing(state.collapsed.rightWing, t.rightWing) };
-      return bump({ viewport: { w: action.w, h: action.h }, collapsed });
-    }
-
-    case 'REGIME_CHANGED': {
-      if (action.regime === state.regime) return state;
-      const base = bump({ regime: action.regime });
-      /* The explicit transition shares the same atomic entry path OPEN/
-       *  CLOSE(quest) uses — DRAG_CANCEL + retire/suspend land in one commit. */
-      return action.regime === 'run' ? enterRunRegime(config, base) : enterGenericRegime(base);
-    }
+    case 'VIEWPORT_CHANGED':
+      return bump({ viewport: { w: action.w, h: action.h } });
 
     case 'DRAG_START': {
       /* Single global drag: a second pointerdown while one is live is ignored. */
@@ -367,23 +233,20 @@ export function stageZonesReducer(config: StageZonesConfig, state: StageZonesSta
       return bump({ userCenterX: action.userCenterX, userTopY: action.userTopY });
 
     case 'RESET_PLACEMENT': {
-      /* Double-click on the handle: the panel returns to its zone home —
-       *  placement intent cleared, not clamped back. */
+      /* Double-click on the handle: the panel returns to its dock — the
+       *  placement intent is cleared, not clamped back. */
       if (!(action.panelId in state.placements)) return state;
       const placements = { ...state.placements };
       delete placements[action.panelId];
       return bump({ placements });
     }
 
-    case 'REJECTION_CONSUMED':
-      return state.rejectedAtRevision ? bump({ rejectedAtRevision: null }) : state;
-
     default:
       return state;
   }
 }
 
-/** The zone an occupant currently lives in. */
+/** The zone key an occupant currently lives in (bookkeeping only). */
 function existingZone(state: StageZonesState, panelId: StagePanelId): StageZoneId | null {
   for (const zone of ZONE_IDS) if (state.occupancy[zone].some((o) => o.panelId === panelId)) return zone;
   return null;
@@ -396,5 +259,3 @@ function mapOccupant(occupancy: StageZonesState['occupancy'], panelId: StagePane
     rightWing: occupancy.rightWing.map((o) => (o.panelId === panelId ? fn(o) : o)),
   };
 }
-
-
