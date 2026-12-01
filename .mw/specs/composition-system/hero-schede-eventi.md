@@ -4,6 +4,11 @@ Stato: **bozza 2026-11-28, da approvare** (guida `hero-prompt-guide.md` §5:
 la scheda deriva dalla fiction dell'evento e il Director la approva prima
 del prompt). Una scheda = una barra = una chat Gemini.
 
+> 2026-11-30 (PLAN-138 r021): il campo «Fine della linea bassa» non serve più (la linea è
+> del body battezzato, sempre uguale). «Primo elemento» = a un terzo della fascia della
+> forma, «Soggetto» = metà destra della fascia. Prompt compilati da queste schede in
+> `.mw/specs/hud-eventi/sagoma/gemini/prompts/`.
+
 Fiction di origine (chiavi `idleVillage` it-IT, `public/locales/it-IT/idleVillage.json`):
 gli eventi mostrati dalla barra sono `gameFrame.events.fixtures.*`
 (`invasion`, `wolves`, `expedition`, `granary`, `harvest`, `caravan` —

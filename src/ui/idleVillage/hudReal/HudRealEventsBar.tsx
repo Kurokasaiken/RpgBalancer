@@ -114,6 +114,110 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
   const fieldW = Math.max(0, frameLeft - BAR.content.medallionClearancePx - fieldX);
   const medallionIcon = BAR.content.medallionIconSizePx;
 
+  /* PLAN-138 r021 hero bar: an event with registered art is three stacked layers (baptized body,
+   *  black "D" veil, painting with its own alpha) cut from one canvas, with the live title and
+   *  countdown on top. The slot is the empty-battle slot, the layers overflow it. */
+  const heroArt = selected && BAR.heroBar.enabled ? BAR.heroBar.arts[selected.id] : undefined;
+  if (selected && heroArt) {
+    const hero = BAR.heroBar;
+    const slot = BAR.emptyBattle;
+    const layerStyle: React.CSSProperties = {
+      position: 'absolute',
+      left: hero.imageLeftPx,
+      top: hero.imageTopPx,
+      width: hero.imageWidthPx,
+      height: 'auto',
+      display: 'block',
+      pointerEvents: 'none',
+    };
+    return (
+      <button
+        type="button"
+        data-hudreal-events-bar=""
+        data-events-hero={selected.id}
+        data-event-id={selected.id}
+        data-event-type={selected.typeId}
+        data-gem-tone={tone}
+        data-events-count={events.length}
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        onClick={onToggle}
+        style={{
+          position: 'relative',
+          width: slot.widthPx,
+          height: slot.heightPx,
+          padding: 0,
+          border: 0,
+          background: 'transparent',
+          cursor: onToggle ? 'pointer' : 'default',
+          userSelect: 'none',
+          color: BAR.colors.text,
+        }}
+      >
+        <style>{`
+[data-hudreal-events-bar]:focus { outline: none; }
+[data-hudreal-events-bar]:focus-visible { outline: 2px solid ${BAR.colors.focus}; outline-offset: 3px; }
+[data-hudreal-events-bar]:not(:disabled):hover { filter: brightness(1.12); }
+`}</style>
+        <img src={heroArt.body} alt="" draggable={false} data-events-hero-layer="body" style={layerStyle} />
+        <img src={heroArt.velo} alt="" draggable={false} data-events-hero-layer="velo" style={layerStyle} />
+        <img src={heroArt.painting} alt="" draggable={false} data-events-hero-layer="painting" style={layerStyle} />
+        <span
+          style={{
+            position: 'absolute',
+            left: hero.text.xPx,
+            top: hero.text.yPx,
+            width: hero.text.wPx,
+            height: hero.text.hPx,
+            display: 'flex',
+            alignItems: 'center',
+            columnGap: BAR.content.horizontalGapPx,
+            pointerEvents: 'none',
+            textShadow: BAR.colors.shadow,
+          }}
+        >
+          <span
+            data-events-bar-title=""
+            style={{
+              flex: '1 1 auto',
+              minWidth: 0,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+              fontFamily: BAR.fonts.title,
+              fontSize: hudPx(HUD_TYPE.body),
+              fontWeight: BAR.content.titleWeight,
+              letterSpacing: BAR.content.titleTrackingPx,
+              color: BAR.colors.text,
+            }}
+          >
+            {title}
+          </span>
+          <span
+            data-events-bar-type=""
+            style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}
+          >
+            {typeLabel}
+          </span>
+          <span
+            data-events-bar-countdown=""
+            style={{
+              flex: '0 0 auto',
+              fontFamily: BAR.fonts.body,
+              fontSize: hudPx(HUD_TYPE.body),
+              fontWeight: BAR.content.countdownWeight,
+              color: BAR.colors.gold,
+              fontVariantNumeric: 'tabular-nums',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {compactCountdown}
+          </span>
+        </span>
+      </button>
+    );
+  }
+
   if (!selected && BAR.emptyBattle.enabled) {
     const emptyArt = BAR.emptyBattle;
     return (

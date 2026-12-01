@@ -1012,7 +1012,8 @@
         "expedition": "La spedizione torna dal nord",
         "granary": "Granaio completato",
         "harvest": "Raccolto di grano pronto",
-        "caravan": "Arriva una carovana di mercanti"
+        "caravan": "Arriva una carovana di mercanti",
+        "castleSiege": "Castle Siege"
       },
       "move": "Sposta il pannello",
       "all": "Tutti",

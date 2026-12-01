@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventi — dipinto su body</title>
+<style>
+  :root { --bg:#12171b; --panel:#1b2228; --ink:#e8e2d0; --muted:#8f9aa3; --gold:#e6c46a; --line:#2c353d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 0 2px; color:var(--gold); }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 320px 1fr; min-height:calc(100vh - 62px); }
+  aside { background:var(--panel); border-right:1px solid var(--line); padding:12px 14px; overflow:auto; }
+  section.view { padding:12px 14px; overflow:auto; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:0 0 12px; padding:8px 10px 10px; }
+  legend { color:var(--gold); padding:0 6px; font-weight:600; font-size:13px; }
+  select, button { width:100%; background:#0f1418; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  button { cursor:pointer; margin-top:6px; }
+  button.primary { background:#2a3b2f; border-color:#41604a; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:8px; }
+  .modes { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; }
+  .modes button { margin-top:0; }
+  button.on { background:#3a3320; border-color:#8a7a3a; color:var(--gold); }
+  .row input[type=range] { flex:1; }
+  .row .v { min-width:52px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .hint { color:var(--muted); font-size:12.5px; margin:6px 0 0; }
+  .stage { position:relative; display:inline-block; border:1px solid var(--line); border-radius:6px;
+           background:repeating-conic-gradient(#0d1317 0% 25%, #111a20 0% 50%) 0 0/24px 24px; }
+  canvas { display:block; cursor:grab; }
+  canvas.moving { cursor:grabbing; }
+  .readout { color:var(--muted); font-size:12.5px; margin:6px 0 0; font-variant-numeric:tabular-nums; }
+  textarea { width:100%; height:120px; background:#0f1418; color:#bfe3c8; border:1px solid var(--line); border-radius:6px; font:11.5px ui-monospace, Menlo, monospace; padding:8px; margin-top:6px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } aside { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Eventi — dipinto Castle Siege sul body</h1>
+  <p>Trascina per spostare · rotella/slider per la scala · frecce per il nudge (⇧ = ×10). <b>Riga azzurra</b> = piano del dipinto (deve sedere sul <b>filo oro</b> = fondo barra); il <b>riquadro arancio</b> è il gradino che straborda sotto. Poi copia il JSON o scarica il PNG. Le zone arancio/azzurre sono le <b>alfa del golden rilevate in automatico</b> (velo in barra 0.11→0.57, fumo sopra ~0.6, massa sotto opaca) e vengono applicate al dipinto live. «Disegna zona» per aggiustarle/aggiungerne.</p>
+</header>
+<main>
+  <aside>
+    <fieldset>
+      <legend>Body (orientamento Eventi)</legend>
+      <select id="body">
+        <option value="body-eventi-keyed.png" selected>Body NEW flippato (smalto scuro→verde)</option>
+        <option value="body-verde-keyed.png">Variante smalto verde</option>
+        <option value="body-nero-keyed.png">Variante smalto nero</option>
+      </select>
+      <div class="row"><span>Zoom vista</span><input id="zoom" type="range" min="0.4" max="4" step="0.1" value="1"><span class="v" id="zoomV"></span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dipinto (Castle Siege)</legend>
+      <div class="row"><span>Scala</span><input id="scale" type="range" min="0.1" max="2.5" step="0.01" value="0.55"><span class="v" id="scaleV"></span></div>
+      <div class="row"><span>Opacità</span><input id="alpha" type="range" min="0.2" max="1" step="0.02" value="1"><span class="v" id="alphaV"></span></div>
+      <button id="flip" type="button">⇋ Rifletti il dipinto</button>
+      <button id="snap" type="button">Piano del dipinto sul fondo barra</button>
+      <button id="reset" type="button">Riporta al centro</button>
+      <p class="hint">Il dipinto può uscire dal bordo: sopra/sotto straborda per design (il dipinto si siede sulla lacca e sporge).</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Zona con alfa diversa</legend>
+      <div class="modes">
+        <button id="modeMove" class="on" type="button">Muovi dipinto</button>
+        <button id="modeZone" type="button">Disegna zona</button>
+      </div>
+      <div class="row"><span>Nuova zona su</span>
+        <select id="zspace" style="background:#0f1418;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px">
+          <option value="paint" selected>dipinto (segue posa/scala)</option>
+          <option value="body">body (fisso sulla barra)</option>
+        </select></div>
+      <div class="row"><label style="display:flex;gap:6px;align-items:center;width:100%"><input id="applyZones" type="checkbox" checked style="width:auto"> <span>Applica le alfa delle zone all'anteprima</span></label></div>
+      <div class="row"><span>Alfa zona</span><input id="za" type="range" min="0.05" max="1" step="0.01" value="0.6"><span class="v" id="zaV"></span></div>
+      <button id="zundo" type="button">Elimina ultima zona</button>
+      <p class="hint">Trascina un rettangolo: quella parte esce con l'alfa indicata (es. 0.6 = intravista). «Su dipinto» = la zona sta in coordinate dell'immagine e segue spostamento/scala (per dosare un pezzo del dipinto); «su body» = fissa sulla barra (come velo/fumo del golden). Seleziona una zona e premi ⌫ per toglierla; lo slider cambia l'alfa della selezionata o della prossima.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Risultato</legend>
+      <button class="primary" id="copy" type="button">Copia il JSON della posa</button>
+      <button id="png" type="button">Scarica il composito PNG (trasparente)</button>
+      <textarea id="out" readonly aria-label="Posa esportata"></textarea>
+    </fieldset>
+  </aside>
+
+  <section class="view">
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <p class="readout" id="readout">—</p>
+  </section>
+</main>
+
+<script>
+window.__IMGS = __IMGS_JSON__;
+window.__PAINT = __PAINT_META__;
+window.__GOLDEN_ZONES = __GOLDEN_ZONES__;
+</script>
+<script>
+(() => {
+  const MLX = 60, MRX = 260, MY = 150;      // margini: poco a sx, molto a dx (dipinto straborda oltre la punta), sopra per il fumo (-123px)
+  const $ = (id) => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const cache = {};
+  const state = { body: 'body-eventi-keyed.png', x: 0, y: 0, scale: 0.55, alpha: 1, flipX: false, zoom: 1, drag: null, mode: 'move', zoneAlpha: 0.6, zones: (window.__GOLDEN_ZONES || []).map((z) => ({ ...z, space: 'body' })), zsel: -1, zdrag: null, applyZones: true, zoneSpace: 'paint' };
+  const bodyImgs = ['body-eventi-keyed.png','body-verde-keyed.png','body-nero-keyed.png'];
+
+  function load(name) {
+    if (cache[name]) return Promise.resolve(cache[name]);
+    return new Promise((res, rej) => { const i = new Image(); i.onload = () => { cache[name] = i; res(i); }; i.onerror = rej; i.src = window.__IMGS[name]; });
+  }
+  const paint = () => cache['painting-keyed.png'];
+  const body = () => cache[state.body];
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+
+  function cw() { return body() ? body().width + MLX + MRX : 1200; }
+  function ch() { return body() ? body().height + MY * 2 : 800; }
+
+  // zone in body px: 'body' zones sono gia in px del body; 'paint' zones sono
+  // in px dell'immagine dipinto e seguono posa/scala del dipinto.
+  const zoneBodyRect = (z) => {
+    if (z.space === 'paint') {
+      const p = paint();
+      const pw = p.width * state.scale, ph = p.height * state.scale;
+      return { x: state.x - pw / 2 + z.x * state.scale, y: state.y - ph / 2 + z.y * state.scale,
+               w: z.w * state.scale, h: z.h * state.scale };
+    }
+    return z;
+  };
+  const zoneRect = (z) => { const r = zoneBodyRect(z); return { x: MLX + r.x, y: MY + r.y, w: r.w, h: r.h }; };
+  let off = null, maskCv = null;
+  function drawPaint(c, a) {
+    const p = paint(); if (!p) return;
+    c.save(); c.globalAlpha = a;
+    c.translate(MLX + state.x, MY + state.y);
+    if (state.flipX) c.scale(-1, 1);
+    c.drawImage(p, -p.width * state.scale / 2, -p.height * state.scale / 2, p.width * state.scale, p.height * state.scale);
+    c.restore();
+  }
+
+  function draw(exportMode = false) {
+    const b = body(), p = paint(); if (!b || !p) return;
+    const w = Math.round(cw() * state.zoom), h = Math.round(ch() * state.zoom);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+    ctx.clearRect(0, 0, w, h);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.save(); ctx.scale(state.zoom, state.zoom);
+    // body
+    ctx.drawImage(b, MLX, MY);
+    // painting (zone alfa applicate via offscreen)
+    if (!state.applyZones || !state.zones.length) {
+      drawPaint(ctx, state.alpha);
+    } else {
+      if (!off) { off = document.createElement('canvas'); }
+      if (!maskCv) maskCv = document.createElement('canvas');
+      if (off.width !== cw() || off.height !== ch()) { off.width = cw(); off.height = ch(); }
+      if (maskCv.width !== cw() || maskCv.height !== ch()) { maskCv.width = cw(); maskCv.height = ch(); }
+      // maschera sfumata: i rettangoli delle zone si disegnano blur→rampe morbide
+      // (nel golden il velo è un gradiente, niente spigoli duri)
+      const mctx = maskCv.getContext('2d');
+      mctx.clearRect(0, 0, maskCv.width, maskCv.height);
+      mctx.fillStyle = '#fff'; mctx.fillRect(0, 0, maskCv.width, maskCv.height);   // fuori zona = alfa pieno
+      mctx.filter = 'blur(12px)';
+      for (const z of state.zones) {
+        const r = zoneRect(z);
+        mctx.fillStyle = `rgba(255,255,255,${z.alpha})`;
+        mctx.fillRect(r.x, r.y, r.w, r.h);
+      }
+      mctx.filter = 'none';
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, off.width, off.height);
+      drawPaint(octx, 1);
+      octx.globalCompositeOperation = 'destination-in';
+      octx.drawImage(maskCv, 0, 0);
+      octx.globalCompositeOperation = 'source-over';
+      ctx.save(); ctx.globalAlpha = state.alpha; ctx.drawImage(off, 0, 0); ctx.restore();
+    }
+    // guides: il "piano" del dipinto (deve sedere sul fondo barra) e il gradino (strabordo)
+    if (!exportMode && window.__PAINT && window.__PAINT.floorY != null) {
+      const M = window.__PAINT, p2 = paint();
+      const floorY = MY + state.y + (M.floorY - p2.height/2) * state.scale;
+      ctx.setLineDash([8,4]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(120,220,255,0.9)';
+      ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(cw(), floorY); ctx.stroke();
+      const pw = p2.width * state.scale;
+      const lx = MLX + state.x - pw/2;
+      if (M.stepX) {
+        const s0 = state.flipX ? lx + pw - M.stepX[1]*state.scale : lx + M.stepX[0]*state.scale;
+        const s1 = state.flipX ? lx + pw - M.stepX[0]*state.scale : lx + M.stepX[1]*state.scale;
+        ctx.strokeStyle = 'rgba(255,180,80,0.9)';
+        ctx.strokeRect(s0, floorY, s1 - s0, M.stepDepth * state.scale);
+      }
+      ctx.setLineDash([]);
+    }
+    if (!exportMode) state.zones.forEach((z, i) => {
+      const r = zoneRect(z);
+      ctx.fillStyle = 'rgba(255,120,60,0.14)';
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.setLineDash([6,4]); ctx.lineWidth = i === state.zsel ? 3 : 1.5;
+      ctx.strokeStyle = i === state.zsel ? '#ffb060' : 'rgba(255,160,90,0.8)';
+      ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.setLineDash([]);
+      ctx.fillStyle = '#ffb060'; ctx.font = 'bold 12px -apple-system, Arial';
+      ctx.fillText((z.label ? z.label + ' ' : '') + 'α' + z.alpha.toFixed(2), r.x + 4, r.y + 14);
+    });
+    if (state.zdrag) {
+      const a = state.zdrag.start, b2 = state.zdrag.now;
+      const r = zoneRect({ x: Math.min(a.x, b2.x), y: Math.min(a.y, b2.y), w: Math.abs(a.x - b2.x), h: Math.abs(a.y - b2.y) });
+      ctx.setLineDash([5,4]); ctx.strokeStyle = '#ffb060'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.setLineDash([]);
+    }
+    // guide: silhouette del body e centro
+    if (!exportMode) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.setLineDash([6,5]); ctx.lineWidth = 1;
+      ctx.strokeRect(MLX, MY, b.width, b.height);
+      ctx.setLineDash([2,4]); ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.beginPath(); ctx.moveTo(MLX + b.width/2, 0); ctx.lineTo(MLX + b.width/2, ch()); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(230,196,106,0.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, MY + b.height); ctx.lineTo(cw(), MY + b.height); ctx.stroke();
+    }
+    ctx.restore();
+    if (!exportMode) {
+      const M = window.__PAINT || {};
+      const floorBodyY = state.y + ((M.floorY ?? p.height*0.9) - p.height/2) * state.scale;
+      const hang = r2(floorBodyY + (M.stepDepth ?? 0) * state.scale - b.height);
+      $('readout').textContent = `dipinto: centro x ${r2(state.x)} · y ${r2(state.y)} px del body · scala ${r2(state.scale*100)}%` +
+        ` · copre x ${r2(state.x - p.width*state.scale/2)}→${r2(state.x + p.width*state.scale/2)} di ${b.width}` +
+        ` · piano a y ${r2(floorBodyY)} (fondo barra ${b.height}) · gradino straborda ${hang} px sotto`;
+      $('out').value = exportJson();
+    }
+  }
+
+  function exportJson() {
+    const b = body(), p = paint();
+    return JSON.stringify({
+      strumento: 'eventi-body-painter/v1', body: state.body,
+      bodyPx: b ? [b.width, b.height] : null, dipinto: 'castle-siege',
+      posa: { centroX: r2(state.x), centroY: r2(state.y), scala: r2(state.scale), flipX: state.flipX, opacita: state.alpha },
+      posaNorm: b ? {
+        centroXw: r3(state.x / b.width), centroYh: r3(state.y / b.height),
+        altezzaDipintoH: p ? r3(p.height * state.scale / b.height) : null,
+        flipX: state.flipX, opacita: state.alpha } : null,
+      copreBodyX: p ? [r2(state.x - p.width*state.scale/2), r2(state.x + p.width*state.scale/2)] : null,
+      zoneAlfa: state.zones.map((z) => ({ spazio: z.space || 'body', x: r2(z.x), y: r2(z.y), w: r2(z.w), h: r2(z.h), alfa: r2(z.alpha), label: z.label || null })),
+      zoneAlfaNorm: b ? state.zones.map((z) => { const dw = z.space === 'paint' ? p.width : b.width, dh = z.space === 'paint' ? p.height : b.height; return { spazio: z.space || 'body', x: r3(z.x / dw), y: r3(z.y / dh), w: r3(z.w / dw), h: r3(z.h / dh), alfa: r2(z.alpha), label: z.label || null }; }) : null,
+      zoneAlfaUnita: 'spazio body = px/frazioni del body (fisse sulla barra); spazio paint = px/frazioni del dipinto originale (seguono posa e scala); applicate al dipinto (alfa_punto = alfa dipinto x alfa zona)'
+    }, null, 1);
+  }
+
+  const toBody = (e) => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (cv.width / r.width) / state.zoom - MLX,
+             y: (e.clientY - r.top) * (cv.height / r.height) / state.zoom - MY };
+  };
+  cv.addEventListener('mousedown', (e) => {
+    const bp = toBody(e);
+    if (state.mode === 'zone') {
+      const hit = state.zones.findIndex((z) => { const r = zoneBodyRect(z); return bp.x >= r.x && bp.x <= r.x + r.w && bp.y >= r.y && bp.y <= r.y + r.h; });
+      state.zsel = hit;
+      const hr = hit >= 0 ? zoneBodyRect(state.zones[hit]) : null;
+      state.zdrag = { start: bp, now: bp, move: hr ? { dx: bp.x - hr.x, dy: bp.y - hr.y } : null };
+    } else {
+      state.drag = { dx: bp.x - state.x, dy: bp.y - state.y }; cv.classList.add('moving');
+    }
+    draw();
+  });
+  window.addEventListener('mousemove', (e) => {
+    const bp = toBody(e);
+    if (state.zdrag) {
+      if (state.zdrag.move) {
+        const z = state.zones[state.zsel];
+        const bx = bp.x - state.zdrag.move.dx, by = bp.y - state.zdrag.move.dy;
+        if (z.space === 'paint') {
+          const p = paint(), pw = p.width * state.scale, ph = p.height * state.scale;
+          z.x = (bx - (state.x - pw / 2)) / state.scale;
+          z.y = (by - (state.y - ph / 2)) / state.scale;
+        } else { z.x = bx; z.y = by; }
+      }
+      else state.zdrag.now = bp;
+      draw();
+    } else if (state.drag) { state.x = bp.x - state.drag.dx; state.y = bp.y - state.drag.dy; draw(); }
+  });
+  window.addEventListener('mouseup', () => {
+    state.drag = null; cv.classList.remove('moving');
+    if (state.zdrag && !state.zdrag.move) {
+      const a = state.zdrag.start, b2 = state.zdrag.now;
+      const w = Math.abs(a.x - b2.x), h = Math.abs(a.y - b2.y);
+      if (w > 3 && h > 3) {
+        const zx = Math.min(a.x, b2.x), zy = Math.min(a.y, b2.y);
+        if (state.zoneSpace === 'paint') {
+          const p = paint(), pw = p.width * state.scale, ph = p.height * state.scale;
+          state.zones.push({ x: (zx - (state.x - pw / 2)) / state.scale, y: (zy - (state.y - ph / 2)) / state.scale,
+                             w: w / state.scale, h: h / state.scale, alpha: state.zoneAlpha, space: 'paint' });
+        } else {
+          state.zones.push({ x: zx, y: zy, w, h, alpha: state.zoneAlpha, space: 'body' });
+        }
+        state.zsel = state.zones.length - 1;
+      }
+    }
+    state.zdrag = null; draw(); save();
+  });
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); state.scale = Math.min(2.5, Math.max(0.1, state.scale * (e.deltaY < 0 ? 1.04 : 1/1.04))); $('scale').value = state.scale; draw(); }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    const st = e.shiftKey ? 10 : 1;
+    if (e.key === 'ArrowLeft') state.x -= st; else if (e.key === 'ArrowRight') state.x += st;
+    else if (e.key === 'ArrowUp') state.y -= st; else if (e.key === 'ArrowDown') state.y += st; else return;
+    e.preventDefault(); draw(); save();
+  });
+  window.addEventListener('keydown', (e) => {
+    if ((e.key === 'Delete' || e.key === 'Backspace') && state.zsel >= 0) { state.zones.splice(state.zsel, 1); state.zsel = -1; draw(); save(); e.preventDefault(); }
+  });
+
+  $('body').addEventListener('change', (e) => { state.body = e.target.value; Promise.all([load(state.body)]).then(() => { draw(); save(); }); });
+  $('scale').addEventListener('input', (e) => { state.scale = parseFloat(e.target.value); $('scaleV').textContent = r2(state.scale*100) + '%'; draw(); });
+  $('alpha').addEventListener('input', (e) => { state.alpha = parseFloat(e.target.value); $('alphaV').textContent = r2(state.alpha*100) + '%'; draw(); });
+  $('zoom').addEventListener('input', (e) => { state.zoom = parseFloat(e.target.value); $('zoomV').textContent = '×' + r2(state.zoom); draw(); });
+  $('flip').addEventListener('click', () => { state.flipX = !state.flipX; draw(); save(); });
+  $('modeMove').addEventListener('click', () => { state.mode = 'move'; $('modeMove').classList.add('on'); $('modeZone').classList.remove('on'); });
+  $('modeZone').addEventListener('click', () => { state.mode = 'zone'; $('modeZone').classList.add('on'); $('modeMove').classList.remove('on'); });
+  $('applyZones').addEventListener('change', (e) => { state.applyZones = e.target.checked; draw(); });
+  $('za').addEventListener('input', (e) => { state.zoneAlpha = parseFloat(e.target.value); $('zaV').textContent = state.zoneAlpha.toFixed(2); if (state.zsel >= 0) { state.zones[state.zsel].alpha = state.zoneAlpha; draw(); } });
+  $('zspace').addEventListener('change', (e) => { state.zoneSpace = e.target.value; });
+  $('zundo').addEventListener('click', () => { state.zones.pop(); state.zsel = -1; draw(); save(); });
+  $('snap').addEventListener('click', () => {
+    const b = body(), p = paint(), M = window.__PAINT || {};
+    state.y = b.height - ((M.floorY ?? p.height*0.9) - p.height/2) * state.scale;
+    draw(); save();
+  });
+  // Posa di default: il dipinto copre la metà dipinta (centro ~77% larghezza —
+  // massa/gradino sulla punta dx come nel golden), piano sul filo oro, scala 58%.
+  function defaultPose() {
+    const b = body(), p = paint(), M = window.__PAINT || {};
+    const scale = 0.58;
+    return { x: r2(b.width * 0.772), y: r2(b.height - ((M.floorY ?? p.height * 0.9) - p.height / 2) * scale), scale };
+  }
+  function applyPose(d) { state.x = d.x; state.y = d.y; state.scale = d.scale; $('scale').value = d.scale; }
+  $('reset').addEventListener('click', () => { applyPose(defaultPose()); draw(); save(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('out').value); $('copy').textContent = 'Copiato ✓'; setTimeout(() => { $('copy').textContent = 'Copia il JSON della posa'; }, 1400); } catch { $('out').select(); } });
+  $('png').addEventListener('click', () => {
+    const keep = state.zoom; state.zoom = 1; draw(true);
+    const a = document.createElement('a'); a.download = 'eventi-castle-siege-composito.png'; a.href = cv.toDataURL('image/png'); a.click();
+    state.zoom = keep; draw();
+  });
+
+  function save() { try { localStorage.setItem('eventi-body-painter-v3', JSON.stringify({ body: state.body, x: state.x, y: state.y, scale: state.scale, alpha: state.alpha, flipX: state.flipX, zones: state.zones, applyZones: state.applyZones })); } catch {} }
+  function loadSaved() { try { const s = JSON.parse(localStorage.getItem('eventi-body-painter-v3') || 'null'); if (s) { Object.assign(state, { body: s.body ?? state.body, x: s.x ?? state.x, y: s.y ?? state.y, scale: s.scale ?? state.scale, alpha: s.alpha ?? 1, flipX: s.flipX ?? false }); $('body').value = state.body; $('scale').value = state.scale; $('alpha').value = state.alpha; if (s.zones) state.zones = s.zones.map((z) => ({ space: 'body', ...z })); if (s.applyZones !== undefined) { state.applyZones = s.applyZones; $('applyZones').checked = s.applyZones; } } } catch {} }
+
+  loadSaved();
+  Promise.all([...bodyImgs, 'painting-keyed.png'].map(load)).then(() => {
+    const b = body();
+    if (state.x === 0) applyPose(defaultPose());
+    draw(); window.__eventiPainterReady = true;
+  });
+})();
+</script>
+</body>
+</html>

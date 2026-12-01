@@ -1,253 +1,167 @@
-# Guida ai prompt — barra Eventi «hero» (metà destra)
+# Guida ai prompt — dipinto della barra Eventi (PLAN-138 r021)
 
-Stato: **bozza 2026-11-28**, da provare sul primo giro. Fonti: ruling Director in `RICHIESTE.md`
-R-393 (tutti gli addenda del 2026-11-28), discussione Director–GPT, confronti con la golden reference.
+> **Documento canonico unico dal 2026-12-01: `.mw/specs/hud-eventi/EVENTS-HERO-BAR.md`** (cosa usiamo, canone e battezzato, come si crea un'immagine, come si monta sul componente). Questa guida resta il dettaglio dei prompt e del montaggio.
 
-## 1. Cosa chiediamo a Gemini, e cosa no
+Stato: **valida dal 2026-11-30.** Sostituisce la guida del 2026-11-28, quella in cui
+Gemini dipingeva la metà destra della barra insieme alle linee della cornice: quel
+metodo è superato. Base approvata dal Director il 2026-11-30: il **golden corretto**
+(`.mw/specs/hud-eventi/sagoma/golden-corretto.png`). Riferimento tecnico del montaggio:
+`.mw/specs/hud-eventi/painter-mount-guide.md`.
 
-La barra Eventi ha due metà:
+## 1. Chi fa cosa
 
-- **Metà sinistra: fissa, nostra.** Gemma, pannello di lacca verde, spazio del testo. Non la tocca
-  nessuno: la rimettiamo noi identica dopo la generazione. Il testo (titolo + countdown) e il colore
-  della gemma sono nostri e cambiano per evento.
-- **Metà destra: la dipinge Gemini.** Dal punto in cui finisce l'immagine 1 fino alla fine: la scena
-  e il modo in cui le linee della cornice entrano nella scena e finiscono.
-
-Gemini non deve mai: ridisegnare gemma o pannello, scrivere testo, inventare una cornice nuova,
-mettere la scena dentro un riquadro.
+- **Gemini dipinge solo la scena**, su magenta, dentro una forma grigia. Non disegna mai
+  la barra: niente cornice, linee d'oro, gemma, pannello o testo (Ruling A, 2026-11-28).
+- **La barra la mettiamo noi**: sempre il body battezzato
+  (`.mw/specs/hud-real/refs/body-golden/body-v2.png`, girato per Eventi), posato come in
+  `sagoma/body-montato.png`.
+- **Il montaggio lo fa lo script** `scripts/hud-real/mount-eventi-painting.py`. Trova da
+  solo dove va il dipinto (calibrazione), applica la sagoma (la scena esce dal buio al
+  38% del body e poggia sul filo d'oro basso) e copre la fine del body.
 
 ## 2. Allegati, sempre in quest'ordine
 
 | # | File | A cosa serve |
 |---|---|---|
-| 1 | `.mw/specs/composition-system/half/hero-half-template-magenta.png` | la nostra metà sinistra vera, tagliata poco prima del centro della barra, su magenta |
-| 2 | `.mw/specs/hud-eventi/refs/ref-eventi-bar-battle-empty-magenta-2026-11-28.jpeg` (golden reference) | **il modello**: come deve essere l'immagine finita a destra |
-| 3 | `.mw/specs/composition-system/half/hero-half-zones-clean.png` | la mappa delle zone: sei riquadri numerati e colorati con dentro una sagoma grigia del tipo di contenuto (1 ciano = buio, 2 giallo = primo elemento, 3 rosso = soggetto, 4 verde = sopra, 5 arancio = sotto, 6 viola = pennellate) |
-| 4 | il dipinto sorgente, se esiste (es. `src/assets/mood/rude-beauty/villaggio.png`) | soggetto, palette, pennellata |
-| 5 | la reference di stile approvata del tema, se c'è (protocollo scene: `villaggio`, `assalto-goblin`, `drago`, `aqueduct`; file in `src/assets/mood/`) | lo stile dei nostri dipinti; si allega solo se il tema coincide |
+| 1 | `.mw/specs/hud-eventi/sagoma/gemini/01-forma.png` | la tela: magenta con la forma grigia da riempire (posizione, misura e contorno della scena) |
+| 2 | `.mw/specs/hud-eventi/sagoma/gemini/02-esempio-consegna.png` | **l'esempio di consegna**: Castle Siege da solo su magenta, esattamente ciò che vogliamo indietro |
+| 3 | `.mw/specs/hud-eventi/sagoma/gemini/03-risultato-montato.png` | il risultato montato (= golden corretto): come useremo l'immagine, con la nostra barra |
+| 4 | dipinto sorgente, se esiste (es. `src/assets/mood/rude-beauty/villaggio.png`) | soggetto, palette e pennellata |
+| 4/5 | reference di stile approvata del tema, se coincide (es. `src/assets/mood/rude-beauty/assalto-goblin.jpg`) | stile, mai contenuto |
 
-Una chat Gemini per barra. Mai allegare `hero-half-zones.png`: è solo per noi (ha scritte sopra).
+Regole fisse: una chat Gemini nuova per ogni evento. Non allegare mai il golden originale
+con la cornice vecchia, né altri composti nostri: solo questi file (memoria «golden
+reference = l'esempio»). Nel prompt niente css e niente px, si descrive l'immagine finita.
 
-## 3. Come descrivere l'immagine finita (senza numeri tecnici)
+## 3. Cosa decidiamo noi e cosa decide Gemini (ruling Director 2026-12-01)
 
-Gemini capisce le proporzioni rispetto a ciò che vede. Usiamo sempre le stesse parole:
+Le AI potenti lavorano meglio con gradi di libertà (principio di Mind Weaver). Quindi il prompt
+**non dice cosa dipingere né come**. Dice solo:
+- **l'evento** in una riga, dalla fiction del gioco (`{EVENT}`), e l'**atmosfera** (`{MOOD}`);
+- **due elementi da chiedere, scelti da Gemini**: (1) in primo piano, nel rigonfiamento in basso a
+  destra, *un elemento d'effetto* più grande e vicino del resto; (2) sopra la fascia, *un elemento
+  d'effetto che sale in modo morbido e semi-trasparente*. Entrambi devono appartenere all'evento;
+- **vincoli tecnici**: dipingere solo dentro la forma grigia, fondo magenta, terra piatta, buio a
+  sinistra che schiarisce piano, pennellate a destra, niente barra, niente testo.
 
-- **la barra**: la fascia verde e oro dell'immagine 1;
-- **l'altezza della barra**: il suo spessore, è l'unità di misura per sopra e sotto;
-- **il taglio**: il punto in cui l'immagine 1 finisce, poco prima del centro della barra;
-- **la fine della barra**: nella barra finita, a circa cinque sesti della larghezza della tela.
+Niente più «primo elemento», «soggetto», oggetti, luce, accento o segno di vita imposti: sono gradi di
+libertà di Gemini. Il Director sceglie tra le varianti che arrivano. L'esempio allegato (Castle
+Siege) mostra solo come si usa la forma, non cosa dipingere.
 
-La barra finita, da sinistra a destra (vedi la golden reference). Tra parentesi il numero del
-riquadro nell'allegato zones-clean — nell'immagine ogni riquadro è numerato e contiene una sagoma
-grigia del tipo di contenuto:
+La scheda dell'evento si riduce a: evento (riga dalla fiction), atmosfera, eventuale sorgente/stile.
 
-1. **dal taglio a circa due terzi della barra** (riquadro 1, ciano): dentro la barra è ancora buio,
-   la lacca diventa la parte in ombra della scena; solo sagome quasi nere nella foschia;
-2. **a circa due terzi** (riquadro 2, giallo): affiora il **primo elemento**, ancora mezzo nell'ombra;
-3. **l'ultimo terzo** (riquadro 3, rosso): il **soggetto**, pieno e illuminato;
-4. **oltre la fine** (riquadro 6, viola): pennellate secche che si sfrangiano, per circa un'altezza di barra;
-5. **sopra la barra**, dal taglio alla fine (riquadro 4, verde): l'elemento con un significato, al
-   massimo mezza altezza di barra sopra il bordo, più alto a sinistra e più basso a destra;
-6. **sotto la barra**, nell'ultimo quarto e poco oltre (riquadro 5, arancio): la massa pesante, al
-   massimo un quarto di altezza di barra sotto il bordo.
+## 4. Prompt
 
-## 4. Le regole (ognuna con la frase pronta per il prompt)
+Modello: `.mw/specs/hud-eventi/sagoma/gemini/prompts/base.txt` (campi `{EVENT}`, `{MOOD}`,
+`{SOURCE_LINE}`, `{STYLE_REF_LINE}`). Già compilati e passati dal controllo:
 
-1. **Lascia stare la nostra metà.** *"Keep everything in image 1 exactly as it is: the emerald gem, the lacquered green panel and the gold lines — same shapes, same colours, same position. Do not redraw or decorate them."*
-2. **Il buio continua nel buio.** Dopo il taglio la lacca diventa l'ombra della scena: niente salto da pannello scuro a foschia chiara. *"Right after the cut, the dark panel turns into the shadowed near part of the scene: almost black silhouettes in faint mist. No sudden jump from dark to bright."*
-3. **Un primo elemento, poi tutto pieno.** *"At about two thirds of the bar, the first element emerges, still half in shadow. After it, everything is fully visible and lit."*
-4. **Controluce.** *"The light comes from behind the scene (low sun, fire): near things are dark silhouettes with warm rim light."*
-5. **Sopra: qualcosa con un significato, pieno, non trasparente.** È una conseguenza dell'evento o della vita della scena (fumo dell'incendio, proiettili, stendardi, ali, chiome, fumo dei camini). *"Above the bar, {TOP}. It is solid and clearly visible, not faded."*
-6. **Sopra e sotto diversi e asimmetrici.** Sopra pennacchi morbidi di altezze diverse; sotto roccia netta. *"The top edge is soft and irregular, made of plumes of different heights — taller on the left, lower on the right. The bottom edge is crisp and heavy."*
-7. **Sotto: una massa pesante che straborda.** Più grande e vicina del soggetto, verso destra. *"Below the bar, in its last quarter and a little beyond its end, {BOTTOM} spills over the bottom edge, bigger and nearer than the subject, at most a quarter of the bar height below it."*
-8. **Le linee della cornice.** La linea alta entra dal taglio e viene inghiottita da ciò che sta sopra, intravista attraverso il fumo. La linea bassa (bordo d'oro, canale verde, linea d'oro sottile) corre pulita sotto la scena, che ci poggia sopra, finché arriva la massa pesante: lì finisce in una punta a foglia che sale e si assottiglia, con la coda sotto la massa. Dopo, niente cornice. *"The top gold line continues from the cut and is swallowed by what rises above the bar; it stays faintly visible through it, then disappears. The bottom line continues clean under the scene — gold edge, green channel, thin gold line, with no dark outline above or below — and the scene sits directly on it. Where the heavy mass begins, the bottom line ends in a leaf-shaped tip that curves upward and thins out, its tail hidden under the mass. After that there is no frame at all."*
-9. **Destra: pennellate pergamena.** *"At the right end the painting frays into loose dry brushstrokes the colour of parchment, fanning slightly upward, going past the end of the bar by about one bar height. No straight edge, no vertical cut, no rectangle."*
-10. **Proporzioni.** Il soggetto sta nell'ultimo terzo e non riempie tutta l'altezza. *"The subject is not oversized: it sits in the last third of the bar, as in image 2."*
-11. **Colore.** Due famiglie in contrasto (caldo contro freddo) più il verde della lacca, e **un solo** accento saturo dove deve andare l'occhio. Niente arcobaleno, niente portali tondi, niente secondo medaglione.
-12. **Profondità.** 3–4 piani con un salto di scala (primo piano grande, soggetto, lontano, cielo) e uno skyline scuro e frastagliato su cielo chiaro, leggibile anche piccolissimo.
-13. **Qualcosa sta succedendo.** Anche la scena quieta ha un piccolo evento (fumo, uccelli, una luce).
-14. **Fondo e testo.** *"Everything outside the painting is flat pure magenta #FF00FF: no gradient, no shadow on the magenta. No text, no letters, no logos anywhere."*
-15. **Varietà.** Ogni barra sceglie 2–3 punti di rottura tra: sopra, sotto, fine destra, linea che diventa il materiale del tema (radici, rami, pietra). **La crepa nel pannello solo per eventi speciali** (incubo, interdimensionali).
+- `prompts/00-vuoto-villaggio.txt`: stato vuoto, allegato 4 = `villaggio.png`;
+- `prompts/01-invasion.txt`: invasione goblin, allegato 4 = `assalto-goblin.jpg` come stile.
 
-## 5. Scheda da compilare prima di ogni prompt
+`{SOURCE_LINE}`: *" Image 4 is our painting of …: use its place, palette and brushwork."*, oppure
+vuoto. `{STYLE_REF_LINE}`: *" Image 4 (o 5) is our approved style reference: match its brushwork and
+colour handling, not its content."*, oppure vuoto.
 
-Come nel protocollo delle scene di quest (skill `scene-author`): la scheda **deriva dalla fiction
-dell'evento** (il testo dell'evento nel gioco), niente oggetti inventati, e il Director la approva
-prima di scrivere il prompt.
+Niente seconda richiesta su fondo nero: il montaggio scontorna dal magenta.
 
-| Campo | Cosa scrivere |
-|---|---|
-| Evento | nome e famiglia (pericolo / quest / neutrale) |
-| Intensità | quieta / tesa / pericolo pieno |
-| Soggetto (ultimo terzo, riquadro 3) | cosa e com'è illuminato |
-| Primo elemento (due terzi, riquadro 2) | una sagoma riconoscibile che affiora |
-| Sopra (significato, riquadro 4) | cosa sale sopra la barra e perché |
-| Sotto (massa pesante, riquadro 5) | cosa straborda in basso a destra |
-| Fine della linea bassa | punta a foglia, oppure radici/rami/pietra per variare |
-| Fonte nella fiction | dove nel testo dell'evento stanno soggetto, sopra e sotto |
-| Luce e palette | da dove viene la luce, le due famiglie, l'accento **con il nome di una gemma** (rubino, smeraldo, zaffiro, ambra…) |
-| Un segno di vita | almeno uno, con il suo colore (corvi neri, muschio smeraldo, acqua turchese…) |
-| Reference di stile | quale delle approvate, se il tema coincide |
-| Rotture scelte | 2–3 tra sopra / sotto / destra / linea che cambia materiale / crepa (solo speciali) |
-
-## 6. Prompt base
-
-Si compila sostituendo i campi tra graffe. Il primo messaggio della chat è questo, con i tre allegati.
-
-```text
-Image 1 is the left part of our game HUD bar on flat magenta. Image 2 (the golden reference) shows exactly how the finished bar must look on the right side: the scene, the way it rises from the dark panel, how it overflows above and below, and how it frays into brushstrokes at the end. Use image 2 as the model for everything to the right of the cut, but keep OUR bar from image 1: do not copy the gem, the ornate frame or the text of image 2. Image 3 is a layout guide for the right side: six numbered coloured frames show exactly where each part goes, and the faint grey shape inside each frame marks the kind of content for that spot. Frame 1 (cyan, inside the bar right after the cut) is the near-dark start; frame 2 (yellow, inside the bar) is the first element emerging, still half in shadow; frame 3 (red, inside the bar) is the fully lit subject; frame 4 (green, above the bar) is the meaningful element rising over the top edge; frame 5 (orange, below the bar) is the heavy mass spilling under the bottom edge; frame 6 (violet, at the right end) is the dry brushstrokes. The frames, the numbers and the grey shapes are guides, not content: never paint them. {SOURCE_LINE}
-
-Keep everything in image 1 exactly as it is: the emerald gem, the lacquered green panel and the gold lines — same shapes, same colours, same position. Do not redraw or decorate them. Continue the bar to the right of the cut on the same canvas; the finished bar ends at about five sixths of the canvas width.
-
-The scene: {SCENE}.
-
-From left to right:
-- Right after the cut, the dark panel turns into the shadowed near part of the scene: almost black silhouettes in faint mist. No sudden jump from dark to bright.
-- At about two thirds of the bar, the first element emerges, still half in shadow: {FIRST}.
-- In the last third of the bar, the subject, fully visible and lit: {SUBJECT}. It is not oversized, as in image 2.
-- At the right end the painting frays into loose dry brushstrokes the colour of parchment, fanning slightly upward, going past the end of the bar by about one bar height. No straight edge, no vertical cut, no rectangle.
-
-Above the bar, from the cut to the end: {TOP}. It is solid and clearly visible, not faded, rising at most half the bar height above the bar. The top edge is soft and irregular, made of plumes of different heights — taller on the left, lower on the right.
-
-Below the bar, in its last quarter and a little beyond its end: {BOTTOM} spills over the bottom edge, bigger and nearer than the subject, at most a quarter of the bar height below it. Its edge is crisp and heavy. Top and bottom must look different and asymmetric.
-
-The frame lines: the top gold line continues from the cut and is swallowed by what rises above the bar; it stays faintly visible through it, then disappears. The bottom line continues clean under the scene — gold edge, green channel, thin gold line, with no dark outline above or below — and the scene sits directly on it. Where the heavy mass begins, the bottom line {LINE_END}. After that there is no frame at all.
-
-Light and colour: {LIGHT}. Depth in 3-4 planes with a jump in scale: a big near foreground, the subject, the far background, the sky; a dark jagged skyline against a brighter sky, readable even when the bar is shown very small. One small saturated accent only: {ACCENT}. A small sign of life: {LIFE}.
-
-Style: our hand-painted style — broad oil brushwork with thick impasto, Jaime Jones-like confident strokes, Rude Beauty palette.{STYLE_REF_LINE}
-
-Everything outside the painting is flat pure magenta #FF00FF: no gradient, no shadow on the magenta. No text, no letters, no logos anywhere. No second medallion, no round portal, no rainbow light, no new decorative frame.
-```
-
-`{SOURCE_LINE}` se c'è un dipinto sorgente: *"Image 4 is our painting: use its subject, palette and brushwork."* — altrimenti si toglie.
-`{STYLE_REF_LINE}` se è allegata la reference di stile: *" Image 5 is our approved style reference: match its brushwork and colour handling, not its content."* — altrimenti si toglie.
-`{ACCENT}` va scritto con il nome di una gemma (es. *"ruby red banners"*), `{LIFE}` con il colore (es. *"black crows circling the smoke"*).
-`{LINE_END}` di base: *"ends in a leaf-shaped tip that curves upward and thins out, its tail hidden under the mass"*.
-
-**Secondo messaggio, nella stessa chat** (serve per pulire bordi e fumo):
-
-```text
-Same image, change nothing else: replace only the magenta background with flat pure black #000000.
-```
-
-## 7. Correzioni
-
-- **Nella stessa chat** (edit sull'immagine appena fatta): colori, un dettaglio, togliere un oggetto,
-  rendere più pieno l'elemento sopra, scurire l'inizio. Una correzione per messaggio.
-- **Chat nuova** (gli edit non spostano la geometria): immagine troppo alta o larga, soggetto troppo
-  grande, metà sinistra ridisegnata, scena chiusa in un riquadro, linea bassa che continua sotto la
-  massa.
-
-Frasi pronte:
-- *"Keep everything else; make what rises above the bar fully solid, not faded."*
-- *"Keep everything else; the part right after the cut must be almost black, like the panel."*
-- *"Keep everything else; the bottom line must end in the leaf-shaped tip under the heavy mass, with no piece of line after it."*
-- *"Keep everything else; remove the dark outline above and below the bottom gold line."*
-
-## 8. Esempi compilati
-
-### A. Assedio al castello — pericolo
-
-- `{SCENE}`: *a castle under siege at sunset, a burning town on the hills behind it*
-- `{FIRST}`: *the dark silhouette of a wooden siege tower*
-- `{SUBJECT}`: *the castle walls and towers with red banners, lit from behind by the sunset*
-- `{TOP}`: *the burning town and thick smoke columns, with flaming projectiles arcing across the sky*
-- `{BOTTOM}`: *rubble and a broken palisade with a battered shield bearing a red cross, leaning in front*
-- `{LINE_END}`: base (punta a foglia sotto le macerie)
-- `{LIGHT}`: *backlit by the setting sun and the fires: warm orange fire against cool grey smoke and stone*
-- `{ACCENT}`: *the ruby red of the banners and of the shield*
-- `{LIFE}`: *black crows circling the smoke*
-
-### B. Villaggio — nessun evento (quieto)
-
-- `{SOURCE_LINE}`: con `villaggio.png`
-- `{SCENE}`: *our frontier village in a mountain valley at the end of the day, calm*
-- `{FIRST}`: *the dark silhouette of a timber fence and a hay cart*
-- `{SUBJECT}`: *timber-and-stone houses with golden thatched roofs, the jagged peaks behind*
-- `{TOP}`: *the jagged peaks breaking the top edge and chimney smoke drifting up and to the right, a few birds*
-- `{BOTTOM}`: *a small waterfall falling over big wet rocks*
-- `{LINE_END}`: base
-- `{LIGHT}`: *low warm sun behind the peaks, cool teal shadows, the azure sky of image 3; quieter and less saturated than a danger scene*
-- `{ACCENT}`: *one amber lit window*
-- `{LIFE}`: *a few white birds rising from the valley, turquoise water in the stream*
-
-### C. Incursione goblin nella foresta — pericolo (variante della linea)
-
-- `{SCENE}`: *a goblin war band moving through a dark old forest*
-- `{FIRST}`: *a twisted tree trunk in silhouette*
-- `{SUBJECT}`: *goblin banners and torches among the trees, a crude war totem*
-- `{TOP}`: *the dense canopy breaking the top edge, crows taking flight*
-- `{BOTTOM}`: *thick roots and mossy stones*
-- `{LINE_END}`: *turns into roots that wrap around it and sink into the ground under the heavy mass*
-- `{LIGHT}`: *cold moonlight behind the trees, warm torchlight in the middle*
-- `{ACCENT}`: *the amber flames of the torches*
-- `{LIFE}`: *emerald moss on the roots, black crows*
-- Reference di stile: `assalto-goblin` (allegato 4)
-
-### D. Frattura interdimensionale — evento speciale (crepa ammessa)
-
-Uguale al prompt base, più questa riga dopo *"From left to right"*:
-*"This is a special event: a thin luminous crack runs from the scene into the dark part of the panel, as if the panel itself were breaking. Keep it thin and sharp, no glow flooding the panel."*
-
-- `{SCENE}`: *ruins split by a rift in the air, fragments of stone floating*
-- `{FIRST}`: *a broken arch in silhouette*
-- `{SUBJECT}`: *the rift: a narrow vertical tear of cold light among the ruins (not a round portal)*
-- `{TOP}`: *floating stone fragments drifting upward*
-- `{BOTTOM}`: *cracked crystal shards and rubble*
-- `{LIGHT}`: *cold light from the rift against dark warm stone*
-- `{ACCENT}`: *the sapphire light of the rift*
-- `{LIFE}`: *pale moths drifting toward the light*
-
-## 9. Controlli automatici (stesso protocollo delle quest, profilo «barra hero»)
-
-Gli stessi due controlli delle scene di quest, con un profilo tarato per la barra. Il profilo delle
-quest bocerebbe anche la golden reference, che è buia per metà apposta.
-
-1. **Prima di inviare il prompt** — deve dare `PASS`:
+## 5. Controllo del prompt (obbligatorio, deve dare PASS)
 
 ```bash
-python3 scripts/check-scene-prompt.py --profile hero-bar prompt.txt
+python3 scripts/check-scene-prompt.py --profile eventi-sagoma prompt.txt
 ```
 
-Controlla stile, accento con nome di gemma, segno di vita con colore, piani di profondità, niente
-termini vietati, e tutte le frasi della guida (metà sinistra intatta, golden reference come modello,
-inizio quasi nero, primo elemento, sopra, sotto, linea bassa, pennellate pergamena, magenta, niente
-testo).
+Il controllo verifica lo stile, l'accento con nome di gemma, la libertà concessa a Gemini («free to
+decide», «of your choice»), l'assenza di oggetti imposti (tronchi, radici, cascate, tetti…) e le
+frasi del brief: magenta, forma grigia, allegati 2 e 3, divieto di dipingere la barra,
+inizio quasi nero, linea di terra, parte alta, massa pesante, pennellate pergamena,
+niente testo.
 
-2. **Su ogni immagine ricevuta (versione magenta)** — deve dare `PASS`:
+## 6. Controllo a occhio dell'immagine ricevuta (prima di montarla)
+
+1. Solo scena su magenta pulito: nessuna barra, cornice, linea d'oro, gemma, testo.
+2. Nessun grigio rimasto della forma.
+3. Forma rispettata: stessa posizione e misura della forma grigia, fondo della fascia piatto.
+4. Inizio a sinistra quasi nero, schiarisce piano; primo elemento mezzo in ombra.
+5. Soggetto nella metà destra della fascia, non troppo grande.
+6. Sopra: elemento con un significato, pieno, pennacchi più alti a sinistra.
+7. Sotto a destra: una massa pesante nitida, più grande e vicina del soggetto.
+8. Destra: pennellate secche pergamena, nessun taglio dritto.
+9. Un solo accento di colore.
+
+Correzioni: un dettaglio, un colore o un oggetto si correggono nella stessa chat («Keep
+everything else; …»). Se la scena è fuori forma (troppo alta, troppo larga, barra
+disegnata, chiusa in un riquadro) serve una chat nuova: gli edit non spostano la geometria.
+
+## 7. Montaggio e calibrazione
 
 ```bash
-python3 scripts/check-scene-art.py --profile hero-bar --template .mw/specs/composition-system/half/hero-half-template-magenta.png immagine.png
+python3 scripts/hud-real/mount-eventi-painting.py <risposta.png> <cartella>
 ```
 
-Giudica solo il soggetto (ultimo terzo della barra) con soglie tarate sulla golden reference, il
-fondo magenta pulito, e che la metà sinistra non sia stata ridisegnata (se fallisce: chat nuova).
+- Ridimensiona alla tela 1584×672, poi **calibra**: trova scala e spostamento che fanno
+  coincidere la silhouette consegnata con quella approvata (`sagoma/consegna-alpha.png`).
+  Su copie dell'esempio rimpicciolite, ingrandite o spostate ritrova la posa con un errore
+  di pochi px (≤ ~5 px agli estremi).
+- Correzioni a mano, sopra la calibrazione: `--scala 1.02 --dx -6 --dy 3` (il report
+  scrive cosa ha trovato); `--no-fit` lascia l'immagine com'è.
+- Applica la sagoma sul body, la silhouette del dipinto fuori dal body (dentro l'involucro
+  approvato), copre la fine del body, riempie eventuali buchi nella fascia.
+- Scrive `<nome>-montato.png`, `<nome>-livello.png` (RGBA da sovrapporre a
+  `sagoma/body-montato.png`) e `<nome>-report.json` (calibrazione, matrice, buchi).
 
-## 10. Controllo a occhio prima di accettare un'immagine
+Poi controllo con zoom contro il golden corretto: entrata, filo d'oro basso, punta,
+pennellate (gli stessi punti che il Director ha corretto il 2026-11-30, vedi
+`painter-mount-guide.md`).
 
-Si guarda l'immagine e la si confronta con la golden reference. Se un punto fallisce si corregge
-(§7); i punti 1, 6, 7 e 10 falliti vogliono una chat nuova.
+### La D scura è un velo sulla lacca (Director 2026-12-01, correzione)
+Avevo capito male: la «D scura che va da alfa a far apparire» non è l'alfa del dipinto, è un **velo scuro sulla lacca** con la forma a D: nero con alfa, più scuro a destra/sopra del fronte, che sfuma verso il basso a sinistra. Il dipinto appare dal buio di quel velo. Per questo muovere l'alfa del dipinto, anche al massimo, non cambiava quasi nulla: dipinto e lacca lì sono entrambi scuri, e l'alfa non crea contrasto (differenza massima 25 su 255).
+- Livello nuovo: `<nome>-velo.png` (RGBA nero, alfa = `veloForza` × (1 − distanza/`veloLarghezza`)^`veloCurva`, sulle righe del pannello; il filo d'oro basso resta chiaro). Ordine dei livelli: body (`body-montato-nudo.png`) → velo → dipinto.
+- Parametri nel JSON del tool: `veloForza` (0.62), `veloLarghezza` (230), `veloCurva` (1.2). Nel tool i cursori «Velo scuro D».
+- Evidenza: `.mw/runs/plan138-invasion-20261130/confronto-velo-D.png`.
 
-1. Metà sinistra identica all'immagine 1 (gemma, pannello, linee).
-2. Nessuna scritta.
-3. Fondo magenta pulito, senza sfumature né ombre.
-4. Dopo il taglio buio vero, senza gradino.
-5. Primo elemento a due terzi, mezzo in ombra; dopo tutto pieno.
-6. Sopra: elemento con significato, pieno, pennacchi irregolari più alti a sinistra, non oltre mezza altezza di barra.
-7. Sotto: massa pesante nitida verso destra, non oltre un quarto di altezza di barra.
-8. Linea alta inghiottita da ciò che sta sopra; linea bassa pulita, senza orlo scuro, che finisce a foglia sotto la massa; dopo nessuna cornice.
-9. Destra: pennellate secche pergamena, nessun taglio dritto.
-10. Soggetto non troppo grande, nell'ultimo terzo.
-11. Un solo accento di colore, niente secondo medaglione.
-12. Seconda versione su nero con la stessa composizione.
+### Alfa dentro il frame: fronte curvo a D (Director 2026-12-01, vale questa)
+Le rampe orizzontali sotto erano sbagliate: l'alfa dentro il frame non ha un fronte verticale. Nel golden il buio dipinto è una **D girata**: il lato piatto è in alto, lungo i fili d'oro, la pancia scende a destra come una **S inclinata** e prende sempre più spazio in basso. **A destra/sopra della linea il dipinto si vede del tutto; a sinistra/sotto l'alfa cala con la distanza dalla linea** (bordo morbido da fumo, con un po' di grana). Così i fili d'oro del frame si vedono a sinistra e poi spariscono dove c'è il fumo o le fiamme, e la lacca con il testo resta libera in basso a sinistra.
+- Parametri (nel JSON del tool e nel suggerimento): `pannelloModo: "fronte"`, `fronte` (6 punti x,y in px della tela 1584×672), `fronteLarghezza` (170 px, perpendicolare alla linea), `fronteCurva` (1.5), `fronteGrana` (0.15, solo nel montaggio). Punti di partenza letti sul golden: (683,238), (727,270), (813,297), (872,347), (898,397), (983,415) — stima a occhio del 2026-12-01, non una misura.
+- **Alfa dinamico dai colori (regole opzionali, spente di default, Director 2026-12-01):** l'occhio non legge l'alfa ma alfa × |dipinto − lacca|: un dipinto scuro sulla lacca verde si vede subito, uno della stessa luminosità della lacca non si vede, quindi lo stesso alfa «sembrava» diverso. Nella zona del fronte il montaggio fa seguire al fronte la **differenza visibile**, non l'alfa: `alfa = min(1, fronte × V / |dipinto − lacca|)` (V = `fronteVisibilita`, default 0 = spenta, 18 è un valore da provare; scala 0–255; peso `fronte^3` verso la linea, che resta opaca). I pixel molto diversi dalla lacca entrano piano, quelli simili ci sono e basta. 0 = alfa pura. Seconda regola, `fronteAreaVisibile` (default 0 = spenta; 0.40 = misurata su Castle Siege): cerca per bisezione la larghezza del fronte che fa leggere ai due dipinti la stessa quota di zona (pixel con differenza visibile ≥ 25). Su Invasion dà larghezza 131 invece di 170, Castle Siege 165: la differenza a occhio è piccola, e una seconda misura indipendente non dà quote uguali (0.51 contro 0.66), quindi le due regole **non sono una garanzia**: la scelta per evento resta quella a occhio nel tool (cursori larghezza e visibilità). Misura: in questo esempio il cambio di alfa è piccolo (circa 0.1 in media), perché la distanza colore dei due dipinti è simile (45 contro 39); cosa distingue davvero Invasion da Castle Siege è soprattutto il colore a destra della linea (nebbia grigio-azzurra contro bruno scuro), dove il dipinto è pieno per costruzione.
+- Il tool ha i punti gialli trascinabili. `--pannello rampa` rimette la rampa orizzontale. Castle Siege approvato: `--velo --pannello rampa --rampa 60 --alto-off`.
+- Evidenza: `.mw/runs/plan138-invasion-20261130/confronto-fronte.png`.
 
-## 11. Dopo (lato nostro)
+### Alfa in alto: sagoma di fumo (Director 2026-12-01, correzione)
+La rampa lineare sulla parte alta non si vedeva e non era quello che serviva: serve una **sagoma con un alfa suo**. Nel golden la parte alta si vede attraverso fumo con bordi a nuvola, una scia diagonale e brandelli, non attraverso un gradiente. `sagoma/alto-sagoma.png` (generata da `build-eventi-sagoma.py`) è la **maschera di fumo del golden**: grigi 0–1, bordi a nuvola, la fascia del filo d'oro alto continua il bordo della nuvola, a destra (da ~960 a ~1080) torna a 1 per non tagliare l'elemento alto del pittore. Modo di default `altoModo: "sagoma"`, `altoForza: 1` (0..1: quanto la maschera taglia); `altoModo: "rampa"` ritorna alla dissolvenza lineare descritta qui sotto. Nel tool: selettore «Alto: modo» e cursore «Alto: forza».
 
-La metà sinistra si rimette identica e la giuntura si sfuma nel tratto buio, dove uno scarto di
-qualche pixel non si vede. Poi: ritaglio alla misura di /game, verifica a misura reale e zoom ×2, e i
-marker del Director per le correzioni (`public/tools/hero-markers/`). **Da fare**: lo script di
-post-produzione per questa strada (oggi `scripts/plan138/build-hero-layers.py` lavora sul solo
-dipinto, senza linee generate). Le misure tecniche stanno in
-`.mw/specs/composition-system/half/hero-half-geometry.json` (generato da
-`scripts/plan138/build-hero-half-template.py`), non nei prompt.
+### Alfa anche in alto (Director 2026-12-01)
+Il bordo sinistro della parte alta (sopra il frame) era un taglio verticale: è il bordo della forma grigia, che Gemini riempie fino lì. Ora anche la parte alta ha un'alfa: dissolvenza da `altoInizioX` a `altoFineX` (default: inizio = prima colonna di pittura sopra la fascia, fine = +120 px), con `altoCurva` (default 1.0) e `altoInclinazione` (default 0.4: più il fumo è alto, più tardi compare, quindi il bordo diventa un taglio obliquo). Vale per le righe sopra il pannello, filo d'oro alto compreso. Nel tool sono le maniglie **azzurre** e i due cursori «Alto». `--alto-off` rimette il taglio dritto. L'idea del golden originale (castelli e fumo che sfumano a sinistra) è approssimata, non riprodotta: i castelli in fiamme restano in parte visibili.
+
+### Alfa dal disegno, con tool (ruling Director 2026-12-01)
+L'alfa **segue il disegno**, non il contrario: Gemini resta libero, l'unico vincolo è che il dipinto parta scuro a sinistra. Il montaggio propone da solo la rampa guardando il dipinto (`suggest_alpha` in `mount-eventi-painting.py`): **inizio** = entrata della sagoma (x 700), **fine** = dove il contrasto del dipinto dentro il frame arriva al 50% del suo massimo, più 70 px; **curva** 3; righe sotto il filo d'oro alto. Il filo d'oro alto resta coperto dalla scena come nel golden corretto.
+- `--alfa-auto` usa il suggerimento (scritto sempre in `<nome>-alfa-suggerita.json` e nel report). Su Invasion suggerisce 1045 (il Director aveva scelto 1050 a mano), su Castle Siege 1057.
+- Il **tool** si apre già col suggerimento; il pulsante «Suggerito dal disegno» ci riporta; il Director corregge a occhio e dà il JSON, che vale più del suggerimento (`--alfa-json`). Per un evento nuovo: `scripts/hud-real/eventi-alfa-suggerite.json` va aggiornato (o si rigenera il tool con le nuove suggerite) e `python3 scripts/hud-real/build-eventi-alfa-tool.py`.
+- Body: **senza velo** per i nuovi eventi (`body-montato-nudo.png`); `--velo` per l'aspetto del golden corretto, `--velo-forza 0.22` per un velo leggero.
+
+### Alfa dentro il frame: tool e rampa (2026-12-01)
+Ruling Director: la parte in alfa sta **dentro il frame** (tra i fili d'oro), né sopra né sotto, ed è **lunga sull'asse X**: arriva circa alla prima bandiera della scena consegnata.
+- **Tool**: `public/tools/eventi-alfa/index.html` (immagini incorporate: funziona anche aprendo il file; si rigenera con `python3 scripts/hud-real/build-eventi-alfa-tool.py`; via dev server: `/tools/eventi-alfa/index.html`). Due linee da trascinare (inizio, fine), curva, righe (dentro il frame / tutto il body), sfondo, vista «solo alfa». «Copia JSON» dà `{inizioX, fineX, curva, righe}` in px della tela 1584×672.
+- **Montaggio**: `python3 scripts/hud-real/mount-eventi-painting.py <risposta> <cartella> --alfa-json file.json`. Senza JSON: `--alfa-fino X` (x dove diventa pieno, es. 975), `--rampa N`, `--righe panel|body`. Default: rampa 275, righe `panel`.
+- La prima volta (2026-11-30) avevo capito male: rampa corta solo sul pannello, poi su tutto il body fili compresi. La causa di fondo del «non si vede»: lacca e dipinto lì sono entrambi quasi neri, quindi cambiare l'alfa cambia pochissimo. Il tool serve a decidere a occhio.
+
+### Entrata del dipinto sul body: rampa (2026-11-30)
+- La sagoma approvata (golden corretto, Castle Siege) fa salire l'alfa da 0 a 1 in **60 px** e poi il dipinto è **opaco al 100%**. Non c'è nessun «velo» semi-trasparente nel body: il buio dell'entrata sono i colori scuri del dipinto, non trasparenza. (Il «0.11 → 0.57» delle vecchie note descriveva il golden originale, non quello corretto.)
+- Per i **nuovi eventi** il montaggio usa una **rampa lunga**: `--rampa 275` (default) oppure `--alfa-fino X` (x della tela dove l'alfa arriva a 1: per «invasion» 975 = la prima bandiera): l'alfa sale piano, quasi lineare, su tutta l'altezza del body, **filo d'oro alto compreso**, e la lacca verde e il filo si intravedono sotto il dipinto fino a quel punto. `--rampa 60` riproduce la sagoma approvata (Castle Siege invariato: prova su tre copie, scarto identico a prima).
+- Evidenza (sopra rampa 60, sotto rampa fino alla prima bandiera): `.mw/runs/plan138-invasion-20261130/v2-rampa-confronto.png`. Con la rampa su tutto il body il filo d'oro alto sfuma piano: è quello che rende visibile l'alfa, perché lacca e dipinto in quel punto sono entrambi quasi neri.
+
+### Correzioni del montaggio (2026-11-30, dopo la prima consegna «invasion»)
+- **Proporzioni**: se Gemini risponde con un'altra proporzione (la prima era 16:9, la tela è 2,36:1) l'immagine NON viene più stirata: si aggiunge magenta ai lati e la calibrazione trova scala e posizione.
+- **Linea di terra**: il fondo della fascia consegnata viene portato sul fondo della forma approvata (sul filo d'oro del body), così il bordo scuro del body non si vede sotto la scena. `--squash-y 0.70` comprime la scena rispetto a quella linea, se serve.
+- **Fine del body**: dove la sagoma vuole la massa e la consegna non c'è, la massa viene completata con copie spostate della massa consegnata; la massa entra con una sfumatura morbida, senza tagli verticali.
+- **Bordi**: colori della frangia ricostruiti dalla pittura piena vicina (niente macchie nere, meno rosa dal magenta), niente frammenti sospesi, taglio del bordo destro della risposta.
+- Evidenza: `.mw/runs/plan138-invasion-20261130/v2-fixed-confronto.png` (sopra la V2 precedente, sotto la corretta).
+
+## 8. Limiti noti
+
+- La calibrazione allinea la silhouette, non i contenuti: se Gemini cambia molto la forma
+  (fumo molto più alto, massa altrove) la posa trovata va controllata a occhio e corretta
+  con `--scala/--dx/--dy`.
+- Testo o pezzi di cornice dipinti dentro la scena non vengono tolti: li vieta il prompt,
+  li ferma il controllo a occhio.
+- Non ancora provato su un dipinto vero uscito da Gemini (solo su copie trasformate
+  dell'esempio).

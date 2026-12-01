@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventi — alfa dentro il frame</title>
+<style>
+  :root { color-scheme: dark; --bg:#14161a; --fg:#e8e6df; --mut:#9a978d; --acc:#e0b84a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+  header { padding:14px 18px 6px; }
+  h1 { margin:0 0 4px; font-size:17px; }
+  p.hint { margin:0; color:var(--mut); max-width:80ch; }
+  .wrap { padding:10px 18px 24px; display:grid; gap:12px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  label { display:inline-flex; gap:6px; align-items:center; color:var(--mut); }
+  label b { color:var(--fg); font-weight:600; min-width:3.2ch; text-align:right; }
+  select, button, input[type=number] { background:#23262c; color:var(--fg); border:1px solid #3a3e46; border-radius:6px; padding:5px 9px; font:inherit; }
+  button.pri { background:var(--acc); color:#1a1608; border-color:var(--acc); font-weight:600; cursor:pointer; }
+  input[type=range] { width:200px; }
+  #stage { position:relative; width:100%; max-width:1500px; border:1px solid #2c3037; border-radius:8px; overflow:hidden; background:#000; touch-action:none; }
+  canvas { display:block; width:100%; height:auto; }
+  #guides { position:absolute; inset:0; pointer-events:none; }
+  .h { position:absolute; top:0; bottom:0; width:0; border-left:2px solid var(--acc); pointer-events:auto; cursor:ew-resize; }
+  .h::before { content:attr(data-l); position:absolute; top:6px; left:6px; background:var(--acc); color:#1a1608; font-weight:700; font-size:12px; padding:1px 6px; border-radius:4px; white-space:nowrap; }
+  .h.t { border-left-color:#4fd1e0; bottom:auto; height:23.7%; }
+  .h.t::before { background:#4fd1e0; top:auto; bottom:4px; }
+  .h::after { content:""; position:absolute; top:0; bottom:0; left:-9px; width:18px; }
+  #curve { background:#1b1e23; border:1px solid #2c3037; border-radius:8px; width:260px; height:110px; }
+  pre { margin:0; background:#101216; border:1px solid #2c3037; border-radius:8px; padding:10px; overflow:auto; font:12px/1.4 ui-monospace,monospace; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alfa del dipinto dentro il frame</h1>
+  <p class="hint">Il <b>velo scuro a D</b> (forza, larghezza, curva) è la D scura sulla lacca: fa apparire il dipinto dal buio. Dentro il frame l'alfa del dipinto è un <b>fronte curvo a D</b> (la linea gialla con i puntini: trascinali): a destra/sopra la linea il dipinto si vede del tutto, a sinistra/sotto l'alfa cala con la distanza dalla linea («larghezza», «curva»; la «grana» si vede solo nel montaggio). L'alfa parte già impostata <b>guardando il disegno</b> (pulsante «Suggerito dal disegno» per tornarci). Poi correggila a occhio. Linee <b>gialle</b> = alfa dentro il frame; linee <b>azzurre</b> (in alto) = alfa della parte sopra il frame. Modo <b>sagoma di fumo</b>: il dipinto in alto si vede attraverso la maschera di fumo del golden (bordi a nuvola, non una rampa), con «forza» da 0 a 1; modo <b>rampa</b>: usa inizio/fine azzurri, curva e inclinazione. Trascina: <b>inizio</b> (dove il dipinto comincia a comparire) e <b>fine</b> (dove diventa pieno). Il dipinto si dissolve solo nelle righe scelte; sopra e sotto il body non cambia nulla. «Copia JSON» e incollalo in chat (oppure salvalo e dammi il file).</p>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <label>Evento
+      <select id="ev"><option value="invasion">Invasion (prima consegna)</option><option value="castle">Castle Siege (golden corretto)</option></select></label>
+    <label>Righe
+      <select id="rows"><option value="panel">solo dentro il frame (sotto il filo d'oro alto)</option><option value="body">tutto il body (fili d'oro compresi)</option></select></label>
+    <label>Curva <input id="gamma" type="range" min="0.4" max="3" step="0.05" value="3"><b id="gv">3.00</b></label>
+    <label>Dentro il frame <select id="pm"><option value="fronte">fronte curvo (a D)</option><option value="rampa">rampa orizzontale</option></select></label>
+    <label>Fronte: larghezza <input id="fw" type="range" min="40" max="400" step="5" value="170"><b id="fwv">170</b></label>
+    <label>Fronte: curva <input id="fc" type="range" min="0.5" max="3" step="0.05" value="1.5"><b id="fcv">1.50</b></label>
+    <label>Velo scuro D: forza <input id="vf" type="range" min="0" max="1" step="0.02" value="0.62"><b id="vfv">0.62</b></label>
+    <label>Velo: larghezza <input id="vw" type="range" min="40" max="500" step="5" value="230"><b id="vwv">230</b></label>
+    <label>Velo: curva <input id="vc" type="range" min="0.5" max="3" step="0.05" value="1.2"><b id="vcv">1.20</b></label>
+    <label>Fronte: visibilità <input id="fv" type="range" min="0" max="80" step="1" value="18"><b id="fvv">18</b></label>
+    <label>Fronte: grana <input id="fg" type="range" min="0" max="0.5" step="0.05" value="0.15"><b id="fgv">0.15</b></label>
+    <label>Alto: modo <select id="tm"><option value="sagoma">sagoma di fumo (dal golden)</option><option value="rampa">rampa</option></select></label>
+    <label>Alto: forza <input id="tf" type="range" min="0" max="1" step="0.05" value="1"><b id="tfv">1.00</b></label>
+    <label>Alto: curva <input id="tg" type="range" min="0.4" max="3" step="0.05" value="1"><b id="tgv">1.00</b></label>
+    <label>Alto: inclinazione <input id="tl" type="range" min="0" max="1.5" step="0.05" value="0.4"><b id="tlv">0.40</b></label>
+    <label>Sfondo
+      <select id="bgm"><option value="blue">blu</option><option value="mag">magenta</option><option value="dark">nero</option><option value="grid">scacchi</option></select></label>
+    <label>Vista
+      <select id="view"><option value="comp">composto</option><option value="alpha">solo alfa (bianco = dipinto)</option><option value="body">solo body</option></select></label>
+    <button id="sug" title="Rimette inizio, fine e curva suggeriti guardando il disegno">Suggerito dal disegno</button>
+    <button id="reset">Valori iniziali</button>
+    <button class="pri" id="copy">Copia JSON</button>
+  </div>
+  <div id="stage"><canvas id="cv" width="900" height="300"></canvas><div id="guides"><svg id="fsvg" viewBox="0 0 900 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div class="h" id="hs" data-l="inizio"></div><div class="h" id="he" data-l="fine"></div><div class="h t" id="ts" data-l="alto inizio"></div><div class="h t" id="te" data-l="alto fine"></div></div></div>
+  <div class="row">
+    <canvas id="curve" width="520" height="220"></canvas>
+    <pre id="out" style="flex:1;min-width:260px"></pre>
+  </div>
+</div>
+<script>
+const CROP = { x:560, y:190, w:900, h:300 };          // visible window of the 1584x672 canvas
+const META = { cutX:700, floorY:414, panelY:[261,418], bodyY0:246 };   // panel = under the top gold line (the line stays covered by the scene, as in the golden corretto)
+const imgs = {};
+const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { imgs[k] = i; r(); }; i.src = src; });
+const SUG = __SUG__;   // suggested BY THE DRAWING (mount-eventi-painting.py suggest_alpha)
+const st = { start:SUG.invasion.inizioX, end:SUG.invasion.fineX, gamma:SUG.invasion.curva, rows:'panel', ev:'invasion', bg:'blue', view:'comp',
+  pMode:SUG.invasion.pannelloModo, fr:JSON.parse(JSON.stringify(SUG.invasion.fronte)), fW:SUG.invasion.fronteLarghezza, fC:SUG.invasion.fronteCurva, fG:SUG.invasion.fronteGrana, fV:SUG.invasion.fronteVisibilita, vF:SUG.invasion.veloForza, vW:SUG.invasion.veloLarghezza, vC:SUG.invasion.veloCurva,
+  tMode:SUG.invasion.altoModo, tForce:SUG.invasion.altoForza, tStart:SUG.invasion.altoInizioX, tEnd:SUG.invasion.altoFineX, tGamma:SUG.invasion.altoCurva, tSlant:SUG.invasion.altoInclinazione };
+const DEF = JSON.parse(JSON.stringify(st));
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently:true });
+let base = null, stencil = null;      // {body, paint} ImageData of the crop
+
+function readCrop(img) {
+  const c = document.createElement('canvas'); c.width = CROP.w; c.height = CROP.h;
+  const x = c.getContext('2d', { willReadFrequently:true });
+  x.drawImage(img, -CROP.x, -CROP.y);
+  return x.getImageData(0, 0, CROP.w, CROP.h);
+}
+function prep() { stencil = readCrop(imgs.alto); base = { body: readCrop(imgs.body), paint: readCrop(imgs[st.ev === 'castle' ? 'castle' : 'invasion']) }; }
+function bgPix(x, y) {
+  switch (st.bg) {
+    case 'mag': return [255,0,255];
+    case 'dark': return [0,0,0];
+    case 'grid': return (((x >> 4) + (y >> 4)) & 1) ? [90,90,90] : [60,60,60];
+    default: return [70,70,200];
+  }
+}
+function target(X) {                       // 0..1 along the ramp (canvas x)
+  const t = Math.min(1, Math.max(0, (X - st.start) / Math.max(1, st.end - st.start)));
+  return Math.pow(t, st.gamma);
+}
+let FA = null, FD = null;      // front alpha, crop-sized Float32Array
+function computeFront() {
+  const c = document.createElement('canvas'); c.width = CROP.w; c.height = CROP.h; const g = c.getContext('2d', { willReadFrequently:true });
+  g.fillStyle = '#fff'; g.beginPath();
+  const P = st.fr.map(p => [p[0] - CROP.x, p[1] - CROP.y]);
+  g.moveTo(P[0][0], P[0][1]); for (const p of P) g.lineTo(p[0], p[1]);
+  g.lineTo(CROP.w + 5, P[P.length-1][1]); g.lineTo(CROP.w + 5, -5); g.lineTo(P[0][0], -5); g.closePath(); g.fill();
+  const m = g.getImageData(0, 0, CROP.w, CROP.h).data, N = CROP.w * CROP.h, d = new Float32Array(N), INF = 1e6;
+  for (let i = 0; i < N; i++) d[i] = m[i*4+3] > 127 ? 0 : INF;
+  const w = CROP.w, h = CROP.h, A = 1, B = 1.4142;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y*w + x; let v = d[i];
+    if (x > 0) v = Math.min(v, d[i-1] + A); if (y > 0) { v = Math.min(v, d[i-w] + A); if (x > 0) v = Math.min(v, d[i-w-1] + B); if (x < w-1) v = Math.min(v, d[i-w+1] + B); } d[i] = v; }
+  for (let y = h-1; y >= 0; y--) for (let x = w-1; x >= 0; x--) { const i = y*w + x; let v = d[i];
+    if (x < w-1) v = Math.min(v, d[i+1] + A); if (y < h-1) { v = Math.min(v, d[i+w] + A); if (x < w-1) v = Math.min(v, d[i+w+1] + B); if (x > 0) v = Math.min(v, d[i+w-1] + B); } d[i] = v; }
+  FD = d;
+  FA = new Float32Array(N); for (let i = 0; i < N; i++) FA[i] = Math.pow(1 - Math.min(1, d[i] / st.fW), st.fC);
+}
+function topFactor(X, Y) {
+  if (st.tMode === 'sagoma') {
+    const i = ((Y - CROP.y) * CROP.w + (X - CROP.x)) * 4, M = stencil.data[i] / 255;
+    return 1 - st.tForce * (1 - M);
+  }
+  const u = X - st.tSlant * Math.max(0, META.bodyY0 - Y);
+  const t = Math.min(1, Math.max(0, (u - st.tStart) / Math.max(1, st.tEnd - st.tStart)));
+  return Math.pow(t, st.tGamma);
+}
+function rowsRange() { return st.rows === 'body' ? [META.bodyY0, META.floorY] : [META.panelY[0], META.floorY]; }
+function render() {
+  if (!base) return;
+  if (st.pMode === 'fronte') computeFront();
+  const out = ctx.createImageData(CROP.w, CROP.h);
+  const [r0, r1] = rowsRange();
+  for (let y = 0; y < CROP.h; y++) {
+    const Y = y + CROP.y, inRows = Y >= r0 && Y <= r1;
+    for (let x = 0; x < CROP.w; x++) {
+      const i = (y * CROP.w + x) * 4, X = x + CROP.x;
+      const bd = base.body.data, pd = base.paint.data;
+      let pa = pd[i+3] / 255;
+      if (st.pMode === 'fronte') {
+        if (Y >= META.bodyY0 && Y <= META.floorY) {
+          let g = FA[y * CROP.w + x];
+          if (st.fV > 0 && g < 1) {      // dynamic rule: the VISIBLE colour difference follows the front (see mount-eventi-painting.py)
+            const dr = pd[i] - bd[i], dg = pd[i+1] - bd[i+1], db = pd[i+2] - bd[i+2], D = Math.sqrt(dr*dr + dg*dg + db*db) + 0.001;
+            const eq = Math.min(1, g * st.fV / D), w3 = g * g * g; g = eq * (1 - w3) + w3;
+          }
+          pa = Math.min(pa, g);
+        }
+      } else {
+        if (inRows && X >= META.cutX - 0) pa = Math.min(pa, target(X));
+        if (inRows && X < st.start) pa = 0;
+      }
+      if (Y < META.panelY[0]) pa *= topFactor(X, Y);
+      const ba = bd[i+3] / 255, bg = bgPix(X, Y);
+      let veil = 0;
+      if (st.pMode === 'fronte' && Y >= META.bodyY0 && Y <= META.floorY) veil = st.vF * Math.pow(1 - Math.min(1, FD[y * CROP.w + x] / st.vW), st.vC) * ba;
+      if (st.view === 'alpha') { const v = pa * 255; out.data[i]=out.data[i+1]=out.data[i+2]=v; out.data[i+3]=255; continue; }
+      for (let c = 0; c < 3; c++) {
+        const under = bd[i+c] * (1 - veil) * ba + bg[c] * (1 - ba);
+        const withBody = st.view === 'body' ? under : under * (1 - pa) + pd[i+c] * pa;
+        out.data[i+c] = withBody;
+      }
+      out.data[i+3] = 255;
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+  placeGuides(); drawCurve(); $('out').textContent = JSON.stringify(payload(), null, 2);
+}
+function payload() { return { strumento:'eventi-alfa/v1', evento:st.ev, inizioX:Math.round(st.start), fineX:Math.round(st.end), curva:+st.gamma.toFixed(2), righe:st.rows,
+  pannelloModo:st.pMode, fronte:st.fr, fronteLarghezza:st.fW, fronteCurva:+st.fC.toFixed(2), fronteGrana:+st.fG.toFixed(2), fronteVisibilita:st.fV, veloForza:+st.vF.toFixed(2), veloLarghezza:st.vW, veloCurva:+st.vC.toFixed(2),
+  altoModo:st.tMode, altoForza:+st.tForce.toFixed(2), altoInizioX:Math.round(st.tStart), altoFineX:Math.round(st.tEnd), altoCurva:+st.tGamma.toFixed(2), altoInclinazione:+st.tSlant.toFixed(2),
+  nota:'x in px della tela 1584x672; la fine e la prima bandiera del dipinto consegnato se l\'hai messa li' }; }
+function drawFront() {
+  const svg = $('fsvg'); const on = st.pMode === 'fronte';
+  svg.style.display = on ? '' : 'none'; $('hs').style.display = $('he').style.display = on ? 'none' : '';
+  if (!on) return;
+  const P = st.fr.map(p => [p[0] - CROP.x, p[1] - CROP.y]);
+  let s = '<polyline fill="none" stroke="#e0b84a" stroke-width="2.5" points="' + P.map(p => p.join(',')).join(' ') + '"/>';
+  P.forEach((p, i) => { s += '<circle data-i="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#e0b84a" stroke="#1a1608" stroke-width="2" style="pointer-events:all;cursor:grab" vector-effect="non-scaling-stroke"/>'; });
+  svg.innerHTML = s;
+}
+function placeGuides() {
+  drawFront();
+  const sc = $('stage').clientWidth / CROP.w;
+  for (const [id, v] of [['hs', st.start], ['he', st.end], ['ts', st.tStart], ['te', st.tEnd]]) {
+    const el = $(id); el.style.left = ((v - CROP.x) * sc) + 'px'; el.dataset.l = ({hs:'inizio ',he:'fine ',ts:'alto inizio ',te:'alto fine '})[id] + Math.round(v);
+  }
+}
+function drawCurve() {
+  const c = $('curve'), g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0,0,W,H); g.strokeStyle = '#3a3e46'; g.lineWidth = 1; g.strokeRect(.5,.5,W-1,H-1);
+  g.strokeStyle = '#e0b84a'; g.lineWidth = 3; g.beginPath();
+  for (let i = 0; i <= 100; i++) { const t = i / 100, x = 14 + t * (W - 28), y = H - 14 - Math.pow(t, st.gamma) * (H - 28); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke(); g.fillStyle = '#9a978d'; g.font = '16px system-ui'; g.fillText('alfa 1', 18, 22); g.fillText('inizio → fine', W - 130, H - 22);
+}
+function drag(id, key) {
+  const el = $(id);
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); el._d = true; });
+  el.addEventListener('pointerup', () => { el._d = false; });
+  el.addEventListener('pointermove', e => {
+    if (!el._d) return;
+    const r = $('stage').getBoundingClientRect(), X = Math.round(CROP.x + (e.clientX - r.left) / r.width * CROP.w);
+    st[key] = Math.max(CROP.x + 20, Math.min(CROP.x + CROP.w - 20, X));
+    if (key === 'start' && st.start > st.end - 20) st.start = st.end - 20;
+    if (key === 'end' && st.end < st.start + 20) st.end = st.start + 20;
+    if (key === 'tStart' && st.tStart > st.tEnd - 20) st.tStart = st.tEnd - 20;
+    if (key === 'tEnd' && st.tEnd < st.tStart + 20) st.tEnd = st.tStart + 20;
+    render();
+  });
+}
+function useSug() {
+  const g = SUG[st.ev]; st.start = g.inizioX; st.end = g.fineX; st.gamma = g.curva;
+  $('gamma').value = g.curva; $('gv').textContent = g.curva.toFixed(2);
+  st.pMode = g.pannelloModo; $('pm').value = st.pMode; st.fr = JSON.parse(JSON.stringify(g.fronte)); st.fW = g.fronteLarghezza; st.fC = g.fronteCurva; st.fG = g.fronteGrana; st.fV = g.fronteVisibilita; st.vF = g.veloForza; st.vW = g.veloLarghezza; st.vC = g.veloCurva; document.getElementById('vf').value = st.vF; document.getElementById('vfv').textContent = st.vF.toFixed(2); document.getElementById('vw').value = st.vW; document.getElementById('vwv').textContent = st.vW; document.getElementById('vc').value = st.vC; document.getElementById('vcv').textContent = st.vC.toFixed(2); document.getElementById('fv').value = st.fV; document.getElementById('fvv').textContent = st.fV;
+  $('fw').value = st.fW; $('fwv').textContent = st.fW; $('fc').value = st.fC; $('fcv').textContent = st.fC.toFixed(2); $('fg').value = st.fG; $('fgv').textContent = st.fG.toFixed(2);
+  st.tMode = g.altoModo; $('tm').value = st.tMode; st.tForce = g.altoForza; $('tf').value = st.tForce; $('tfv').textContent = st.tForce.toFixed(2);
+  st.tStart = g.altoInizioX; st.tEnd = g.altoFineX; st.tGamma = g.altoCurva; st.tSlant = g.altoInclinazione;
+  $('tg').value = st.tGamma; $('tgv').textContent = st.tGamma.toFixed(2); $('tl').value = st.tSlant; $('tlv').textContent = st.tSlant.toFixed(2);
+}
+function bindFront() {
+  const svg = $('fsvg'); let cur = null;
+  svg.addEventListener('pointerdown', e => { const t = e.target; if (t.dataset && t.dataset.i !== undefined) { cur = +t.dataset.i; t.setPointerCapture(e.pointerId); } });
+  svg.addEventListener('pointerup', () => { cur = null; });
+  svg.addEventListener('pointermove', e => {
+    if (cur === null) return; const r = $('stage').getBoundingClientRect();
+    st.fr[cur] = [Math.round(CROP.x + (e.clientX - r.left) / r.width * CROP.w), Math.round(CROP.y + (e.clientY - r.top) / r.height * CROP.h)]; render();
+  });
+  $('pm').onchange = e => { st.pMode = e.target.value; render(); };
+  $('fw').oninput = e => { st.fW = +e.target.value; $('fwv').textContent = st.fW; render(); };
+  $('fc').oninput = e => { st.fC = +e.target.value; $('fcv').textContent = st.fC.toFixed(2); render(); };
+  $('vf').oninput = e => { st.vF = +e.target.value; $('vfv').textContent = st.vF.toFixed(2); render(); };
+  $('vw').oninput = e => { st.vW = +e.target.value; $('vwv').textContent = st.vW; render(); };
+  $('vc').oninput = e => { st.vC = +e.target.value; $('vcv').textContent = st.vC.toFixed(2); render(); };
+  $('fv').oninput = e => { st.fV = +e.target.value; $('fvv').textContent = st.fV; render(); };
+  $('fg').oninput = e => { st.fG = +e.target.value; $('fgv').textContent = st.fG.toFixed(2); render(); };
+}
+function bind() {
+  bindFront();
+  drag('hs','start'); drag('he','end'); drag('ts','tStart'); drag('te','tEnd');
+  $('tm').onchange = e => { st.tMode = e.target.value; render(); };
+  $('tf').oninput = e => { st.tForce = +e.target.value; $('tfv').textContent = st.tForce.toFixed(2); render(); };
+  $('tg').oninput = e => { st.tGamma = +e.target.value; $('tgv').textContent = st.tGamma.toFixed(2); render(); };
+  $('tl').oninput = e => { st.tSlant = +e.target.value; $('tlv').textContent = st.tSlant.toFixed(2); render(); };
+  $('gamma').oninput = e => { st.gamma = +e.target.value; $('gv').textContent = st.gamma.toFixed(2); render(); };
+  $('rows').onchange = e => { st.rows = e.target.value; render(); };
+  $('bgm').onchange = e => { st.bg = e.target.value; render(); };
+  $('view').onchange = e => { st.view = e.target.value; render(); };
+  $('ev').onchange = e => { st.ev = e.target.value; useSug(); prep(); render(); };
+  $('sug').onclick = () => { useSug(); render(); };
+  $('reset').onclick = () => { Object.assign(st, JSON.parse(JSON.stringify(DEF))); $('pm').value = DEF.pMode; $('fw').value = DEF.fW; $('fwv').textContent = DEF.fW; $('fc').value = DEF.fC; $('fcv').textContent = DEF.fC.toFixed(2); document.getElementById('vf').value = DEF.vF; document.getElementById('vfv').textContent = DEF.vF.toFixed(2); document.getElementById('vw').value = DEF.vW; document.getElementById('vwv').textContent = DEF.vW; document.getElementById('vc').value = DEF.vC; document.getElementById('vcv').textContent = DEF.vC.toFixed(2); $('fv').value = DEF.fV; $('fvv').textContent = DEF.fV; $('fg').value = DEF.fG; $('fgv').textContent = DEF.fG.toFixed(2); $('tm').value = DEF.tMode; $('tf').value = DEF.tForce; $('tfv').textContent = DEF.tForce.toFixed(2); $('tg').value = DEF.tGamma; $('tgv').textContent = DEF.tGamma.toFixed(2); $('tl').value = DEF.tSlant; $('tlv').textContent = DEF.tSlant.toFixed(2); $('gamma').value = DEF.gamma; $('gv').textContent = DEF.gamma.toFixed(2); $('rows').value = 'panel'; $('bgm').value = 'blue'; $('view').value = 'comp'; $('ev').value = 'invasion'; prep(); render(); };
+  $('copy').onclick = async () => { const t = JSON.stringify(payload()); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copiato'; } catch (_) { $('copy').textContent = 'Seleziona il testo sotto'; } setTimeout(() => $('copy').textContent = 'Copia JSON', 1500); };
+  addEventListener('resize', placeGuides);
+}
+(async () => {
+  await Promise.all([load('body','__BODY__'), load('invasion','__INVASION__'), load('castle','__CASTLE__'), load('alto','__ALTO__')]);
+  prep(); bind(); render(); window.__ready = true;
+})();
+</script>
+</body>
+</html>

@@ -29,7 +29,6 @@ import {
   GameStageProvider,
   StagePanelEscape,
   StagePanelFrame,
-  StageRejectedToast,
   StageStripsLayer,
   isStageManagedPanel,
   useGameStageZonesState,
@@ -248,6 +247,8 @@ const POI_DEMO_MARKERS = [
   { id: 'demo-quest-forest', type: 'quest' as const, x: 0.47, y: 0.36, sizePx: 55, offset: 0.25, iconUrl: '/assets/ui/poi/emblems/emblem-recon-128.webp' },
 ] as const;
 const POI_DEMO_ON = import.meta.env.DEV && DEV_Q.get('poiDemo') !== '0';
+/** DEV seam (PLAN-138 r021): `?eventsPreview=castle-siege` puts a Castle Siege event in the ledger so its hero bar can be seen on /game. */
+const EVENTS_PREVIEW_CASTLE_SIEGE = import.meta.env.DEV && DEV_Q.get('eventsPreview') === 'castle-siege';
 
 /** Every PixiWorldMap option that depends on the device profile (read once per map boot). */
 function mapOptionsFor(profile: TierProfile) {
@@ -1080,6 +1081,7 @@ export default function GameMappa2Page() {
     /* The threat lands in the ledger at the confirmation (`arriving` hides the
      * row until the card folds into it). */
     if (invasion) list.push({ id: 'invasion', typeId: 'threat', title: t('gameFrame.events.fixtures.invasion'), daysLeft: invasionDaysLeft, at: { x: INVASION_VILLAGE.x, y: INVASION_VILLAGE.y }, arriving: rowArriving });
+    if (EVENTS_PREVIEW_CASTLE_SIEGE) list.push({ id: 'castle-siege', typeId: 'threat', title: t('gameFrame.events.fixtures.castleSiege'), daysLeft: 5, at: { x: 0.5, y: 0.5 } });
     /* The quest offer rides the same reveal as the marker (R-200); an offer
      *  with no window has nothing to count down. */
     const goblinAvail = questPoiAvailability.get('poi-goblin');
@@ -1942,7 +1944,6 @@ export default function GameMappa2Page() {
       <StagePanelEscape panelId="merchant" onEscape={closeMerchant} />
       <StagePanelEscape panelId="questDetail" onEscape={closeAnyExpeditionDetail} />
       <StageStripsLayer />
-      <StageRejectedToast />
       </GameStageProvider>
       </DndContext>
       </TooltipProvider>

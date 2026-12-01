@@ -67,7 +67,6 @@ import {
   GameStageProvider,
   StagePanelEscape,
   StagePanelFrame,
-  StageRejectedToast,
   StageStripsLayer,
   isStageManagedPanel,
   useGameStageZonesState,
@@ -1773,8 +1772,7 @@ const availEqual = (a: QuestAvailability | undefined, b: QuestAvailability | und
                 <StagePanelEscape panelId="merchant" onEscape={closeMerchant} />
                 <StagePanelEscape panelId="questDetail" onEscape={closeAnyExpeditionDetail} />
                 <StageStripsLayer />
-                <StageRejectedToast />
-                </div>
+                          </div>
               </>
             }
             renderMap={({ recenterSignal, focusRequest }) => (

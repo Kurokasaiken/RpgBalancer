@@ -137,3 +137,17 @@ Director: *«fai quella parte integralmente»* e *«non deve essere un altro com
 ## Body golden Director (2026-11-28)
 
 Le reference battezzate dal Director per il body condiviso Tempo/Eventi sono registrate in `.mw/specs/hud-real/refs/REGISTERED.md` → "Bar body golden". `events/bar-body.webp` (repaint Gemini del 28/11) è **scartato** — non è il body corretto; il golden è `ref-body-2026-11-28.png` (flippato per Eventi) + varianti `solo-nero`/`solo-verde`.
+
+## ref-eventi-castle-siege-painting-2026-11-28.jpg
+
+- **Path:** `.mw/specs/hud-eventi/refs/ref-eventi-castle-siege-painting-2026-11-28.jpg` (1024×360, sha256 `532549a0c6fd90a7155c727b0055851bc641e3c5734d19d48c627cf87c256e4f`)
+- **Registered:** 2026-11-28
+- **Director quote:** *«questo è il componente corretto x l'evento Castle Siege, lavoriamo su Eventi, quindi lo dobbiamo usare flippato. Prendi questa immagine e battezzala come componente corretto del dipinto.»*
+- **Meaning:** il dipinto approvato per l'evento Castle Siege — castello assediato, torri d'assedio, roghi, scudo con croce rossa, macerie in primo piano, su fondo magenta. Si usa **flippato orizzontalmente** (orientamento Eventi, scena che cresce da sinistra verso la punta a pennellate a destra... nota: direzione di lettura da verificare sul montaggio). Derivati di lavoro: `public/tools/eventi-body-painter/painting-flipped.png` (mirrored) e `painting-keyed.png` (mirrored + magenta→alpha, trim) per il tool di posizionamento sul body golden.
+
+## ref-eventi-castle-siege-painting-v2-2026-11-28.png
+
+- **Path:** `.mw/specs/hud-eventi/refs/ref-eventi-castle-siege-painting-v2-2026-11-28.png` (970×355 RGBA, sha256 `8040d792ff8386f8a33f0c122a2ad24fae8536f8a827241e006968a395730b01`)
+- **Registered:** 2026-11-28
+- **Director quote:** *«ho questa nuova reference che è migliore, Ma dobbiamo portare in alfa una zona specifica, poi dobbiamo capire come comportarci cn il "gradino" in basso che dovrebbe essere la parte che "straborda"»*
+- **Meaning:** versione migliorata del dipinto Castle Siege battezzato (`ref-eventi-castle-siege-painting-2026-11-28.jpg`) — già scontornata con alfa binario; residui magenta dentro l'area opaca (frangia fumo + chiazza in basso a destra) portati in alpha dalla pipeline del painter. Il fondo ha due livelli: piano principale y≈300, gradino a destra (scudo+macerie) fino a y≈345 — il gradino È la massa pesante che straborda sotto il bordo basso della barra (anatomia golden: scena poggiata sulla linea bassa, linea che finisce sotto la massa). Si usa flippato per Eventi.

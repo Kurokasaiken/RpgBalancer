@@ -5,10 +5,94 @@ request: R-393
 date: 2026-11-27
 baptized: 2026-11-28 (Director «procedi»)
 documentation_impact: REQUIRED
-revision: r020 (svolta Director 2026-11-28 «ospiti della cornice», da approvare; base r019 debate 20261127-plan138-composition)
+revision: r021 (2026-11-30: body battezzato v2 + sagoma approvata dal golden corretto; Gemini dipinge solo la scena; montaggio calibrato) — r020 respinta, r019 base storica
 ---
 
 # PLAN-138 — Composition System: da dipinto a elemento HUD con strabordo 3D (pilota Events/Horizon)
+
+> **r021 (2026-11-30): VALE QUESTA.** Leggere prima la §R21; §0 (r020) è respinta e
+> le parti di r019 che parlano di guscio Tempo, Mode B baked o ospiti sono superate
+> dove la contraddicono.
+
+## R21. Revisione r021 — pipeline del dipinto Eventi con body battezzato e sagoma
+
+**Ruling Director (2026-11-30).** Il body della barra è il nuovo componente battezzato
+(`.mw/specs/hud-real/refs/body-golden/body-v2.png`, sha256 `be3eb73a…`, REGISTERED.md
+§«Bar body v2»; per Eventi si usa girato, gemma a sinistra, punta col fregio tolta).
+Il golden reference originale montava una cornice sbagliata: è stato rimontato sul body
+vero e il Director ha approvato il risultato, **golden corretto**
+(`.mw/specs/hud-eventi/sagoma/golden-corretto.png`), dopo quattro giri di correzioni a vista
+(proporzioni del body, striscia verde, taglio netto, pezzo mancante in alto a sinistra,
+sbuffi mangiati, resti della cornice vecchia). Richiesta verbatim per questa revisione:
+*«m devi dare tutta la pipeline x fare creare una immagine in quel modo, darle gli
+elemtni giusti, dare le info corrette, gli esempi corretti, ecc a gemini. prendere questo
+e lavorarlo correttamente (cm abbiamo fatto adesso), mettere l'alfa dove dovrebbe,
+calibrare dove deve estare esattamente»*.
+
+**La pipeline (sostituisce D1, gli stadi 2–5 della bozza hero e la guida del 28/11):**
+
+1. **Base fissa (fatta).** `scripts/hud-real/build-eventi-sagoma.py` produce in
+   `.mw/specs/hud-eventi/sagoma/`: `body-montato.png` (body nativo, non stirato, posato
+   «pannello su pannello» sui fili d'oro del golden, scala 1.1458, posa (319,246),
+   1001×188), `sagoma-alpha.png` (quanto si vede il dipinto in ogni pixel: entrata al
+   38% del body con rampa di 60 px, scena sul filo d'oro basso, rocce sulla fine del body),
+   `golden-corretto.png`, `consegna-alpha.png` (la silhouette che il pittore deve
+   consegnare) e gli allegati per Gemini in `gemini/` (`01-forma.png`,
+   `02-esempio-consegna.png`, `03-risultato-montato.png`). Geometria in `sagoma.json`,
+   anche in frazioni del body.
+2. **Scheda** dalla fiction dell'evento (`.mw/specs/composition-system/hero-schede-eventi.md`),
+   approvata dal Director.
+3. **Prompt** da `sagoma/gemini/prompts/base.txt`; deve dare PASS a
+   `scripts/check-scene-prompt.py --profile eventi-sagoma`. Gemini riceve forma, esempio di
+   consegna, risultato montato (+ sorgente/stile del tema) e dipinge **solo la scena** su
+   magenta dentro la forma grigia. Guida completa:
+   `.mw/specs/composition-system/hero-prompt-guide.md`. Il Director genera (ruling
+   2026-10-27).
+4. **Montaggio** `scripts/hud-real/mount-eventi-painting.py <risposta> <cartella>`:
+   scontorno magenta, **calibrazione automatica** (scala + spostamento che fanno
+   coincidere la silhouette consegnata con `consegna-alpha.png`; correzioni a mano
+   `--scala/--dx/--dy`), sagoma applicata sul body, silhouette del dipinto fuori dal body
+   entro l'involucro approvato, fine del body sempre coperta, buchi nella fascia riempiti.
+   Riferimento tecnico: `.mw/specs/hud-eventi/painter-mount-guide.md`.
+5. **Gate**: controllo a occhio con zoom contro il golden corretto (punti in guida §6–7);
+   poi witness su `/game` a misura reale (T-04) prima di qualunque montaggio in produzione.
+6. **Produzione** (non fatta): chiave config per evento in `eventsBarConfig`, livelli
+   `body-montato` + `<evento>-livello` + gemma per famiglia; resta il confine R-386 (la
+   seam è la config) e il contratto `game-top-chrome`.
+
+**Cosa resta valido delle revisioni precedenti:** le 14 regole estetiche dal golden
+(`hero-pipeline-draft.md`; le regole 6–8 sulla cornice ora le garantisce il body + la
+sagoma), le schede-scena, il divieto di testo dipinto, la gemma come livello separato
+per famiglia, i budget di sporgenza e i confini del §7. **Superati:** guscio Tempo slim
+specchiato, `build-hero-layers.py` / `build-hero-bar.py` e i template `half/` per la
+barra (restano come storico), D6–D8 ospiti.
+
+**Stato verifiche (2026-11-30, storico):** body + livello = golden corretto (scarto ≤1/255);
+striscia verde 0 px; montaggio provato su copie trasformate dell'esempio (calibrazione
+entro ~5 px agli estremi, filo d'oro basso del body visibile, evidenza
+`.mw/specs/hud-eventi/sagoma/prova-montaggio.png`) e sul golden originale.
+**Primo dipinto vero (2026-11-30, invasione goblin):** generato via Gemini web
+(`scripts/gen-mappa2-sprite.mjs`, chat `…/app/2c889a6e7d1070f0`, 4 allegati in
+ordine guida; l'API `gen-eventi-painting.py` è pronta ma la quota free-tier era
+esausta, retry ~12 h). Gate `check-scene-art --profile hero-bar` PASS, controllo a
+occhio §6 PASS, montaggio calibrato (scala 0.664, dx 544, dy 106, IoU 0.767, buchi
+riempiti 5638 px) e witness su `/game` a misura reale — evidenza
+`.mw/runs/plan138-invasion-20261130/`. Nota: `paintBBox` [684,124,1579,489] — la
+massa scende a y489 (golden 463; dentro l'involucro +28), un crop di produzione a
+y458 la taglierebbe di ~31 px: da decidere al montaggio in produzione.
+**Non ancora:** giudizio Director, montaggio in produzione (step 6).
+
+**Aggiornamento 2026-12-01 — montato in /game.** Documento canonico: `.mw/specs/hud-eventi/EVENTS-HERO-BAR.md`
+(cosa usiamo, canone e battezzato, come si crea un'immagine, come si monta). Regole decise dal Director dopo questa
+sezione: body **senza velo**; la «D scura» è un **velo nero con alfa** a forma di D (non l'alfa del dipinto) sul fronte
+letto dal golden; alfa del dipinto con lo stesso fronte; la parte alta si vede attraverso la maschera di fumo del golden;
+Gemini ha **libertà** su cosa e come dipingere (prompt `base.txt` riscritto, profilo `eventi-sagoma`). Le rampe
+orizzontali descritte sopra sono **superate** (restano come `--pannello rampa`). Componente: `HudRealEventsBar` +
+`EVENTS_BAR_CONFIG.heroBar` (tre livelli + testo vivo); Castle Siege montato (`public/assets/ui/hud-real/events/hero/`),
+visibile con il seam DEV `?eventsPreview=castle-siege`. Verifiche: 7 test nuovi + 29 `r339TopChrome` verdi, witness
+headless 1440×900 DPR 1 e 2 e 2000×1024, `errors: []`, slot 419.5×68.35 invariato (`test-results/plan138-hero-mount/`).
+**Aperto:** fumo tagliato in alto dallo schermo; evento di gioco che emetta l'arte; gemma per famiglia; prova con un dipinto
+Gemini nato dal prompt a libertà; contratto `game-top-chrome` INV-15.
 
 > **r020 (2026-11-28): la modalità produttiva diventa «ospiti della cornice».**
 > Leggere prima la §0; dove r019 e r020 divergono vale r020.

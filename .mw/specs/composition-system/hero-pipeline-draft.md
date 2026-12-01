@@ -1,5 +1,11 @@
 # Pipeline barra Eventi «hero» — bozza (2026-11-28)
 
+> **Superata il 2026-11-30 da PLAN-138 r021 (§R21)** per body, prompt e montaggio: body
+> battezzato v2 al posto del guscio Tempo, Gemini dipinge solo la scena dentro
+> `hud-eventi/sagoma/gemini/01-forma.png`, montaggio con
+> `scripts/hud-real/mount-eventi-painting.py`. Restano valide le **14 regole estetiche dal
+> golden** (sotto) e le note di collaudo su Gemini; il resto è storico.
+
 Stato: **bozza di esplorazione**, non battezzata. Sostituisce nella sostanza il D1 di
 PLAN-138 r020 (respinto). Nasce dai ruling Director in `RICHIESTE.md` R-393 del
 2026-11-28. Diventa revisione di PLAN-138 solo dopo il primo giro pilota e l'ok

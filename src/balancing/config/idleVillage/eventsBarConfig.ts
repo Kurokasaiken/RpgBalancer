@@ -32,6 +32,36 @@ const eventsBarConfigSchema = z
           .strict(),
       })
       .strict(),
+    /** PLAN-138 r021 hero bars (Director 2026-12-01): an event with registered art is drawn as three
+     *  stacked layers cut from the 1584x672 hero canvas — the baptized body (true emerald lacquer, no
+     *  veil), a black veil with alpha shaped as a dark "D", and the painting with its own alpha — plus
+     *  live title/countdown on top. Events without art keep the mirrored Time shell. The slot
+     *  (`emptyBattle` widthPx/heightPx) is unchanged: the art overflows it (INV-15a). */
+    heroBar: z
+      .object({
+        enabled: z.boolean(),
+        /** px of one hero-canvas pixel in css px (419.5 px slot / 1584 canvas px). */
+        cssPerCanvasPx: z.number().positive(),
+        /** left/top of the layers (css px, relative to the slot) and their drawn size. */
+        imageLeftPx: z.number(),
+        imageTopPx: z.number(),
+        imageWidthPx: z.number().positive(),
+        /** live text box (css px, relative to the slot). */
+        text: z
+          .object({
+            xPx: z.number().nonnegative(),
+            yPx: z.number().nonnegative(),
+            wPx: z.number().positive(),
+            hPx: z.number().positive(),
+          })
+          .strict(),
+        /** event id -> layers. */
+        arts: z.record(
+          z.string(),
+          z.object({ body: z.string().min(1), velo: z.string().min(1), painting: z.string().min(1) }).strict(),
+        ),
+      })
+      .strict(),
     /** Live-reading spacing inside the shared Time-shell content well. */
     content: z
       .object({
@@ -92,6 +122,21 @@ const RAW_EVENTS_BAR_CONFIG: EventsBarConfig = {
     panelDockTopPx: 62,
     imageTopPx: -9,
     text: { xPx: 75, yPx: 24, wPx: 178, hPx: 24 },
+  },
+  heroBar: {
+    enabled: true,
+    cssPerCanvasPx: 419.5 / 1584,
+    imageLeftPx: 419.5 - ((1584 - 300) * 419.5) / 1584,
+    imageTopPx: 12.2 - ((246 - 100) * 419.5) / 1584,
+    imageWidthPx: ((1584 - 300) * 419.5) / 1584,
+    text: { xPx: 125, yPx: 24, wPx: 138, hPx: 24 },
+    arts: {
+      'castle-siege': {
+        body: '/assets/ui/hud-real/events/hero/castle-siege-body.webp',
+        velo: '/assets/ui/hud-real/events/hero/castle-siege-velo.webp',
+        painting: '/assets/ui/hud-real/events/hero/castle-siege-painting.webp',
+      },
+    },
   },
   content: {
     horizontalGapPx: 7,

@@ -1017,7 +1017,8 @@
         "expedition": "Expedition returns from the north",
         "granary": "Granary finished",
         "harvest": "Wheat harvest ready",
-        "caravan": "A merchant caravan arrives"
+        "caravan": "A merchant caravan arrives",
+        "castleSiege": "Castle Siege"
       },
       "move": "Move panel",
       "all": "All",

@@ -1,0 +1,48 @@
+{
+ "event": "castle-siege",
+ "canvas": [
+  1584,
+  672
+ ],
+ "crop": [
+  300,
+  100,
+  1584,
+  470
+ ],
+ "layers": {
+  "body": {
+   "file": "castle-siege-body.webp",
+   "bytes": 17432,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "9cc5fb5b411df713719577f659d7b27b27ed1db0f6787301d19a55a43b162f84",
+   "source": ".mw/specs/hud-eventi/sagoma/body-montato-nudo.png",
+   "sourceSha256": "a30af43c66c50dade5ac5ae6ffa273505186958edc40470e5463dec438ba4b20"
+  },
+  "velo": {
+   "file": "castle-siege-velo.webp",
+   "bytes": 5348,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "31e314043c3e23c70fb37897420a3c4d86371444b1f45dbf00d2381ba4be8a97",
+   "source": "02-esempio-consegna-velo.png",
+   "sourceSha256": "05d450c1a0e0b2ed83aa837adea98d11797ec4366f00776b1aa5ecca5f1149a1"
+  },
+  "painting": {
+   "file": "castle-siege-painting.webp",
+   "bytes": 68062,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "a062bc3411e24769b5fd5a041184f6d0bd728bc8bf652d460aaaf8b2928e7a20",
+   "source": "02-esempio-consegna-livello.png",
+   "sourceSha256": "22393dd0e06c109a5235427ee486408e3815283ca0c72f3682673549ddbb11ef"
+  }
+ }
+}
