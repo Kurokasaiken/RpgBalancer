@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time bar — allunga & sovrapponi</title>
+<style>
+  :root { --bg:#12171b; --ink:#e8e2d0; --muted:#8f9aa3; --gold:#e6c46a; --line:#2c353d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 0 2px; color:var(--gold); }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  main { padding:14px 18px; }
+  .bar-row { display:flex; gap:16px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  .v { min-width:74px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  button { background:#0f1418; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 10px; font:inherit; cursor:pointer; }
+  button.on { background:#3a3320; border-color:#8a7a3a; color:var(--gold); }
+  .cap { color:var(--muted); font-size:12.5px; margin:0 0 6px; }
+  .cap b { color:var(--gold); font-weight:600; }
+  textarea { width:100%; height:64px; background:#0f1418; color:#bfe3c8; border:1px solid var(--line); border-radius:6px; font:12px ui-monospace, Menlo, monospace; padding:8px; margin-top:10px; }
+
+  .stage { position:relative; width:1300px; height:560px; overflow:hidden;
+           background:repeating-conic-gradient(#0d1317 0% 25%, #111a20 0% 50%) 0 0/24px 24px;
+           border:1px solid var(--line); border-radius:6px; }
+  .stage .prod { position:absolute; left:0; top:0; height:170px; display:block; }
+  .stage .prod2 { position:absolute; left:0; top:190px; height:170px; display:block; opacity:.0; }
+
+  /* ---------- LA BARRA CSS (altezza fissa 170, larghezza libera) ---------- */
+  .tbar { position:absolute; left:0; top:0; height:170px; cursor:grab; }
+  .tbar.drag { cursor:grabbing; }
+  .tbar .bodySlices { position:absolute; inset:0; display:flex; }
+  .tbar .bodySlices > div { height:100%; background-position:center; background-size:100% 100%; background-repeat:no-repeat; }
+  .tbar .capL { flex:0 0 136.8px; background-image:url(cap-left.png); }
+  .tbar .field { flex:1 1 auto; min-width:0; background-image:url(field-center.png); }
+  .tbar .capR { flex:0 0 175.2px; background-image:url(cap-right.png); }
+  .tbar .sole {
+    position:absolute; left:-14.5%; top:50%; height:113%; aspect-ratio:1; transform:translateY(-50%);
+    background:url(dial-frame.webp) center/contain no-repeat;
+  }
+  .tbar .sun {
+    position:absolute; left:-9%; top:50%; height:73%; aspect-ratio:1; transform:translateY(-50%);
+    background:url(sun.webp) center/contain no-repeat;
+  }
+  .tbar .sock {
+    position:absolute; top:50%; height:54%; aspect-ratio:1; transform:translateY(-50%);
+    background:url(socket-emerald.webp) center/contain no-repeat;
+  }
+  .tbar .s1 { left:44.5%; } .tbar .s2 { left:54.2%; } .tbar .s3 { left:64%; }
+  .tbar .txt {
+    position:absolute; left:6.5%; top:50%; transform:translateY(-50%);
+    font:600 30px/1 Georgia,serif; color:#f3e9c8; text-shadow:0 1px 3px rgba(0,0,0,.7);
+    white-space:nowrap;
+  }
+  .tbar .addon { display:none; }
+  .tbar.withAddons .addon { display:block; }
+
+  .refmodal { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+              background:rgba(5,8,10,.86); cursor:zoom-out; }
+  .refmodal.open { display:flex; }
+  .refmodal .frame { background:repeating-conic-gradient(#14181c 0% 25%, #1a2126 0% 50%) 0 0/20px 20px;
+                     border:1px solid var(--line); border-radius:6px; padding:18px; }
+  .refmodal img { display:block; max-width:92vw; max-height:80vh; }
+  .refmodal .cap2 { color:var(--muted); font-size:12px; text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Time bar — allunga & sovrapponi</h1>
+  <p>Altezza FISSA 170px come produzione. Trascina la barra col mouse, allungala con lo slider, regola l'opacità per sovrapporla alla barra di produzione sotto.</p>
+</header>
+<main>
+  <div class="bar-row">
+    <label>Larghezza <input id="w" type="range" min="500" max="1400" value="971" step="1"></label>
+    <span class="v" id="wv">971</span>
+    <label>Opacità <input id="op" type="range" min="20" max="100" value="100" step="1"></label>
+    <span class="v" id="opv">100%</span>
+    <label>Sotto: <select id="under" style="background:#0f1418;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px;">
+      <option value="prod-bar.webp">bar.webp (produzione)</option>
+      <option value="prod-bar-controlless.webp">bar-controlless</option>
+      <option value="ref-assembled.png">originale assemblato</option>
+      <option value="reference.png">reference screenshot</option>
+      <option value="">— niente —</option>
+    </select></label>
+    <label><input type="checkbox" id="addons"> sole + socket</label>
+    <button id="showref">Originale</button>
+    <button id="reset">Reset posizione</button>
+    <button id="copy">Copia parametri</button>
+  </div>
+  <div class="stage" id="stage">
+    <img class="prod" id="prodImg" src="prod-bar.webp" alt="produzione">
+    <div class="tbar" id="bar" style="width:971px;">
+      <div class="bodySlices">
+        <div class="capL"></div><div class="field"></div><div class="capR"></div>
+      </div>
+      <div class="sole addon"></div>
+      <div class="sun addon"></div>
+      <div class="sock s1 addon"></div><div class="sock s2 addon"></div><div class="sock s3 addon"></div>
+      <div class="txt">Day 26</div>
+    </div>
+  </div>
+  <p class="cap">Trascina la barra per posizionarla · la barra di produzione sotto è a scala 1:1 (971×170)</p>
+  <textarea id="params" readonly></textarea>
+</main>
+<div class="refmodal" id="refmodal">
+  <div class="frame">
+    <img src="ref-assembled.png" alt="originale assemblato">
+    <div class="cap2">originale battezzato — click per chiudere</div>
+  </div>
+</div>
+<script>
+const bar = document.getElementById('bar');
+const stage = document.getElementById('stage');
+const w = document.getElementById('w');
+const op = document.getElementById('op');
+const prodImg = document.getElementById('prodImg');
+let dx = 0, dy = 0, dragging = false, sx = 0, sy = 0;
+
+function params() {
+  return JSON.stringify({ width: +w.value, dx, dy, opacity: +op.value / 100 }, null, 1);
+}
+function apply() {
+  bar.style.width = w.value + 'px';
+  bar.style.opacity = op.value / 100;
+  bar.style.transform = `translate(${dx}px, ${dy}px)`;
+  document.getElementById('wv').textContent = w.value;
+  document.getElementById('opv').textContent = op.value + '%';
+  document.getElementById('params').value = params();
+}
+w.oninput = apply; op.oninput = apply;
+
+bar.addEventListener('pointerdown', e => {
+  dragging = true; sx = e.clientX - dx; sy = e.clientY - dy;
+  bar.classList.add('drag'); bar.setPointerCapture(e.pointerId);
+});
+bar.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  dx = Math.round(e.clientX - sx); dy = Math.round(e.clientY - sy); apply();
+});
+bar.addEventListener('pointerup', () => { dragging = false; bar.classList.remove('drag'); });
+
+document.getElementById('addons').onchange = e => bar.classList.toggle('withAddons', e.target.checked);
+document.getElementById('under').onchange = e => { prodImg.src = e.target.value || 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; prodImg.style.display = e.target.value ? 'block' : 'none'; };
+document.getElementById('reset').onclick = () => { dx = 0; dy = 0; apply(); };
+const refmodal = document.getElementById('refmodal');
+document.getElementById('showref').onclick = () => refmodal.classList.add('open');
+refmodal.onclick = () => refmodal.classList.remove('open');
+document.getElementById('copy').onclick = () => { params && navigator.clipboard.writeText(params()); };
+apply();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+import { launchProbeBrowser } from './lib/probe-launch.mjs';
+const { browser } = await launchProbeBrowser({ purpose: '_tmp-probe-chrome-banner',  args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 3 });
+await page.goto('http://localhost:5173/game', { waitUntil: 'domcontentloaded', timeout: 30000 });
+await page.locator('[data-testid="chrome-day-banner"]').waitFor({ state: 'visible', timeout: 30000 });
+await page.waitForTimeout(5000);
+const el = page.locator('[data-testid="chrome-day-banner"]').first();
+console.log(await el.boundingBox());
+await el.screenshot({ path: 'test-results/time-socket-fix/chrome-day-banner.png' });
+await page.screenshot({ path: 'test-results/time-socket-fix/game-top.png', clip: { x: 0, y: 0, width: 1440, height: 130 } });
+await browser.close();

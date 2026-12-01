@@ -114,3 +114,35 @@
 - `ref-body-solo-verde-2026-11-28.png` (996×153, sha256 `34f4056bd5269d86ba5c87611033c5fa1d91cdf857025c7ffb388ab5f002bb2c`) — variante golden con campo **smalto verde**.
 - Sorgenti grezze preservate in `.mw/specs/hud-real/refs/body-golden/` (strip-0/1, body-src).
 - Derivati AI da scartare: `events/bar-body.webp` e `time/bar-slim-body.webp` (repaint Gemini — *«nessuno dei due è il body corretto»*). Restano artifact, NON sorgenti di produzione.
+
+## Bar body FINAL — battesimo Director (2026-11-28)
+
+- `ref-time-body-final-2026-11-28.png` (1024×187 sorgente, sha256 `3396909a8e8c8552…`) — **il body definitivo** (ruling verbatim: *«questo è il nostro final»*). Struttura: testa-volute sx + campo smalto nero→smeraldo marezzato + punta-gemma dx. Nessun foro, pezzo unico.
+- `.mw/specs/hud-real/refs/body-golden/body-final.png` (985×172, sha256 `377158d3620f…`) — versione keyata opaca su silhouette; da convertire in `time/*.webp` al montaggio.
+- `ref-time-body-dipinto-2026-11-28.png` (1024×571, sha256 `76a17882…`) — sorgente dipinta da cui il final deriva: il sole è stato separato con la sua intera sede (ruling: *«il sole lo devi eliminare dall'immagine nuova, insieme alla sua sede (il ring attorno, il verde, l'ala)»* e *«nn deve esserci nulla»* nella zona tagliata).
+- `.mw/specs/hud-real/refs/body-golden/piece-sole.png` (220×170, sha256 `78a31e5b…`) — pezzo sole separato: ring oro+tacche + ala-foglia, **disco smeraldo rimosso** (centro trasparente per ospitare il sun disc addon).
+- `ref-time-live-day26-2026-11-28.png` (906×190, sha256 `3b5111d0…`) — reference live battezzata per la geometria di montaggio.
+
+### Geometria di montaggio battezzata (asset 971×170)
+
+- **Sole** (ring+sole di produzione: `dial-frame.webp` + disco `sun.webp`): centro **(85, 85)** — il medaglione siede all'estremo sinistro della barra (~9% larghezza, come nella reference live), NON al 14% di produzione storica. Footprint ring ~Ø160, ala che sborda a sinistra del canvas.
+- **Socket velocità — solo i 3 più a destra** (ruling: *«vogliamo solo i 3 + a destra, nn 4»*): centri **x597 / x693 / x788**, cy 85, pitch ~96, ring ~Ø80. Componente: `controls/round-time-socket*.webp` canonico.
+- **Testo Day**: zona x~175-338 nel campo scuro.
+- Per **Eventi**: stesso body flippato orizzontalmente (punta-gemma sx, testa dx) + addon eventi al posto di sole/socket.
+
+## Bar body v2 — battesimo Director (2026-11-30)
+
+- `ref-time-body-v2-2026-11-30.jpeg` (1200×896 sorgente, sha256 `767b75f2f69df536…`) — **il nuovo body definitivo** (ruling verbatim: *«Questo è il nuovo componente battezzato»*). Generato Gemini, verificato dal Director a fianco dell'originale: stesse proporzioni/geometria. Contiene sia la barra assemblata (sopra, con sole+4 sedi di riferimento) sia il body pulito (sotto) su sfondo magenta.
+- `.mw/specs/hud-real/refs/body-golden/body-v2.png` (977×164, sha256 `be3eb73a69287279`) — body keyato dal magenta, despill magenta, 4 anelli-fantasma dei socket rimossi via inpaint selettivo su baseline sfumata, alpha eroso 3px sul filo. Struttura: estremo sx **piatto** (va sotto il medaglione sole), riccioli filigrana sx, campo smalto **navy scuro→smeraldo** (più profondo al centro, più brillante verso la gemma), punta-gemma dx.
+- Geometria dall'originale assemblato (asset 1140×208): centro sole a ~10% larghezza, medaglione a cavallo del bordo sx del pill (~113% altezza barra); "Day 26" subito dopo il dial (~20-37%); le 4 sedi di riferimento a ~48/56/64/73% — per la time bar si usano **solo ×1 ×2 ×4** (ruling preesistente); punta ~89-100%.
+- Componenti addon: produzione (`time/dial-frame.webp` + `sun.webp`, `controls/round-socket-normal-emerald.webp` stessi di Eventi).
+- Montaggio: **layer, non 9-slice/border-image** — `field` (pill+smalto) si stira come sfondo, `deco-left` (riccioli) e `deco-right` (punta) ancorati rigidi con aspect-ratio; risolve il caso asimmetrico della punta sporgente che `border-image` non gestisce. Tool interattivo: `public/tools/time-body-css/` (drag, slider larghezza, overlay produzione, addon toggle).
+- Supersede `body-final.png` (985×172, battesimo 2026-11-28) che resta preservato come artifact.
+
+### Sostituzione difetto punta (Director ruling 2026-11-30)
+
+- La prima estrazione `body-v2` (sha `57b96e0f0c28383b`) conteneva una chiazza grigio-verde con bordo verticale alla giunzione dell'arco destro (x~811-860): difetto di pipeline, emerso ingrandendo il PNG. Preservata come `body-v2-defective.png` (solo storico, non usare).
+- Ruling Director: *«cambia il nome di questa versione nel nome di quella battezzata, così non dobbiamo fare altro»* — la copia pulita della punta è diventata il canonico: `body-v2.png` ora sha256 `be3eb73a69287279f0c9d6872b3c9c41f25a62325dbb8962a2a9268bb4c7e348`.
+- Confronto pixel-a-pixel vs difettoso: unica modifica di contenuto = chiazza x811-860; aloni anelli x350-700 attenuati; ~1.6k px di bordo scuro/bleed erosi sul perimetro (rotaia oro e gemma intatte); luminanza per zona invariata; zero magenta residuo.
+- Il tool `public/tools/time-body-css/` usa tre ritagli contigui del canonico (`scripts/hud-real/build-time-body-css.py`, tagli x132/x808 su zone prive di ornamenti): cap sx+dx rigidi, solo il campo centrale si stira. `build-eventi-body-painter.py` legge lo stesso file — eredita il fix automaticamente.
+- Montaggio su `/game` (`HudRealTime` + `timeGeometry.ts`) non ancora eseguito.

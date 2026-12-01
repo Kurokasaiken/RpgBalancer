@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time body — selezione tagli</title>
+<style>
+  :root { --bg:#12171b; --panel:#1b2228; --ink:#e8e2d0; --muted:#8f9aa3; --gold:#e6c46a; --line:#2c353d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 0 2px; color:var(--gold); }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  main { padding:14px 18px; }
+  .bar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  button { background:#0f1418; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
+  button.on { background:#3a3320; border-color:#8a7a3a; color:var(--gold); }
+  button.primary { background:#2a3b2f; border-color:#41604a; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row .v { min-width:44px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .ref { margin-bottom:10px; }
+  .ref img { display:block; border:1px solid var(--line); border-radius:6px; width:971px; }
+  .ref .cap { color:var(--muted); font-size:12px; margin:0 0 4px; }
+  .stage { position:relative; display:inline-block; border:1px solid var(--line); border-radius:6px;
+           background:repeating-conic-gradient(#0d1317 0% 25%, #111a20 0% 50%) 0 0/24px 24px; }
+  canvas { display:block; cursor:crosshair; }
+  .cap { color:var(--muted); font-size:12px; margin:4px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Time body — selezione tagli</h1>
+  <p>Dipingi in rosso sul composito le zone da ELIMINARE dal body (selezione grossolana, la rifinisco io). Poi "Esporta maschera".</p>
+</header>
+<main>
+  <div class="bar">
+    <div class="row">
+      <button id="mCut" class="on">Taglia</button>
+      <button id="mKeep">Ripristina</button>
+    </div>
+    <div class="row">Pennello <input id="size" type="range" min="6" max="80" value="28"><span class="v" id="sizeV">28px</span></div>
+    <button id="undo">Annulla (⌘Z)</button>
+    <button id="clear">Pulisci tutto</button>
+    <button id="preview">Anteprima taglio</button>
+    <button id="export" class="primary">Esporta maschera PNG</button>
+    <span class="hint">La maschera si scarica come <code>time-body-cut-mask.png</code> — passamela e la applico al body.</span>
+  </div>
+  <div class="ref">
+    <p class="cap">REFERENCE (target)</p>
+    <img src="reference.png" alt="reference">
+    <p class="cap">BODY — dipingi qui le zone da tagliare</p>
+  </div>
+  <div class="stage"><canvas id="cv" width="971" height="170"></canvas></div>
+  <p class="cap" id="status">pronto</p>
+</main>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const base = new Image(); base.src = 'composite.png';
+const maskCv = document.createElement('canvas');
+maskCv.width = W; maskCv.height = H;
+const mctx = maskCv.getContext('2d');
+let mode = 'cut';           // 'cut' dipinge rosso | 'keep' cancella
+let size = 28;
+let drawing = false;
+let previewOn = false;
+const undoStack = [];
+
+function pushUndo() {
+  undoStack.push(mctx.getImageData(0, 0, W, H));
+  if (undoStack.length > 40) undoStack.shift();
+}
+function redraw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(base, 0, 0);
+  if (!previewOn) {
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(maskCv, 0, 0);
+    ctx.restore();
+  } else {
+    // anteprima: le zone mascherate diventano trasparenti (scacchiera sotto)
+    const comp = ctx.getImageData(0, 0, W, H);
+    const mk = mctx.getImageData(0, 0, W, H).data;
+    for (let i = 0; i < mk.length; i += 4) {
+      if (mk[i] > 60) {
+        const x = (i / 4) % W, y = Math.floor(i / 4 / W);
+        const c = ((x >> 3) + (y >> 3)) & 1 ? 17 : 26;
+        comp.data[i] = c; comp.data[i + 1] = c + 4; comp.data[i + 2] = c + 6;
+      }
+    }
+    ctx.putImageData(comp, 0, 0);
+  }
+}
+function paint(e) {
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  const y = (e.clientY - r.top) * (H / r.height);
+  mctx.save();
+  mctx.fillStyle = '#e23b3b';
+  mctx.globalCompositeOperation = mode === 'cut' ? 'source-over' : 'destination-out';
+  mctx.beginPath();
+  mctx.arc(x, y, size / 2, 0, Math.PI * 2);
+  mctx.fill();
+  mctx.restore();
+  redraw();
+}
+cv.addEventListener('pointerdown', e => { drawing = true; pushUndo(); paint(e); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (drawing) paint(e); });
+cv.addEventListener('pointerup', () => drawing = false);
+
+document.getElementById('mCut').onclick = () => { mode = 'cut'; mCut.classList.add('on'); mKeep.classList.remove('on'); };
+document.getElementById('mKeep').onclick = () => { mode = 'keep'; mKeep.classList.add('on'); mCut.classList.remove('on'); };
+document.getElementById('size').oninput = e => { size = +e.target.value; sizeV.textContent = size + 'px'; };
+document.getElementById('undo').onclick = () => { const d = undoStack.pop(); if (d) { mctx.putImageData(d, 0, 0); redraw(); } };
+document.getElementById('clear').onclick = () => { pushUndo(); mctx.clearRect(0, 0, W, H); redraw(); };
+document.getElementById('preview').onclick = () => { previewOn = !previewOn; preview.classList.toggle('on', previewOn); redraw(); };
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); document.getElementById('undo').click(); } });
+
+document.getElementById('export').onclick = () => {
+  // maschera esportata: bianco = tagliare, nero = tenere (dall'alpha del layer rosso)
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const octx = out.getContext('2d');
+  const mk = mctx.getImageData(0, 0, W, H);
+  const d = octx.createImageData(W, H);
+  for (let i = 0; i < mk.data.length; i += 4) {
+    const cut = mk.data[i + 3] > 30;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = cut ? 255 : 0;
+    d.data[i + 3] = 255;
+  }
+  octx.putImageData(d, 0, 0);
+  const url = out.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.download = 'time-body-cut-mask.png';
+  a.href = url;
+  a.click();
+  // fallback visibile: la maschera appare in pagina, salvabile a mano
+  let img = document.getElementById('maskOut');
+  if (!img) {
+    img = document.createElement('img');
+    img.id = 'maskOut';
+    img.style.cssText = 'display:block;margin-top:10px;border:1px solid var(--line);border-radius:6px;';
+    const cap = document.createElement('p');
+    cap.className = 'cap';
+    cap.id = 'maskCap';
+    cap.textContent = 'MASCHERA (bianco = tagliare) — se il download non funziona: tasto destro → Salva immagine';
+    cv.parentElement.parentElement.appendChild(cap);
+    cv.parentElement.parentElement.appendChild(img);
+  }
+  img.src = url;
+  document.getElementById('status').textContent = 'maschera esportata — vedi sotto / controlla Downloads';
+};
+
+base.onload = redraw;
+</script>
+</body>
+</html>
