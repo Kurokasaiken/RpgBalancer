@@ -1392,3 +1392,8 @@ Director verbatim: «il pulsante chiudi nn è stato allienato cn i nuovi pulsant
 - Non toccare canonical pack/runtime/masks. `surf_zones` interim non promuovibile; `land_distance`, `foam_clean`, `foam_strokes` non prodotti perché art/final-pipeline dependent. Integrazione canonica NON autorizzata.
 - Prossimo resume: iniziare T5 (contratto dati futuro senza YAGNI) oppure chiedere gate Director se vuole prima ispezionare/approvare le mask proposals. Non verificato runtime shader/foam/night/HUD.
 
+---
+## Roster lane — resume point (2026-12-01, post R-405…R-411)
+- Commits locali non pushati: R-405 compact, R-406 no-pins, R-407 dense, R-408 flush, R-409 small-controls, R-409b frame-top, R-410 slice-kit dipinto Stash (`2ed8b69fa`), R-411 colori righe (`f64b6d5a9`).
+- **Prossimo task: R-412** — spec completa in RICHIESTE.md (misure dipinto, piano, attenzioni). Director ha firmato: roster dentro il pannello dipinto dello Stash, pgCard dentro, titolo cambiato, Stash originale intoccato.
+- Aperto: ruling Director waiver per chiudere `fatta` R-405…R-411 (closure:lint rosso solo per lane parallele).

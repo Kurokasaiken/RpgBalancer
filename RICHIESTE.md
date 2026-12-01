@@ -1241,3 +1241,34 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 - **Implementazione**: token roster-scoped `--skin-roster-compact-row-bg` / `-row-bg-hover` in `skinCssVariables.ts` — enamel-deep quasi solido (96%) invece del wash 55%; consumati in `WanderlustRosterCardV2` ramo compact con fallback ai valori precedenti. Token condivisi `--skin-hud-enamel-*` non toccati.
 - **Witness**: `test-results/roster-paintedframe-r410/roster-1440x900.png` (ricatturato).
 - **Nota**: i margini della placca restano del teal enamel-base — se serve un interno ancora piu' scuro il passo successivo e' la placca (infrastruttura HUD condivisa, da scopare con cura).
+
+## R-412 — Roster dentro il pannello dipinto dello Stash (layout Stash per roster2)
+
+- **Stato**: in corso — SPEC PRONTA, implementazione in sessione fresca (budget sessione R-405…411 esaurito)
+- **Data**: 2026-12-01
+- **Fonte**: Director — "prendi stash e usalo come layout x il roster2" → chiarito: "prendi lo stash: quello che c'è dentro metti il pezzo dei roster con i pgCard. E cambia il titolo (lo stash originale deve rimanere identico)".
+
+### Interpretazione firmata
+Nuovo pannello roster costruito ESATTAMENTE come `VillageStashPanel`: il pannello È il dipinto `stash-frame-no-grid.webp` (backdrop img inset-0, aspect 1146:831, width-driven), contenuto posizionato sopra a coordinate percentuali/cqw. Lo Stash originale NON si tocca. Il titolo dipinto/DOM diventa "Roster". Chest medallion resta (e' nel dipinto — il Director non ne ha chiesto la rimozione; se disturba si valuta dopo il primo witness). Il slice-kit `stash-painted-frame` di R-410 resta nel repo come override/comparison ma non e' piu' il path principale.
+
+### Misure del dipinto (asset px su 1146×831, gia' verificate con grid overlay)
+- interior hole: x 45..1101, y 42..790 — ma la banda header dipinta occupa y ~42..118; le righe devono stare in y ~130..790
+- zona righe proposta: x 45..1101 (3.9%..96%), y 130..790 (15.6%..95.1%)
+- titolo: pattern VillageStashPanel P(20.5, 3.6, 40.0, 10.5), font 4.1cqw Cinzel, testo da i18n `gameFrame.roster.title` (chiave esistente? verificare — altrimenti aggiungere)
+- close button: stesso standard round Gemini, posizione calc((1054/1146)% −15px) / ((74/831)% −15px)
+- filtri/sort header: posizionarli sulla banda header dipinta accanto al titolo, container queries come lo Stash
+
+### Scala a 400px leftWing
+pannello 400×290 (aspect 1.38). Zona righe ~230px → pitch 36px = **6 righe visibili** (una in piu' del layout slice-kit). Attenzione: il pannello diventa piu' ALTO di 70px rispetto a oggi — verificare la giunzione con lo Stash sotto nella leftWing (stage solver maxHeight).
+
+### Piano implementativo suggerito
+1. Nuovo `RosterStashPanel.tsx` in `components/gameFrame/` clonando la shell di VillageStashPanel (backdrop, ribbon opzionale, titolo, close, containerType:size).
+2. Dentro la zona righe: riusare il rendering compact row esistente (WanderlustRosterCardV2 ramo compact — e' gia' token-driven) dentro un container scroll percentuale. NON riscrivere logica filtri/sort/drag — riusare viewModel/store del roster attuale.
+3. Mount: sostituire il ramo compact di DragTestContainerV2 nel mounting dello stage `/game` (o wrapper che sceglie). Valutare feature-flag `?rosterstash=1` per confronto A/B prima dello switch definitivo.
+4. Witness headless `/game` entrambe le viewport: righe dentro le zone dipinte senza collisioni, zero errori, giunzione stash-roster pulita. Confronto visivo con il mockup.
+5. Test: adattare `rosterV2Controls.test.tsx` (o nuovo file) — il contratto `drag-test-container-v2` va emendato o nuovo contratto per il nuovo componente.
+
+### Attenzione
+- Le linee divisorie orizzontali dipinte nel backdrop (y~118, ~183) sono zone dello Stash: le righe ci passano sopra — valutare al witness se disturbano.
+- `stash-center-ribbon.webp` e' il ribbon delle tab Stash: probabilmente NON va nel roster (niente tab), decidere al witness.
+- i18n: nessuna stringa hardcoded, chiavi in `idleVillage.json`.
