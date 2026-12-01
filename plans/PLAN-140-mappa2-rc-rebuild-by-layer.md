@@ -218,6 +218,98 @@ Lo sblocco del pressure gate con `MW_PW_FORCE=1` è ammesso solo se la CPU reale
   Misura preliminare 2026-11-30 (`.mw/runs/20261130-rc-audit/g1-all.json`): passa a tutte le 9 finestre di D2.
 - Tavola affiancata alla finestra del Director → **occhio del Director** + decisione D3. Se il Director non è
   disponibile F3 resta aperta: F4 non parte su «riveduto», parte su ruling scritto.
+- **Stato F3 (post-ruling «procedi» sul metodo v9): FAIL per ruling Director
+  «pessimo» sul candidato v9-method/R400.** PLAN-139 aveva fissato
+  il backing mare v9 (non le varianti offsetdetail/offsetmid). L'attuale builder del pack
+  `build-recomposed-pack.py` lo scartava con `diffuse_fill`; i repaint A2-A4 su quel fill sono
+  respinti dall'occhio. Candidate offline in `.mw/runs/plan140/v9-method-r400/`: lo stesso
+  `build-mappa2-pieces-candidate.py` di v9 con parametri sea .75/.35/donor-margin 70 e geometria
+  0.91/+75; replay sulla vecchia geometria coincide col v9 originale (backing p99 delta=1).
+  Montaggio isolato `scripts/plan140/build-v9-painted.py` non usa il fill del pack, preserva i
+  coralli e non tocca `public/`. Witness headless in `shots/v9-method-painted/`: 10 PASS/3 FAIL
+  sul painted-only a 2048x1024 (G3-night borderline, G6 senza schiuma in isolamento, G8
+  manifest F4), **ma zoom freedN mostra ancora un bordo rettangolare**. La tavola
+  `f3-v9-sea-history-stacked.png` documenta la texture ripristinata; la cattura
+  `max-freedN-day-f0.png` e `f3-v9-seam-source-stacked.png` documentano il difetto residuo.
+  Non promuovere a `/game` né iniziare F4: l'occhio ha respinto l'intero risultato,
+  non solo il bordo. Attribuire il difetto per strato prima di un altro intervento;
+  la somiglianza numerica col v9 non annulla il ruling. Il limite T-32 resta valido.
+- **Nuovo ruling Director «fa una ricerca, controlla la docimentazione e fa il mare d nuovo».**
+  Ricerca: §17.2 PLAN-135 prescrive mare dipinto continuo e terra ricomposta
+  separatamente; la reference G2 di PLAN-139 vale per direzione reef/scogli,
+  NON e' una plate mare approvata per produzione. Repro headless in
+  `.mw/runs/plan140/shots/weather-isolation/`: il meteo regionale montato
+  fuori da `?layers=` disegna nubi sulle vecchie cime; dopo averlo spento
+  permane un grande rettangolo. Spegnendo anche il Mesh deep-sea
+  (`x=-5200,y=-3400`) il rettangolo scompare. Il gate "painted-only"
+  precedente comprendeva quindi due strati derivati non isolati: i suoi
+  conteggi non possono valere come approvazione del dipinto.
+  Due prove offline di sea plate continua (`sea-remake-g2/`, reference G2
+  a 2x; `sea-remake-warp/`, warp del mare originale) sono state scartate
+  dall'auto-ispezione: G2 inserisce scogli/isolette non autorizzati e perde
+  nitidezza; il warp crea streak e deformazioni grandi. Restano solo evidenze
+  in `.mw/runs/plan140/`, senza promozione/staging.
+- **2026-12-01 — plate mare-only GENERATA via Gemini web** (ruling «adesso puoi
+  usare gemini»): `generated-sea/sea-v3-0.png` 1376×768, mare puro coerente col
+  ritaglio canonico allegato. Composito isolato `sea-remake-gen-v3/` (plate
+  sotto pezzi R400 + coral-preserve; niente fill v9/A4). Runtime staging:
+  rest pulito; a max-freedN restano i difetti dei LAYER DERIVATI gia'
+  attribuiti (velo deep-sea, storm crowns canonici, crack coastFoam) — sono
+  item F4, non del dipinto. **F3 in attesa di ruling occhio sul dipinto**;
+  nessuna promozione.
+- **Ruling Director successivo: «Runtime zoom nord: xè è cos' brutto? c'è
+  tutta la sagoma d 1 altro colore? xè il mare è venuto così malre rispetto
+  ale versioni precedenti?» → «procedi».** La plate generata su tutta
+  l'acqua e' respinta; rientro F3 preservando ogni pixel di mare originale
+  ancora valido. Repro rosso: nel candidato mare-only globale 248592/294588
+  pixel di mare stabile differiscono >10 livelli dal canonico (MAE RGB
+  7.5/29.0/26.8). Il mask `diagnostic-removal` copre 841398 pixel
+  visibili, dei quali ~644111 erano mare canonico: non vanno tutti
+  ridipinti. Nuova prova isolata `sea-preserved-v1/` (builder
+  `.mw/runs/plan140/build-preserved-sea.py`): originale non scalato fuori
+  dai 44px di costa vecchia + acqua di costa dal pezzo continente R400 +
+  pittura nuova solo negli ex-pixel terra/costa lasciati esposti. 363243
+  pixel di mare originale dentro la removal conservati; 263075 pixel
+  stabili protetti conservati **byte-exact** nel PNG. Tavola offline
+  `f3-preserved-north-offline-stacked.png` mostra old rc, v3 globale,
+  candidato v1 alla stessa area. Staging punta a v1 solo per prova;
+  `/game` live NON modificato. **F3 resta FAIL/in attesa di runtime
+  headless a pari camera e nuovo ruling occhio.** Il probe runtime
+  `probe-sea-compare.mjs rc solo` e' stato ucciso con exit 247 sotto load
+  103, senza catture: non fingere che offline == runtime. Riprendere
+  quando la macchina scende sotto soglia e confrontare rc solo,
+  staging solo (meteo e deepSea rimossi) e staging full.
+- **2026-12-01 — gate runtime F3: candidato preservato ancora FAIL.**
+  `probe-sea-compare.mjs` ora aspetta che `GameBootScreen` sia smontato:
+  le prime catture "riuscite" erano in realta' il loading screen, quindi
+  invalidate. Nuove catture headless a camera nord/zoom 3 uguali in
+  `shots/sea-compare/rc-solo/` e `staging-solo/` mostrano che la
+  sagoma/rettangolo cromatico rimane anche con deepSea nascosto e meteo
+  spento; nel candidato v1 la discontinuita' e' ancora evidente.
+  Tavola `f3-preserved-runtime-solo-stacked.png`: **non attribuire
+  l'intera sagoma al solo shader deepSea**, ne' dichiarare il dipinto
+  approvato. Il run `staging full` e' fallito una volta per assunzione
+  troppo stretta (2 Mesh candidati invece di 1; probe corretto), poi
+  exit 247 senza log; manca il confronto full. Staging resta prova
+  reversibile, live invariato. Prima di F4 attribuire la sagoma visibile
+  in solo a sorgente/strato esatto, quindi iterare F3 con nuovo witness.
+  Pixel probe sul composito offline v1 conferma che la grande regione
+  ciano e' gia' nel dipinto (`rc_base_flat` e `rc_Mare`, uguali entro
+  1-2 livelli): ai world pixel (1300,110) RGB=(8,94,115), (1450,110)
+  RGB=(5,136,149), entrambi coperti dal repaint blend ~255/255.
+  Il color-match globale della plate nuova non raccorda cromaticamente
+  questo ampio bacino; lo shader non ne e' il proprietario. La banda
+  debole del riferimento rc e' un problema separato.
+- **Preview live su richiesta Director (2026-12-01):** `/mapV2` e' una route
+  solo dev della stessa scena `/game`, ma risolve tutti gli asset rc sotto
+  `/rc-staging` (ora `sea-preserved-v1` full-canvas). Nessuno switch F5:
+  `/game` resta sul pack live. Probe headless con attesa fine boot:
+  `shots/sea-compare/mapV2-full/{rest-day,freedN-day}.png`, 263 richieste
+  staging. Vista intera accessibile con pan/zoom; allo zoom nord gli
+  strati derivati stale producono ancora un'ampia banda nera e l'acqua
+  dipinta una sagoma ciano. Si espone per il giudizio del Director, NON
+  come approvazione F3. Documentation Impact: REQUIRED (route di review)
+  coperto da questo addendum, R-400 e `RESUME.md`.
 
 ### F4 — Ricostruzione strato per strato (il ciclo di §7 per ognuno)
 **DAG dichiarato con provenance a hash:** ogni strato registra in `.mw/runs/plan140/layers.md` gli sha256 dei

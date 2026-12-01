@@ -676,3 +676,132 @@ Ordine obbligatorio per la prossima sessione:
 5. chiudere con witness `/game` headless 1440×900 giorno/notte letti inline.
 
 È vietato ripetere l'errore appreso in P-018: niente decorazioni/effetti nuovi prima della geometria, niente candidate isolata senza confronto, niente claim visivo senza immagine effettivamente letta.
+
+## 8. Ripresa 2026-12-01 — decisioni Director (strada del "dipinto intero")
+
+Dopo l'abbandono della ricomposizione/buchi (PLAN-140/141, 24 riempimenti automatici
+bocciati), il Director sceglie l'apron come strada definitiva, con modifiche al piano
+originale:
+
+- **Dipinto intero prima delle strisce**: niente pilota a striscia singola. Prima si
+  genera UN dipinto completo (canvas + margini in una sola generazione Gemini) come
+  test di composizione; solo quando un dipinto piace si fa l'upgrade pezzo pezzo in
+  alta risoluzione. Ogni generazione, anche bocciata, va conservata come riferimento.
+- **Terra nuova VOLUTA nei margini**: si ribalta la regola «niente terra nuova
+  notevole» del T2 originale. I margini est/ovest devono contenere terre parziali
+  (scogliere, isole, reef) TAGLIATE dal bordo esterno — il mondo continua oltre il
+  frame. Niente POI (villaggi, torri, rovine, navi, mostri): solo natura.
+- **Nord quasi vuoto**: il margine alto resta prevalentemente mare aperto, al massimo
+  isolotti lontani vicino agli angoli.
+- **Bordo basso fermo**: niente margine sotto, il dipinto resta a filo.
+- Canvas canonico byte-identico: nessun pixel esistente modificato o spostato.
+- Pacchetto generazione: `.mw/runs/plan135/apron-dipinto-intero/` (canvas 3872×1736
+  RGBA con margini trasparenti, versione gemini-size 1408px, prompt in PROMPT.md).
+
+## Pianta compositiva approvata (Director, sessione amalgam 2025)
+
+Bozzetto di riferimento: `.mw/runs/plan135/apron-dipinto-intero/amalgam-v8.png`
+(visual IMPERFETTO — fantasmi di cucitura, ripetizioni — vale solo come indicazione
+"cosa va dove", NON come sorgente pixel). Derivato da compositing manuale di
+gpt-v1 + gpt-v2. Decisioni zona per zona:
+
+- **Nord**: mare aperto quasi vuoto — fascia sacra per il cielo notturno PLAN-137.
+  Unica eccezione: arcipelaghetto di atolli bassi nel quadrante NE, posizione
+  medio-bassa (NON in alto — il Director ha segnalato "un'isola che va troppo a
+  nord" nella v8: gli atolli devono stare bassi, lontano dalla fascia cielo).
+- **Ovest**: grande massa giungla-scogliere con cascate (da v1) + giungla d'angolo
+  a sud. Le cascate della massa ovest sono accettate dal Director come unica
+  eccezione alla regola "niente attrattori focali".
+- **Est**: NESSUN muro di scogliere (troppo simile all'ovest) — arcipelago rado
+  di isole verdi anellate di spiagge, sparse, tagliate dal bordo destro.
+  (Director: segnalato "un pezzo di roccia che non capisco" nella v8 — evitare
+  forme rocciose ambigue, preferire isole chiaramente verdi/spiagge.)
+- **Sud-est**: reef e atolli variati (da v1).
+- **Sud**: intoccato, flush col dipinto canonico.
+- Ovunque: niente POI, niente vulcani/castelli/torri/manufatti, niente cascate
+  aggiuntive oltre la massa ovest.
+
+Procedura di costruzione (strisce): ogni striscia = pacchetto (anchor canonico +
+ritaglio bozzetto + prompt) → generazione esterna del Director → compositing solo
+della parte nuova con controllo continuità pixel → approvazione a occhio.
+Ordine: N (solo mare, caso semplice) → W1/W2 → E1/E2. Il centro canonico resta
+byte-identico sempre.
+
+## UPDATE — Pianta definitiva v9 approvata (Director) + regola di piazzamento corretta
+
+SUPERSEDES le indicazioni di piazzamento della sezione precedente. Bozzetto
+definitivo approvato: `.mw/runs/plan135/apron-dipinto-intero/amalgam-v9.png`
+(versione con righe di visibilità: `amalgam-v9-visibilita.png`; rosso = limite
+visibilità 16:9 a riposo, verde = bordo canonico; entrambe ±10%, il fit esatto
+dipende da T1).
+
+**Regola di piazzamento corretta (Director)**: la parte bella (isole verdi,
+atolli, reef) si ADDENSA CONTRO IL BORDO CANONICO — dentro la fascia
+verde-rosso, visibile a riposo — come continuazione naturale dell'arcipelago
+del dipinto. Verso il bordo esterno del frame il mare si svuota: restano solo
+le grandi scogliere tagliate e acqua aperta. Il criterio "tagliate dal bordo
+esterno" resta valido SOLO per le grandi scogliere, non per le isole piccole.
+
+Restano fermi: nord quasi vuoto (solo atolli NE in posizione BASSA), niente POI,
+niente vulcani/castelli/manufatti, niente cascate oltre la massa ovest, sud
+intoccato, centro canonico byte-identico.
+
+## Contratto strisce (task verificabili)
+
+Geometria: canvas esteso 3872×1736 (1x), canonico 2752×1536 a x=560..3312,
+y=200..1736. Margini: 560px lati, 200px nord, 0 sud.
+
+- **T2-N-pkg**: pacchetto striscia N — PNG striscia con ancora canonica (~35%),
+  ritaglio amalgam-v9 corrispondente, prompt specifico in
+  `.mw/runs/plan135/strips/N/`. Acceptance: i 3 file esistono.
+- **T2-N-comp**: dopo generazione Director — compositing parte nuova, controllo
+  continuità pixel al bordo (max delta colore lungo la cucitura), color-match,
+  prima/dopo per il Director. Acceptance: nessuna cucitura visibile a occhio +
+  delta metrico sotto soglia concordata.
+- **T2-W1/W2, T2-E1/E2**: stesso ciclo (pkg → comp) per ovest ed est. W = massa
+  giungla-cascate v1-style; E = arcipelago isole verdi anellate addensate contro
+  il bordo canonico, svuotamento verso il frame.
+- **T2-ASM**: assemblaggio canvas esteso completo 1x + upgrade hi-res 2x striscia
+  per striscia. Acceptance: centro canonico byte-identico (hash check sulla
+  regione centrale).
+- **T1**: `restingFit` pure function (fit camera che garantisce HUD clearance —
+  prerequisito per il montaggio).
+- **T3**: montaggio runtime layer apron dietro al canonico + witness in-game
+  headless `/game` entrambe le viewport (16:9 e 21:9 simulato) + occhio Director.
+
+Ordine esecuzione: N → W1 → W2 → E1 → E2 → ASM. Ogni striscia è indipendente:
+una rigenerazione non invalida le altre.
+
+## Note operative finali (chiusura fase bozzetti)
+
+**Geometria di mappatura**: gpt-v1/v2 e amalgam-v9 sono 1875×839 = canvas esteso
+(3872×1736) scalato ×0.4842. Coordinate chiave in scala bozzetto: bordo canonico
+x=271..1604, visibilità-riposo 16:9 circa x=150..1724 (assunzione 250px di
+margine visibile per lato; ±10% finché T1 non fissa il fit esatto).
+
+**Natura dei bozzetti**: GPT/Gemini ridipingono SEMPRE tutto, non possono
+preservare pixel — quindi v1/v2/v9 non sono MAI sorgente asset: i loro pixel non
+si riusano nel prodotto finale. Valgono solo come indicazione compositiva
+(cosa-dove). Il centro canonico resta byte-identico perché è ancorato a
+land_mask, POI, foam-mask, regioni, biomi, tasselli hi-res — una mappa "quasi
+uguale" disallinea tutto il gameplay.
+
+**Tecnica di compositing dimostrata** (usata per gli amalgam, riusabile nel
+compositing strisce): graft con maschera feathered (~40-50px) + color-match
+adattivo calcolato sull'anello di cucitura (ring mask 5%-70%) canale per canale.
+Funziona bene su mare (texture stocastica); attenzione ai "fantasmi" quando si
+coprono elementi solidi (scogli): la copertura deve essere opaca (mask=1) sopra
+l'elemento da nascondere, il feather deve cadere tutto su acqua aperta.
+
+**Donatori utili dentro gpt-v1** (coordinate bozzetto): arcipelago isole verdi
+anellate x300-500 y150-410; atollo piccolo x375-465 y290-380; massa giungla-
+cascate ovest x0-271 y240-640; reef SE x1560-1875 y430-600. In gpt-v1 evitare:
+vulcano x1500-1700 y60-160, castello x1680+ y360+ — POI vietati.
+
+**Task parcheggiato — fix laguna**: il quadrato chiaro nella laguna SE del
+canonico (seam da generative-fill cotto in hiraw) è task SEPARATO da questo
+piano. Metodo dimostrato funzionante: texture donatrice caustiche (esiste in
+`.mw/runs/plan135/apron-dipinto-intero/`, prompt riferimento in conversazione)
++ cucitura procedurale; iter4 `fix-lagoon-after4.png` quasi buono — restano da
+eliminare simmetria a farfalla del tiling, alone giallo residuo, mezzo punto di
+luminosità. Note in `fix-laguna-notes.md`. Da riprendere in thread dedicato.

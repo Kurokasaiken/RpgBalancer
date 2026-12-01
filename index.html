@@ -13,12 +13,12 @@
     <!-- Start the world manifest fetch at HTML parse time instead of after the
          main bundle mounts (R-166 total preload: same assets, earlier start).
          PLAN-140 F1: pick the manifest the map will actually read — canonical
-         when ?look=v1 or ?land= is set, staging under the ?rcRoot=staging dev
-         seam, the recomposed pack otherwise (rc is the live default). -->
+         when ?look=v1 or ?land= is set, staging under the ?rcRoot=staging
+         dev seam or /mapV2 preview, the recomposed pack otherwise. -->
     <script>
       (function () {
         var q = new URLSearchParams(location.search);
-        var root = q.get('rcRoot') === 'staging' ? '/rc-staging'
+        var root = (location.pathname === '/mapV2' || q.get('rcRoot') === 'staging') ? '/rc-staging'
           : (q.get('look') === 'v1' || q.get('land') !== null ? '/assets/world/mappa2/base' : '/assets/world/mappa2/rc');
         var l = document.createElement('link');
         l.rel = 'preload';

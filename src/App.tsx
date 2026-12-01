@@ -116,6 +116,9 @@ function App() {
     typeof window !== 'undefined' && window.location.pathname === '/gameOld';
   const isGamePath =
     typeof window !== 'undefined' && window.location.pathname === '/game';
+  // PLAN-140: review the full staging map at a separate dev-only URL.
+  const isMapV2PreviewPath =
+    import.meta.env.DEV && typeof window !== 'undefined' && window.location.pathname === '/mapV2';
   const isRootPath =
     typeof window !== 'undefined' &&
     (window.location.pathname === '/' || window.location.pathname === '/index.html');
@@ -126,7 +129,7 @@ function App() {
   // Landing (R-328, Director 2026-11-13 — supera R-297/R-305): the root path
   // lands on the game surface on every device; /mappa2-lab stays on its own
   // route.
-  const isGameLandingPath = isGamePath || isRootPath;
+  const isGameLandingPath = isGamePath || isRootPath || isMapV2PreviewPath;
 
   const getInitialTab = useCallback((): AppNavTabId => {
     // Priority 1: URL parameter (for deep linking and tests)
