@@ -1192,7 +1192,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
          *  (square 76px tiles → shelf 160px): room for the two-row shelf +
          *  the R-363 detail card — the zone cap still decides at small
          *  viewports. */
-        naturalHeightPx: 460,
+        naturalHeightPx: 232,
         dock: { anchor: 'bottom-left' },
       },
       events: {

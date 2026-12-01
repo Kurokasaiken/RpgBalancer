@@ -58,21 +58,24 @@ const bothVisible =
   rosterAfter?.visibility === 'visible' && stashRect?.visibility === 'visible';
 report.verdicts = {
   rosterDockedTopLeft: rosterRect ? rosterRect.x <= 40 && rosterRect.y <= 110 : false,
-  stashDockedBottomLeft: stashRect ? stashRect.x <= 40 && stashRect.y > 300 : false,
+  stashDockedBottomLeft: stashRect ? stashRect.x <= 40 && Math.abs(stashRect.y + stashRect.h - 800) <= 12 : false,
   bothExpandedNoSwap: !!bothVisible,
   noRailArtifacts: await p.evaluate(() => document.querySelectorAll('[data-stage-rail]').length === 0),
   noStripDemotion: await p.evaluate(() => document.querySelectorAll('[data-hud-strip-tab]').length === 0),
 };
 
-/* 3. z-order: stash opened later must stack above roster. */
-report.verdicts.zOrderClickToFront = rosterAfter && stashRect ? Number(stashRect.zIndex) > Number(rosterRect.zIndex) : false;
+/* 3. z-order: stash opened later must stack above roster — compare the
+ *  FRAME z-indexes (self-positioned children carry their own inner z). */
+const stashFrameZ = await p.evaluate(() => getComputedStyle(document.querySelector('[data-stage-panel="villageStash"]')).zIndex);
+report.steps.push({ step: 'z-frames', roster: rosterAfter?.zIndex, stash: stashFrameZ });
+report.verdicts.zOrderClickToFront = rosterAfter && stashFrameZ ? Number(stashFrameZ) > Number(rosterAfter.zIndex) : false;
 
 await p.screenshot({ path: `${out}/both-open.png` });
 
 /* 4. Minimize the roster (stage api path: the panel's minimize control when
  *  present) — the tab must float at the panel position, not rail. */
 const minimized = await p.evaluate(() => {
-  const btn = document.querySelector('[data-stage-panel="roster"] [data-hud-controls] button[aria-label*="inim"], [data-stage-panel="roster"] button[aria-label*="inim"]');
+  const btn = document.querySelector('[data-stage-minimize="roster"]');
   if (btn) { btn.click(); return true; }
   return false;
 });

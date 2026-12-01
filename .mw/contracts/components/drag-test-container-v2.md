@@ -6,7 +6,6 @@ tier: 2
 root_file: src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx
 scope_files:
   - src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx
-  - src/ui/idleVillage/components/gameFrame/RosterStashPanel.tsx
 fast_checks:
   - tests/unit/idleVillage/rosterV2Controls.test.tsx
 e2e_checks:
@@ -59,8 +58,8 @@ invariants:
       scala verso la misura del titolo («grandi quanto la scritta roster», Director 2026-12-01):
       `--round-size` nel wrapper controlli e' il token roster-scoped
       `--skin-roster-compact-control-size` (18px), con icona svg proporzionale (0.47×).
-      EMENDAMENTO R-412: il close del pannello dipinto segue invece il seat Stash e resta 30px;
-      il default HUD 30px resta per le altre surface.
+      EMENDAMENTO R-412: nel pannello dipinto il wrapper controlli continua a consumare il token;
+      il close segue invece il seat Stash e resta 30px. Il default HUD 30px resta per le altre surface.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-7
@@ -71,6 +70,8 @@ invariants:
       e' il token roster-scoped `--skin-roster-compact-plaque-clearance` (4px), non il 12px
       condiviso `--skin-hud-plaque-clearance` — righe quasi a filo del frame dipinto.
       Il token condiviso resta invariato per le altre placche HUD.
+      EMENDAMENTO R-412: nella shell dipinta non esiste piu' la placca roster; il token non va applicato
+      perche' il contenuto e' seduto nelle zone misurate dell'asset.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-6
@@ -85,6 +86,8 @@ invariants:
       monta `stash-painted-frame`, lo slice-kit generato dal dipinto R-367 dello Stash
       (chest emblem rimosso via mirror-patch TR→TL, e' identita' dello Stash). Il kit
       vitine resta dietro override `?frame=stashvine`.
+      EMENDAMENTO R-412: ogni frame slice-kit esce dal default; la shell dipinta e' l'unico percorso
+      standard e i manifest slice-kit restano solo confronto esplicito `?rosterstash=0`/`?frame=`.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-5

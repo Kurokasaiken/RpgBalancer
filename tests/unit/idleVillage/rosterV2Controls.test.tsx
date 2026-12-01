@@ -282,4 +282,66 @@ describe('DragTestContainerV2 header controls', () => {
     expect(list.style.inset).toBe('0');
     expect(list.style.maxHeight).toBe('none');
   });
+
+  // INV:drag-test-container-v2.INV-8 — compact utility controls use the 18px
+  // roster-scoped token; the painted shell close is the explicit Stash-seat
+  // exception and stays 30px.
+  it('compact shell controls use the roster token while close keeps the Stash seat size', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" onClose={() => undefined} />,
+      { wrapper: WRAPPER },
+    );
+    const controls = container.querySelector('[data-testid="roster-stash-controls"]') as HTMLElement;
+    expect(controls.style.getPropertyValue('--round-size')).toBe('var(--skin-roster-compact-control-size)');
+    const close = container.querySelector('[data-panel-close]') as HTMLElement;
+    expect(close.style.getPropertyValue('--round-size')).toBe('30px');
+  });
+
+  // INV:drag-test-container-v2.INV-7 — R-412 supersedes the roster plaque:
+  // no compact plaque clearance class is applied inside the painted shell.
+  it('painted shell does not apply the legacy compact plaque clearance', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+    expect(container.querySelector('[data-testid="roster-stash-panel"]')).not.toBeNull();
+    expect(Array.from(container.querySelectorAll('[class]')).some((el) => el.getAttribute('class')?.includes('p-(--skin-roster-compact-plaque-clearance)'))).toBe(false);
+  });
+
+  // INV:drag-test-container-v2.INV-6 — R-412 retires every slice-kit frame
+  // from the default roster path; slices remain comparison-only overrides.
+  it('painted shell does not mount legacy slice-kit frame manifests by default', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+    expect(container.querySelector('[data-testid="roster-stash-panel"]')).not.toBeNull();
+    expect(container.querySelector('[data-frame-manifest]')).toBeNull();
+  });
+
+  // INV:roster-stash-panel.INV-1 — the shell is the painted Stash asset,
+  // width-driven at the source aspect ratio, not a reconstructed slice kit.
+  it('RosterStashPanel paints the Stash asset as a width-driven shell', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+    const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
+    expect(shell.style.aspectRatio).toBe('1146 / 831');
+    expect(shell.querySelector('img[src*="stash-frame-no-grid.webp"]')).not.toBeNull();
+  });
+
+  // INV:roster-stash-panel.INV-2 — title, controls, rows and close are live
+  // DOM seated in the asset-measured zones.
+  it('RosterStashPanel seats live roster DOM in the measured painted zones', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" onClose={() => undefined} />,
+      { wrapper: WRAPPER },
+    );
+    expect((container.querySelector('[data-testid="roster-drag-handle"]') as HTMLElement).style.left).toBe('20.5%');
+    expect(container.querySelector('[data-testid="roster-stash-controls"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="roster-stash-rows"]')).not.toBeNull();
+    expect((container.querySelector('[data-panel-close]') as HTMLElement).style.getPropertyValue('--round-size')).toBe('30px');
+  });
+
 });

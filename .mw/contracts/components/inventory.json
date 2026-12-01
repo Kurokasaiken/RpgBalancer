@@ -1,6 +1,6 @@
 {
   "schema": "plan054-component-inventory/1",
-  "generated_at": "2026-11-21T20:06:39.138Z",
+  "generated_at": "2026-12-01T19:05:19.839Z",
   "strict_files": [
     "src/pages/game-frame-pixi.tsx",
     "src/pages/game-frame.tsx",
@@ -155,6 +155,7 @@
     "src/ui/idleVillage/components/gameFrame/QuestVerdictCard.tsx",
     "src/ui/idleVillage/components/gameFrame/RegionTooltip.tsx",
     "src/ui/idleVillage/components/gameFrame/ResourceReadout.tsx",
+    "src/ui/idleVillage/components/gameFrame/RosterStashPanel.tsx",
     "src/ui/idleVillage/components/gameFrame/TuningPanel.tsx",
     "src/ui/idleVillage/components/gameFrame/VillageBuildingLayers.tsx",
     "src/ui/idleVillage/components/gameFrame/VillageDirectorView.tsx",
@@ -959,7 +960,8 @@
       "tier": 2,
       "root_file": "src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx",
       "scope_files": [
-        "src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx"
+        "src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx",
+        "src/ui/idleVillage/skins/controlsArt.ts"
       ],
       "tier_source": "default"
     },
@@ -1121,7 +1123,6 @@
         "src/ui/idleVillage/components/gameFrame/questSkillCheckWarm.ts",
         "src/ui/idleVillage/components/gameFrame/resolveWorldManifest.ts",
         "src/ui/idleVillage/components/gameFrame/stageZones/solveStageLayout.ts",
-        "src/ui/idleVillage/components/gameFrame/useHudMaterial.ts",
         "src/ui/idleVillage/components/gameFrame/useHudPanels.ts",
         "src/ui/idleVillage/components/gameFrame/useHudScale.ts",
         "src/ui/idleVillage/components/gameFrame/usePanelWhileOpen.ts",
@@ -1156,7 +1157,6 @@
         "src/ui/idleVillage/rosterV2/runHeroLevelUpStaging.ts",
         "src/ui/idleVillage/rosterV2/runStagingOpeningRoster.ts",
         "src/ui/idleVillage/skins/amanuenseSkinConfig.ts",
-        "src/ui/idleVillage/skins/controlsArt.ts",
         "src/ui/idleVillage/skins/dayNightPoiSkinConfig.ts",
         "src/ui/idleVillage/skins/resolveInitialSkin.ts",
         "src/ui/idleVillage/slots/useResidentSlotController.ts",
@@ -2743,6 +2743,16 @@
       "tier_source": "default"
     },
     {
+      "id": "roster-stash-panel",
+      "role": "ui-component",
+      "tier": 2,
+      "root_file": "src/ui/idleVillage/components/gameFrame/RosterStashPanel.tsx",
+      "scope_files": [
+        "src/ui/idleVillage/components/gameFrame/RosterStashPanel.tsx"
+      ],
+      "tier_source": "default"
+    },
+    {
       "id": "sandbox-diagnostics",
       "role": "shared-kernel",
       "tier": 1,
@@ -3165,6 +3175,16 @@
         "src/ui/idleVillage/components/gameFrame/useHeroSheet.tsx"
       ],
       "tier_source": "default"
+    },
+    {
+      "id": "use-hud-material",
+      "role": "shared-kernel",
+      "tier": 1,
+      "root_file": "src/ui/idleVillage/components/gameFrame/useHudMaterial.ts",
+      "scope_files": [
+        "src/ui/idleVillage/components/gameFrame/useHudMaterial.ts"
+      ],
+      "tier_source": "kernel"
     },
     {
       "id": "use-hud-panel-drag",
@@ -3736,10 +3756,10 @@
     }
   ],
   "stats": {
-    "files": 506,
-    "units": 302,
-    "ui_components": 230,
-    "shared_kernels": 72
+    "files": 507,
+    "units": 304,
+    "ui_components": 231,
+    "shared_kernels": 73
   },
-  "content_sha256": "4cf0efd79ede7cbdf7e4ef48142885dd6d39a5cf245ed48f4ca588035531ca19"
+  "content_sha256": "a1612fd3c98cf3026fc302a3f0ba4da18d917ea851d6aef7fd8d720e09d3afae"
 }

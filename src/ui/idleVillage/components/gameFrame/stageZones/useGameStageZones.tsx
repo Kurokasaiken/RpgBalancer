@@ -41,6 +41,7 @@ import { useTranslation } from 'react-i18next';
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
 import { registerOverlay, unregisterOverlay } from '../overlayStack';
 import { getHudZoomFactor } from '../hudScale';
+import { EngravedIcon } from '../engravedIcons';
 import {
   solveStageLayout,
   type PanelResolution,
@@ -442,6 +443,7 @@ export interface StagePanelFrameProps {
  */
 export function StagePanelFrame({ panelId, positioned = true, style, className, zIndex, children }: StagePanelFrameProps) {
   const stage = useGameStage();
+  const { t } = useTranslation('idleVillage');
   const res = stage.layout.panels[panelId];
   const frameRef = useRef<HTMLDivElement>(null);
   const drag = useStagePanelDragClaim(panelId, frameRef, res);
@@ -477,6 +479,42 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
       onPointerDownCapture={drag.onPointerDownCapture}
       onDoubleClickCapture={drag.onDoubleClickCapture}
     >
+      {expanded && res.rect && (
+        /* Free-windows minimize (R-413, Director ruling 2026-12-01 «tieni
+         *  minimizza libero»): collapses the window to a floating tab at its
+         *  own position. Rendered `position: fixed` off the rect so it works
+         *  for self-positioned children too (`positioned={false}`); being a
+         *  <button> it never starts a drag (DRAG_EXCLUDE_SELECTOR). */
+        <button
+          type="button"
+          data-stage-minimize={panelId}
+          aria-label={t('floatingPanel.minimize')}
+          title={t('floatingPanel.minimize')}
+          onClick={(e) => {
+            e.stopPropagation();
+            stage.api.minimize(panelId);
+          }}
+          style={{
+            position: 'fixed',
+            left: res.rect.x + 6,
+            top: res.rect.y + 6,
+            zIndex: 2,
+            width: 20,
+            height: 20,
+            display: 'grid',
+            placeItems: 'center',
+            padding: 0,
+            cursor: 'pointer',
+            color: 'var(--skin-icon-color)',
+            background: 'var(--skin-surface-bg)',
+            border: '1px solid var(--skin-hud-row-filet)',
+            borderRadius: '50%',
+            opacity: 0.75,
+          }}
+        >
+          <EngravedIcon id="cmd-minimize" size={12} />
+        </button>
+      )}
       {typeof children === 'function' ? children(res) : children}
     </div>
   );

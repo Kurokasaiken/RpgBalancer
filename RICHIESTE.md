@@ -1295,7 +1295,7 @@ pannello 400×290 (aspect 1.38). Zona righe ~230px → pitch 36px = **6 righe vi
 
 ## R-413 — Free-windows stage: niente zone/swap/snap, solo docking di default
 
-- **Stato**: in corso
+- **Stato**: in corso — implementazione + witness runtime verdi, in attesa di chiusura Director
 - **Data**: 2026-12-01
 - **Fonte**: Director — *"quando apro i componenti che apro su /game sembrano tipo posizionati in posti specifici, se ce ne sn due aperti si swappano, ecc. … nn m piace questo comportamento. va bene che quando li apro si aprano in un punto specifico d default, ma nn voglio snap e cose del genere. elimina questa logica, voglio solo che c sia una docking zone quando apro un componente: Stash in basso a sinistra, roster in alto a sinistra, quest detail, quest, al centro. Gli altri componenti li scegliamo caso x caso"*
 
@@ -1310,6 +1310,22 @@ pannello 400×290 (aspect 1.38). Zona righe ~230px → pitch 36px = **6 righe vi
 - React surface: `StagePanelFrame` z-index per rank openSeq; `StageStripsLayer` = tab flottanti alla posizione del pannello (no rail); rimosso `StageRejectedToast`; rimosso il gate drag in regime run.
 - Contratto vivo CTR-game-006 INV-1 emendato (Mode B-amend) — la vecchia semantica a zone è ritirata per ruling Director.
 
+### Witness runtime (2026-12-01, headless /game 1440×900 — `scripts/probes/r413-quick-check.mjs`, verdicts in `test-results/r413-free-windows/verdicts.json`, PNG in `test-results/r413-free-windows/witness.png`)
+Tutti e 9 i verdicti VERDI, zero errori pagina:
+- `rosterDockedTopLeft` — rect (24, 92) 320×232;
+- `stashDockedBottomLeft` — rect (24, 568), bottom edge 800 = fondo envelope;
+- `bothExpandedNoSwap` — roster+stash co-espansi, nessuno swap/demotion;
+- `zOrderClickToFront` — click sul roster: z-index 12→13 sopra stash (12);
+- `minimizeHidesPanel` + `minimizeProducesFloatingTab` + `tabAtPanelPositionNoRail` — minimize → frame hidden (non smontato, stato preservato), tab flottante a (24, 92) = posizione del pannello, nessuna rail;
+- `stashUnaffectedByRosterMinimize` — il minimize di un pannello non tocca gli altri.
+
+### Note implementative oneste
+- **Minimize**: nuovo controllo UI — bottone tondo `data-stage-minimize` (EngravedIcon `cmd-minimize`) all'angolo top-left del rect del pannello, `position: fixed` così funziona anche per i pannelli self-positioned (`positioned={false}` come lo stash). Prima NON esisteva alcun controllo minimize nello stage.
+- **Dock bottom-left dello stash**: la correzione chiave è config-first — `naturalHeightPx` dello stash portato da 460 (budget maxHeight dell'era a zone) a 232, l'altezza REALE renderizzata (aspect-driven 1146:831 a larghezza 320, stesso valore già scelto dalla lane R-412 per il roster). Il solver ancorava correttamente ma il clamp anti-scomparsa usava il budget pieno e annullava l'ancora.
+- **Centratura quest/questDetail**: usa il budget `naturalHeightPx` come prima — se il pannello renderizza più corto del budget la centratura verticale visiva è leggermente off. Da ritoccare quando si scelgono i dock caso per caso.
+- Run-regime suspension rimossa per ruling: durante una quest tutti i pannelli restano finestre libere.
+
 ### Non verificato / debito
 - Dock provvisori events/merchant in attesa di scelta Director caso per caso.
 - E2E `gameQuestPlannerLayout.spec.ts` (INV-3) da rilanciare.
+- Il drag della tab minimizzata riespande al drop (reducer) — verificato solo in unit test, non in witness runtime.
