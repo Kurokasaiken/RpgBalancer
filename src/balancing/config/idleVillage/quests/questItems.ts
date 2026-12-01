@@ -144,7 +144,7 @@ const RAW_DEFAULT_QUEST_ITEMS: Record<string, QuestItem> = {
   quest_consumable_talismano: {
     id: 'quest_consumable_talismano',
     labelKey: 'questS1Lab.item.talisman',
-    icon: '🪙',
+    icon: '🎒',
     kind: 'consumable',
     qty: 1,
     engineFlag: 'hasTalismano',

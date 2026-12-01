@@ -82,7 +82,7 @@ const GRID_COLGAP_CQW: number = (63.5 / STASH_BACKDROP_W) * 100;
 const GRID_ROWGAP_CQH: number = (17.5 / STASH_BACKDROP_H) * 100;
 /* Row height is explicit (asset px 122 of 831), not 1fr: the wells are CSS now, so the alcove can sit
  *  lower in the frame, clear of the filters (Director 2026-11-26). */
-const SQUARE_SOCKET_SRC = '/assets/ui/hud-real/controls/square-socket-normal.webp';
+const SQUARE_SOCKET_SRC = '/assets/ui/hud-real/controls/square-socket-ornate.webp';
 
 /* Three rows of five, as the frame shows at rest. */
 const ALCOVE_MIN_SLOTS = 15;

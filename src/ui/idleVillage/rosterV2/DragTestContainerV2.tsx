@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useCallback, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import styles from '../components/DragTestContainer.module.css';
 import { EngravedIcon } from '@/ui/idleVillage/components/gameFrame/engravedIcons';
 import { getFilterStatKeys, getStatDisplayConfig, type FilterStatKey } from '@/ui/idleVillage/config/rosterFilterConfig';
@@ -25,6 +25,7 @@ import { stashFrameFrame } from '@/generated/slicekit/stashFrameFrame';
 import { stashPaintedFrame } from '@/generated/slicekit/stashPaintedFrame';
 import { frameTopRimPx, thinFrameManifest, type SliceKitFrameManifest } from '@/ui/idleVillage/skins/primitives/sliceKitManifest';
 import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
+import { RosterStashPanel } from '@/ui/idleVillage/components/gameFrame/RosterStashPanel';
 
 /* PLAN-127 slice-kit frame candidates: the roster HUD plaque uses the
  *  reusable Stash frame (`stash-frame`) by default. `?frame=` can still pick
@@ -261,6 +262,8 @@ function DragTestContainerV2({
   const { t } = useTranslation('idleVillage');
   // V2: the compact roster is a HUD plaque (same material as the other HUD pieces), not a bezel on its own fill.
   const hudSurface = useWanderlustSkin && isCompact;
+  const rosterStashOverride = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('rosterstash') : null;
+  const useRosterStashShell = hudSurface && rosterStashOverride !== '0';
   /** Rendered row height; the list pitch adds the inter-row gap below. */
   const itemPitchPx = isCompact ? 34 : cardVariant === 'horizontal' ? 80 : 140;
   const isMateric = useMatericSkin();
@@ -928,7 +931,7 @@ function DragTestContainerV2({
   // fill, shadow or `overflow: hidden` (the border painted grey over the bronze band, and the
   // overflow clipped the plaque's shadow).
   const wrapperClassName = hudSurface
-    ? ['relative', isInlineLayout && (isCompact ? 'p-(--skin-roster-compact-plaque-clearance)' : 'p-(--skin-hud-plaque-clearance)'), className].filter(Boolean).join(' ')
+    ? ['relative', isInlineLayout && (isCompact ? (useRosterStashShell ? undefined : 'p-(--skin-roster-compact-plaque-clearance)') : 'p-(--skin-hud-plaque-clearance)'), className].filter(Boolean).join(' ')
     : [
     'relative',
     isInlineLayout && 'rounded-2xl border border-white/10 bg-black/25 p-3 shadow-[0_15px_30px_rgba(0,0,0,0.4)]',
@@ -1148,6 +1151,152 @@ function DragTestContainerV2({
     };
   }, [isDragging, FALLBACK_POINTER_ID]);
 
+  const rosterDragHandleProps: HTMLAttributes<HTMLDivElement> & Record<string, unknown> = {
+    onPointerDown: (event) => {
+      if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
+      handlePointerDown(event);
+    },
+    onMouseDown: (event) => {
+      if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
+      handleMouseDown(event);
+    },
+    onDoubleClick: (event) => {
+      if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
+      livePositionRef.current = { x: 0, y: 0 };
+      setPosition({ x: 0, y: 0 });
+    },
+    title: componentId ? t('gameFrame.panel.dragHint') : undefined,
+    style: { touchAction: 'none' },
+    'data-testid': 'roster-drag-handle',
+    'data-roster-handle-state': isDragging ? 'dragging' : 'idle',
+  };
+
+  const rosterControls = (
+          <div className={isCompact ? 'flex min-w-0 items-center gap-(--skin-hud-control-gap)' : 'flex items-center gap-1'} data-hud-controls={isCompact ? '' : undefined} data-collapsed={isCompact && isRosterCollapsed ? '' : undefined} style={isCompact ? { ['--round-size' as string]: 'var(--skin-roster-compact-control-size)' } : undefined}>
+            <span data-testid="resident-count" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>{sortedResidents.length}/{residents.length}</span>
+            {/* INV:drag-test-container-v2.INV-1 — the native select is stretched
+                over the whole pill (see skinScope.css) so every point of the
+                visible control opens the picker; the value text is rendered by
+                the replica span since the select itself is transparent. */}
+            <label data-ctl="round" data-state={filters.status !== 'all' ? 'selected' : undefined} title={t(`gameFrame.roster.filter.${filters.status}`)}>
+              <EngravedIcon id="cmd-filter" className="h-3 w-3 shrink-0" />
+              <span data-roster-pill-value aria-hidden="true">
+                {t(`gameFrame.roster.filter.${filters.status}`)}
+              </span>
+              <select
+                value={filters.status}
+                onChange={(e) => handleStatusChange(e.target.value as FilterOptions['status'])}
+                aria-label={t('gameFrame.roster.filter.ariaLabel')}
+                data-testid="roster-filter-select"
+              >
+                <option value="all">{t('gameFrame.roster.filter.all')}</option>
+                <option value="heroes">{t('gameFrame.roster.filter.heroes')}</option>
+                <option value="injured">{t('gameFrame.roster.filter.injured')}</option>
+                <option value="available">{t('gameFrame.roster.filter.available')}</option>
+                <option value="exhausted">{t('gameFrame.roster.filter.exhausted')}</option>
+                <option value="away">{t('gameFrame.roster.filter.away')}</option>
+                <option value="dead">{t('gameFrame.roster.filter.dead')}</option>
+              </select>
+            </label>
+
+            {/* Ordering control: restores the V1 surface — the four rosterSortConfig
+                modes plus dynamic statSnapshot stats, applied after status filtering
+                and inside the hero/active/blocked groups. */}
+            <label data-ctl="round" data-state={sortSelection ? 'selected' : undefined} title={sortSelectionLabel}>
+              <EngravedIcon id="cmd-menu" className="h-3 w-3 shrink-0" />
+              <span data-roster-pill-value aria-hidden="true">{sortSelectionLabel}</span>
+              <select
+                value={sortSelection}
+                onChange={(e) => {
+                  const value = e.target.value as typeof sortSelection;
+                  setSortSelection(value);
+                  diagnostics.info('sort_changed', {
+                    sortSelection: value,
+                    timestamp: Date.now(),
+                    location: 'DragTestContainerV2',
+                    payload: { sortSelection: value },
+                  }, ['filter', 'change']);
+                }}
+                aria-label={t('gameFrame.roster.sort.ariaLabel')}
+                data-testid="roster-stat-sort-select"
+              >
+                <option value="">{t('gameFrame.roster.sort.placeholder')}</option>
+                {getRosterSortModes().map((mode) => (
+                  <option key={mode.mode} value={mode.mode}>{t(mode.labelKey, mode.label)}</option>
+                ))}
+                {getFilterStatKeys().map((stat) => (
+                  <option key={stat} value={`stat:${stat}`}>{getStatDisplayConfig(stat).label}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={() => setStatSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'))}
+              disabled={!sortSelection.startsWith('stat:')}
+              data-ctl="round"
+              aria-label={statSortDirection === 'asc' ? t('gameFrame.roster.sort.asc') : t('gameFrame.roster.sort.desc')}
+              data-testid="roster-stat-sort-direction"
+            >
+              <EngravedIcon id="cmd-sort" className="h-3.5 w-3.5" />
+            </button>
+
+            {headerControls}
+            {!useRosterStashShell && onClose && (
+              <button type="button" onClick={onClose} data-ctl="round" data-panel-close="" aria-label={t('gameFrame.panels.close')} title={t('gameFrame.panels.close')} data-keep="">
+                <EngravedIcon id="cmd-close" className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+  );
+
+  const rosterList = (
+    <>
+        <div
+          ref={listRef}
+          className={listWrapperClassName}
+          style={{
+            position: useRosterStashShell ? 'absolute' : undefined,
+            inset: useRosterStashShell ? 0 : undefined,
+            maxHeight: useRosterStashShell ? 'none' : isRosterCollapsed ? 0 : listVisibleHeightPx,
+            opacity: isRosterCollapsed ? 0 : 1,
+            overflowY: isRosterCollapsed ? 'hidden' : 'auto',
+            overflowX: 'hidden',
+            /* The engraved band overlays this gutter — overlay scrollbars
+             *  reserve nothing, so pad it explicitly (PLAN-125 Fase 7a). */
+            paddingRight: 18,
+            visibility: isRosterCollapsed ? 'hidden' : 'visible',
+            pointerEvents: isRosterCollapsed ? 'none' : 'auto',
+            marginTop: isRosterCollapsed ? 0 : undefined,
+          }}
+          aria-hidden={isRosterCollapsed || undefined}
+          onScroll={virtualConfig.onScroll}
+          data-resident-count={sortedResidents.length}
+          data-virtualized={shouldVirtualize}
+          data-hud-scroll-band=""
+        >
+            {filteredResidents.length === 0 ? (
+              <div className="py-8 text-center text-sm italic text-slate-400">
+                Nessun residente corrisponde ai filtri selezionati
+              </div>
+            ) : shouldVirtualize ? (
+              // Virtualized rendering for large rosters
+              <div style={{ height: virtualConfig.totalHeight, position: 'relative' }}>
+                {visibleResidents.map((resident, index) => {
+                  const actualIndex = virtualConfig.startIndex + index;
+                  return renderVirtualizedResident(resident, actualIndex);
+                })}
+              </div>
+            ) : (
+              // Standard rendering for small rosters
+              sortedResidents.map((resident) => renderResidentCard(resident))
+            )}
+        </div>
+        {/* Shared engraved scroll band (PLAN-125 Fase 7a): sibling overlay on
+         *  the list's right gutter — the list keeps its real scroll. */}
+        <HudScrollBand scrollRef={listRef} />
+    </>
+  );
+
   return (
     <section 
       ref={containerRef}
@@ -1234,7 +1383,7 @@ function DragTestContainerV2({
         </div>
       )}
       {hudSurface ? (
-        <>
+        !useRosterStashShell && <>
           <HudPlaque shape="field" tone="enamel" aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
             {null}
           </HudPlaque>
@@ -1253,8 +1402,19 @@ function DragTestContainerV2({
        *  scales with the `?frame=` weight. */}
       <div
         className={`relative z-10 ${isCompact ? (isRosterCollapsed ? 'px-(--skin-hud-panel-padding) py-1.5' : 'space-y-(--skin-roster-compact-stack-gap) p-(--skin-roster-compact-panel-padding)') : `space-y-4 ${useWanderlustSkin ? 'p-6' : 'p-4'}`} ${isRosterCollapsed ? 'overflow-hidden' : ''}`.trim()}
-        style={hudSurface ? { paddingTop: `calc(var(${isCompact ? '--skin-roster-compact-frame-top' : '--skin-hud-frame-top'}) + ${panelFrameTopRim}px)` } : undefined}
+        style={useRosterStashShell ? { padding: 0 } : hudSurface ? { paddingTop: `calc(var(${isCompact ? '--skin-roster-compact-frame-top' : '--skin-hud-frame-top'}) + ${panelFrameTopRim}px)` } : undefined}
       >
+        {useRosterStashShell ? (
+          <RosterStashPanel
+            title={t('gameFrame.roster.title')}
+            controls={rosterControls}
+            onClose={onClose}
+            dragHandleProps={rosterDragHandleProps}
+          >
+            {rosterList}
+          </RosterStashPanel>
+        ) : (
+          <>
         {useWanderlustSkin && !isCompact && (
           <div 
             className="block h-px mx-2 mb-5"
@@ -1265,101 +1425,12 @@ function DragTestContainerV2({
         )}
         <div
           className={`${isCompact ? 'flex flex-nowrap items-center justify-between gap-(--skin-hud-stack-gap)' : 'flex flex-wrap items-center justify-between gap-2'} ${componentId ? 'cursor-grab active:cursor-grabbing' : ''}`}
-          onPointerDown={(event) => {
-            if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
-            handlePointerDown(event);
-          }}
-          onMouseDown={(event) => {
-            if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
-            handleMouseDown(event);
-          }}
-          onDoubleClick={(event) => {
-            if ((event.target as HTMLElement).closest('button, select, input, label, a')) return;
-            livePositionRef.current = { x: 0, y: 0 };
-            setPosition({ x: 0, y: 0 });
-          }}
-          title={componentId ? t('gameFrame.panel.dragHint') : undefined}
-          style={{ touchAction: 'none' }}
-          data-testid="roster-drag-handle"
-          data-roster-handle-state={isDragging ? 'dragging' : 'idle'}
+          {...rosterDragHandleProps}
         >
           <div className={_headerTextClassName} style={useWanderlustSkin && isCompact ? HUD_TITLE_STYLE : undefined}>
             <span style={useWanderlustSkin ? { fontFamily: 'var(--wl-font-display, "Marcellus", "Trajan Pro", serif)' } : {}}>{t('gameFrame.roster.title')}</span>
           </div>
-          <div className={isCompact ? 'flex min-w-0 items-center gap-(--skin-hud-control-gap)' : 'flex items-center gap-1'} data-hud-controls={isCompact ? '' : undefined} data-collapsed={isCompact && isRosterCollapsed ? '' : undefined} style={isCompact ? { ['--round-size' as string]: 'var(--skin-roster-compact-control-size)' } : undefined}>
-            {/* INV:drag-test-container-v2.INV-1 — the native select is stretched
-                over the whole pill (see skinScope.css) so every point of the
-                visible control opens the picker; the value text is rendered by
-                the replica span since the select itself is transparent. */}
-            <label data-ctl="round" data-state={filters.status !== 'all' ? 'selected' : undefined} title={t(`gameFrame.roster.filter.${filters.status}`)}>
-              <EngravedIcon id="cmd-filter" className="h-3 w-3 shrink-0" />
-              <span data-roster-pill-value aria-hidden="true">
-                {t(`gameFrame.roster.filter.${filters.status}`)}
-              </span>
-              <select
-                value={filters.status}
-                onChange={(e) => handleStatusChange(e.target.value as FilterOptions['status'])}
-                aria-label={t('gameFrame.roster.filter.ariaLabel')}
-                data-testid="roster-filter-select"
-              >
-                <option value="all">{t('gameFrame.roster.filter.all')}</option>
-                <option value="heroes">{t('gameFrame.roster.filter.heroes')}</option>
-                <option value="injured">{t('gameFrame.roster.filter.injured')}</option>
-                <option value="available">{t('gameFrame.roster.filter.available')}</option>
-                <option value="exhausted">{t('gameFrame.roster.filter.exhausted')}</option>
-                <option value="away">{t('gameFrame.roster.filter.away')}</option>
-                <option value="dead">{t('gameFrame.roster.filter.dead')}</option>
-              </select>
-            </label>
-
-            {/* Ordering control: restores the V1 surface — the four rosterSortConfig
-                modes plus dynamic statSnapshot stats, applied after status filtering
-                and inside the hero/active/blocked groups. */}
-            <label data-ctl="round" data-state={sortSelection ? 'selected' : undefined} title={sortSelectionLabel}>
-              <EngravedIcon id="cmd-menu" className="h-3 w-3 shrink-0" />
-              <span data-roster-pill-value aria-hidden="true">{sortSelectionLabel}</span>
-              <select
-                value={sortSelection}
-                onChange={(e) => {
-                  const value = e.target.value as typeof sortSelection;
-                  setSortSelection(value);
-                  diagnostics.info('sort_changed', {
-                    sortSelection: value,
-                    timestamp: Date.now(),
-                    location: 'DragTestContainerV2',
-                    payload: { sortSelection: value },
-                  }, ['filter', 'change']);
-                }}
-                aria-label={t('gameFrame.roster.sort.ariaLabel')}
-                data-testid="roster-stat-sort-select"
-              >
-                <option value="">{t('gameFrame.roster.sort.placeholder')}</option>
-                {getRosterSortModes().map((mode) => (
-                  <option key={mode.mode} value={mode.mode}>{t(mode.labelKey, mode.label)}</option>
-                ))}
-                {getFilterStatKeys().map((stat) => (
-                  <option key={stat} value={`stat:${stat}`}>{getStatDisplayConfig(stat).label}</option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              onClick={() => setStatSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'))}
-              disabled={!sortSelection.startsWith('stat:')}
-              data-ctl="round"
-              aria-label={statSortDirection === 'asc' ? t('gameFrame.roster.sort.asc') : t('gameFrame.roster.sort.desc')}
-              data-testid="roster-stat-sort-direction"
-            >
-              <EngravedIcon id="cmd-sort" className="h-3.5 w-3.5" />
-            </button>
-
-            {headerControls}
-            {onClose && (
-              <button type="button" onClick={onClose} data-ctl="round" data-panel-close="" aria-label={t('gameFrame.panels.close')} title={t('gameFrame.panels.close')} data-keep="">
-                <EngravedIcon id="cmd-close" className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+          {rosterControls}
         </div>
 
         {/* Engraved rule under the title — the mockups' divider grammar
@@ -1405,47 +1476,9 @@ function DragTestContainerV2({
          *  the whole card set every frame for 350ms = the residual jank the
          *  Director still saw), hidden+inert while folded so focus and
          *  scroll can't reach it. */}
-        <div
-          ref={listRef}
-          className={listWrapperClassName}
-          style={{
-            maxHeight: isRosterCollapsed ? 0 : listVisibleHeightPx,
-            opacity: isRosterCollapsed ? 0 : 1,
-            overflowY: isRosterCollapsed ? 'hidden' : 'auto',
-            overflowX: 'hidden',
-            /* The engraved band overlays this gutter — overlay scrollbars
-             *  reserve nothing, so pad it explicitly (PLAN-125 Fase 7a). */
-            paddingRight: 18,
-            visibility: isRosterCollapsed ? 'hidden' : 'visible',
-            pointerEvents: isRosterCollapsed ? 'none' : 'auto',
-            marginTop: isRosterCollapsed ? 0 : undefined,
-          }}
-          aria-hidden={isRosterCollapsed || undefined}
-          onScroll={virtualConfig.onScroll}
-          data-resident-count={sortedResidents.length}
-          data-virtualized={shouldVirtualize}
-          data-hud-scroll-band=""
-        >
-            {filteredResidents.length === 0 ? (
-              <div className="py-8 text-center text-sm italic text-slate-400">
-                Nessun residente corrisponde ai filtri selezionati
-              </div>
-            ) : shouldVirtualize ? (
-              // Virtualized rendering for large rosters
-              <div style={{ height: virtualConfig.totalHeight, position: 'relative' }}>
-                {visibleResidents.map((resident, index) => {
-                  const actualIndex = virtualConfig.startIndex + index;
-                  return renderVirtualizedResident(resident, actualIndex);
-                })}
-              </div>
-            ) : (
-              // Standard rendering for small rosters
-              sortedResidents.map((resident) => renderResidentCard(resident))
-            )}
-        </div>
-        {/* Shared engraved scroll band (PLAN-125 Fase 7a): sibling overlay on
-         *  the list's right gutter — the list keeps its real scroll. */}
-        <HudScrollBand scrollRef={listRef} />
+          {rosterList}
+          </>
+        )}
       </div>
     </section>
   );

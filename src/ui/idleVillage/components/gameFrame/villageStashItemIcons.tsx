@@ -39,12 +39,16 @@ const ICON_TO_ASSET: Record<string, string> = {
   ),
   /* R-367 (Director 2026-11-24): the questItems emoji catalog wears painted
    *  item cut-outs too — no engraved fallback left in the wells. */
+  /* Mockup-extracted painted cut-outs (Director stash mockup 2026-12-01):
+   *  the wells' real item art — flask-green=essenza, satchel=talismano,
+   *  dirk=lama, aegis=egida. `🪙` stays coin for lucky_coin; talismano wears `🎒`. */
   '🐎': '/assets/ui/hud-real/stash-icons/item-horse-128.webp',
-  '🗡️': '/assets/ui/hud-real/stash-icons/item-dagger-128.webp',
-  '🛡️': '/assets/ui/hud-real/stash-icons/item-shield-128.webp',
+  '🗡️': '/assets/ui/hud-real/stash-icons/item-dirk-128.webp',
+  '🛡️': '/assets/ui/hud-real/stash-icons/item-aegis-128.webp',
   '🚩': '/assets/ui/hud-real/stash-icons/item-flag-128.webp',
-  '🧪': '/assets/ui/hud-real/stash-icons/item-vial-128.webp',
+  '🧪': '/assets/ui/hud-real/stash-icons/item-flask-green-128.webp',
   '🪙': '/assets/ui/hud-real/stash-icons/item-coin-128.webp',
+  '🎒': '/assets/ui/hud-real/stash-icons/item-satchel-128.webp',
 };
 
 /**
