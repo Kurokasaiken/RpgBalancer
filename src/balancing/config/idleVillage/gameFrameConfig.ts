@@ -721,6 +721,20 @@ const gameFrameStageZonesSchema = z.object({
       /** Stack-fit test and the rendered `max-height` budget. */
       minHeightPx: z.number().positive(),
       naturalHeightPx: z.number().positive(),
+      /**
+       * Free-windows docking (Director ruling 2026-12-01: «docking zone quando
+       * apro un componente» — no snap, no zone swap): where the panel spawns
+       * when it has no committed drag placement yet. The user can then drag
+       * it anywhere; the committed placement always wins over the dock.
+       */
+      dock: z
+        .object({
+          anchor: z.enum(['top-left', 'bottom-left', 'center', 'top-right', 'bottom-right']),
+          /** Extra px offset applied after anchoring (signed). */
+          offsetXPx: z.number().optional(),
+          offsetYPx: z.number().optional(),
+        })
+        .optional(),
     }),
   ),
 });
@@ -1161,6 +1175,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         naturalWidthPx: 320,
         minHeightPx: 220,
         naturalHeightPx: 240,
+        dock: { anchor: 'top-left' },
       },
       villageStash: {
         zone: 'leftWing',
@@ -1176,6 +1191,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
          *  the R-363 detail card — the zone cap still decides at small
          *  viewports. */
         naturalHeightPx: 460,
+        dock: { anchor: 'bottom-left' },
       },
       events: {
         zone: 'rightWing',
@@ -1187,6 +1203,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         naturalWidthPx: 300,
         minHeightPx: 240,
         naturalHeightPx: 520,
+        dock: { anchor: 'top-right' },
       },
       merchant: {
         zone: 'rightWing',
@@ -1198,6 +1215,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         naturalWidthPx: 360,
         minHeightPx: 240,
         naturalHeightPx: 420,
+        dock: { anchor: 'bottom-right' },
       },
       questDetail: {
         zone: 'centerStage',
@@ -1209,6 +1227,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         naturalWidthPx: 680,
         minHeightPx: 300,
         naturalHeightPx: 520,
+        dock: { anchor: 'center' },
       },
       /* PLAN-043 WS-5: the expedition forecast lives INSIDE the planner —
        *  the pinned right column of `questDetail` (QuestExpeditionDetail
@@ -1228,6 +1247,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         naturalWidthPx: 820,
         minHeightPx: 400,
         naturalHeightPx: 600,
+        dock: { anchor: 'center' },
       },
       heroSheet: {
         zone: 'rightWing',

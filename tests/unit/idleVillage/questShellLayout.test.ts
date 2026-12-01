@@ -20,16 +20,14 @@ import { initStageZones, stageZonesReducer } from '@/ui/idleVillage/components/g
 const cfg = DEFAULT_GAME_FRAME_CONFIG.questWindow.cluster;
 const stageCfg = DEFAULT_GAME_FRAME_CONFIG.stageZones;
 
-/** The envelope the run regime actually hands the cluster at this viewport. */
+/** The envelope the free-windows stage hands the cluster at this viewport
+ *  (R-413: no run regime — `clusterEnvelope` is always computed). */
 const envelopeAt = (w: number, h: number): QuestClusterRect => {
-  let state = initStageZones(stageCfg, { w, h }, 'generic');
+  let state = initStageZones(stageCfg, { w, h });
   state = stageZonesReducer(stageCfg, state, { type: 'OPEN', panelId: 'quest' });
-  expect(state.regime).toBe('run');
   const layout = solveStageLayout(stageCfg, {
     viewport: state.viewport,
-    regime: state.regime,
     occupancy: state.occupancy,
-    collapsed: state.collapsed,
     intent: { placements: state.placements, userCenterX: state.userCenterX },
   });
   expect(layout.clusterEnvelope).not.toBeNull();
