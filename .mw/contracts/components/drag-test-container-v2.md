@@ -64,9 +64,10 @@ invariants:
     source_ref: R-405
     statement: >-
       Il roster compatto deve occupare un footprint ridotto vicino allo Stash senza diventare una feritoia:
-      la finestra lista default mostra esattamente quattro righe compatte (4×34px + 3 gap da 2px = 142px)
-      prima dello scroll. Righe, portrait e barre possono compattarsi, ma la hit-area della riga resta sopra
-      il minimo interattivo di 32px.
+      almeno 3-4 righe sempre visibili, hit-area riga sopra il minimo interattivo di 32px.
+      Emendamento R-407 (Director 2026-12-01 «meno spazio vuoto, denso»): il chrome interno si compatta
+      (token `--skin-roster-compact-panel-padding/frame-top/stack-gap`, divisore-titlesep a costo zero)
+      e la finestra lista default sale a esattamente cinque righe compatte (5×34px + 4 gap da 2px = 178px).
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
 ---

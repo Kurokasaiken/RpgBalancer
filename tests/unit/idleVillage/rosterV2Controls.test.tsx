@@ -255,16 +255,17 @@ describe('DragTestContainerV2 header controls', () => {
   });
 
 
-  // INV:drag-test-container-v2.INV-5 — R-405: the compact roster's default
-  // scroll window is exactly four compact rows (4·34 + 3·2 = 142px): small
-  // footprint, but never a one/two-row peephole.
-  it('compact density caps the default list at exactly four visible residents', () => {
+  // INV:drag-test-container-v2.INV-5 — R-405 asked ≥3-4 visible residents;
+  // R-407 (Director 2026-12-01 «meno spazio vuoto, denso») packed the chrome
+  // and grew the default scroll window to exactly five compact rows
+  // (5·34 + 4·2 = 178px): dense like the stash, never a peephole.
+  it('compact density sizes the default list at exactly five visible residents', () => {
     const { container } = render(
       <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
       { wrapper: WRAPPER },
     );
 
     const list = container.querySelector('[data-resident-count]') as HTMLElement;
-    expect(list.style.maxHeight).toBe('142px');
+    expect(list.style.maxHeight).toBe('178px');
   });
 });

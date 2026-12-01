@@ -1168,3 +1168,14 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — contratti `drag-test-container-v2` (INV-6) e `hud-plaque` (INV-2), test regressione `hudPlaque.test.tsx`, evidenza in `test-results/roster-nocorners-r406/`.
 **Implementazione (2026-12-01):** gate `recess` ripristinato in `HudPlaque.tsx` (pin+hairline solo su recess; nessuna surface usa recess → spariscono ovunque); manifest `stashFrameNoCorners` derivato nel roster senza editare il generato. Edge tile e gemme di metà lato invariate.
 **Evidenza:** witness headless `/game` in `test-results/roster-nocorners-r406/`: 4 righe visibili, frameImages 8→4, zero errori pagina entrambe le viewport; zoom angoli prima/dopo senza pin; board `before-after-board.png`. Test `hudPlaque` PASS, rosterV2 8/9 (solo debito preesistente), `build:check` PASS.
+
+
+## R-407 — Roster: denso, meno spazio vuoto
+
+**Richiesta (verbatim, 2026-12-01):** *"adesso che abbiamo tutto questo spazio libero: prova a farlo + connesso"* — chiarimento Director: *"intendevo meno spazio vuoto, denso"*.
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Lettura:** dopo R-405/R-406 il roster compatto aveva vuoti interni misurati (30px sotto la lista, 15-23px intorno al divisore, padding generosi). La densità si ottiene compattando il chrome interno e usando lo spazio recuperato per contenuto: la finestra lista sale da 4 a 5 righe visibili, coerente con il vincolo originale «almeno 3 o 4 pg». Non si tocca il `scrollbar-gutter` blindato né il divisore-diamante battezzato (reso a costo layout zero).
+**Documentation Impact:** REQUIRED — emendamento INV-5 in `drag-test-container-v2`, token skin roster-scoped, evidenza in `test-results/roster-dense-r407/`.
+**Implementazione (2026-12-01):** token `--skin-roster-compact-panel-padding` (4px 8px), `--skin-roster-compact-frame-top` (4px), `--skin-roster-compact-stack-gap` (5px); titlesep a height 0 con overflow visibile; finestra lista 142→178px = 5 righe esatte. Lisetta attenuata 0.35 è semantica `unavailable` legittima, non un difetto.
+**Evidenza:** witness headless `/game` in `test-results/roster-dense-r407/`: 5 righe visibili entrambe le viewport, zero errori pagina, giunzione stash senza collisione, board `dense-board.png`.

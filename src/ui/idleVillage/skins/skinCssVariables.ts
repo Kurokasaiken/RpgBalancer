@@ -408,6 +408,12 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
   '--skin-roster-compact-row-portrait-size': '28px',
   '--skin-roster-compact-row-name-line-height': '1.15',
   '--skin-roster-compact-row-stat-line-height': '1',
+  /* R-407 (Director 2026-12-01 «meno spazio vuoto, denso»): roster-only chrome
+   * packing — tighter panel padding/frame clearance/stack rhythm than the
+   * shared HUD tokens so the freed space goes to list rows. */
+  '--skin-roster-compact-panel-padding': '4px 8px',
+  '--skin-roster-compact-frame-top': '4px',
+  '--skin-roster-compact-stack-gap': '5px',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',

@@ -294,7 +294,7 @@ function DragTestContainerV2({
   const isRosterCollapsed = false as boolean;
   const isInlineLayout = layout === 'inline';
   const isGridLayout = layout === 'grid';
-  const listMaxHeightPx = listMaxHeight ?? (isCompact ? 142 : isInlineLayout ? 184 : 400);
+  const listMaxHeightPx = listMaxHeight ?? (isCompact ? 178 : isInlineLayout ? 184 : 400);
   /* Inter-row gap in the list — must match `listWrapperClassName`
    *  (`space-y-(--skin-roster-compact-row-gap)` compact / `space-y-2` otherwise).
    *  Measured: the compact card renders 34px tall, gap 2 → row pitch 36. */
@@ -1251,8 +1251,8 @@ function DragTestContainerV2({
        *  manifest's rim reach (`frameTopRimPx`) — not a hand constant, it
        *  scales with the `?frame=` weight. */}
       <div
-        className={`relative z-10 ${isCompact ? (isRosterCollapsed ? 'px-(--skin-hud-panel-padding) py-1.5' : 'space-y-(--skin-hud-stack-gap) p-(--skin-hud-panel-padding)') : `space-y-4 ${useWanderlustSkin ? 'p-6' : 'p-4'}`} ${isRosterCollapsed ? 'overflow-hidden' : ''}`.trim()}
-        style={hudSurface ? { paddingTop: `calc(var(--skin-hud-frame-top) + ${panelFrameTopRim}px)` } : undefined}
+        className={`relative z-10 ${isCompact ? (isRosterCollapsed ? 'px-(--skin-hud-panel-padding) py-1.5' : 'space-y-(--skin-roster-compact-stack-gap) p-(--skin-roster-compact-panel-padding)') : `space-y-4 ${useWanderlustSkin ? 'p-6' : 'p-4'}`} ${isRosterCollapsed ? 'overflow-hidden' : ''}`.trim()}
+        style={hudSurface ? { paddingTop: `calc(var(${isCompact ? '--skin-roster-compact-frame-top' : '--skin-hud-frame-top'}) + ${panelFrameTopRim}px)` } : undefined}
       >
         {useWanderlustSkin && !isCompact && (
           <div 
@@ -1364,7 +1364,7 @@ function DragTestContainerV2({
         {/* Engraved rule under the title — the mockups' divider grammar
          *  (line · diamond · line), Director 2026-11-21 depth pass. */}
         {useWanderlustSkin && (
-          <div data-skin="titlesep" aria-hidden style={{ margin: '1px 0 0' }}>
+          <div data-skin="titlesep" aria-hidden style={{ margin: '1px 0 0', height: 0, overflow: 'visible', transform: 'translateY(-4px)' }}>
             <span style={{ color: 'var(--skin-titlesep-diamond-color)', textShadow: 'var(--skin-titlesep-diamond-glow)', fontSize: 7, lineHeight: 1 }}>◆</span>
           </div>
         )}
