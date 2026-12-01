@@ -129,9 +129,14 @@ export const HudPlaque: React.FC<HudPlaqueProps> = ({ shape = 'panel', as: Tag =
           )}
           <path d={d} fill={`url(#${isField ? 'vq' : 'lq'}-${uid})`} style={{ fillOpacity: 'var(--skin-hud-lacquer-alpha)' }} />
           <path d={d} fill={`url(#gr-${uid})`} style={{ opacity: 'var(--skin-hud-grain-alpha)' }} />
+          {shape === 'recess' && size && (
             <>
               {/* incised hairline on the chamfered field edge + a brass pin on
-               *  each inner corner — echoes the frame's diagonal cuts/gems. */}
+               *  each inner corner — echoes the frame's diagonal cuts/gems.
+               *  R-406: this fragment must stay gated on `recess` — a merge
+               *  regression (00cd031d2) dropped the guard and every plaque
+               *  shape painted the pins («i punti ai 4 angoli» the Director
+               *  ordered removed, 2026-12-01). */}
               <path d={d} fill="none" style={{ stroke: 'var(--skin-hud-brass-low)' }} strokeWidth={1} opacity={0.55} />
               {[
                 [RECESS_INSET + RECESS_CUT / 2, RECESS_INSET + RECESS_CUT / 2],
@@ -143,6 +148,7 @@ export const HudPlaque: React.FC<HudPlaqueProps> = ({ shape = 'panel', as: Tag =
                   style={{ fill: 'var(--skin-hud-brass-hi)', stroke: 'var(--skin-hud-brass-foot)' }} strokeWidth={0.75} />
               ))}
             </>
+          )}
           {!bare && !isField && (<g clipPath={`url(#in-${uid})`}>
           <path d={d} fill={`url(#lq-${uid})`} style={{ fillOpacity: 'var(--skin-hud-lacquer-alpha)' }} />
             <path d={d} fill="none" stroke={`url(#hl-${uid})`} strokeWidth={2 * (BAND_PX + 3)} />

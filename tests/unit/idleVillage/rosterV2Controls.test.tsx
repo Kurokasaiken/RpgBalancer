@@ -239,6 +239,8 @@ describe('DragTestContainerV2 header controls', () => {
   // INV:drag-test-container-v2.INV-4 — the compact HUD plaque owns the
   // reusable Stash slice-kit frame (`stash-frame`), with the PLAN-127 emerald
   // frames available only through the explicit `?frame=` comparison override.
+  // R-406: the four corner pieces are dropped on the roster — edges and
+  // midpoint gems stay, zero corner art renders.
   it('compact HUD roster mounts the reusable Stash slice-kit frame', () => {
     const { container } = render(
       <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
@@ -248,7 +250,7 @@ describe('DragTestContainerV2 header controls', () => {
     const frame = container.querySelector('[data-frame-manifest="stash-frame"]');
     expect(frame).not.toBeNull();
     expect(container.querySelector('[data-frame-manifest="panel-frame7"]')).toBeNull();
-    expect(frame?.querySelectorAll('img[src*="stash-frame/corner-"]')).toHaveLength(4);
+    expect(frame?.querySelectorAll('img[src*="stash-frame/corner-"]')).toHaveLength(0);
     expect(frame?.querySelectorAll('img[src*="stash-frame/gem-"]')).toHaveLength(4);
   });
 

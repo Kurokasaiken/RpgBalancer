@@ -1157,3 +1157,14 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — contratto `drag-test-container-v2`, test/invarianti densità, evidenza runtime headless.
 **Implementazione (2026-12-01):** roster compatto portato a righe da 34px + gap 2px (pitch 36px) e finestra lista default 142px = esattamente 4 PG visibili; portrait 28px, barre `xs`, token roster-scoped `--skin-roster-compact-*` senza toccare i token generici usati da event ledger/hero sheet/resource readout. Stage roster: natural width 320px, natural height 240px/min 220px; in stack con Stash resta allineato alla larghezza della leftWing. Virtualizzazione allineata al pitch completo riga+gap.
 **Evidenza:** witness headless `/game` in `test-results/roster-compact-r405/`: roster 400×292→400×238 a 1440×900 e 260×292→260×238 a 1280×800; 4 righe visibili, 5ª/6ª clipped, zero errori pagina; board `roster-compact-before-after-board.png`. `build:check` PASS; test rosterV2 8/9 con solo debito preesistente `resident-count`; `closure:lint` rosso per lane/debito parallelo preesistente.
+
+
+## R-406 — Roster: togliere i punti ai 4 angoli
+
+**Richiesta (verbatim, 2026-12-01):** *"la prima cosa che t ho chiesto è stata togliere i punti ai 4 angoli, occupano troppo spazio e nn va bene"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Lettura:** i "punti" sono due elementi distinti: (1) i pin ottone ai 4 angoli interni — resi globali per un bug di merge che ha rimosso il gate `shape === 'recess'` in HudPlaque — e (2) i corner piece ornate del frame slice-kit che sporgono oltre la placca. Entrambi rimossi sul roster; la fix del gate ripristina l'intento originale del design su tutte le placche.
+**Documentation Impact:** REQUIRED — contratti `drag-test-container-v2` (INV-6) e `hud-plaque` (INV-2), test regressione `hudPlaque.test.tsx`, evidenza in `test-results/roster-nocorners-r406/`.
+**Implementazione (2026-12-01):** gate `recess` ripristinato in `HudPlaque.tsx` (pin+hairline solo su recess; nessuna surface usa recess → spariscono ovunque); manifest `stashFrameNoCorners` derivato nel roster senza editare il generato. Edge tile e gemme di metà lato invariate.
+**Evidenza:** witness headless `/game` in `test-results/roster-nocorners-r406/`: 4 righe visibili, frameImages 8→4, zero errori pagina entrambe le viewport; zoom angoli prima/dopo senza pin; board `before-after-board.png`. Test `hudPlaque` PASS, rosterV2 8/9 (solo debito preesistente), `build:check` PASS.

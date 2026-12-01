@@ -33,8 +33,17 @@ import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
 type PanelFrameId = 'stash' | 'authored' | 'thin' | 'frame6thin';
 const panelFrame7Thin = thinFrameManifest(panelFrame7Frame, 0.5);
 const panelFrame6Thin = thinFrameManifest(panelFrame6Frame, 0.5);
+/* R-406 (Director 2026-12-01): "togliere i punti ai 4 angoli, occupano troppo
+ *  spazio" — the roster mounts the Stash frame WITHOUT the four corner pieces
+ *  (the ornate scrollwork + emerald blobs that protrude ~11-17px past the
+ *  plaque). Edges and midpoint gems stay; the generated manifest is not
+ *  edited, the filter is derived data scoped to the roster. */
+const stashFrameNoCorners: SliceKitFrameManifest = {
+  ...stashFrameFrame,
+  pieces: stashFrameFrame.pieces.filter((p) => p.role !== 'corner'),
+};
 const PANEL_FRAME_CANDIDATES: ReadonlyArray<{ id: PanelFrameId; manifest: SliceKitFrameManifest }> = [
-  { id: 'stash', manifest: stashFrameFrame },
+  { id: 'stash', manifest: stashFrameNoCorners },
   { id: 'thin', manifest: panelFrame7Thin },
   { id: 'authored', manifest: panelFrame7Frame },
   { id: 'frame6thin', manifest: panelFrame6Thin },

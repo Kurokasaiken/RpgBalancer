@@ -49,6 +49,16 @@ invariants:
       devono seguire il manifest Stash.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-6
+    source: director-spec
+    source_ref: R-406
+    statement: >-
+      Sul roster il frame `stash-frame` si monta SENZA i quattro pezzi corner (lo scrollwork
+      con gemma che sporge ~11-17px oltre la placca): restano edge tile e gemme di meta' lato.
+      Il manifest generato non si edita; il filtro e' derivato nello scope roster. I corner
+      restano disponibili solo nei frame di confronto dietro override `?frame=`.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-5
     source: director-spec
     source_ref: R-405
