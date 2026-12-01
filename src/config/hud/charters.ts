@@ -225,7 +225,7 @@ const CHARTER_DATA: ComponentCharter[] = [
     states: {
       default: {
         changes: 'glifi incisi oro su smalto; voce attiva: ring oro + glow radiale + label oro; label Cinzel uppercase sotto',
-        ruling: 'PLAN-112 pianta B1 + palette-nav misurata',
+        ruling: 'PLAN-112 pianta B1 + palette-nav misurata; R-404 Director 2026-12-01 ripristina i glifi incisi al posto delle icone dipinte Night 11',
       },
       hover: {
         changes: 'glifo: brightness(1.25) + drop-shadow glow oro (solo non-disabled)',
@@ -260,6 +260,10 @@ const CHARTER_DATA: ComponentCharter[] = [
         trait: 'plancia scalata al 75% della quota blueprint su tutti i placement — altezza in famiglia con le barre top (~98 px vs 75–85), centro e ancora al fondo invariati',
         ruling: 'Director 2026-11-24 critica HUD multi-AI «N proporzionato a quelli sopra» — NAV_ART_PROPORTION in gameHudPlacement; board mockups/.mw/runs/20261124-hud-critique-multi-ai',
       },
+      {
+        trait: 'pictogrammi nav incisi (village/map/group), non cut-out Night 11; stash = forziere prospettico più recente dello stesso set nav (`nav-stash-ground-128.webp`)',
+        ruling: 'R-404 Director 2026-12-01 + correzione stash «quella più nuova sempre di quel set»',
+      },
     ],
     typeFloor: [
       { role: 'label', ref: 'hudPx(13) — label Cinzel uppercase sotto le voci (HudRealNav)' },
@@ -275,10 +279,6 @@ const CHARTER_DATA: ComponentCharter[] = [
       {
         summary: 'nav 452px > 390px a viewport mobile: fuori budget T-24 (componente pre-esistente, non regredito)',
         ref: 'probe 2026-10-23 test-results/mobile-probe-2026-10-23/',
-      },
-      {
-        summary: 'icone interne crema piatte sotto il livello della cornice (home/mappa/people/scroll) — dipinte via programma D-6',
-        ref: 'Director 2026-11-23 «le icone interne non mi fanno impazzire» + PLAN-125 D-6 (plan icone da scrivere)',
       },
     ],
   },

@@ -1,14 +1,24 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { render } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { describe, expect, it, vi } from 'vitest';
 import sharp from 'sharp';
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
+import { HudRealNav } from '@/ui/idleVillage/hudReal/HudRealNav';
 import { NAV_BAR } from '@/ui/idleVillage/hudReal/navBarGeometry';
 
-/* SP-6 final direction (Director 2026-11-27): keep the pre-existing generated dock
-   geometry/art exactly as the navbar base; swap only the four pictograms and replace
-   the baked central medallion with the Gemini-regenerated version. The rejected
-   Night-11 v2 silhouette must not come back into the runtime path. */
-describe('Night 11 icon/medallion navbar contract', () => {
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => key,
+  }),
+}));
+
+/* The file keeps its historical Night-11 name, but R-404 (Director 2026-12-01)
+ * supersedes only the pictogram layer: the generated dock geometry, sockets and
+ * medallion bar stay frozen, while the four nav voices are again the older
+ * engraved glyphs instead of the painted Night 11 cut-outs. */
+describe('Navbar engraved-icon contract (R-404, supersedes Night 11 pictograms)', () => {
   it('keeps the production destinations and locked flags unchanged', () => {
     expect(DEFAULT_GAME_FRAME_CONFIG.navItems.map((i) => [i.id, i.locked])).toEqual([
       ['village', false],
@@ -49,32 +59,41 @@ describe('Night 11 icon/medallion navbar contract', () => {
     expect(page).toContain('alsoActiveNavIds={[');
   });
 
-  it('mounts only the Night 11 pictograms in the existing sockets, without the rejected v2 dock machinery', () => {
-    const source = readFileSync('src/ui/idleVillage/hudReal/HudRealNav.tsx', 'utf8');
-    expect(source).toContain('bar-dark-medallion-v2.webp');
-    expect(source).toContain('icons-night11-v3/village.webp');
-    expect(source).toContain('icons-night11-v3/map.webp');
-    expect(source).toContain('icons-night11-v3/roster.webp');
-    expect(source).toContain('icons-night11-v3/stash.webp');
-    expect(source).toContain("width: '100%'");
-    expect(source).toContain('left: cx - medal / 2');
-    expect(source).not.toContain('bar-night11-v2.webp');
-    expect(source).not.toContain('navNight11Geometry');
-    expect(source).not.toContain("data-ctl={night11");
-    for (const icon of ['village', 'map', 'roster', 'stash']) {
-      expect(existsSync(`public/assets/ui/hud-real/nav/icons-night11-v3/${icon}.webp`)).toBe(true);
+  it('mounts the older engraved pictograms, with stash on its newest approved chest asset', () => {
+    render(createElement(HudRealNav, {
+      navItems: DEFAULT_GAME_FRAME_CONFIG.navItems,
+      activeNavId: 'map',
+      onRecenter: () => undefined,
+    }));
+
+    const expected: Array<[string, string]> = [
+      ['village', 'nav-village'],
+      ['map', 'nav-map'],
+      ['roster', 'nav-company'],
+    ];
+    for (const [navId, glyphId] of expected) {
+      const button = document.querySelector(`[data-nav-id="${navId}"]`);
+      expect(button?.querySelector(`[data-engraved="${glyphId}"]`)).toBeInTheDocument();
+      expect(button?.querySelector('img')).not.toBeInTheDocument();
     }
+
+    const stashButton = document.querySelector('[data-nav-id="villageStash"]');
+    const stashImage = stashButton?.querySelector('img');
+    expect(stashImage).toBeInTheDocument();
+    expect(stashImage).toHaveAttribute('src', '/assets/ui/nav/nav-stash-ground-128.webp');
+    expect(stashButton?.querySelector('[data-engraved="nav-stash"]')).not.toBeInTheDocument();
   });
 
-  it('keeps the roster central head in the extracted pictogram (v2 headless regression)', async () => {
-    const file = 'public/assets/ui/hud-real/nav/icons-night11-v3/roster.webp';
-    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    let opaqueCentralHeadPixels = 0;
-    for (let y = 15; y < 38; y++) {
-      for (let x = 40; x < 57; x++) {
-        if (data[(y * info.width + x) * info.channels + 3] > 20) opaqueCentralHeadPixels++;
-      }
-    }
-    expect(opaqueCentralHeadPixels).toBeGreaterThan(250);
+  it('keeps the Night 11 pictogram assets out of the runtime path', () => {
+    const source = readFileSync('src/ui/idleVillage/hudReal/HudRealNav.tsx', 'utf8');
+    expect(source).toContain('bar-dark-medallion-v2.webp');
+    expect(source).toContain("village: 'nav-village'");
+    expect(source).toContain("map: 'nav-map'");
+    expect(source).toContain("roster: 'nav-company'");
+    expect(source).not.toContain("villageStash: 'nav-stash'");
+    expect(source).not.toContain('icons-night11');
+    expect(source).not.toContain('bar-night11-v2.webp');
+    expect(source).not.toContain('navNight11Geometry');
+    expect(source).not.toContain('data-ctl={night11');
   });
 });
