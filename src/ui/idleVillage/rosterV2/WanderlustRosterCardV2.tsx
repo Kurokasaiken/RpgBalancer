@@ -391,7 +391,9 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
           padding: 'var(--skin-roster-compact-row-padding)',
           borderRadius: 'var(--skin-hud-row-radius)',
           border: '1px solid color-mix(in srgb, var(--skin-title-color) 14%, transparent)',
-          background: isHovered ? 'color-mix(in srgb, var(--skin-title-color) 7%, transparent)' : 'color-mix(in srgb, var(--skin-hud-enamel-deep) 55%, transparent)',
+          background: isHovered
+            ? 'var(--skin-roster-compact-row-bg-hover, color-mix(in srgb, var(--skin-title-color) 7%, transparent))'
+            : 'var(--skin-roster-compact-row-bg, color-mix(in srgb, var(--skin-hud-enamel-deep) 55%, transparent))',
           boxShadow: 'none',
           transition: 'background-color 200ms ease, opacity 200ms ease',
         }}

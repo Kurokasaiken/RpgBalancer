@@ -421,6 +421,12 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
    * own scale («grandi quanto la scritta roster») instead of the HUD-default
    * 30px socket — the header row collapses to text height. */
   '--skin-roster-compact-control-size': '18px',
+  /* R-411 (Director 2026-12-01 «colori dentro roster piu' simili allo stash»):
+   *  row surface sinks toward the Stash well tone — enamel-deep near-solid
+   *  instead of the 55% wash that let the lighter plaque lift it to teal.
+   *  Measured in /game: Stash wells (9,26,18), rows before (6,56,42). */
+  '--skin-roster-compact-row-bg': 'color-mix(in srgb, var(--skin-hud-enamel-deep) 96%, transparent)',
+  '--skin-roster-compact-row-bg-hover': 'color-mix(in srgb, var(--skin-title-color) 10%, var(--skin-hud-enamel-deep) 86%)',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',

@@ -1219,3 +1219,25 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 - **Roster**: default `stash` → `stashPaintedFrame`; il kit vitine ritirato resta dietro `?frame=stashvine`. INV-6 emendato.
 - **Witness**: `test-results/roster-paintedframe-r410/` — manifest `stash-painted-frame` in runtime, 5 righe visibili, zero errori pagina a entrambe le viewport. Test 8/9 (solo debito preesistente `resident-count`).
 - **Nota onesta**: banda scura sopra il rim bottom preesistente (gradiente placca, gia' in R-409); piccolo residuo di texture scura sopra il diamante, appena percettibile a scala reale.
+
+## R-411 — Navbar: icona stash più nuova del set
+
+**Richiesta (verbatim, 2026-12-01):** *"nella navbar l'icona dello stash è quella sbagliata, deve essere quella + nuova sempre d quel set"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Lettura:** dentro il ripristino R-404 lo stash non doveva tornare al glifo inciso frontale: la voce `villageStash` usa il forziere più recente approvato dello stesso programma icone nav, già registrato come `HudGlyph` `stash` → `/assets/ui/nav/nav-stash-ground-128.webp`. Le altre voci restano incise; nessuna icona Night 11 rientra nel runtime path.
+**Implementazione (2026-12-01):** rimosso l'override `villageStash: 'nav-stash'` da `HudRealNav`; il fallback standard `HudGlyph` monta il forziere prospettico più recente. Aggiornati charter HUD e contratto/test `tests/unit/idleVillage/navNight11.test.ts`.
+**Evidenza:** witness headless reale sul componente production in `/hud-lab` — `test-results/r411-nav-stash-latest/nav-stash-latest-hudlab-card.png` + crop `nav-stash-latest-crop.png` + misure `nav-stash-latest-hudlab-measurements.json`: `village/map/roster` incisi, `villageStash` unico `<img>` con src atteso, `errors=[]` dopo filtro dichiarato del rumore duplicate-key preesistente del lab. Test mirati 6/6 verdi; lint scoped `--no-ignore` 0 problemi; `build:check` PASS.
+**Non verificato:** probe diretta `/game` tentata ma uccisa dal sistema (`Killed: 9`) sotto pressione memoria/carico; la regressione RTL copre il mounting path production e il witness lab usa lo stesso componente `HudRealNav` di `/game`.
+**Chiusura formale:** non `fatta` — `closure:lint` resta rosso su lane/debito paralleli preesistenti e resource-lifecycle globale, non su questa modifica.
+
+
+## R-411 — Colori interni del roster piu' simili allo Stash
+
+- **Stato**: in corso
+- **Data**: 2026-12-01
+- **Fonte**: Director — "facciamo anche i colori dentro roster + simili a quelli d stash".
+- **Misura**: pozzetti Stash (9,26,18); righe roster prima (6,56,42 teal — enamel-deep al 55% sul teal della placca). Dopo: (9,30,22).
+- **Implementazione**: token roster-scoped `--skin-roster-compact-row-bg` / `-row-bg-hover` in `skinCssVariables.ts` — enamel-deep quasi solido (96%) invece del wash 55%; consumati in `WanderlustRosterCardV2` ramo compact con fallback ai valori precedenti. Token condivisi `--skin-hud-enamel-*` non toccati.
+- **Witness**: `test-results/roster-paintedframe-r410/roster-1440x900.png` (ricatturato).
+- **Nota**: i margini della placca restano del teal enamel-base — se serve un interno ancora piu' scuro il passo successivo e' la placca (infrastruttura HUD condivisa, da scopare con cura).
