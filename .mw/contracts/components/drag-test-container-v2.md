@@ -49,6 +49,16 @@ invariants:
       devono seguire il manifest Stash.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-7
+    source: director-spec
+    source_ref: R-408
+    statement: >-
+      Spazio attorno come il test hub storico: nel roster compatto la clearance della placca
+      e' il token roster-scoped `--skin-roster-compact-plaque-clearance` (4px), non il 12px
+      condiviso `--skin-hud-plaque-clearance` — righe quasi a filo del frame dipinto.
+      Il token condiviso resta invariato per le altre placche HUD.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-6
     source: director-spec
     source_ref: R-406

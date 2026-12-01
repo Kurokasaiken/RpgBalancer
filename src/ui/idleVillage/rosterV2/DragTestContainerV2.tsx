@@ -927,7 +927,7 @@ function DragTestContainerV2({
   // fill, shadow or `overflow: hidden` (the border painted grey over the bronze band, and the
   // overflow clipped the plaque's shadow).
   const wrapperClassName = hudSurface
-    ? ['relative', isInlineLayout && 'p-(--skin-hud-plaque-clearance)', className].filter(Boolean).join(' ')
+    ? ['relative', isInlineLayout && (isCompact ? 'p-(--skin-roster-compact-plaque-clearance)' : 'p-(--skin-hud-plaque-clearance)'), className].filter(Boolean).join(' ')
     : [
     'relative',
     isInlineLayout && 'rounded-2xl border border-white/10 bg-black/25 p-3 shadow-[0_15px_30px_rgba(0,0,0,0.4)]',

@@ -1179,3 +1179,15 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — emendamento INV-5 in `drag-test-container-v2`, token skin roster-scoped, evidenza in `test-results/roster-dense-r407/`.
 **Implementazione (2026-12-01):** token `--skin-roster-compact-panel-padding` (4px 8px), `--skin-roster-compact-frame-top` (4px), `--skin-roster-compact-stack-gap` (5px); titlesep a height 0 con overflow visibile; finestra lista 142→178px = 5 righe esatte. Lisetta attenuata 0.35 è semantica `unavailable` legittima, non un difetto.
 **Evidenza:** witness headless `/game` in `test-results/roster-dense-r407/`: 5 righe visibili entrambe le viewport, zero errori pagina, giunzione stash senza collisione, board `dense-board.png`.
+
+
+## R-408 — Roster: spazio attorno tipo test hub
+
+**Richiesta (verbatim, 2026-12-01):** *"sto parlando del roster da solo: se guardi com'era su /test hub c'era molto meno spazio attorno. Puoi prendere quello come layout? fammi domande se nn t è chiaro"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Chiarimento Director (2026-12-01):** scope **solo spazio attorno** — le righe restano card, niente righe piatte né struttura riga della versione B.
+**Lettura:** lo "spazio attorno" era la clearance della placca (`--skin-hud-plaque-clearance` 12px) sommata al padding contenuto: 20px per lato prima delle righe. Il test hub storico aveva le righe quasi a filo del frame.
+**Documentation Impact:** REQUIRED — INV-7 in `drag-test-container-v2`, token roster-scoped, evidenza in `test-results/roster-flush-r408/`.
+**Implementazione (2026-12-01):** nuovo token `--skin-roster-compact-plaque-clearance` 4px applicato al solo roster compatto in inline layout; il token condiviso 12px resta per le altre placche HUD. Righe da x46/w342 a x36/w358 (1440px).
+**Evidenza:** `test-results/roster-flush-r408/`: 5 righe visibili intere (zoom bottom senza tagli), zero errori pagina, board `flush-board.png`; test 9/10 come baseline, `build:check` PASS.

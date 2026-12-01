@@ -414,6 +414,9 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
   '--skin-roster-compact-panel-padding': '4px 8px',
   '--skin-roster-compact-frame-top': '4px',
   '--skin-roster-compact-stack-gap': '5px',
+  /* R-408 (Director 2026-12-01): test-hub spacing — rows nearly flush with the
+   * painted frame, not a 12px clearance moat around the content. */
+  '--skin-roster-compact-plaque-clearance': '4px',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',
