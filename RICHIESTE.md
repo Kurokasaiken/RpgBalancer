@@ -1204,3 +1204,18 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Evidenza:** `test-results/roster-smallctl-r409/`: zoom top/bottom senza clipping, board `board.png`, zero errori pagina; test 8/9 (solo debito preesistente), `build:check` PASS. Trade-off noto: hit-area socket 18px, sotto il minimo consueto — richiesta esplicita Director.
 
 **Addendum R-409b (2026-12-01, Director):** *"meno spazio dal bordo TOP del frame"* — `--skin-roster-compact-frame-top` 4px→1px; pannello 223→220px, nessuna collisione col vine, 5 righe integre.
+
+## R-410 — Slice-kit del frame Stash dipinto per il roster
+
+- **Stato**: in corso
+- **Data**: 2026-12-01
+- **Fonte**: Director — "ci serve lo slice kit d stash per roster" (dopo la scoperta che Stash e roster usavano frame diversi: dipinto R-367 vs kit a vitine PLAN-127).
+- **Implementazione**: nuovo slice-kit `stash-painted-frame` generato da `stash-frame-no-grid.webp` con la pipeline PLAN-127 (`slice-frame.py` + spec data-only `scripts/hud-real/specs/stash-painted-frame.json`):
+  - chest emblem (identita' dello Stash) rimosso via mirror-patch TR→TL con mask feathered (`.mw/runs/stash-painted-slice/prep-chestless.py`);
+  - keying `sourceAlpha` (il webp ha alpha nativo), nessun regrade (gia' champagne);
+  - `skipCutouts` aggiunto allo slicer come typed flag: gli ornamenti (diamante bottom, flourish top) sporgono nel foro interno per design e non devono essere perforati;
+  - pixel scuri dell'interno dipinto nella zona spill del diamante alpha-outati (la texture quasi-nera altrimenti legge come lastra scura sulla placca);
+  - displayScale 0.35 = proporzioni identiche allo Stash alla larghezza leftWing condivisa (400px).
+- **Roster**: default `stash` → `stashPaintedFrame`; il kit vitine ritirato resta dietro `?frame=stashvine`. INV-6 emendato.
+- **Witness**: `test-results/roster-paintedframe-r410/` — manifest `stash-painted-frame` in runtime, 5 righe visibili, zero errori pagina a entrambe le viewport. Test 8/9 (solo debito preesistente `resident-count`).
+- **Nota onesta**: banda scura sopra il rim bottom preesistente (gradiente placca, gia' in R-409); piccolo residuo di texture scura sopra il diamante, appena percettibile a scala reale.

@@ -77,6 +77,10 @@ invariants:
       con gemma che sporge ~11-17px oltre la placca): restano edge tile e gemme di meta' lato.
       Il manifest generato non si edita; il filtro e' derivato nello scope roster. I corner
       restano disponibili solo nei frame di confronto dietro override `?frame=`.
+      EMENDAMENTO R-410 (2026-12-01): il kit a vitine e' RITIRATO dal default — il roster
+      monta `stash-painted-frame`, lo slice-kit generato dal dipinto R-367 dello Stash
+      (chest emblem rimosso via mirror-patch TR→TL, e' identita' dello Stash). Il kit
+      vitine resta dietro override `?frame=stashvine`.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-5

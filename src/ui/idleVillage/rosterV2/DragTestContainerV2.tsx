@@ -22,6 +22,7 @@ import { HudPlaque, HudScrollBand, PanelFrameOrnaments } from '@/ui/idleVillage/
 import { panelFrame6Frame } from '@/generated/slicekit/panelFrame6Frame';
 import { panelFrame7Frame } from '@/generated/slicekit/panelFrame7Frame';
 import { stashFrameFrame } from '@/generated/slicekit/stashFrameFrame';
+import { stashPaintedFrame } from '@/generated/slicekit/stashPaintedFrame';
 import { frameTopRimPx, thinFrameManifest, type SliceKitFrameManifest } from '@/ui/idleVillage/skins/primitives/sliceKitManifest';
 import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
 
@@ -30,20 +31,20 @@ import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
  *  the PLAN-127 experimental frames (`thin`/`authored`/`frame6thin`) for
  *  visual comparison; the header clearance below the band derives from the
  *  active manifest (`frameTopRimPx`), never a hand constant. */
-type PanelFrameId = 'stash' | 'authored' | 'thin' | 'frame6thin';
+type PanelFrameId = 'stash' | 'stashvine' | 'authored' | 'thin' | 'frame6thin';
 const panelFrame7Thin = thinFrameManifest(panelFrame7Frame, 0.5);
 const panelFrame6Thin = thinFrameManifest(panelFrame6Frame, 0.5);
-/* R-406 (Director 2026-12-01): "togliere i punti ai 4 angoli, occupano troppo
- *  spazio" — the roster mounts the Stash frame WITHOUT the four corner pieces
- *  (the ornate scrollwork + emerald blobs that protrude ~11-17px past the
- *  plaque). Edges and midpoint gems stay; the generated manifest is not
- *  edited, the filter is derived data scoped to the roster. */
+/* R-406 (Director 2026-12-01): the vine kit mounts WITHOUT corner pieces.
+ *  R-410 (same day): "ci serve lo slice kit di stash per roster" — the default
+ *  is now the kit sliced from the R-367 PAINTED Stash frame (chest emblem
+ *  mirror-patched out); the retired vine kit stays behind ?frame=stashvine. */
 const stashFrameNoCorners: SliceKitFrameManifest = {
   ...stashFrameFrame,
   pieces: stashFrameFrame.pieces.filter((p) => p.role !== 'corner'),
 };
 const PANEL_FRAME_CANDIDATES: ReadonlyArray<{ id: PanelFrameId; manifest: SliceKitFrameManifest }> = [
-  { id: 'stash', manifest: stashFrameNoCorners },
+  { id: 'stash', manifest: stashPaintedFrame },
+  { id: 'stashvine', manifest: stashFrameNoCorners },
   { id: 'thin', manifest: panelFrame7Thin },
   { id: 'authored', manifest: panelFrame7Frame },
   { id: 'frame6thin', manifest: panelFrame6Thin },

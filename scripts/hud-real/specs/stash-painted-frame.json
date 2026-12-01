@@ -1,0 +1,46 @@
+{
+ "specVersion": 2,
+ "surface": "stash-painted-frame",
+ "comment": "Roster frame sliced from the R-367 painted Stash frame (stash-frame-no-grid.webp), chest emblem removed by mirror-patching the TR corner onto TL (scripts/hud-real/stash-painted-prep-chestless.py — Director 2026-12-01: 'ci serve lo slice kit di stash per roster'). No keying (sourceAlpha: the webp already carries alpha), no regrade (already champagne). Ornaments spill into the interior hole by design — skipCutouts keeps their art; corners/edges are punched at contentRect. displayScale 0.35 matches the Stash proportions at the shared 400px leftWing width.",
+ "source": {
+  "path": ".mw/runs/stash-painted-slice/stash-frame-chestless.png",
+  "key": { "type": "sourceAlpha" },
+  "cutouts": [
+   {
+    "rect": [45, 42, 1101, 790],
+    "apply": "zeroAlpha",
+    "comment": "interior hole of the painted frame — DOM content lands here"
+   }
+  ]
+ },
+ "geometry": {
+  "outerRect": [0, 0, 1146, 831],
+  "contentRect": [45, 42, 1101, 790],
+  "rimOverlapPx": 1,
+  "comment": "contentRect measured with grid overlays: interior dark-green field inside the golden rim."
+ },
+ "output": {
+  "dir": "public/assets/ui/hud-real/slicekit/stash-painted-frame",
+  "manifest": "stashPaintedFrame.json",
+  "tsModule": {
+   "path": "src/generated/slicekit/stashPaintedFrame.ts",
+   "typeImport": "@/ui/idleVillage/skins/primitives/sliceKitManifest",
+   "exportName": "stashPaintedFrame"
+  },
+  "quality": 92,
+  "method": 6
+ },
+ "budgets": { "maxPieces": 16, "maxBytes": 1048576 },
+ "slices": [
+  { "id": "corner-tl", "role": "corner", "anchor": "tl", "crop": [0, 0, 220, 220], "stretch": "none", "displayScale": 0.35, "pos": { "left": -15.75, "top": -14.7 } },
+  { "id": "corner-tr", "role": "corner", "anchor": "tr", "crop": [926, 0, 1146, 220], "stretch": "none", "displayScale": 0.35, "pos": { "right": -15.75, "top": -14.7 } },
+  { "id": "corner-bl", "role": "corner", "anchor": "bl", "crop": [0, 611, 220, 831], "stretch": "none", "displayScale": 0.35, "pos": { "left": -15.75, "bottom": -14.35 } },
+  { "id": "corner-br", "role": "corner", "anchor": "br", "crop": [926, 611, 1146, 831], "stretch": "none", "displayScale": 0.35, "pos": { "right": -15.75, "bottom": -14.35 } },
+  { "id": "edge-top", "role": "edge-x", "anchor": "top", "crop": [260, 0, 520, 43], "stretch": "tile", "tileSafe": true, "wrapBlend": { "overlap": 40 }, "displayScale": 0.35, "span": [10, 10] },
+  { "id": "edge-bottom", "role": "edge-x", "anchor": "bottom", "crop": [250, 788, 470, 831], "stretch": "tile", "tileSafe": true, "wrapBlend": { "overlap": 40 }, "displayScale": 0.35, "span": [10, 10] },
+  { "id": "edge-left", "role": "edge-y", "anchor": "left", "crop": [0, 300, 46, 500], "stretch": "tile", "tileSafe": true, "wrapBlend": { "overlap": 36 }, "displayScale": 0.35, "span": [10, 10] },
+  { "id": "edge-right", "role": "edge-y", "anchor": "right", "crop": [1100, 300, 1146, 500], "stretch": "tile", "tileSafe": true, "wrapBlend": { "overlap": 36 }, "displayScale": 0.35, "span": [10, 10] },
+  { "id": "gem-top", "role": "ornament", "anchor": "top", "crop": [515, 0, 630, 42], "stretch": "none", "skipCutouts": true, "displayScale": 0.35, "pos": { "left": "calc(50% - 20px)", "top": -14.7 } },
+  { "id": "gem-bottom", "role": "ornament", "anchor": "bottom", "crop": [485, 762, 662, 831], "stretch": "none", "skipCutouts": true, "displayScale": 0.35, "pos": { "left": "calc(50% - 31px)", "bottom": -14.35 } }
+ ]
+}

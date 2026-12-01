@@ -247,11 +247,11 @@ describe('DragTestContainerV2 header controls', () => {
       { wrapper: WRAPPER },
     );
 
-    const frame = container.querySelector('[data-frame-manifest="stash-frame"]');
+    const frame = container.querySelector('[data-frame-manifest="stash-painted-frame"]');
     expect(frame).not.toBeNull();
     expect(container.querySelector('[data-frame-manifest="panel-frame7"]')).toBeNull();
-    expect(frame?.querySelectorAll('img[src*="stash-frame/corner-"]')).toHaveLength(0);
-    expect(frame?.querySelectorAll('img[src*="stash-frame/gem-"]')).toHaveLength(4);
+    expect(frame?.querySelectorAll('img[src*="stash-painted-frame/corner-"]')).toHaveLength(4);
+    expect(frame?.querySelectorAll('img[src*="stash-painted-frame/gem-"]')).toHaveLength(2);
   });
 
 

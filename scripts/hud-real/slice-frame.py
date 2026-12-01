@@ -411,6 +411,7 @@ SCHEMA = {
                     'items': {'type': 'integer', 'minimum': 1},
                     'minItems': 2, 'maxItems': 2,
                 },
+                'skipCutouts': {'type': 'boolean'},
                 'pos': {
                     'type': 'object',
                     'properties': {
@@ -1052,7 +1053,7 @@ def emit_slice(im: Image.Image, sl: dict, key_cfg: dict | None,
         a = _SRC_ALPHA[box[1]:box[3], box[0]:box[2]].copy()
     else:  # no key or explicit {"type":"none"} — opaque
         a = np.full(px.shape[:2], 255, np.uint8)
-    a = punch_cutouts(a, box, cutouts)
+    a = punch_cutouts(a, box, [] if sl.get('skipCutouts') else cutouts)
 
     if 'despeckle' in sl:
         a = despeckle_alpha(a, sl['despeckle']['minNeighbors'])
