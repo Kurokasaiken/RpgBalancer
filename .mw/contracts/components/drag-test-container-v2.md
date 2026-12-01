@@ -39,6 +39,16 @@ invariants:
       divergenti o asset slicekit legacy. Gli stati selected/hover/focus sono effetti DOM/CSS dello stesso socket.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-4
+    source: director-spec
+    source_ref: R-403
+    statement: >-
+      Il roster compatto HUD monta come cornice il frame slice-kit riusabile dello Stash (`stash-frame`)
+      al posto dei frame PLAN-127 precedentemente attivi. I frame PLAN-127 possono restare disponibili solo
+      come override esplicito di confronto (`?frame=`); il default di produzione e il padding superiore derivato
+      devono seguire il manifest Stash.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
 ---
 # drag-test-container-v2
 
@@ -68,3 +78,7 @@ Root: `src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx`.
 ## Emendamento R-391/PLAN-136
 
 Il roster eredita il socket Events canonico attraverso `skinScope.css [data-ctl="round"]`; nessuna modifica meccanica ai select nativi o alla hit-area R-238. Il controllo resto-roster è quindi allineato a stash e tempo per filtro/sort/close.
+
+## Emendamento R-403
+
+La cornice visiva del roster compatto passa al manifest slice-kit `stash-frame` già generato per lo Stash. Il cambio è limitato alla decorazione della `HudPlaque`: contenuto, filtri, ordinamento, drag/drop e geometria interna restano del roster; il rim superiore continua a derivare da `frameTopRimPx(manifest)` e non da costanti manuali.

@@ -21,19 +21,20 @@ import { useTranslation } from 'react-i18next';
 import { HudPlaque, HudScrollBand, PanelFrameOrnaments } from '@/ui/idleVillage/skins/primitives';
 import { panelFrame6Frame } from '@/generated/slicekit/panelFrame6Frame';
 import { panelFrame7Frame } from '@/generated/slicekit/panelFrame7Frame';
+import { stashFrameFrame } from '@/generated/slicekit/stashFrameFrame';
 import { frameTopRimPx, thinFrameManifest, type SliceKitFrameManifest } from '@/ui/idleVillage/skins/primitives/sliceKitManifest';
 import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
 
-/* PLAN-127 slice-kit frame candidates (R-362 frame-smeraldo + R-363 thin
- *  default): `?frame=` picks the painted frame on the HUD-plaque surface —
- *  `authored` keeps the emitted geometry, `thin`/`frame6thin` scale the
- *  pieces ×0.5 for a denser panel. Same art in every candidate, only the
- *  DISPLAY weight changes; the header clearance below the band derives from
- *  the active manifest (`frameTopRimPx`), never a hand constant. */
-type PanelFrameId = 'authored' | 'thin' | 'frame6thin';
+/* PLAN-127 slice-kit frame candidates: the roster HUD plaque uses the
+ *  reusable Stash frame (`stash-frame`) by default. `?frame=` can still pick
+ *  the PLAN-127 experimental frames (`thin`/`authored`/`frame6thin`) for
+ *  visual comparison; the header clearance below the band derives from the
+ *  active manifest (`frameTopRimPx`), never a hand constant. */
+type PanelFrameId = 'stash' | 'authored' | 'thin' | 'frame6thin';
 const panelFrame7Thin = thinFrameManifest(panelFrame7Frame, 0.5);
 const panelFrame6Thin = thinFrameManifest(panelFrame6Frame, 0.5);
 const PANEL_FRAME_CANDIDATES: ReadonlyArray<{ id: PanelFrameId; manifest: SliceKitFrameManifest }> = [
+  { id: 'stash', manifest: stashFrameFrame },
   { id: 'thin', manifest: panelFrame7Thin },
   { id: 'authored', manifest: panelFrame7Frame },
   { id: 'frame6thin', manifest: panelFrame6Thin },

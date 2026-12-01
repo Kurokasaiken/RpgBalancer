@@ -221,4 +221,34 @@ describe('DragTestContainerV2 header controls', () => {
     expect(list.style.overflowX).toBe('hidden');
     expect(list.className).toContain('scrollbar-gutter');
   });
+
+  // INV:drag-test-container-v2.INV-3 — compact header controls consume the
+  // shared round-socket vocabulary instead of owning divergent ring/pill chrome.
+  it('compact header controls use the shared round socket vocabulary', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+
+    expect(container.querySelectorAll('[data-ctl="round"]').length).toBeGreaterThanOrEqual(3);
+    expect(container.querySelector('[data-testid="roster-filter-select"]')?.closest('[data-ctl="round"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="roster-stat-sort-select"]')?.closest('[data-ctl="round"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="roster-stat-sort-direction"]')?.getAttribute('data-ctl')).toBe('round');
+  });
+
+  // INV:drag-test-container-v2.INV-4 — the compact HUD plaque owns the
+  // reusable Stash slice-kit frame (`stash-frame`), with the PLAN-127 emerald
+  // frames available only through the explicit `?frame=` comparison override.
+  it('compact HUD roster mounts the reusable Stash slice-kit frame', () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+
+    const frame = container.querySelector('[data-frame-manifest="stash-frame"]');
+    expect(frame).not.toBeNull();
+    expect(container.querySelector('[data-frame-manifest="panel-frame7"]')).toBeNull();
+    expect(frame?.querySelectorAll('img[src*="stash-frame/corner-"]')).toHaveLength(4);
+    expect(frame?.querySelectorAll('img[src*="stash-frame/gem-"]')).toHaveLength(4);
+  });
 });
