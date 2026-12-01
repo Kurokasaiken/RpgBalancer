@@ -417,6 +417,10 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
   /* R-408 (Director 2026-12-01): test-hub spacing — rows nearly flush with the
    * painted frame, not a 12px clearance moat around the content. */
   '--skin-roster-compact-plaque-clearance': '4px',
+  /* R-409 (Director 2026-12-01): header controls shrink toward the title's
+   * own scale («grandi quanto la scritta roster») instead of the HUD-default
+   * 30px socket — the header row collapses to text height. */
+  '--skin-roster-compact-control-size': '18px',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',

@@ -547,7 +547,7 @@
 .skin-scope [data-ctl="pill"]::before {
   display: none;
 }
-.skin-scope [data-ctl="round"] svg { width: 14px; height: 14px; }
+.skin-scope [data-ctl="round"] svg { width: calc(var(--round-size, 30px) * 0.47); height: calc(var(--round-size, 30px) * 0.47); }
 .skin-scope [data-ctl="round"]:hover:not(:disabled) {
   background-image: url('/assets/ui/hud-real/controls/round-hover.webp');
 }

@@ -1191,3 +1191,14 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — INV-7 in `drag-test-container-v2`, token roster-scoped, evidenza in `test-results/roster-flush-r408/`.
 **Implementazione (2026-12-01):** nuovo token `--skin-roster-compact-plaque-clearance` 4px applicato al solo roster compatto in inline layout; il token condiviso 12px resta per le altre placche HUD. Righe da x46/w342 a x36/w358 (1440px).
 **Evidenza:** `test-results/roster-flush-r408/`: 5 righe visibili intere (zoom bottom senza tagli), zero errori pagina, board `flush-board.png`; test 9/10 come baseline, `build:check` PASS.
+
+
+## R-409 — Roster: filtri piccoli quanto il titolo, tutto più in alto
+
+**Richiesta (verbatim, 2026-12-01):** *"il frame sembra sbagliato, rimpicciolisci un po' la grandezza dei filtri (grandi quanto la sritta rosterer) poi porta tutto + in alto e cerca d occupare meno spazio come nel riferimetno originale"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Lettura:** i socket rotondi header da 30px dominavano l'header e rendevano il frame sproporzionato; scendono verso la scala del titolo. L'header row collassa e il contenuto sale, accorciando il pannello come nel riferimento test hub.
+**Documentation Impact:** REQUIRED — INV-8 in `drag-test-container-v2`, token roster-scoped, evidenza in `test-results/roster-smallctl-r409/`.
+**Implementazione (2026-12-01):** `--round-size` nel wrapper controlli = `--skin-roster-compact-control-size` 18px; icona svg dei round socket ora proporzionale (0.47× — invariata a 14px per il default 30px delle altre surface). Pannello 400×235→400×223 a 1440, 5 righe integre.
+**Evidenza:** `test-results/roster-smallctl-r409/`: zoom top/bottom senza clipping, board `board.png`, zero errori pagina; test 8/9 (solo debito preesistente), `build:check` PASS. Trade-off noto: hit-area socket 18px, sotto il minimo consueto — richiesta esplicita Director.

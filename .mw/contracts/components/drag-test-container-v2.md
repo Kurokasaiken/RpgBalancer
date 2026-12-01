@@ -49,6 +49,16 @@ invariants:
       devono seguire il manifest Stash.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-8
+    source: director-spec
+    source_ref: R-409
+    statement: >-
+      I controlli rotondi header del roster compatto scala verso la misura del titolo
+      («grandi quanto la scritta roster», Director 2026-12-01): `--round-size` nel wrapper
+      controlli e' il token roster-scoped `--skin-roster-compact-control-size` (18px),
+      con icona svg proporzionale (0.47×). Il default HUD 30px resta per le altre surface.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-7
     source: director-spec
     source_ref: R-408
