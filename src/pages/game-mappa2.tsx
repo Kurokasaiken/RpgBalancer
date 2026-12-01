@@ -151,13 +151,15 @@ const LAND = DEV_Q.get('land');
 /* Look v2 is the default (PLAN-115 ruling 2026-11-10); dev seams: `?look=v1` the previous 2752 look, `?tiles=0` no tiles. */
 const LOOK_V1 = DEV_Q.get('look') === 'v1';
 /** Recomposed pack active in this context: shared by the component wiring and
- * the module-level POI re-basing so both read the same geography. */
-const RC_ACTIVE = MAPPA2_RECOMPOSED && !LOOK_V1 && LAND === null;
-/* PLAN-140 F1: single root for every rc asset. `?rcRoot=staging` (dev only,
- * DEV_Q is empty in production → the seam is Auto-Neutral) repoints the whole
- * stack at `/rc-staging`, the dev-server mount of `.mw/runs/plan140/staging/`.
- * Any other value keeps the served root. */
-const RC_STAGING = DEV_Q.get('rcRoot') === 'staging';
+ * the module-level POI re-basing so both read the same geography. The dev
+ * staging/preview seams force rc even when the live default is canonical. */
+const RC_STAGING = DEV_Q.get('rcRoot') === 'staging' ||
+  (import.meta.env.DEV && window.location.pathname === '/mapV2');
+const RC_ACTIVE = (MAPPA2_RECOMPOSED || RC_STAGING) && !LOOK_V1 && LAND === null;
+/* PLAN-140 F1: single root for every rc asset. `?rcRoot=staging` and the
+ * dev-only `/mapV2` review route repoint the whole stack at `/rc-staging`,
+ * the dev-server mount of `.mw/runs/plan140/staging/`. Both are inert in
+ * production; /game without the query keeps the served root. */
 const RC_ROOT = RC_STAGING ? '/rc-staging' : MAPPA2_RC_ROOT;
 /* PLAN-140 F1: dev seam `?layers=a,b,c` — mounts ONLY the listed engine layers
  * (identical semantics on canonical and rc) for layer-by-layer attribution
@@ -255,7 +257,7 @@ function mapOptionsFor(profile: TierProfile) {
   })();
   /* PLAN-135 P5: the rc look swaps manifest/land/regions to the recomposed pack; hi-res tiles are
    * off until the streamed cells are regenerated from the new composition. */
-  const useRc = MAPPA2_RECOMPOSED && !LOOK_V1 && LAND === null;
+  const useRc = (MAPPA2_RECOMPOSED || RC_STAGING) && !LOOK_V1 && LAND === null;
   const tiles = LOOK_V1 || LAND || useRc || DEV_Q.get('tiles') === '0' ? undefined : { ...MAPPA2_V2_TILES, budget: { ...MAPPA2_V2_TILES.budget, ...profile.tiles } };
   const hiLand = LOOK_V1 ? undefined
     : LAND === null ? { ...(useRc ? MAPPA2_RC_LAND : MAPPA2_V2_LAND), canopySuffix: profile.canopySuffix }

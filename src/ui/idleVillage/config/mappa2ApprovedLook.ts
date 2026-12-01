@@ -185,8 +185,12 @@ export const MAPPA2_V2_TILES = {
  * the canonical pack is untouched. `MAPPA2_RECOMPOSED = false` restores the previous look.
  * Director ruling 2026-11-30: v12 pack REJECTED («pezzi mangiati dalla mappa») — rebuilt on
  * the ruled geometry: continent 0.91/+75 (peak clears the resources bar ~11px), corners
- * identity, sea-filled north (sky band deferred). `MAPPA2_RECOMPOSED = false` → canonical. */
-export const MAPPA2_RECOMPOSED = true;
+ * identity, sea-filled north (sky band deferred). `MAPPA2_RECOMPOSED = false` → canonical.
+ * Director ruling 2026-12-01 («quando apro /game devo vedere quello bello con il
+ * mare bello»): live default tornato al canonico v2 mentre il mare dei buchi
+ * viene dipinto a mano (PLAN-141/R-402). Il pack rc resta su disco e la
+ * preview dev `/mapV2` / `?rcRoot=staging` continua a forzare il pack rc. */
+export const MAPPA2_RECOMPOSED = false;
 /* PLAN-140 F1: ONE root under which every rc asset resolves when the recomposed
  * look is active — the manifest, the regions base, the painted layers (under
  * `<root>/layers/`), the grade/night plates (under `<root>/fx/`) and every
