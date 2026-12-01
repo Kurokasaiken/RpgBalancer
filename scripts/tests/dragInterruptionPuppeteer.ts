@@ -16,6 +16,7 @@
  */
 
 import puppeteer, { type ElementHandle } from 'puppeteer';
+import { installBrowserCloseGuard } from '../lib/browserCloseGuard.cjs';
 
 const BASE_URL = process.env.PUPPETEER_BASE_URL ?? 'http://localhost:4173';
 const TEST_ROUTE = `${BASE_URL.replace(/\/$/, '')}/test`;
@@ -26,6 +27,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
   const browser = await puppeteer.launch({ headless: process.env.HEADLESS !== 'false', slowMo: 120 });
+  installBrowserCloseGuard(browser);
   const page = await browser.newPage();
 
   try {

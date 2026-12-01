@@ -1,7 +1,9 @@
 import puppeteer from 'puppeteer';
+import { installBrowserCloseGuard } from './lib/browserCloseGuard.cjs';
 
 async function inspectSlotStyles() {
   const browser = await puppeteer.launch({ headless: process.env.HEADLESS !== 'false' });
+  installBrowserCloseGuard(browser);
   const page = await browser.newPage();
 
   try {

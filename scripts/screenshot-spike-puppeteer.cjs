@@ -1,4 +1,5 @@
 const puppeteer = require('puppeteer');
+const { installBrowserCloseGuard } = require('./lib/browserCloseGuard.cjs');
 const path = require('path');
 
 (async () => {
@@ -8,6 +9,7 @@ const path = require('path');
     headless: 'new',
     executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   });
+  installBrowserCloseGuard(browser);
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 800 });
   await page.goto(url, { waitUntil: 'networkidle0' });

@@ -126,6 +126,24 @@ Anything else is a leak — a defect, not a style choice.
   pressure on the PRE-clamp delta. Raw `node probe.mjs` launches bypassing
   the mw-pw gate no longer get an unbounded burn budget; legit
   playwright/vitest browser runs are runner-excluded, never rogues.
+  **MCP browser servers un-shield the runner exclusion** (2026-11-30): a
+  browser held open by `mcp-server-puppeteer`/`playwright-mcp` between MCP
+  calls has an `npm exec`/`npx` ancestor that matches `npm ` and would hide
+  it from hog+rogue forever — a positive MCP-server ancestor removes the
+  shield (lineage + clamp gates unchanged).
+- **MCP browser cleanup**: `server-puppeteer`/`server-playwright` MCP
+  servers keep a singleton browser alive between calls and expose no close
+  tool. After finishing puppeteer-MCP work in a session, kill the browser
+  tree (`mw-ps --mine`, then `kill` the Chrome-for-Testing root pid) — the
+  server relaunches lazily on the next call. Idle MCP browsers burn nothing
+  and are never touched; sustained CPU under pressure is what the reaper
+  reaps.
+- **Puppeteer probe scripts**: existing allowlisted `puppeteer.launch()`
+  scripts must install `installBrowserCloseGuard(browser)`
+  (`scripts/lib/browserCloseGuard.cjs`) right after launch — guaranteed
+  teardown on exit/signal/crash so a dead probe never orphans a Chrome
+  tree for L7. New probes use `launchProbeBrowser()` instead (lease +
+  pressure gate + guaranteed close).
 - L9 runaway scripts: node/python/ruby/java/deno/bun whose script arg
   basename matches `_tmp-*` or `*probe*` (or path under
   `scripts/_tmp*`/`test-results/` — positive identification only), with a

@@ -23,6 +23,7 @@
  */
 
 import puppeteer from 'puppeteer';
+import { installBrowserCloseGuard } from './lib/browserCloseGuard.cjs';
 import { PNG } from 'pngjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -139,6 +140,7 @@ function coverage(a, b, box, width, height) {
 }
 
 const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox'] });
+installBrowserCloseGuard(browser);
 const page = await browser.newPage();
 await page.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
 await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });

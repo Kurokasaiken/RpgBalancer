@@ -20,6 +20,12 @@ no forest/canopy/green-tone checks, plus the clauses of the prompt guide
 `.mw/specs/composition-system/hero-prompt-guide.md` (left half kept, golden reference as the
 model, dark start, first element, above/below, bottom line end, parchment brushstrokes,
 magenta background, no text). The default profile `scene` is unchanged.
+
+Profile `--profile eventi-sagoma` (PLAN-138 r021, 2026-11-30): same vocabulary minimums as
+hero-bar, but the clauses of the painting-only brief (paint only the grey shape of
+`sagoma/gemini/01-forma.png`, image 2 = delivery example, image 3 = mounted result, never
+paint the bar, dark start, ground line, top part, heavy foreground mass, parchment
+brushstrokes, magenta, no text).
 """
 import re, sys, pathlib, argparse
 
@@ -47,7 +53,7 @@ def check(txt):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('file')
-ap.add_argument('--profile', default='scene', choices=['scene', 'hero-bar'])
+ap.add_argument('--profile', default='scene', choices=['scene', 'hero-bar', 'eventi-sagoma'])
 ap.add_argument('--domain', default='rude-beauty',
   choices=['rude-beauty','impero-solare','prismatic','dark-wasteland'])
 ap.add_argument('--moment', default='day',
@@ -72,15 +78,22 @@ DOM = {
  'dark-wasteland': dict(gems=1, life=1, zones=2, canopy=True),
 }
 D = DOM[a.domain]
-HERO = a.profile == 'hero-bar'
+SAGOMA = a.profile == 'eventi-sagoma'
+HERO = a.profile in ('hero-bar', 'eventi-sagoma')
 if HERO:
     D = dict(gems=1, life=1, zones=2, canopy=False)
+if a.profile == 'eventi-sagoma':
+    # freedom brief (2026-12-01): the painter chooses objects, light and life; we only ask
+    # for striking elements, so no gem/life-word minimums and no per-object colour checks
+    D = dict(gems=1, life=0, zones=1, canopy=False)
 p = pathlib.Path(a.file); txt = p.read_text()
 EDIT = bool(re.search(r'\bsame (image|composition|scene|layout|painting|plate)\b', txt.lower()))
 rows, banned, is_forest = check(txt)
 ok = True
 for name, hits, good in rows:
     if HERO and name == 'forest?':
+        continue
+    if SAGOMA and name in ('life', 'fx', 'zones'):
         continue
     if HERO and EDIT:
         print(f'SKIP {name}: hero-bar edit prompt (e.g. the black-background request), the content is anchored')
@@ -123,6 +136,8 @@ for m in re.finditer(LIFE_ELS, t):
         bare.append(m.group(1))
 if HERO and EDIT:
     bare = []
+if SAGOMA:
+    bare = []
 if bare:
     print(f'WARN bare life-elements: {sorted(set(bare))}')
     if len(set(bare)) >= 2:
@@ -130,7 +145,31 @@ if bare:
         print('FAIL strict: life-elements need color adjectives (A16 gemma)')
 elif not (HERO and EDIT):
     print('OK  strict: every life-element carries a color adjective')
-if HERO and not EDIT:
+if SAGOMA and not EDIT:
+    # PLAN-138 r021 (2026-11-30): the painter paints ONLY the scene into the grey shape
+    # (sagoma/gemini/01-forma.png); our bar is added at mount. Guide: hero-prompt-guide.md
+    SAG_CLAUSES = [
+        ('sagoma:magenta', r'#ff00ff'),
+        ('sagoma:grey-shape', r'grey shape'),
+        ('sagoma:example', r'image 2'),
+        ('sagoma:mounted-ref', r'image 3'),
+        ('sagoma:no-bar', r'never paint the bar'),
+        ('sagoma:no-frame', r'no frame'),
+        ('sagoma:dark-start', r'near-black|almost black|darkest part'),
+        ('sagoma:ground-line', r'ground line'),
+        ('sagoma:top', r'top part of the shape'),
+        ('sagoma:heavy-mass', r'heavy foreground mass'),
+        ('sagoma:freedom', r'free to decide|of your choice'),
+        ('sagoma:no-prescribed-objects', r'^(?!.*\b(twisted|roots|mossy|waterfall|thatched)\b)'),
+        ('sagoma:parchment-brush', r'brushstrokes?.{0,80}parchment|parchment.{0,80}brushstrokes?'),
+        ('sagoma:no-text', r'no text'),
+    ]
+    for name, pat in SAG_CLAUSES:
+        good = re.search(pat, t, re.S) is not None
+        if not good:
+            ok = False
+        print(f'{"OK " if good else "FAIL"} {name}')
+if HERO and not SAGOMA and not EDIT:
     HERO_CLAUSES = [
         ('hero:keep-left', r'image 1 exactly|exactly as it is'),
         ('hero:golden-model', r'golden reference'),

@@ -9,6 +9,7 @@
  */
 
 const puppeteer = require('puppeteer');
+const { installBrowserCloseGuard } = require('../lib/browserCloseGuard.cjs');
 
 // Import data directly to avoid SVG import issues
 const TEST_ROSTER_HEROES = [
@@ -259,6 +260,7 @@ async function debugRosterPayloads() {
     headless: process.env.HEADLESS !== 'false',
     defaultViewport: { width: 1200, height: 800 }
   });
+  installBrowserCloseGuard(browser);
   
   try {
     // Create canonical data

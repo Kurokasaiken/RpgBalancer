@@ -21,6 +21,7 @@
  */
 require('tsx/cjs');
 const puppeteer = require('puppeteer');
+const { installBrowserCloseGuard } = require('./lib/browserCloseGuard.cjs');
 const fs = require('fs');
 const path = require('path');
 const { PNG } = require('pngjs');
@@ -62,6 +63,7 @@ const verdictOf = (v) => ({
     executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     args: ['--window-size=3440,1500'],
   });
+  installBrowserCloseGuard(browser);
   const report = { contract: 'CTR-game-005', ok: true, warnings: [], viewports: [] };
   const reportPath = path.join(outDir, 'probe-report.json');
   const fail = (label, detail) => {

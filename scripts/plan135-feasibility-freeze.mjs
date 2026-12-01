@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer';
+import { installBrowserCloseGuard } from './lib/browserCloseGuard.cjs';
 import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
@@ -208,6 +209,7 @@ async function freeze() {
     protocolTimeout: 60000,
     ...(useSystemChrome ? { executablePath: systemChrome } : { args: ['--enable-unsafe-swiftshader'] }),
   });
+  installBrowserCloseGuard(browser);
   const measurements = [];
   const baseline = [];
   const pendingShots = [];
