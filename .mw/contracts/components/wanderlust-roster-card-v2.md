@@ -47,3 +47,7 @@ Root: `src/ui/idleVillage/rosterV2/WanderlustRosterCardV2.tsx`.
 - PLAN-054 T-002: partizione generata meccanicamente da `componentInventory.ts`.
 
 <!-- /plan054:generated -->
+
+## Emendamento R-405
+
+La strip compact si compatta per il footprint roster tipo Stash: altezza minima 34px, portrait 28px, padding verticale 2px, barre `xs` e metriche di riga lette dai token `--skin-roster-compact-*`. Il contenuto informativo resta invariato (nome, stato, HP, stamina e drag semantics); la riga resta sopra il minimo interattivo di 32px.

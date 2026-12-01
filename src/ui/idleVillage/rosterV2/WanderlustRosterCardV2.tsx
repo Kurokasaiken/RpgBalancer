@@ -381,14 +381,14 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
            *  right — engraved hairline under each row, no boxed filet. The
            *  medallion carries `data-wanderlust-portrait` so HeroLevelDecor
            *  and the drag home-center measure the same bounds they always did. */
-          gridTemplateColumns: '32px minmax(0, 1fr)',
+          gridTemplateColumns: 'var(--skin-roster-compact-row-portrait-size) minmax(0, 1fr)',
           gridTemplateRows: 'auto auto',
           columnGap: 'var(--skin-hud-row-column-gap)',
-          rowGap: 'var(--skin-hud-bar-gap)',
+          rowGap: 'var(--skin-roster-compact-bar-gap)',
           alignItems: 'center',
-          minHeight: 42,
+          minHeight: 'var(--skin-roster-compact-row-min-height)',
           boxSizing: 'border-box',
-          padding: '4px 10px',
+          padding: 'var(--skin-roster-compact-row-padding)',
           borderRadius: 'var(--skin-hud-row-radius)',
           border: '1px solid color-mix(in srgb, var(--skin-title-color) 14%, transparent)',
           background: isHovered ? 'color-mix(in srgb, var(--skin-title-color) 7%, transparent)' : 'color-mix(in srgb, var(--skin-hud-enamel-deep) 55%, transparent)',
@@ -411,11 +411,11 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
         data-density="compact"
       >
         {/* Dense row (Director 2026-11-20): small plain portrait, no medallion — the lit level ring is the only frame. */}
-        <span data-wanderlust-portrait style={{ gridRow: '1 / span 2', display: 'inline-block', width: 32, height: 32, flexShrink: 0 }}>
+        <span data-wanderlust-portrait style={{ gridRow: '1 / span 2', display: 'inline-block', width: 'var(--skin-roster-compact-row-portrait-size)', height: 'var(--skin-roster-compact-row-portrait-size)', flexShrink: 0 }}>
           {portraitUrl ? (
-            <img src={portraitUrl} alt="" draggable={false} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', display: 'block', pointerEvents: 'none' }} />
+            <img src={portraitUrl} alt="" draggable={false} style={{ width: 'var(--skin-roster-compact-row-portrait-size)', height: 'var(--skin-roster-compact-row-portrait-size)', borderRadius: '50%', objectFit: 'cover', display: 'block', pointerEvents: 'none' }} />
           ) : (
-            <C1Medallion portraitUrl={portraitUrl} sizePx={32} isDragging={isDragging} />
+            <C1Medallion portraitUrl={portraitUrl} sizePx={28} isDragging={isDragging} />
           )}
         </span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--skin-hud-inline-gap)', minWidth: 0 }}>
@@ -432,6 +432,7 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
+              lineHeight: 'var(--skin-roster-compact-row-name-line-height)',
               /* The name is who: when the row narrows the status gives way first and the
                * name keeps at least a few letters (R-234: at 1280 only «ASSIGNED» was left). */
               flex: '0 1 auto',
@@ -460,19 +461,19 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
             </span>
           )}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 10, alignItems: 'center', minWidth: 0 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 8, alignItems: 'center', minWidth: 0, lineHeight: 'var(--skin-roster-compact-row-stat-line-height)' }}>
           <div title={`${t('roster.stats.hp')} ${hp}/${maxHp}`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
             {/* Reference grammar: engraved heart for HP, dot for stamina —
              *  icon tinted by the bar's own token, never a label. */}
             <EngravedIcon id="ico-salve" size={9} aria-hidden style={{ color: COLOR.hp, flexShrink: 0 }} />
             <span style={{ flex: 1, minWidth: 0 }}>
-              <WanderlustStatBar label="HP" value={hp} maxValue={maxHp} variant="hp" size="sm" hideLabel />
+              <WanderlustStatBar label="HP" value={hp} maxValue={maxHp} variant="hp" size="xs" hideLabel />
             </span>
           </div>
           <div title={`${t('roster.stats.stamina')} ${100 - fatigue}/100`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
             <EngravedIcon id="ico-dot" size={8} aria-hidden style={{ color: COLOR.stamina, flexShrink: 0 }} />
             <span style={{ flex: 1, minWidth: 0 }}>
-              <WanderlustStatBar label="Stamina" value={100 - fatigue} maxValue={100} variant="stamina" size="sm" hideLabel />
+              <WanderlustStatBar label="Stamina" value={100 - fatigue} maxValue={100} variant="stamina" size="xs" hideLabel />
             </span>
           </div>
         </div>

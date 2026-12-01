@@ -1154,12 +1154,13 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         priority: 0,
         runPolicy: 'suspend',
         minWidthPx: 200,
-        /* Director ruling 2026-11-20: natural width — a dragged roster keeps
-         *  ~400px instead of stretching to the free-wing width (~932px). */
+        /* R-405 (Director 2026-12-01): compact footprint — the roster keeps
+         *  the Stash's 320px natural width instead of stretching either to the
+         *  free wing or to the older 400px drag width. */
         widthMode: 'natural',
-        naturalWidthPx: 400,
-        minHeightPx: 240,
-        naturalHeightPx: 300,
+        naturalWidthPx: 320,
+        minHeightPx: 220,
+        naturalHeightPx: 240,
       },
       villageStash: {
         zone: 'leftWing',

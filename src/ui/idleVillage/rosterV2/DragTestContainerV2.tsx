@@ -251,8 +251,8 @@ function DragTestContainerV2({
   const { t } = useTranslation('idleVillage');
   // V2: the compact roster is a HUD plaque (same material as the other HUD pieces), not a bezel on its own fill.
   const hudSurface = useWanderlustSkin && isCompact;
-  /** Row pitch used by virtualization; must match the rendered card height + gap. */
-  const itemPitchPx = isCompact ? 46 : cardVariant === 'horizontal' ? 80 : 140;
+  /** Rendered row height; the list pitch adds the inter-row gap below. */
+  const itemPitchPx = isCompact ? 34 : cardVariant === 'horizontal' ? 80 : 140;
   const isMateric = useMatericSkin();
   const [draggingResidentId, setDraggingResidentId] = useState<string | null>(null);
   const [dragStartTime, setDragStartTime] = useState<number | null>(null);
@@ -285,11 +285,11 @@ function DragTestContainerV2({
   const isRosterCollapsed = false as boolean;
   const isInlineLayout = layout === 'inline';
   const isGridLayout = layout === 'grid';
-  const listMaxHeightPx = listMaxHeight ?? (isInlineLayout ? 184 : 400);
+  const listMaxHeightPx = listMaxHeight ?? (isCompact ? 142 : isInlineLayout ? 184 : 400);
   /* Inter-row gap in the list — must match `listWrapperClassName`
-   *  (`space-y-(--skin-hud-row-gap)` compact / `space-y-2` otherwise).
-   *  Measured: the compact card renders 46px tall, gap 4 → row pitch 50. */
-  const listRowGapPx = isCompact ? 4 : 8;
+   *  (`space-y-(--skin-roster-compact-row-gap)` compact / `space-y-2` otherwise).
+   *  Measured: the compact card renders 34px tall, gap 2 → row pitch 36. */
+  const listRowGapPx = isCompact ? 2 : 8;
   const listRowPitchPx = itemPitchPx + listRowGapPx;
   /* PLAN-125: no half-cut rows — the visible window rounds to the nearest
    *  whole row (N rows paint N·pitch − trailing gap), never mid-row. */
@@ -903,7 +903,7 @@ function DragTestContainerV2({
   const renderVirtualizedResident = useCallback((resident: ResidentState, actualIndex: number) => {
     const style: CSSProperties = {
       position: 'absolute',
-      top: actualIndex * itemPitchPx,
+      top: actualIndex * listRowPitchPx,
       width: '100%',
     };
 
@@ -912,7 +912,7 @@ function DragTestContainerV2({
         {renderResidentCard(resident)}
       </div>
     );
-  }, [renderResidentCard, itemPitchPx]);
+  }, [renderResidentCard, listRowPitchPx]);
 
   // HUD plaque: the plaque draws the frame, so the section must not add its own border, radius,
   // fill, shadow or `overflow: hidden` (the border painted grey over the bronze band, and the
@@ -936,7 +936,7 @@ function DragTestContainerV2({
    *  and `scrollbar-gutter: stable` reserves the vertical gutter so inner
    *  width never reflows when the bar appears/disappears. */
   const listWrapperClassName = [
-    isCompact ? 'space-y-(--skin-hud-row-gap) overflow-y-auto overflow-x-hidden scroll-smooth [scrollbar-gutter:stable]' : 'space-y-2 overflow-y-auto overflow-x-hidden scroll-smooth [scrollbar-gutter:stable]',
+    isCompact ? 'space-y-(--skin-roster-compact-row-gap) overflow-y-auto overflow-x-hidden scroll-smooth [scrollbar-gutter:stable]' : 'space-y-2 overflow-y-auto overflow-x-hidden scroll-smooth [scrollbar-gutter:stable]',
     styles.scrollArea,
     isInlineLayout ? 'pr-0' : 'pr-1',
     listClassName,

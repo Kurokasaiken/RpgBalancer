@@ -61,3 +61,7 @@ Root: `src/ui/idleVillage/skins/skinCssVariables.ts`.
 - PLAN-054 T-002: partizione generata meccanicamente da `componentInventory.ts`.
 
 <!-- /plan054:generated -->
+
+## Emendamento R-405
+
+I token dedicati `--skin-roster-compact-*` portano la scala roster compatta a gap 2px, padding `2px 8px`, altezza minima riga 34px, portrait 28px e line-height espliciti per nome/statistiche. I token generici `--skin-hud-row-*` restano invariati perché consumati anche da event ledger, hero sheet e resource readout; `--skin-hud-control-height` resta 32px: la compattazione non riduce le hit-area dei controlli.

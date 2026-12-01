@@ -399,6 +399,15 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
   '--skin-hud-row-filet': 'rgba(223,184,87,0.16)',
   '--skin-hud-row-filet-hover': 'rgba(223,184,87,0.42)',
   '--skin-hud-bar-gap': '3px',
+  /* R-405: roster-only compact row scale — the generic HUD row tokens above
+   * stay unchanged because events, hero sheet and resource readouts consume them. */
+  '--skin-roster-compact-row-gap': '2px',
+  '--skin-roster-compact-row-padding': '2px 8px',
+  '--skin-roster-compact-bar-gap': '2px',
+  '--skin-roster-compact-row-min-height': '34px',
+  '--skin-roster-compact-row-portrait-size': '28px',
+  '--skin-roster-compact-row-name-line-height': '1.15',
+  '--skin-roster-compact-row-stat-line-height': '1',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',

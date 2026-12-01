@@ -49,6 +49,16 @@ invariants:
       devono seguire il manifest Stash.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-5
+    source: director-spec
+    source_ref: R-405
+    statement: >-
+      Il roster compatto deve occupare un footprint ridotto vicino allo Stash senza diventare una feritoia:
+      la finestra lista default mostra esattamente quattro righe compatte (4×34px + 3 gap da 2px = 142px)
+      prima dello scroll. Righe, portrait e barre possono compattarsi, ma la hit-area della riga resta sopra
+      il minimo interattivo di 32px.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
 ---
 # drag-test-container-v2
 
@@ -82,3 +92,8 @@ Il roster eredita il socket Events canonico attraverso `skinScope.css [data-ctl=
 ## Emendamento R-403
 
 La cornice visiva del roster compatto passa al manifest slice-kit `stash-frame` già generato per lo Stash. Il cambio è limitato alla decorazione della `HudPlaque`: contenuto, filtri, ordinamento, drag/drop e geometria interna restano del roster; il rim superiore continua a derivare da `frameTopRimPx(manifest)` e non da costanti manuali.
+
+
+## Emendamento R-405
+
+Il footprint del roster compatto scende verso il formato Stash: larghezza naturale stage 320px e finestra lista default da quattro righe (142px). La densità compact usa righe da 34px, gap 2px, portrait 28px e barre `xs`; la virtualizzazione usa lo stesso pitch completo riga+gap (36px) così lo scroll non sovrappone o taglia le card.

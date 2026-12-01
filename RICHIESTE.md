@@ -1146,3 +1146,14 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Stato:** `in corso`
 **Lettura:** primo incremento limitato al frame: il roster compatto su `/game` deve montare il frame slice-kit riusabile dello Stash (`stash-frame`) al posto del frame PLAN-127 corrente, preservando contenuto, drag, controlli e layout del roster. Le altre modifiche del mockup restano fuori scope finché il Director non le discute.
 **Documentation Impact:** REQUIRED — contratto `drag-test-container-v2`, invariante/test dedicato, evidenza runtime headless in `test-results/roster-stash-frame/`.
+
+
+## R-405 — Roster: footprint più compatto tipo Stash, sempre 3-4 PG visibili
+
+**Richiesta (verbatim, 2026-12-01):** *"voglio che occupi meno spazio, circa la grandezza dello stash, e mostrare sempre almeno 3 o 4 pg"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Lettura:** evoluzione di R-403 sul roster compatto: ridurre il footprint verticale/orizzontale avvicinandolo alle dimensioni percepite dello Stash, senza collassare la lista: devono restare sempre visibili almeno 3 residenti e preferibilmente 4 quando lo spazio lo consente. Scope su geometria/densità del roster e witness runtime; non cambia la semantica dei dati né il frame Stash.
+**Documentation Impact:** REQUIRED — contratto `drag-test-container-v2`, test/invarianti densità, evidenza runtime headless.
+**Implementazione (2026-12-01):** roster compatto portato a righe da 34px + gap 2px (pitch 36px) e finestra lista default 142px = esattamente 4 PG visibili; portrait 28px, barre `xs`, token roster-scoped `--skin-roster-compact-*` senza toccare i token generici usati da event ledger/hero sheet/resource readout. Stage roster: natural width 320px, natural height 240px/min 220px; in stack con Stash resta allineato alla larghezza della leftWing. Virtualizzazione allineata al pitch completo riga+gap.
+**Evidenza:** witness headless `/game` in `test-results/roster-compact-r405/`: roster 400×292→400×238 a 1440×900 e 260×292→260×238 a 1280×800; 4 righe visibili, 5ª/6ª clipped, zero errori pagina; board `roster-compact-before-after-board.png`. `build:check` PASS; test rosterV2 8/9 con solo debito preesistente `resident-count`; `closure:lint` rosso per lane/debito parallelo preesistente.
