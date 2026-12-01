@@ -1,0 +1,14 @@
+import { launchProbeBrowser } from './lib/probe-launch.mjs';
+const { browser } = await launchProbeBrowser({ purpose: '_tmp-dbg-x2b',  args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 500 } });
+page.on('response', r => { if (r.url().includes('round')) console.log('RESP', r.status(), r.url().split('/').pop()); });
+page.on('requestfailed', r => console.log('FAIL', r.url()));
+await page.goto('http://localhost:5173/hud-compose?view=overview&comp=time', { waitUntil: 'domcontentloaded', timeout: 30000 });
+await page.locator('[data-hudslot="time"]').waitFor({ state: 'visible', timeout: 20000 });
+await page.waitForTimeout(4000);
+await page.locator('[data-hr-time="x2"]').first().click().catch(e => console.log('click err', e.message));
+await page.waitForTimeout(1500);
+const bb = await page.locator('[data-hr-time="x2"]').first().boundingBox();
+console.log('x2 bbox', bb);
+await page.screenshot({ path: '/tmp/x2-only.png', clip: { x: bb.x-20, y: bb.y-20, width: bb.width+40, height: bb.height+40 } });
+await browser.close();

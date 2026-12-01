@@ -6,6 +6,7 @@ tier: 2
 root_file: src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx
 scope_files:
   - src/ui/idleVillage/rosterV2/DragTestContainerV2.tsx
+  - src/ui/idleVillage/components/gameFrame/RosterStashPanel.tsx
 fast_checks:
   - tests/unit/idleVillage/rosterV2Controls.test.tsx
 e2e_checks:
@@ -43,20 +44,23 @@ invariants:
     source: director-spec
     source_ref: R-403
     statement: >-
-      Il roster compatto HUD monta come cornice il frame slice-kit riusabile dello Stash (`stash-frame`)
-      al posto dei frame PLAN-127 precedentemente attivi. I frame PLAN-127 possono restare disponibili solo
-      come override esplicito di confronto (`?frame=`); il default di produzione e il padding superiore derivato
-      devono seguire il manifest Stash.
+      EMENDAMENTO R-412 (2026-12-01): il roster compatto HUD non e' piu' una placca con frame slice-kit:
+      il pannello e' la costruzione dipinta dello Stash (`stash-frame-no-grid.webp`, aspect 1146:831)
+      montata da `RosterStashPanel`. Titolo, controlli e righe sono DOM vivo seduto nelle zone misurate
+      sull'asset (titolo P(20.5,3.6,40,10.5); righe x45..1101 y130..790). Lo Stash originale resta intoccato;
+      il vecchio percorso slice-kit resta solo confronto esplicito `?rosterstash=0`/`?frame=`.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-8
     source: director-spec
     source_ref: R-409
     statement: >-
-      I controlli rotondi header del roster compatto scala verso la misura del titolo
-      («grandi quanto la scritta roster», Director 2026-12-01): `--round-size` nel wrapper
-      controlli e' il token roster-scoped `--skin-roster-compact-control-size` (18px),
-      con icona svg proporzionale (0.47×). Il default HUD 30px resta per le altre surface.
+      I controlli rotondi utility header del roster compatto (filtro/sort/direzione/lock)
+      scala verso la misura del titolo («grandi quanto la scritta roster», Director 2026-12-01):
+      `--round-size` nel wrapper controlli e' il token roster-scoped
+      `--skin-roster-compact-control-size` (18px), con icona svg proporzionale (0.47×).
+      EMENDAMENTO R-412: il close del pannello dipinto segue invece il seat Stash e resta 30px;
+      il default HUD 30px resta per le altre surface.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-7
@@ -89,9 +93,9 @@ invariants:
     statement: >-
       Il roster compatto deve occupare un footprint ridotto vicino allo Stash senza diventare una feritoia:
       almeno 3-4 righe sempre visibili, hit-area riga sopra il minimo interattivo di 32px.
-      Emendamento R-407 (Director 2026-12-01 «meno spazio vuoto, denso»): il chrome interno si compatta
-      (token `--skin-roster-compact-panel-padding/frame-top/stack-gap`, divisore-titlesep a costo zero)
-      e la finestra lista default sale a esattamente cinque righe compatte (5×34px + 4 gap da 2px = 178px).
+      EMENDAMENTO R-412 (2026-12-01): la finestra lista non e' piu' il massimo legacy 178px della placca;
+      la lista riempie la zona righe dipinta y130..790. A larghezza stage 320px quella zona e' ~184px,
+      quindi restano cinque righe compatte visibili (5×34 + 4×2 = 178px) con scroll oltre il quinto PG.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
 ---
@@ -132,3 +136,8 @@ La cornice visiva del roster compatto passa al manifest slice-kit `stash-frame` 
 ## Emendamento R-405
 
 Il footprint del roster compatto scende verso il formato Stash: larghezza naturale stage 320px e finestra lista default da quattro righe (142px). La densità compact usa righe da 34px, gap 2px, portrait 28px e barre `xs`; la virtualizzazione usa lo stesso pitch completo riga+gap (36px) così lo scroll non sovrappone o taglia le card.
+
+
+## Emendamento R-412
+
+Il roster compact `/game` adotta la shell dipinta `RosterStashPanel`: stesso asset e stessa grammatica costruttiva dello Stash, ma componente e contenuto restano roster. Il cambio e' visuale/strutturale, non una riscrittura di filtri, ordinamento, drag o viewModel. La shell e' default; `?rosterstash=0` conserva il vecchio slice-kit come confronto temporaneo. Il contatore accessibile `resident-count` e' ripristinato come testo sr-only nel cluster controlli.

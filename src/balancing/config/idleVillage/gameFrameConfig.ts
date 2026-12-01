@@ -1174,7 +1174,9 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
         widthMode: 'natural',
         naturalWidthPx: 320,
         minHeightPx: 220,
-        naturalHeightPx: 240,
+        /* R-412: the painted Stash shell is aspect-driven (1146:831); at the
+         *  320px natural width its real height is 232px. */
+        naturalHeightPx: 232,
         dock: { anchor: 'top-left' },
       },
       villageStash: {

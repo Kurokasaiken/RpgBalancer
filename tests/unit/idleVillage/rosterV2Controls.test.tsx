@@ -236,36 +236,50 @@ describe('DragTestContainerV2 header controls', () => {
     expect(container.querySelector('[data-testid="roster-stat-sort-direction"]')?.getAttribute('data-ctl')).toBe('round');
   });
 
-  // INV:drag-test-container-v2.INV-4 — the compact HUD plaque owns the
-  // reusable Stash slice-kit frame (`stash-frame`), with the PLAN-127 emerald
-  // frames available only through the explicit `?frame=` comparison override.
-  // R-406: the four corner pieces are dropped on the roster — edges and
-  // midpoint gems stay, zero corner art renders.
-  it('compact HUD roster mounts the reusable Stash slice-kit frame', () => {
+  // INV:drag-test-container-v2.INV-4 — R-412 replaces the slice-kit plaque with
+  // the actual painted Stash-frame construction. The painting is the shell; the
+  // roster content lives in asset-measured DOM zones over it.
+  it('compact HUD roster mounts the painted Stash shell with measured content zones', () => {
     const { container } = render(
-      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" onClose={() => undefined} />,
       { wrapper: WRAPPER },
     );
 
-    const frame = container.querySelector('[data-frame-manifest="stash-painted-frame"]');
-    expect(frame).not.toBeNull();
-    expect(container.querySelector('[data-frame-manifest="panel-frame7"]')).toBeNull();
-    expect(frame?.querySelectorAll('img[src*="stash-painted-frame/corner-"]')).toHaveLength(4);
-    expect(frame?.querySelectorAll('img[src*="stash-painted-frame/gem-"]')).toHaveLength(2);
+    const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
+    expect(shell).not.toBeNull();
+    expect(shell.style.aspectRatio).toBe('1146 / 831');
+    expect(shell.querySelector('img[src*="stash-frame-no-grid.webp"]')).not.toBeNull();
+    expect(container.querySelector('[data-frame-manifest="stash-painted-frame"]')).toBeNull();
+    const close = shell.querySelector('[data-panel-close]') as HTMLElement;
+    expect(close).not.toBeNull();
+    expect(close.style.getPropertyValue('--round-size')).toBe('30px');
+
+    const title = container.querySelector('[data-testid="roster-drag-handle"]') as HTMLElement;
+    expect(title.style.left).toBe('20.5%');
+    expect(title.style.top).toBe('3.6%');
+    expect(title.style.width).toBe('40%');
+    expect(title.style.height).toBe('10.5%');
+
+    const rows = container.querySelector('[data-testid="roster-stash-rows"]') as HTMLElement;
+    expect(Number.parseFloat(rows.style.left)).toBeCloseTo(3.927, 3);
+    expect(Number.parseFloat(rows.style.top)).toBeCloseTo(15.644, 3);
+    expect(Number.parseFloat(rows.style.width)).toBeCloseTo(92.147, 3);
+    expect(Number.parseFloat(rows.style.height)).toBeCloseTo(79.422, 3);
   });
 
-
-  // INV:drag-test-container-v2.INV-5 — R-405 asked ≥3-4 visible residents;
-  // R-407 (Director 2026-12-01 «meno spazio vuoto, denso») packed the chrome
-  // and grew the default scroll window to exactly five compact rows
-  // (5·34 + 4·2 = 178px): dense like the stash, never a peephole.
-  it('compact density sizes the default list at exactly five visible residents', () => {
+  // INV:drag-test-container-v2.INV-5 — the painted rows zone owns the vertical
+  // extent (asset y 130..790); the list fills it instead of using the legacy
+  // 178px slice-kit window. At the stage width 320px the zone is ≈184px tall,
+  // which still keeps five compact rows visible (5×34 + 4 gaps×2 = 178px).
+  it('compact density makes the list fill the painted rows zone', () => {
     const { container } = render(
       <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
       { wrapper: WRAPPER },
     );
 
     const list = container.querySelector('[data-resident-count]') as HTMLElement;
-    expect(list.style.maxHeight).toBe('178px');
+    expect(list.style.position).toBe('absolute');
+    expect(list.style.inset).toBe('0');
+    expect(list.style.maxHeight).toBe('none');
   });
 });

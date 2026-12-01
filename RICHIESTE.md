@@ -1040,6 +1040,9 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 
 **Ruling Director (verbatim, 2026-11-28):** *"cm è potuto essere questo il risultato finale?ho detto d far generare tutto da gemini"* — sulla tavola `test-results/plan138-direction/mock-event-bars/` (`scripts/plan138/mock-event-hero-bars.py`): **respinta**. Era un montaggio di dipinti esistenti della scene-library ritagliati nella sagoma, non arte generata; contraddice la strada «metà destra» (la dipinge Gemini, linee comprese) e la regola «l'esempio è solo la golden reference». Da ora nessuna tavola stand-in: si mostrano solo barre generate da Gemini con i prompt di `hero-bars/prompts/`, passate dai controlli `--profile hero-bar`. Generazione delle 7 barre avviata in background con `scripts/plan138/hero-bars-batch.sh` (driver `gen-mappa2-sprite.mjs`, Canary CDP, tab in background, una richiesta alla volta, magenta poi nero nella stessa chat).
 
+**Addendum Director (verbatim, 2026-12-01) — r021, pipeline e montaggio in /game:** *«va bene così: adesso monta in /game il nuovo componente cn l'immagina che abbiamo preso dalla golden reference cn le proporizoni scelte, e il testo Castle Siege. Quindi aggiorna la documentazione su: cosa usiamo, cosa è battezzato e canone, come creiamo immagini, del genere e le montiamo sul compoentne»*. Prima: golden corretto approvato (2026-11-30), *«senza velo»*, *«la D scura che va da alfa a far apparire»*, *«le ai potenti lavorano meglio se gli dai gradi di libertà, che è la base di MW»*, *«alfa dinamico»*, *«anche mettendo tutto al massimo nn vedo alcuna differenza»*.
+**Esito (2026-12-01):** PLAN-138 **r021** — body battezzato v2 senza velo + velo a D + dipinto con alfa a fronte curvo + maschera di fumo; Gemini dipinge solo la scena con libertà; montaggio calibrato (`mount-eventi-painting.py`), tool di regolazione (`public/tools/eventi-alfa/`); componente `HudRealEventsBar` con tre livelli e `EVENTS_BAR_CONFIG.heroBar`; **Castle Siege montato in /game** (seam DEV `?eventsPreview=castle-siege`), testo vivo «Castle Siege» + countdown. 36 test verdi (7 nuovi + 29 `r339TopChrome`), witness headless 1440×900 DPR 1 e 2 e 2000×1024, `errors: []`. Doc canonico: `.mw/specs/hud-eventi/EVENTS-HERO-BAR.md`. **Aperto:** fumo tagliato in alto (decisione Director), evento di gioco che emette l'arte, gemma per famiglia, prova su un dipinto Gemini col nuovo prompt.
+
 ## R-394 — Mare aperto dopo il reframe 0.90: scogli, isolette, faro?
 
 **Richiesta (verbatim, 2026-11-27):** *"nn vedo la differenza sinceramente, spiega meglio"* sulla micro-fork texture mare interno; poi, incollata una mappa di riferimento con mare popolato da scogli/isolette/navi/HUD: *"guarda questa mappa, adesso che abbiamo + mare aperto, cosa facciamo? aggiungiamo qualche scoglio in +? qualche isoletta? il faro?"* e *"continua HANDOFF.md"*.
@@ -1124,6 +1127,9 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Data:** 2026-11-30
 **Stato:** `in corso` — PLAN-140 r006 **battezzato** 2026-11-30 (Director «battezza e procedi», spec-sha256 dc85ec3b…1eaa); esecuzione avviata su F0.
 **Lettura:** il dipinto ricomposto `rc_base_flat.v2.webp` letto da solo è sano (lago, cascata, coralli integri; mare liberato un po' piatto); i difetti di /game nascono negli strati derivati del pack `rc/` (es. `waterfall.lakePolygon`/`impactPoint` rimasti canonici mentre `flowRect` è spostato). Proposta: tenere il dipinto, ricostruire gli strati uno alla volta con rivelatori automatici tarati (PASS su canonica, FAIL sull'attuale rc) e ciclo con stop a 3 tentativi (T-32). Evidenza `.mw/runs/20261130-rc-audit/`.
+**Nuovo ruling F3 (verbatim):** *«pessimo»* sul candidato v9/R400; poi *«fa una ricerca, controlla la docimentazione e fa il mare d nuovo»*. La precedente lettura «dipinto sano» non vale come approvazione del mare. Ricerche PLAN-135/139 e isolamento runtime in `.mw/runs/plan140/RESUME.md`: vecchie nubi e rettangolo dipendono rispettivamente dal meteo regionale e dal quad deep-sea, non dal solo backing. Prove offline G2 e warp respinte prima dello staging; il pack live resta invariato. Generazione web di nuova plate mare-only tentata due volte con tab background; Gemini ha risposto «Limite raggiunto» anche dopo il reset indicato: nessuna immagine prodotta. Una API image a pagamento richiede autorizzazione specifica sul costo prima dell'uso. **Stato: in corso/bloccato sulla nuova plate e ruling visuale**, non F3 PASS.
+**Ruling successivi (verbatim, 2026-12-01):** *«adesso puoi usare gemini»* → plate mare-only v3 generata via web, poi *«Runtime zoom nord: xè è cos' brutto? c'è tutta la sagoma d 1 altro colore? xè il mare è venuto così malre rispetto ale versioni precedenti?»* → *«procedi»* alla proposta di conservare il mare precedente ovunque valido, spostare acqua bassa con la costa e dipingere solo i vuoti. Candidato isolato `sea-preserved-v1` con test red/green pixel e tavola offline in `.mw/runs/plan140/`; stage di prova puntata a v1, live pack intatto. Gate runtime a pari camera ancora non eseguito (probe headless killato sotto load 103, exit 247); **F3 non PASS**, nessuna promozione.
+**Richiesta preview (verbatim, 2026-12-01):** *«ma hai fatto questo lavoro x tutto il mare della mappa? Puoi fare una mapV2 così io posso vederla live?»* Il candidato e' full-canvas 2752×1536, ma conserva il mare originale fuori dai vuoti: non e' un repaint totale. `/mapV2` e' una route solo dev che monta la stessa scena `/game` con `rcRoot=/rc-staging` puntato a `sea-preserved-v1`; `/game` e gli asset canonici restano invariati. Witness headless rest/nord in `.mw/runs/plan140/shots/sea-compare/mapV2-full/` (263 richieste allo staging). Al nord i layer derivati mostrano ancora una banda nera e il dipinto ha una sagoma ciano: **preview per ruling, F3 FAIL, nessuna promozione**.
 
 ## R-401 — Chrome for Testing runaway sotto MCP: mw-reap MCP-un-shield + close-guard script
 
@@ -1139,6 +1145,14 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Ruling D2 (2026-11-30):** Director: *«Togli 21:9 dal plan»* — PLAN-140 D2 aggiornato: finestre 16:9/16:10 da 1280×720 a 2560×1440 (9 finestre), 21:9 fuori dal contratto G1.
 **PLAN-140 r006 (2026-11-30):** Director *«Sì, correggili»* — applicate le correzioni della review: radice unica degli asset rc (`MAPPA2_RC_ROOT` + seam dev `?rcRoot=staging`) al posto del puntatore di generazione per gruppo; /game resta su rc-attempt1 fino a un solo switch a F5; staging fuori da `public/`; manifest unico `rc/manifest.json`; G1 = terra del continente × barra risorse (nubi escluse); catture ripetibili con rumore di fondo misurato; G8 per pezzo di appartenenza; chiome come D5/F4.1b; D4 proposta «rigenerare hi-res»; chiusura su R-399 e R-400. Non toccati: peso delle mutazioni F1 e regole di stop.
 
+## R-402 — Plan: i buchi del mare li dipinge il Director, il resto del mare identico a prima
+
+**Richiesta (verbatim, 2026-12-01):** *«il mare ci sta creando un mucchio di problemi e nn so come procedere»* → *«fammi un plan x questa operazione. il mare deve essere uguale a prima cn i buchi, pensiamo solo ai buchi»*
+**Data:** 2026-12-01
+**Stato:** `aperta` — draft `plans/PLAN-141-mappa2-holes-painted-by-director.md` da battezzare.
+**Lettura:** dopo ~24 riempimenti automatici bocciati (PLAN-135/140), i buchi (11,8 % della mappa, 8 zone; tavola `.mw/runs/20261130-rc-audit/holes-overlay.jpg`) li dipinge il Director con uno strumento generativo; fuori dai buchi 0 pixel cambiati rispetto al mare **v2** di /game (l'ultimo builder usava la v1: Δ medio 14, P95 67); test per zona tarati prima della pittura; lo script non ritocca mai il dipinto. Sostituisce i paint attempt di PLAN-140 F3.
+**R-402 — decisione R1 (2026-12-01, Director):** dipingere a 5504×3072. Verificato: non esiste una v2 hi-res; le hi del pack sono derivate dalla v1. Fuori dai buchi il mare sarà la v2 ingrandita 2×, senza dettaglio nuovo (stesso aspetto che /game ha già a zoom > 1). Il guadagno di nitidezza è solo nei buchi. Plan aggiornato in §4 R1, §5 F1 e F7.
+
 ## R-403 — Roster: usare il frame dello Stash
 
 **Richiesta (verbatim, 2026-12-01):** *"questa immagine contiene il nuovo mockup del roster. usa come frame quello di Stash e sostituiscilo al nostro roster, poi parliamo delle altre modifiche"*
@@ -1147,6 +1161,17 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Lettura:** primo incremento limitato al frame: il roster compatto su `/game` deve montare il frame slice-kit riusabile dello Stash (`stash-frame`) al posto del frame PLAN-127 corrente, preservando contenuto, drag, controlli e layout del roster. Le altre modifiche del mockup restano fuori scope finché il Director non le discute.
 **Documentation Impact:** REQUIRED — contratto `drag-test-container-v2`, invariante/test dedicato, evidenza runtime headless in `test-results/roster-stash-frame/`.
 
+
+## R-404 — Navbar: ripristinare la vecchia versione delle icone
+
+**Richiesta (verbatim, 2026-12-01):** *"voglio usare la vecchia versione delle icone nella nav bar al posto d quelle correnti"*
+**Data:** 2026-12-01
+**Stato:** `in corso`
+**Chiarimento Director (2026-12-01):** ripristinare i **glifi incisi precedenti**, non le icone dipinte `night11` né una revisione dipinta precedente.
+**Lettura:** scope chirurgico sulla navbar: solo i pictogrammi delle voci nav tornano incisi; dock art, geometria, medaglione centrale, destinazioni, stati locked e wiring restano invariati. La richiesta supera per la sola navbar il ruling precedente che aveva spostato le icone nav su cut-out dipinti (`D-20261124f` / programma D-6).
+**Implementazione (2026-12-01):** `HudRealNav` non monta più `icons-night11-v3`; le voci nav usano glifi SVG incisi `nav-village`, `nav-map`, `nav-company`, `nav-stash`; nessun `<img>` pictogramma nei bottoni. Dock art/geometria/medaglione Night 11 restano invariati. Contratto test aggiornato in `tests/unit/idleVillage/navNight11.test.ts` (nome file storico).
+**Evidenza:** witness headless `/game` 1440×900 `test-results/r404-nav-engraved-icons/nav-engraved-1440x900.png` (+ crop `nav-engraved-crop.png`, metriche `nav-engraved-measurements.json`): 4/4 glifi attesi, `buttonImageCount=0`, `errors=[]`. Test mirati 6/6 verdi; lint scoped `--no-ignore` 0 problemi; `build:check` PASS.
+**Chiusura formale:** non ancora `fatta`. Il bundle `.mw/runs/r404-nav-engraved-icons/bundle.json` ha OB-1…OB-4 tutte PASS e verifier OK, ma verdict `BLOCKED` sul gate contratti globale pre-esistente/parallelo (anti-glob `piece-kit`, drift inventory/contratti di altre lane), non su obbligazioni R-404. Anche `closure:lint` resta rosso per molti file/lane paralleli e resource-lifecycle non R-404. Serve ruling Director: chiusura con `waived-director` oppure attesa rientro lane parallele.
 
 ## R-405 — Roster: footprint più compatto tipo Stash, sempre 3-4 PG visibili
 
@@ -1158,7 +1183,6 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Implementazione (2026-12-01):** roster compatto portato a righe da 34px + gap 2px (pitch 36px) e finestra lista default 142px = esattamente 4 PG visibili; portrait 28px, barre `xs`, token roster-scoped `--skin-roster-compact-*` senza toccare i token generici usati da event ledger/hero sheet/resource readout. Stage roster: natural width 320px, natural height 240px/min 220px; in stack con Stash resta allineato alla larghezza della leftWing. Virtualizzazione allineata al pitch completo riga+gap.
 **Evidenza:** witness headless `/game` in `test-results/roster-compact-r405/`: roster 400×292→400×238 a 1440×900 e 260×292→260×238 a 1280×800; 4 righe visibili, 5ª/6ª clipped, zero errori pagina; board `roster-compact-before-after-board.png`. `build:check` PASS; test rosterV2 8/9 con solo debito preesistente `resident-count`; `closure:lint` rosso per lane/debito parallelo preesistente.
 
-
 ## R-406 — Roster: togliere i punti ai 4 angoli
 
 **Richiesta (verbatim, 2026-12-01):** *"la prima cosa che t ho chiesto è stata togliere i punti ai 4 angoli, occupano troppo spazio e nn va bene"*
@@ -1169,7 +1193,6 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Implementazione (2026-12-01):** gate `recess` ripristinato in `HudPlaque.tsx` (pin+hairline solo su recess; nessuna surface usa recess → spariscono ovunque); manifest `stashFrameNoCorners` derivato nel roster senza editare il generato. Edge tile e gemme di metà lato invariate.
 **Evidenza:** witness headless `/game` in `test-results/roster-nocorners-r406/`: 4 righe visibili, frameImages 8→4, zero errori pagina entrambe le viewport; zoom angoli prima/dopo senza pin; board `before-after-board.png`. Test `hudPlaque` PASS, rosterV2 8/9 (solo debito preesistente), `build:check` PASS.
 
-
 ## R-407 — Roster: denso, meno spazio vuoto
 
 **Richiesta (verbatim, 2026-12-01):** *"adesso che abbiamo tutto questo spazio libero: prova a farlo + connesso"* — chiarimento Director: *"intendevo meno spazio vuoto, denso"*.
@@ -1179,7 +1202,6 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — emendamento INV-5 in `drag-test-container-v2`, token skin roster-scoped, evidenza in `test-results/roster-dense-r407/`.
 **Implementazione (2026-12-01):** token `--skin-roster-compact-panel-padding` (4px 8px), `--skin-roster-compact-frame-top` (4px), `--skin-roster-compact-stack-gap` (5px); titlesep a height 0 con overflow visibile; finestra lista 142→178px = 5 righe esatte. Lisetta attenuata 0.35 è semantica `unavailable` legittima, non un difetto.
 **Evidenza:** witness headless `/game` in `test-results/roster-dense-r407/`: 5 righe visibili entrambe le viewport, zero errori pagina, giunzione stash senza collisione, board `dense-board.png`.
-
 
 ## R-408 — Roster: spazio attorno tipo test hub
 
@@ -1192,7 +1214,6 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Implementazione (2026-12-01):** nuovo token `--skin-roster-compact-plaque-clearance` 4px applicato al solo roster compatto in inline layout; il token condiviso 12px resta per le altre placche HUD. Righe da x46/w342 a x36/w358 (1440px).
 **Evidenza:** `test-results/roster-flush-r408/`: 5 righe visibili intere (zoom bottom senza tagli), zero errori pagina, board `flush-board.png`; test 9/10 come baseline, `build:check` PASS.
 
-
 ## R-409 — Roster: filtri piccoli quanto il titolo, tutto più in alto
 
 **Richiesta (verbatim, 2026-12-01):** *"il frame sembra sbagliato, rimpicciolisci un po' la grandezza dei filtri (grandi quanto la sritta rosterer) poi porta tutto + in alto e cerca d occupare meno spazio come nel riferimetno originale"*
@@ -1202,7 +1223,6 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — INV-8 in `drag-test-container-v2`, token roster-scoped, evidenza in `test-results/roster-smallctl-r409/`.
 **Implementazione (2026-12-01):** `--round-size` nel wrapper controlli = `--skin-roster-compact-control-size` 18px; icona svg dei round socket ora proporzionale (0.47× — invariata a 14px per il default 30px delle altre surface). Pannello 400×235→400×223 a 1440, 5 righe integre.
 **Evidenza:** `test-results/roster-smallctl-r409/`: zoom top/bottom senza clipping, board `board.png`, zero errori pagina; test 8/9 (solo debito preesistente), `build:check` PASS. Trade-off noto: hit-area socket 18px, sotto il minimo consueto — richiesta esplicita Director.
-
 **Addendum R-409b (2026-12-01, Director):** *"meno spazio dal bordo TOP del frame"* — `--skin-roster-compact-frame-top` 4px→1px; pannello 223→220px, nessuna collisione col vine, 5 righe integre.
 
 ## R-410 — Slice-kit del frame Stash dipinto per il roster
@@ -1272,3 +1292,24 @@ pannello 400×290 (aspect 1.38). Zona righe ~230px → pitch 36px = **6 righe vi
 - Le linee divisorie orizzontali dipinte nel backdrop (y~118, ~183) sono zone dello Stash: le righe ci passano sopra — valutare al witness se disturbano.
 - `stash-center-ribbon.webp` e' il ribbon delle tab Stash: probabilmente NON va nel roster (niente tab), decidere al witness.
 - i18n: nessuna stringa hardcoded, chiavi in `idleVillage.json`.
+
+## R-413 — Free-windows stage: niente zone/swap/snap, solo docking di default
+
+- **Stato**: in corso
+- **Data**: 2026-12-01
+- **Fonte**: Director — *"quando apro i componenti che apro su /game sembrano tipo posizionati in posti specifici, se ce ne sn due aperti si swappano, ecc. … nn m piace questo comportamento. va bene che quando li apro si aprano in un punto specifico d default, ma nn voglio snap e cose del genere. elimina questa logica, voglio solo che c sia una docking zone quando apro un componente: Stash in basso a sinistra, roster in alto a sinistra, quest detail, quest, al centro. Gli altri componenti li scegliamo caso x caso"*
+
+### Ruling raccolti in-sessione (2026-12-01)
+- **Minimizza**: resta, ma libero — il pannello minimizzato diventa una linguetta piccola dove si trova (trascinabile), senza rail né zone («Tieni minimizza libero»).
+- **Run regime**: abolito — anche la quest è una finestra come le altre: roster/merchant ecc. apribili durante la run («No, tutto libero»).
+- **Z-order**: click-to-front — cliccare/trascinare un pannello lo porta sopra gli altri («Sì, click-to-front»).
+
+### Implementazione
+- `solveStageLayout` riscritto: niente zone competition, LRU demotion, suspension, strip rail, hysteresis. Ogni pannello aperto risolve un rect: placement committato (verbatim, no snap/resize) oppure `dock` dichiarato in config (`stageZones.panels.*.dock`: roster top-left, villageStash bottom-left, questDetail/quest center; events top-right e merchant bottom-right PROVISORI — da scegliere caso per caso col Director). `clusterEnvelope` sempre computato: il teatro quest è una finestra come le altre.
+- `stageZonesReducer` riscritto: rimossi regime/rejection/retire/collapse; EXPAND non declassa più nessuno; nuova action RAISE (click-to-front, openSeq = z-order key); DROP committato libero + rise.
+- React surface: `StagePanelFrame` z-index per rank openSeq; `StageStripsLayer` = tab flottanti alla posizione del pannello (no rail); rimosso `StageRejectedToast`; rimosso il gate drag in regime run.
+- Contratto vivo CTR-game-006 INV-1 emendato (Mode B-amend) — la vecchia semantica a zone è ritirata per ruling Director.
+
+### Non verificato / debito
+- Dock provvisori events/merchant in attesa di scelta Director caso per caso.
+- E2E `gameQuestPlannerLayout.spec.ts` (INV-3) da rilanciare.

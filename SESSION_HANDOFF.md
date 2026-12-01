@@ -1392,6 +1392,14 @@ Director verbatim: «il pulsante chiudi nn è stato allienato cn i nuovi pulsant
 - Non toccare canonical pack/runtime/masks. `surf_zones` interim non promuovibile; `land_distance`, `foam_clean`, `foam_strokes` non prodotti perché art/final-pipeline dependent. Integrazione canonica NON autorizzata.
 - Prossimo resume: iniziare T5 (contratto dati futuro senza YAGNI) oppure chiedere gate Director se vuole prima ispezionare/approvare le mask proposals. Non verificato runtime shader/foam/night/HUD.
 
+
+## 2026-12-01 resume point — opportunity-monitor triage
+- Telegram "bandi" msg = .mw/opportunity-monitor digest (runs 08:03/09:06), logged in .mw/opportunity-monitor/digest-log.md
+- Triaged: only Bologna Game Farm page-change + devcom/gamescom indie call page-change worth verifying; IT4LIA AI Factory maybe; rest noise.
+- Next step if resumed: fetch bolognagamefarm.com + dev.gamescom.global/conference/indies/ to check for new calls; optionally tighten monitor filters to reduce noise.
+- UPDATE 2026-12-01: verified both flags — BGF change = Game Jam (Nov 11-12, deadline Nov 6, expired); gamescom indies call deadline May 8 2026 (expired, next cycle ~spring 2027). Nothing actionable. Keep BGF "Il Bando" page + gamescom indies page on watchlist; IT4LIA AI Factory = maybe-useful standing program for AI pipeline.
+- UPDATE 2026-12-01b: monitor fixato (tools/opportunity-monitor.py) — fingerprint watch insensibile a digit (no flag su date/contatori), watch_page ora davvero page-watch, filtro rumore locale (social/boilerplate), dedupe per URL, flag watch bypassano LLM ma link-items passano da Groq con prompt actionability+scadenze; fix UA browser su chiamata Groq (403/1010 Cloudflare su urllib default). Verifica dry-run: digest 23→1 item (Milan Games Week Indie Dungeon, flag legit). Next run Telegram sarà corto.
+
 ---
 ## Roster lane — resume point (2026-12-01, post R-405…R-411)
 - Commits locali non pushati: R-405 compact, R-406 no-pins, R-407 dense, R-408 flush, R-409 small-controls, R-409b frame-top, R-410 slice-kit dipinto Stash (`2ed8b69fa`), R-411 colori righe (`f64b6d5a9`).

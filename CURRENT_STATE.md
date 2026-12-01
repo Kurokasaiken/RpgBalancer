@@ -12,6 +12,8 @@ Il progetto è un **Village/incremental management RPG con drag & drop**, con un
 
 Questa è una fotografia; per lo stato più aggiornato verificare `SESSION_HANDOFF.md` (journal), `RICHIESTE.md` e i test. Regola di sync: `.windsurf/rules/70-state-docs-sync.md`.
 
+**Delta 2026-12-01:** barra Eventi «hero» (PLAN-138 r021, R-393) montata in `/game` per Castle Siege: tre livelli (body battezzato senza velo, velo nero a forma di D, dipinto con alfa) + testo vivo, config `EVENTS_BAR_CONFIG.heroBar`; gli eventi senza arte restano sul guscio Tempo, lo stato vuoto sul raster `bar-battle-empty`. Visibile solo con il seam DEV `?eventsPreview=castle-siege` (nessun evento di gioco lo emette ancora). Fumo tagliato in alto dallo schermo: decisione aperta. Doc: `.mw/specs/hud-eventi/EVENTS-HERO-BAR.md`.
+
 ## Implementato
 
 - React + Vite + TypeScript + Tailwind base.

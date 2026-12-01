@@ -215,9 +215,9 @@ export const CONTROL_PATTERNS_OBSERVED: readonly ControlPatternObservation[] = [
   {
     id: 'nav-icon-command',
     surface: 'nav',
-    pattern: 'Painted navigation icon button with active state',
+    pattern: 'Engraved navigation glyph button with active state',
     observedIn: ['nav'],
-    note: 'Audit only; active/hover/disabled states need a later control contract.',
+    note: 'R-404 Director 2026-12-01: socket glyphs are engraved/vector again; active/hover/disabled states need a later control contract.',
   },
   {
     id: 'speed-control-pills',

@@ -5,6 +5,34 @@
 
 ---
 
+## 2026-12-01 — R-411: navbar stash usa il forziere più recente del set
+
+**Da:** R-404 — il ripristino delle icone nav incise aveva forzato anche `villageStash` sul glifo frontale `nav-stash`.
+**A:** la sola voce stash fa eccezione: niente override inciso; `HudRealNav` ricade sul `HudGlyph` standard `stash`, già registrato come `/assets/ui/nav/nav-stash-ground-128.webp` — il forziere prospettico più recente approvato dello stesso programma icone nav. `village`, `map` e `roster` restano incise; le icone Night 11 restano superseded.
+**Motivo:** correzione Director verbatim «l'icona dello stash è quella sbagliata, deve essere quella + nuova sempre d quel set».
+**Fonte:** RICHIESTE R-411 · `test-results/r411-nav-stash-latest/` · `tests/unit/idleVillage/navNight11.test.ts`
+
+---
+
+## 2026-12-01 — R-404: le icone navbar tornano ai glifi incisi; Night 11 resta solo dock/medaglione
+
+**Da:** D-20261124f / programma D-6 e PLAN-137 SP-6 — le voci navbar montavano cut-out dipinti `icons-night11-v3`; prima ancora erano passate da glifi vettoriali a icone line-art/pittoriche.
+**A:** il ruling Director «voglio usare la vecchia versione delle icone nella nav bar» vale per i **glifi incisi precedenti** (chiarimento esplicito in sessione): i socket delle quattro voci tornano ai glifi SVG incisi `nav-village`, `nav-map`, `nav-company`, `nav-stash`; nessun `<img>` pictogramma Night 11 è montato nei bottoni nav. Restano invariati dock art, geometria, medaglione centrale/recenter, destinazioni, stati locked e skin. Le icone Night 11 non sono distrutte: restano artifact/provenance in `.mw/specs/hud-real/nav-icons-night11-v3/` ma sono superseded per la navbar. **Parzialmente superseded da R-411 per la sola icona stash.**
+**Motivo:** ripristino chirurgico della leggibilità/variante vecchia richiesta dal Director, senza ripetere il rollback dell'intero lavoro SP-6 né toccare le lane parallele.
+**Fonte:** RICHIESTE R-404 · `test-results/r404-nav-engraved-icons/nav-engraved-1440x900.png` + `nav-engraved-measurements.json` · `tests/unit/idleVillage/navNight11.test.ts` (storico nome file, contratto superseded)
+
+---
+
+## 2026-12-01 — PLAN-138 r021: barra Eventi hero = body battezzato + velo a D + dipinto con alfa; montata in /game con Castle Siege
+
+**Da:** r019/r020 — guscio Tempo specchiato, dipinto baked o «ospiti della cornice»; Gemini dipingeva anche la metà destra della barra con le linee della cornice.
+**A:** (1) il **golden corretto** (`.mw/specs/hud-eventi/sagoma/golden-corretto.png`, approvato dal Director il 2026-11-30) è la base: il golden originale rimontato sul **body battezzato v2**, in proporzioni native, «pannello su pannello»; (2) **senza velo** sul body (Director 2026-12-01); (3) l'entrata del dipinto è una **D scura**: un velo nero con alfa a forma di D (fronte a 6 punti letto sul golden) che fa apparire il dipinto dal buio, più un'alfa del dipinto con lo stesso fronte e una maschera di fumo per la parte alta; (4) Gemini dipinge **solo la scena** dentro una forma grigia, con libertà su cosa e come (un elemento d'effetto in primo piano, uno in alto semi-trasparente); (5) il montaggio calibra da solo scala e posizione e propone l'alfa dal disegno, il Director la regola a occhio in un tool; (6) il componente `HudRealEventsBar` disegna un evento con arte registrata come tre livelli (body, velo, dipinto) + testo vivo, config `EVENTS_BAR_CONFIG.heroBar`; Castle Siege montato in /game (seam DEV `?eventsPreview=castle-siege`).
+**Motivo:** il golden montava un componente sbagliato; servono una sagoma riutilizzabile e una pipeline in cui Gemini ha gradi di libertà. Le rampe orizzontali non producevano differenze visibili: la «D scura» è un velo sulla lacca, non l'alfa del dipinto.
+**Fonte:** RICHIESTE R-393 addendum 2026-12-01 · PLAN-138 §R21 · `.mw/specs/hud-eventi/EVENTS-HERO-BAR.md` · `test-results/plan138-hero-mount/` · `tests/unit/idleVillage/eventsHeroBar.test.tsx`
+**Aperto:** fumo tagliato in alto dallo schermo (~38 css di sporgenza, ~17 disponibili); evento di gioco che emetta l'arte; gemma per famiglia; prova su un dipinto Gemini col prompt a libertà.
+
+---
+
 ## 2026-11-28 — PLAN-138 r020: lo strabordo 3D si fa con «ospiti della cornice», non con ritagli del dipinto
 
 **Da:** r019 — Mode B baked: il dipinto (o un suo ritaglio) esce dalla silhouette della cornice dentro un unico raster; board v2 con ritagli rettangolari/ellittici sopra e sotto i binari.
