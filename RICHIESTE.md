@@ -1202,3 +1202,5 @@ magari chiamiamolo solo hub, csoì m sbrigo prima"*
 **Documentation Impact:** REQUIRED — INV-8 in `drag-test-container-v2`, token roster-scoped, evidenza in `test-results/roster-smallctl-r409/`.
 **Implementazione (2026-12-01):** `--round-size` nel wrapper controlli = `--skin-roster-compact-control-size` 18px; icona svg dei round socket ora proporzionale (0.47× — invariata a 14px per il default 30px delle altre surface). Pannello 400×235→400×223 a 1440, 5 righe integre.
 **Evidenza:** `test-results/roster-smallctl-r409/`: zoom top/bottom senza clipping, board `board.png`, zero errori pagina; test 8/9 (solo debito preesistente), `build:check` PASS. Trade-off noto: hit-area socket 18px, sotto il minimo consueto — richiesta esplicita Director.
+
+**Addendum R-409b (2026-12-01, Director):** *"meno spazio dal bordo TOP del frame"* — `--skin-roster-compact-frame-top` 4px→1px; pannello 223→220px, nessuna collisione col vine, 5 righe integre.

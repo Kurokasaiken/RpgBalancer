@@ -412,7 +412,7 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
    * packing — tighter panel padding/frame clearance/stack rhythm than the
    * shared HUD tokens so the freed space goes to list rows. */
   '--skin-roster-compact-panel-padding': '4px 8px',
-  '--skin-roster-compact-frame-top': '4px',
+  '--skin-roster-compact-frame-top': '1px',
   '--skin-roster-compact-stack-gap': '5px',
   /* R-408 (Director 2026-12-01): test-hub spacing — rows nearly flush with the
    * painted frame, not a 12px clearance moat around the content. */
