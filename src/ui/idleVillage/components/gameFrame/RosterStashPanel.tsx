@@ -26,7 +26,7 @@ export interface RosterStashPanelProps {
   titleId?: string;
 }
 
-export const ROSTER_STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-no-grid.webp';
+export const ROSTER_STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-roster-nocorners.webp';
 
 /* Source-image pixel size; the shell keeps the painting's aspect ratio. */
 const ROSTER_STASH_BACKDROP_W = 1146;

@@ -248,7 +248,7 @@ describe('DragTestContainerV2 header controls', () => {
     const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
     expect(shell).not.toBeNull();
     expect(shell.style.aspectRatio).toBe('1146 / 831');
-    expect(shell.querySelector('img[src*="stash-frame-no-grid.webp"]')).not.toBeNull();
+    expect(shell.querySelector('img[src*="stash-frame-roster-nocorners.webp"]')).not.toBeNull();
     expect(container.querySelector('[data-frame-manifest="stash-painted-frame"]')).toBeNull();
     const close = shell.querySelector('[data-panel-close]') as HTMLElement;
     expect(close).not.toBeNull();
@@ -328,7 +328,7 @@ describe('DragTestContainerV2 header controls', () => {
     );
     const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
     expect(shell.style.aspectRatio).toBe('1146 / 831');
-    expect(shell.querySelector('img[src*="stash-frame-no-grid.webp"]')).not.toBeNull();
+    expect(shell.querySelector('img[src*="stash-frame-roster-nocorners.webp"]')).not.toBeNull();
   });
 
   // INV:roster-stash-panel.INV-2 — title, controls, rows and close are live

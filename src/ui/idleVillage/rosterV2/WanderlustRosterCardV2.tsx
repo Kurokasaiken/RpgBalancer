@@ -390,12 +390,21 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
           boxSizing: 'border-box',
           padding: 'var(--skin-roster-compact-row-padding)',
           borderRadius: 'var(--skin-hud-row-radius)',
-          border: '1px solid color-mix(in srgb, var(--skin-title-color) 14%, transparent)',
+          border: isHovered
+            ? '1px solid color-mix(in srgb, var(--skin-title-color) 58%, transparent)'
+            : '1px solid color-mix(in srgb, var(--skin-title-color) 24%, transparent)',
           background: isHovered
-            ? 'var(--skin-roster-compact-row-bg-hover, color-mix(in srgb, var(--skin-title-color) 7%, transparent))'
-            : 'var(--skin-roster-compact-row-bg, color-mix(in srgb, var(--skin-hud-enamel-deep) 55%, transparent))',
-          boxShadow: 'none',
-          transition: 'background-color 200ms ease, opacity 200ms ease',
+            ? 'var(--skin-roster-compact-row-bg-hover, color-mix(in srgb, var(--skin-hud-enamel-deep) 82%, transparent))'
+            : 'var(--skin-roster-compact-row-bg, color-mix(in srgb, var(--skin-hud-enamel-deep) 78%, transparent))',
+          /* Alcova (Director 2026-12-02): each row sits in a shallow carved socket —
+           *  dark inner cut on top, faint champagne counter-light below. Hover is an
+           *  ENGRAVED frame, not a lifted card: the gold hairline brightens, a thin
+           *  champagne inner line lights up and a whisper of outer glow — all inside
+           *  the same 1px footprint, zero layout shift. */
+          boxShadow: isHovered
+            ? 'inset 0 2px 5px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(240,207,106,0.10), inset 0 0 0 1px rgba(240,207,106,0.16), 0 0 7px rgba(223,184,87,0.16)'
+            : 'inset 0 2px 5px rgba(0,0,0,0.42), inset 0 -1px 0 rgba(240,207,106,0.07)',
+          transition: 'background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease',
         }}
         onClick={handleClick}
         onPointerDown={(e) => {
@@ -446,7 +455,7 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
           {statusText && (
             <span
               style={{
-                fontFamily: FONT.sans,
+                fontFamily: FONT.display,
                 fontSize: 'var(--skin-hud-caps-size)',
                 fontWeight: 'var(--skin-hud-caps-weight)',
                 letterSpacing: 'var(--skin-hud-caps-tracking)',

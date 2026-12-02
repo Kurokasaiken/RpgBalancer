@@ -47,3 +47,4 @@ export {
   JCutStage,
   type JCutStageProps,
 } from './cinemaFx';
+export { PaintedScrollTrack } from './PaintedScrollTrack';

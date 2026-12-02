@@ -19,6 +19,7 @@ import { MATERIC_SKIN_CONFIG } from '@/ui/wanderlust-surface/matericSkinConfig';
 import { BezelMolding, WellBronzeBezel } from '@/ui/visualFidelityLab/plateVariants';
 import { useTranslation } from 'react-i18next';
 import { HudPlaque, HudScrollBand, PanelFrameOrnaments } from '@/ui/idleVillage/skins/primitives';
+import { PaintedScrollTrack } from '@/ui/idleVillage/skins/primitives/PaintedScrollTrack';
 import { panelFrame6Frame } from '@/generated/slicekit/panelFrame6Frame';
 import { panelFrame7Frame } from '@/generated/slicekit/panelFrame7Frame';
 import { stashFrameFrame } from '@/generated/slicekit/stashFrameFrame';
@@ -1292,8 +1293,26 @@ function DragTestContainerV2({
             )}
         </div>
         {/* Shared engraved scroll band (PLAN-125 Fase 7a): sibling overlay on
-         *  the list's right gutter — the list keeps its real scroll. */}
-        <HudScrollBand scrollRef={listRef} />
+         *  the list's right gutter — the list keeps its real scroll.
+         *  R-414: inside the painted Stash shell the band is replaced by the
+         *  Stash painted scrollbar (same art, same math) seated at the same
+         *  asset-derived gutter percentages as VillageStashPanel. */}
+        {useRosterStashShell ? (
+          <PaintedScrollTrack
+            scrollRef={listRef}
+            dataTestId="roster-painted-scroll-track"
+            style={{
+              position: 'absolute',
+              left: `${((1038 - 45) / (1101 - 45)) * 100}%`,
+              top: `${((190 - 130) / (790 - 130)) * 100}%`,
+              width: `${(49 / (1101 - 45)) * 100}%`,
+              height: `${(535 / (790 - 130)) * 100}%`,
+              zIndex: 3,
+            }}
+          />
+        ) : (
+          <HudScrollBand scrollRef={listRef} />
+        )}
     </>
   );
 

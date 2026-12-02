@@ -88,6 +88,12 @@ invariants:
       vitine resta dietro override `?frame=stashvine`.
       EMENDAMENTO R-412: ogni frame slice-kit esce dal default; la shell dipinta e' l'unico percorso
       standard e i manifest slice-kit restano solo confronto esplicito `?rosterstash=0`/`?frame=`.
+      EMENDAMENTO R-414 (2026-12-02): la ruling cornerless si riapplica alla shell dipinta —
+      la variante roster `stash-frame-roster-nocorners.webp` (scripts/hud-real/stash-painted-prep-cornerless.py)
+      rimuove i quattro scrollwork+gemme d'angolo dal dipinto via mirror-patch delle edge adiacenti;
+      il chest vive dentro lo scrollwork TL e viene rimosso con esso (identita' dello Stash, R-410).
+      Scrollbar: dentro la shell HudScrollBand e' sostituita dal primitive condiviso
+      `PaintedScrollTrack` (stessi asset e stessa matematica dello Stash, sede asset-derived).
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
   - id: drag-test-container-v2.INV-5
