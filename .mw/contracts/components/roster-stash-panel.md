@@ -48,3 +48,16 @@ Unita `ui-component` (tier 2) — shell visuale del roster compact introdotta da
 Il pannello usa la costruzione dipinta dello Stash come shell del roster. E' un componente separato:
 lo Stash originale resta intoccato e il contenuto roster (filtri, sort, drag, viewModel) resta fuori
 dalla shell.
+
+## R-414 ripresa — debiti aperti (Director 2026-12-02, «hai scazzato il frame, il layout è da sistemare, pgCard stile differente»)
+
+1. **Corner grezzi**: il mirror-patch `stash-painted-prep-cornerless.py` lascia cuciture e angoli
+   spogli — il target è la vite continua del witness approvato R-410
+   (`test-results/roster-paintedframe-r410/roster-1440x900.png`). Direzione migliore: ricomporre
+   il rim delle zone angolari tilando i pezzi edge del slicekit `stash-painted-frame` (tileSafe,
+   wrapBlend) sopra la pergamena specchiata, non copie specchiate secche. Iterare con zoom angoli.
+2. **Layout righe**: pitch 36px non allineato alle linee dipinte; chip LV distaccato a destra;
+   ritratto cerchio nudo; righe monotone. Riferimento layout: `test-results/r353-sbs-roster.png`.
+3. **pgCard stile differente** (leggibilità): medaglione ornato (pgCardFrameConfig heroic/bronze o
+   asset ghiera), scudetto livello integrato al portrait (HeroLevelDecor riposizionato sotto/sul
+   medaglione, non chip rettangolare distaccato), gerarchia nome>barre>numeri con famiglie canoniche.
