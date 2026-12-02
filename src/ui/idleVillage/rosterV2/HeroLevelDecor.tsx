@@ -122,8 +122,13 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
       if (isCompact) {
         const nameEl = wrapper.querySelector<HTMLElement>('[data-roster-name]');
         const nr = nameEl?.getBoundingClientRect();
-        /* Dense row: the LV chip sits at the right end of the NAME line (Director 2026-11-20). */
-        setBadgeAnchor({ right: wr.width - 10, wrapperWidth: wr.width, nameMidY: nr ? nr.top - wr.top + nr.height / 2 : undefined });
+        /* Dense row (Director 2026-12-02): the LV chip sits UNDER the name, at the
+         *  name's left edge — a rank subtitle, not a detached right-end chip. */
+        setBadgeAnchor({
+          right: nr ? wr.width - (nr.left - wr.left) : wr.width - 10,
+          wrapperWidth: wr.width,
+          nameMidY: nr ? nr.bottom - wr.top + 2 : undefined,
+        });
         setIsCompactBadge(true);
         return;
       }
@@ -210,8 +215,9 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
               aria-label={t('gameFrame.heroLevel.a11y', { n: level })}
               style={{
                 position: 'absolute',
-                right: badgeAnchor ? badgeAnchor.wrapperWidth - badgeAnchor.right : undefined,
-                top: isCompactBadge ? (badgeAnchor?.nameMidY ?? portraitRect.top + portraitRect.height / 2) - 7 : portraitRect.top - 7,
+                right: badgeAnchor && !isCompactBadge ? badgeAnchor.wrapperWidth - badgeAnchor.right : undefined,
+                left: badgeAnchor && isCompactBadge ? badgeAnchor.wrapperWidth - badgeAnchor.right : undefined,
+                top: isCompactBadge ? (badgeAnchor?.nameMidY ?? portraitRect.top + portraitRect.height / 2) : portraitRect.top - 7,
                 whiteSpace: 'nowrap',
                 fontFamily: 'var(--skin-font-display)',
                 fontSize: isCompactBadge ? 9 : 12,

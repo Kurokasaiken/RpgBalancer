@@ -429,7 +429,8 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
             <C1Medallion portraitUrl={portraitUrl} sizePx={28} isDragging={isDragging} />
           )}
         </span>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--skin-hud-inline-gap)', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--skin-hud-inline-gap)', minWidth: 0, gridRow: '1 / span 2' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, flex: '1 1 auto' }}>
           <span
             data-roster-name
             title={nameTitle}
@@ -471,8 +472,8 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
               {statusText}
             </span>
           )}
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 8, alignItems: 'center', minWidth: 0, lineHeight: 'var(--skin-roster-compact-row-stat-line-height)' }}>
+          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 3, flex: '0 0 52%', minWidth: 0, lineHeight: 'var(--skin-roster-compact-row-stat-line-height)' }}>
           <div title={`${t('roster.stats.hp')} ${hp}/${maxHp}`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
             {/* Reference grammar: engraved heart for HP, dot for stamina —
              *  icon tinted by the bar's own token, never a label. */}
@@ -487,6 +488,7 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
               <WanderlustStatBar label="Stamina" value={100 - fatigue} maxValue={100} variant="stamina" size="xs" hideLabel />
             </span>
           </div>
+        </div>
         </div>
       </div>
     );
