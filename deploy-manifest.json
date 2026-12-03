@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24T16:03:12.435Z",
+  "generated": "2026-12-03T19:25:13.230Z",
   "generator": "scripts/deploy/deployManifest.mjs",
   "profile": "slim",
   "keptRoutes": [
@@ -27,12 +27,14 @@
     "/design-vs-fidelity",
     "/equipment-creator",
     "/equipment-library",
+    "/events-tuner",
     "/game-frame",
     "/game-frame-pixi",
     "/gameOld",
     "/goblin-event-lab",
     "/harmonization-gallery",
     "/hero-components-lab",
+    "/hub",
     "/hud-charter-review",
     "/hud-compare",
     "/hud-compose",
@@ -47,10 +49,12 @@
     "/hud-roster-mockup",
     "/hud-target",
     "/hud-zanara-roster",
+    "/icon-gallery",
     "/lab/poi-luogo",
     "/macro-gameplay",
     "/map-benchmark",
     "/mappa2-upscale-review",
+    "/mapV2",
     "/minimal-clock",
     "/minimal-destiny-astrolabe",
     "/minimal-destiny-astrolabe-v10",
@@ -123,6 +127,7 @@
     "/design-vs-fidelity": "registry",
     "/equipment-creator": "registry",
     "/equipment-library": "registry",
+    "/events-tuner": "registry",
     "/game": "exact",
     "/game-frame": "registry",
     "/game-frame-pixi": "exact",
@@ -130,6 +135,7 @@
     "/goblin-event-lab": "registry",
     "/harmonization-gallery": "registry",
     "/hero-components-lab": "registry",
+    "/hub": "registry",
     "/hud-charter-review": "registry",
     "/hud-compare": "registry",
     "/hud-compose": "registry",
@@ -144,12 +150,14 @@
     "/hud-roster-mockup": "registry",
     "/hud-target": "registry",
     "/hud-zanara-roster": "registry",
+    "/icon-gallery": "registry",
     "/index.html": "exact",
     "/lab/poi-luogo": "registry",
     "/macro-gameplay": "registry",
     "/map-benchmark": "registry",
     "/mappa2-lab": "exact",
     "/mappa2-upscale-review": "registry",
+    "/mapV2": "exact",
     "/minimal-clock": "registry",
     "/minimal-destiny-astrolabe": "registry",
     "/minimal-destiny-astrolabe-v10": "registry",
@@ -215,15 +223,21 @@
     "/world-surface-demo": "registry"
   },
   "public": {
-    "totalFiles": 3391,
-    "referencedCount": 373,
+    "totalFiles": 4013,
+    "referencedCount": 450,
     "dynamicPrefixes": [
       "/assets/atmosphere/",
       "/assets/atmosphere/fog/mask-",
       "/assets/audio/",
       "/assets/ui/cursors/game-",
       "/assets/ui/hud-real/panel-frame/corner-mockup-",
+      "/assets/ui/hud-real/stash-icons/",
+      "/assets/ui/hud-real/stash-icons/item-",
+      "/assets/ui/poi/emblems/emblem-",
       "/assets/ui/poi/icon_",
+      "/assets/ui/poi/markers/marker-",
+      "/assets/ui/poi/offer-",
+      "/assets/ui/poi/threat-",
       "/assets/ui/resources/res-",
       "/assets/world/",
       "/assets/world/wanderlust/base/layers/event_shroud_left_",
@@ -389,6 +403,10 @@
         "bytes": 2474206
       },
       {
+        "path": "/tools/eventi-alfa/index.html",
+        "bytes": 2443857
+      },
+      {
         "path": "/tmp-fan/fancards-live.png",
         "bytes": 2360630
       },
@@ -403,6 +421,10 @@
       {
         "path": "/assets/maps/base/mare.png",
         "bytes": 1905570
+      },
+      {
+        "path": "/tools/hero-markers/index.html",
+        "bytes": 1891123
       },
       {
         "path": "/witness/charter-review/v3-1440x900.png",
@@ -453,12 +475,24 @@
         "bytes": 1049488
       },
       {
+        "path": "/tools/eventi-body-painter/index.html",
+        "bytes": 1042201
+      },
+      {
         "path": "/assets/alt-visuals/v8/columns/Marble01/marble01_ao_2k.jpg",
         "bytes": 999921
       },
       {
         "path": "/assets/scene-library/santuario-panel.jpg",
         "bytes": 998974
+      },
+      {
+        "path": "/tools/hero-markers/golden.png",
+        "bytes": 973774
+      },
+      {
+        "path": "/tools/hero-transition/golden-keyed.png",
+        "bytes": 973774
       },
       {
         "path": "/assets/fantasy_ui/card_bg_fantasy.png",
@@ -473,8 +507,16 @@
         "bytes": 900682
       },
       {
+        "path": "/board2-pozzi.png",
+        "bytes": 895414
+      },
+      {
         "path": "/assets/scene-library/mercante-strada.jpg",
         "bytes": 880648
+      },
+      {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-sword-rail.png",
+        "bytes": 838523
       },
       {
         "path": "/assets/maps/base/città.png",
@@ -501,6 +543,10 @@
         "bytes": 800292
       },
       {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-top-crest.png",
+        "bytes": 792650
+      },
+      {
         "path": "/tmp-mark/edge-strip.png",
         "bytes": 792272
       },
@@ -517,6 +563,10 @@
         "bytes": 790075
       },
       {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-corner-helms.png",
+        "bytes": 784987
+      },
+      {
         "path": "/assets/creatures/reference/gohul-esploratore.jpeg",
         "bytes": 781426
       },
@@ -525,8 +575,20 @@
         "bytes": 778915
       },
       {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-A-tight.png",
+        "bytes": 776292
+      },
+      {
+        "path": "/assets/ui/hud-real/tmp-mock/crest-1.png",
+        "bytes": 774426
+      },
+      {
         "path": "/assets/creatures/reference/guardia-reale.jpeg",
         "bytes": 753353
+      },
+      {
+        "path": "/assets/ui/hud-real/tmp-mock/crest-2.png",
+        "bytes": 742314
       },
       {
         "path": "/assets/alt-visuals/v8/columns/Marble023/Marble023_1K-JPG_Displacement.jpg",
@@ -581,8 +643,16 @@
         "bytes": 616490
       },
       {
+        "path": "/assets/ui/hud-real/tmp-mock/helm-1.png",
+        "bytes": 611950
+      },
+      {
         "path": "/tmp-mark/corner-bot.png",
         "bytes": 599451
+      },
+      {
+        "path": "/assets/ui/hud-real/tmp-mock/helm-2.png",
+        "bytes": 585162
       },
       {
         "path": "/tmp-mark/corner-top.png",
@@ -599,6 +669,10 @@
       {
         "path": "/assets/village/layers/house-big-west.webp",
         "bytes": 559124
+      },
+      {
+        "path": "/assets/ui/hud-real/events/bar-body.webp",
+        "bytes": 554014
       },
       {
         "path": "/tmp-fan/fancards-element.png",
@@ -641,6 +715,14 @@
         "bytes": 524770
       },
       {
+        "path": "/assets/ui/hud-real/pgcard-draft/pgcard-ring.png",
+        "bytes": 517499
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/bust-night11-v1.webp",
+        "bytes": 517074
+      },
+      {
         "path": "/assets/tiles/stone.png",
         "bytes": 504001
       },
@@ -657,8 +739,16 @@
         "bytes": 475812
       },
       {
+        "path": "/tools/eventi-alfa/invasion-livello.png",
+        "bytes": 464984
+      },
+      {
         "path": "/assets/village/layers/house-thatch-big.webp",
         "bytes": 443712
+      },
+      {
+        "path": "/tools/hero-markers/barra-v14.png",
+        "bytes": 432944
       },
       {
         "path": "/assets/creatures/reference/regina-ibrida.jpg",
@@ -667,6 +757,10 @@
       {
         "path": "/assets/alt-visuals/v8/columns/Marble023/Marble023.png",
         "bytes": 410984
+      },
+      {
+        "path": "/tools/hero-transition/hero-villaggio.png",
+        "bytes": 402132
       },
       {
         "path": "/assets/alt-visuals/v8/background/particles/pexels-gold-dust-1146728.png",
@@ -717,6 +811,10 @@
         "bytes": 367159
       },
       {
+        "path": "/assets/ui/hud-real/voce/piece.webp",
+        "bytes": 358556
+      },
+      {
         "path": "/assets/alt-visuals/v8/columns/Marble023/Marble023_1K-JPG_NormalDX.jpg",
         "bytes": 340524
       },
@@ -729,12 +827,28 @@
         "bytes": 337568
       },
       {
+        "path": "/tools/time-body-css/ref-assembled.png",
+        "bytes": 334653
+      },
+      {
         "path": "/assets/ui/hud-real/slicekit/cassetto/journey-pill.png",
         "bytes": 332825
       },
       {
+        "path": "/tools/eventi-body-painter/painting-keyed.png",
+        "bytes": 306945
+      },
+      {
         "path": "/assets/alt-visuals/v8/columns/Marble01/marble01_rough_2k.jpg",
         "bytes": 281388
+      },
+      {
+        "path": "/tools/eventi-body-painter/painting-flipped.png",
+        "bytes": 273391
+      },
+      {
+        "path": "/tools/eventi-body-painter/painting-orig.png",
+        "bytes": 271850
       },
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/256_256/HDR_LA_0.png",
@@ -813,6 +927,10 @@
         "bytes": 241870
       },
       {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-A-9slice.png",
+        "bytes": 238471
+      },
+      {
         "path": "/assets/alt-visuals/v8/columns/Marble01/marble01_disp_2k.jpg",
         "bytes": 231514
       },
@@ -853,6 +971,10 @@
         "bytes": 225381
       },
       {
+        "path": "/assets/ui/hud-real/panel-oil-emerald.webp",
+        "bytes": 220240
+      },
+      {
         "path": "/assets/quest-goblin/incalzare.jpg",
         "bytes": 219625
       },
@@ -861,16 +983,52 @@
         "bytes": 214100
       },
       {
+        "path": "/tools/eventi-body-painter/body-eventi.png",
+        "bytes": 212674
+      },
+      {
         "path": "/tmp-fan/fan-v65.png",
         "bytes": 211136
+      },
+      {
+        "path": "/assets/ui/hud-real/nav/bar-dark-medallion-v1.webp",
+        "bytes": 210744
+      },
+      {
+        "path": "/tools/time-body-css/reference.png",
+        "bytes": 208646
+      },
+      {
+        "path": "/tools/time-body-trimmer/reference.png",
+        "bytes": 208646
+      },
+      {
+        "path": "/assets/ui/hud-real/events/panel-top.webp",
+        "bytes": 197528
+      },
+      {
+        "path": "/tools/time-body-css/composite-full.png",
+        "bytes": 185972
       },
       {
         "path": "/assets/quest-goblin/combattimento.jpg",
         "bytes": 184708
       },
       {
+        "path": "/tools/eventi-body-painter/body-eventi-keyed.png",
+        "bytes": 183227
+      },
+      {
+        "path": "/assets/ui/hud-real/pgcard-draft/pgcard-frame.png",
+        "bytes": 181892
+      },
+      {
         "path": "/assets/ui/hud-real/cassetto/column-1440.webp",
         "bytes": 179982
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/bust-night11-v5.webp",
+        "bytes": 178940
       },
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/256_256/LDR_RG01_5.png",
@@ -913,8 +1071,36 @@
         "bytes": 162444
       },
       {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/silver-poi-quest-light.webp",
+        "bytes": 160936
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/bust-night11-v2.webp",
+        "bytes": 159318
+      },
+      {
+        "path": "/tools/eventi-body-painter/body-verde-keyed.png",
+        "bytes": 159184
+      },
+      {
         "path": "/assets/ui/hud-real/slicekit/cassetto/cta-plaque-enamel.webp",
         "bytes": 158414
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/bust-night11-v3.webp",
+        "bytes": 156400
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/ms-poi-quest-light.webp",
+        "bytes": 156382
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/poi-quest-light.webp",
+        "bytes": 155192
+      },
+      {
+        "path": "/tools/time-body-css/field.png",
+        "bytes": 154860
       },
       {
         "path": "/assets/ui/poi-radial/slices/ring-emerald.webp",
@@ -929,12 +1115,24 @@
         "bytes": 152682
       },
       {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/magenta-poi-quest-light.webp",
+        "bytes": 152002
+      },
+      {
         "path": "/assets/ui/hud-real/cassetto/column-1280.webp",
         "bytes": 151518
       },
       {
+        "path": "/tools/eventi-body-painter/body-verde.png",
+        "bytes": 149660
+      },
+      {
         "path": "/assets/ui/poi-radial/slices/ring-sapphire.webp",
         "bytes": 144984
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/poi-quest-base.webp",
+        "bytes": 142616
       },
       {
         "path": "/assets/village/layers/house-stone-mid.webp",
@@ -949,8 +1147,16 @@
         "bytes": 141184
       },
       {
+        "path": "/tools/time-body-trimmer/composite.png",
+        "bytes": 139466
+      },
+      {
         "path": "/assets/ui/hud-real/poi/layers/poi-job-base.webp",
         "bytes": 138726
+      },
+      {
+        "path": "/tools/time-body-trimmer/body-source.png",
+        "bytes": 137931
       },
       {
         "path": "/assets/ui/hud-real/poi/layers/poi-green-base.webp",
@@ -963,10 +1169,6 @@
       {
         "path": "/assets/ui/hud-real/poi/poi-job-frame.webp",
         "bytes": 135464
-      },
-      {
-        "path": "/assets/ui/hud-real/poi/layers/poi-quest-base.webp",
-        "bytes": 133292
       },
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/256_256/HDR_L_0.png",
@@ -1001,6 +1203,10 @@
         "bytes": 131436
       },
       {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/silver-poi-quest-base.webp",
+        "bytes": 131174
+      },
+      {
         "path": "/witness/charter-review/v2-1440-cta.png",
         "bytes": 129887
       },
@@ -1011,6 +1217,10 @@
       {
         "path": "/witness/charter-review/v3-1440-cta.png",
         "bytes": 128203
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/poi-job-light.webp",
+        "bytes": 127244
       },
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/HDR_RGBA_4.png",
@@ -1089,12 +1299,32 @@
         "bytes": 124164
       },
       {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/ms-poi-quest-base.webp",
+        "bytes": 123398
+      },
+      {
         "path": "/assets/ui/hud-real/reliquary/frame.webp",
         "bytes": 121724
       },
       {
+        "path": "/tools/time-body-css/field-center.png",
+        "bytes": 116985
+      },
+      {
+        "path": "/tools/eventi-body-painter/body-nero-keyed.png",
+        "bytes": 114485
+      },
+      {
+        "path": "/assets/ui/hud-real/slicekit/cassetto/ground-lifted.webp",
+        "bytes": 114302
+      },
+      {
         "path": "/assets/ui/hud-real/slicekit/cassetto/cta-plaque.webp",
         "bytes": 114178
+      },
+      {
+        "path": "/assets/ui/hud-real/events/bar.webp",
+        "bytes": 111820
       },
       {
         "path": "/assets/quest-goblin/ritorno.jpg",
@@ -1109,6 +1339,10 @@
         "bytes": 108968
       },
       {
+        "path": "/tools/eventi-body-painter/body-nero.png",
+        "bytes": 107644
+      },
+      {
         "path": "/assets/ui/hud-real/cassetto/gemini-corner-1440.png",
         "bytes": 106589
       },
@@ -1117,12 +1351,20 @@
         "bytes": 105708
       },
       {
-        "path": "/assets/ui/hud-real/poi/layers/poi-job-light.webp",
-        "bytes": 102560
+        "path": "/assets/ui/hud-real/voce/bust.webp",
+        "bytes": 102786
       },
       {
         "path": "/assets/ui/hud-real/cassetto/gemini-corner-1280.png",
         "bytes": 102536
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/magenta-poi-quest-base.webp",
+        "bytes": 101834
+      },
+      {
+        "path": "/assets/ui/hud-real/stash-frame-clean.webp",
+        "bytes": 101776
       },
       {
         "path": "/assets/ui/hud-real/kit-divider.png",
@@ -1167,10 +1409,6 @@
       {
         "path": "/assets/ui/hud-real/slicekit/cassetto/rail-mid-fold.webp",
         "bytes": 95798
-      },
-      {
-        "path": "/assets/ui/hud-real/poi/layers/poi-quest-light.webp",
-        "bytes": 94122
       },
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/HDR_RGB_10.png",
@@ -1249,6 +1487,18 @@
         "bytes": 86799
       },
       {
+        "path": "/assets/ui/hud-real/voce/piece-v2.webp",
+        "bytes": 86616
+      },
+      {
+        "path": "/tools/time-body-trimmer/field.png",
+        "bytes": 84662
+      },
+      {
+        "path": "/tools/time-body-css/piece-sole.png",
+        "bytes": 84277
+      },
+      {
         "path": "/assets/alt-visuals/v8/goo/surface_imperfections_leaks_001_1k_NormalGL.png",
         "bytes": 83934
       },
@@ -1261,6 +1511,10 @@
         "bytes": 77602
       },
       {
+        "path": "/assets/ui/hud-real/stash-frame-roster-nocorners.webp",
+        "bytes": 76698
+      },
+      {
         "path": "/assets/ui/hud-real/slicekit/cassetto/rail-mid-long.webp",
         "bytes": 75208
       },
@@ -1269,8 +1523,16 @@
         "bytes": 74960
       },
       {
+        "path": "/assets/ui/hud-real/nav/bar-dark.webp",
+        "bytes": 73548
+      },
+      {
         "path": "/assets/ui/hud-real/poi/layers/poi-arc-top.webp",
         "bytes": 73372
+      },
+      {
+        "path": "/assets/ui/hud-real/stash-mockup-backdrop.webp",
+        "bytes": 71816
       },
       {
         "path": "/assets/ui/hud-real/slicekit/cassetto/seat-ring.webp",
@@ -1281,12 +1543,16 @@
         "bytes": 69834
       },
       {
-        "path": "/witness/charter-review/mockup-journey-pill.png",
-        "bytes": 68309
+        "path": "/assets/ui/hud-real/time/bar.webp",
+        "bytes": 69088
       },
       {
-        "path": "/assets/ui/poi/offer-forage.webp",
-        "bytes": 67548
+        "path": "/tools/time-body-css/prod-bar.webp",
+        "bytes": 69088
+      },
+      {
+        "path": "/witness/charter-review/mockup-journey-pill.png",
+        "bytes": 68309
       },
       {
         "path": "/witness/charter-review/v3-1440-journey.png",
@@ -1365,6 +1631,10 @@
         "bytes": 63274
       },
       {
+        "path": "/assets/ui/hud-real/nav/bar-night11-v2.webp",
+        "bytes": 62570
+      },
+      {
         "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/HDR_LA_3.png",
         "bytes": 62543
       },
@@ -1433,6 +1703,10 @@
         "bytes": 61664
       },
       {
+        "path": "/tools/time-body-trimmer/deco.png",
+        "bytes": 60321
+      },
+      {
         "path": "/assets/ui/time/time-night.webp",
         "bytes": 60270
       },
@@ -1449,16 +1723,8 @@
         "bytes": 59073
       },
       {
-        "path": "/assets/ui/poi/offer-assault.webp",
-        "bytes": 58506
-      },
-      {
         "path": "/witness/charter-review/v3-1280-journey.png",
         "bytes": 57036
-      },
-      {
-        "path": "/assets/ui/hud-real/poi/layers/poi-quest-top.webp",
-        "bytes": 56958
       },
       {
         "path": "/assets/ui/hud-real/C1/rail-cap.webp",
@@ -1529,12 +1795,12 @@
         "bytes": 56482
       },
       {
-        "path": "/assets/ui/poi/threat-claws.webp",
-        "bytes": 55858
+        "path": "/assets/ui/hud-real/nav/bar-night11-v1.webp",
+        "bytes": 55608
       },
       {
-        "path": "/assets/ui/poi/threat-invasion.webp",
-        "bytes": 55252
+        "path": "/assets/ui/hud-real/poi/layers/poi-quest-top.webp",
+        "bytes": 55494
       },
       {
         "path": "/assets/ui/hud-real/slicekit/cassetto/frame-corner-tl.webp",
@@ -1549,12 +1815,12 @@
         "bytes": 54284
       },
       {
-        "path": "/assets/ui/time/time-dawn.webp",
-        "bytes": 53666
+        "path": "/tools/time-body-css/prod-bar-controlless.webp",
+        "bytes": 54048
       },
       {
-        "path": "/assets/ui/poi/threat-goblin-king.webp",
-        "bytes": 53598
+        "path": "/assets/ui/time/time-dawn.webp",
+        "bytes": 53666
       },
       {
         "path": "/witness/charter-review/v2-1440-journey.png",
@@ -1565,32 +1831,44 @@
         "bytes": 52399
       },
       {
-        "path": "/assets/ui/poi/threat-beasts.webp",
-        "bytes": 52330
-      },
-      {
-        "path": "/assets/ui/poi/offer-caravan.webp",
-        "bytes": 51662
-      },
-      {
         "path": "/assets/ui/poi-radial/slices/ring-structure.png",
         "bytes": 51583
+      },
+      {
+        "path": "/assets/ui/hud-real/time/bar-slim-body.webp",
+        "bytes": 51392
       },
       {
         "path": "/witness/charter-review/v3-1440-party.png",
         "bytes": 51278
       },
       {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/silver-poi-quest-top.webp",
+        "bytes": 50958
+      },
+      {
+        "path": "/assets/ui/hud-real/stash-mockup-backdrop-src.webp",
+        "bytes": 50802
+      },
+      {
         "path": "/assets/ui/poi/poi-ruins.webp",
         "bytes": 50772
       },
       {
-        "path": "/assets/ui/poi/offer-delve.webp",
-        "bytes": 49914
+        "path": "/assets/ui/hud-real/poi/layers/_mock/ms-poi-quest-top.webp",
+        "bytes": 49700
       },
       {
-        "path": "/assets/ui/poi/offer-people.webp",
-        "bytes": 48876
+        "path": "/tools/time-body-css/deco-right.png",
+        "bytes": 49156
+      },
+      {
+        "path": "/assets/ui/hud-real/tmp-mock/frame-A-crest.png",
+        "bytes": 48170
+      },
+      {
+        "path": "/tools/time-body-css/cap-right.png",
+        "bytes": 47021
       },
       {
         "path": "/witness/charter-review/v3-1280-party.png",
@@ -1677,16 +1955,16 @@
         "bytes": 44497
       },
       {
-        "path": "/assets/ui/poi/offer-recon.webp",
-        "bytes": 44350
-      },
-      {
         "path": "/assets/ui/poi/poi-goblin-camp.webp",
         "bytes": 44148
       },
       {
         "path": "/assets/icons/app/icon-512.png",
         "bytes": 43653
+      },
+      {
+        "path": "/assets/ui/hud-real/poi/layers/_mock/magenta-poi-quest-top.webp",
+        "bytes": 43636
       },
       {
         "path": "/assets/ui/hud-real/panel/cta.webp",
@@ -1697,8 +1975,28 @@
         "bytes": 42780
       },
       {
+        "path": "/assets/ui/hud-real/events/interior-tool-crop.webp",
+        "bytes": 42586
+      },
+      {
+        "path": "/tools/hero-transition/game-band-1440.jpg",
+        "bytes": 42073
+      },
+      {
         "path": "/assets/ui/poi-radial/disc-quest.webp",
         "bytes": 41350
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/plaque-only-v1.webp",
+        "bytes": 40966
+      },
+      {
+        "path": "/assets/ui/hud-real/voce-night11/plaque-only-v2.webp",
+        "bytes": 39864
+      },
+      {
+        "path": "/assets/ui/hud-real/trio-night11/capsule-night11-v1.webp",
+        "bytes": 38334
       },
       {
         "path": "/assets/ui/hud-real/roster/drape-cloth.webp",
@@ -1707,6 +2005,10 @@
       {
         "path": "/assets/characters/prototypes/fantasy_vector/knight_blade/character_death_0.png",
         "bytes": 36497
+      },
+      {
+        "path": "/tools/time-body-css/dial-frame.webp",
+        "bytes": 36354
       },
       {
         "path": "/assets/ui/poi-radial/disc-event.webp",
@@ -1725,8 +2027,16 @@
         "bytes": 35018
       },
       {
+        "path": "/assets/ui/hud-real/events/interior-director-crop.webp",
+        "bytes": 35006
+      },
+      {
         "path": "/assets/characters/prototypes/fantasy_vector/knight_blade/character_death_1.png",
         "bytes": 34768
+      },
+      {
+        "path": "/tools/time-body-css/cap-left.png",
+        "bytes": 34504
       },
       {
         "path": "/assets/characters/prototypes/fantasy_vector/knight_plain/character_death_1.png",
@@ -1745,8 +2055,16 @@
         "bytes": 33963
       },
       {
+        "path": "/assets/ui/hud-real/slicekit/cassetto/journey-pill-keyed.webp",
+        "bytes": 33962
+      },
+      {
         "path": "/assets/characters/prototypes/fantasy_vector/knight_blade/character_run_0.png",
         "bytes": 33764
+      },
+      {
+        "path": "/tools/time-body-css/sun.webp",
+        "bytes": 33570
       },
       {
         "path": "/assets/ui/hud-real/voce/frame-320.webp",
@@ -1837,12 +2155,20 @@
         "bytes": 30062
       },
       {
+        "path": "/tools/time-body-css/deco-left.png",
+        "bytes": 30061
+      },
+      {
         "path": "/witness/charter-review/v3-1280-bag.png",
         "bytes": 29860
       },
       {
         "path": "/assets/ui/poi-radial/cards/plate-amethyst.webp",
         "bytes": 29812
+      },
+      {
+        "path": "/assets/ui/hud-real/time/moon-night11-v1.webp",
+        "bytes": 29282
       },
       {
         "path": "/assets/ui/hud-real/cassetto3/rail-bottom.webp",
@@ -2031,320 +2357,8 @@
       {
         "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_35.png",
         "bytes": 28268
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_47.png",
-        "bytes": 28268
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_48.png",
-        "bytes": 28268
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_63.png",
-        "bytes": 28268
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_20.png",
-        "bytes": 28267
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_21.png",
-        "bytes": 28267
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_26.png",
-        "bytes": 28267
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_12.png",
-        "bytes": 28266
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_24.png",
-        "bytes": 28266
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_39.png",
-        "bytes": 28266
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_32.png",
-        "bytes": 28265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_49.png",
-        "bytes": 28265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_57.png",
-        "bytes": 28265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_0.png",
-        "bytes": 28264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_5.png",
-        "bytes": 28264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_14.png",
-        "bytes": 28263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_28.png",
-        "bytes": 28263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_42.png",
-        "bytes": 28262
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_59.png",
-        "bytes": 28261
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGBA_11.png",
-        "bytes": 28260
-      },
-      {
-        "path": "/assets/ui/hud-real/cassetto3/rail-top.webp",
-        "bytes": 27562
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/cassetto/rail-top.webp",
-        "bytes": 27474
-      },
-      {
-        "path": "/assets/characters/prototypes/fantasy_vector/knight_blade/character_run_1.png",
-        "bytes": 27006
-      },
-      {
-        "path": "/assets/characters/prototypes/fantasy_vector/knight_blade/character_run_3.png",
-        "bytes": 27006
-      },
-      {
-        "path": "/assets/ui/hud-real/C1/band-end.webp",
-        "bytes": 26942
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/cassetto/journey-pill.webp",
-        "bytes": 26942
-      },
-      {
-        "path": "/assets/ui/hud-real/C1/ring-fused.webp",
-        "bytes": 26754
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_2.png",
-        "bytes": 25795
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_12.png",
-        "bytes": 25756
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_7.png",
-        "bytes": 25755
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_13.png",
-        "bytes": 25751
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_10.png",
-        "bytes": 25747
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_14.png",
-        "bytes": 25746
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_8.png",
-        "bytes": 25746
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_4.png",
-        "bytes": 25740
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_9.png",
-        "bytes": 25737
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_11.png",
-        "bytes": 25735
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_3.png",
-        "bytes": 25734
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_15.png",
-        "bytes": 25711
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_1.png",
-        "bytes": 25707
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_5.png",
-        "bytes": 25706
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_6.png",
-        "bytes": 25693
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/128_128/LDR_LLL1_0.png",
-        "bytes": 25681
-      },
-      {
-        "path": "/assets/ui/hud-real/C1/band-tile.webp",
-        "bytes": 24330
-      },
-      {
-        "path": "/assets/ui/hud-real/cassetto3/laurel.webp",
-        "bytes": 24162
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/cassetto/laurel.webp",
-        "bytes": 24162
-      },
-      {
-        "path": "/assets/ui/zanara/roster/plaque-mid.png",
-        "bytes": 22378
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/lab-frame/edge-right.webp",
-        "bytes": 22190
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/panel-frame6/corner-tl.webp",
-        "bytes": 22128
-      },
-      {
-        "path": "/assets/ui/hud-real/slicekit/lab-frame/edge-left.webp",
-        "bytes": 22122
-      },
-      {
-        "path": "/assets/ui/hud-real/poi/layers/poi-arc-inc.webp",
-        "bytes": 21948
-      },
-      {
-        "path": "/assets/ui/hud-real/panel-frame/corner-tl.webp",
-        "bytes": 21700
-      },
-      {
-        "path": "/assets/ui/zanara/roster/ring.png",
-        "bytes": 21385
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_47.png",
-        "bytes": 21272
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_39.png",
-        "bytes": 21271
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_10.png",
-        "bytes": 21269
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_9.png",
-        "bytes": 21269
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_0.png",
-        "bytes": 21267
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_13.png",
-        "bytes": 21267
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_22.png",
-        "bytes": 21266
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_49.png",
-        "bytes": 21266
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_2.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_25.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_31.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_36.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_46.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_51.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_6.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_7.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_8.png",
-        "bytes": 21265
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_1.png",
-        "bytes": 21264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_21.png",
-        "bytes": 21264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_27.png",
-        "bytes": 21264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_63.png",
-        "bytes": 21264
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_12.png",
-        "bytes": 21263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_24.png",
-        "bytes": 21263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_29.png",
-        "bytes": 21263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_42.png",
-        "bytes": 21263
-      },
-      {
-        "path": "/assets/alt-visuals/v8/background/noise/Data/64_64/HDR_RGB_62.png",
-        "bytes": 21263
       }
     ],
-    "orphanBytes": 192772216
+    "orphanBytes": 217935099
   }
 }

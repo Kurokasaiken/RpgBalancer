@@ -18,7 +18,7 @@
  * `--profile full` marca tutto kept (confronto like-for-like).
  */
 import { readdirSync, readFileSync, statSync, existsSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, posix } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
@@ -89,8 +89,8 @@ function loadHeadFiles() {
     if (!rec) continue;
     const tab = rec.indexOf('\t');
     const [mode, type, sha, size] = rec.slice(0, tab).trim().split(/\s+/);
-    if (type !== 'blob' || !mode.startsWith('100')) continue;
-    map.set(rec.slice(tab + 1), { sha, bytes: Number(size) });
+    if (type !== 'blob' || (!mode.startsWith('100') && mode !== '120000')) continue;
+    map.set(rec.slice(tab + 1), { sha, bytes: Number(size), symlink: mode === '120000' });
   }
   return map;
 }
@@ -111,6 +111,21 @@ function gitBatchBlobs(paths, headMap) {
 }
 
 const headFiles = GIT_MODE ? loadHeadFiles() : null;
+
+if (GIT_MODE) {
+  const symlinks = [...headFiles.entries()].filter(([, meta]) => meta.symlink);
+  const targets = symlinks.length ? gitBatchBlobs(symlinks.map(([path]) => path), headFiles) : new Map();
+  for (const [path, meta] of symlinks) {
+    const target = targets.get(path).trim();
+    if (target.startsWith('/')) continue;
+    const resolved = posix.normalize(posix.join(posix.dirname(path), target));
+    const targetMeta = headFiles.get(resolved);
+    if (targetMeta && !targetMeta.symlink) {
+      meta.bytes = targetMeta.bytes;
+      meta.sha = targetMeta.sha;
+    }
+  }
+}
 
 /** `.vercelignore` = file set escluso dal deploy. In GIT_MODE si legge la
  *  versione committata: è quella che il builder git applica al clone. */
