@@ -11,7 +11,26 @@ fast_checks:
   - tests/unit/idleVillage/questExpedition.trayFace.test.tsx
 e2e_checks: []
 e2e_trigger_globs: []
-invariants: []
+invariants:
+  - id: stash-item-face.R-419-rich-step
+    source: director-spec
+    source_ref: R-419
+    statement: >-
+      R-419 (Director 2026-12-02 «1 — dentro i pannelli»): la card ricca ancorata legge due passi sopra il tooltip compatto (corpo 14, covers 13, hint 12, nome 17, tipo 14); il tooltip compatto resta a 12px; `StashQtyBadge compact` = 12px nell'angolo, default 14px (vassoio planner).
+    test_refs:
+      - tests/unit/idleVillage/r419HudLegibility.test.tsx
+  - id: stash-item-face.INV-1
+    source: director-spec
+    source_ref: R-417
+    statement: >-
+      R-417/PLAN-142 T-005/T-007 (correzione visiva Director 2026-12-03): `StashItemTooltipBody` in modalità
+      `rich` segue la grammatica del mockup — icona painted nel socket ornato 64px con badge quantità «×N»
+      sovrapposto, titolo serif pergamena in title-case (non caps oro), kind in serif attenuato, descrizione/effetto
+      in corsivo, statistiche coperte, divisore ornamentale con diamante, e slot action/hint in fondo.
+      Niente emoji visibili per item con arte reale; il tile e il badge quantità restano la stessa item-face del planner.
+    test_refs:
+      - tests/unit/idleVillage/villageStash.itemFace.test.tsx
+
 ---
 # stash-item-face
 

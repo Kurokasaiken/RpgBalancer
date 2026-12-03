@@ -31,13 +31,20 @@ const C = {
    *  the shared HUD tone is the quieter salmon #e07a5f — alarm marks want the harder red. */
   dangerMark: '#b8281a',
 } as const;
-const G = { pad: 7, socket: 36, glyph: 22, gap: 7, valueSize: 19, labelSize: 12 } as const;
+/* R-419 (Director 2026-12-02 «1 — dentro i pannelli»): the glyph filled only
+ *  61% of the socket (≈15px on screen at 1440). Socket grows into the 46-unit
+ *  slot height and the glyph to 80% of it (≈23px on screen); the bar art and
+ *  slot geometry are unchanged. */
+const G = { pad: 5, socket: 40, glyph: 32, gap: 7, valueSize: 19, labelSize: 12 } as const;
 /** R-339/T6: the slim bar's first slot is 65 design px — the compact chip keeps the
  *  same socket→value grammar at a size that seats inside every slim slot. The
  *  slim chip does not paint the label line (10 px was under the readable floor):
  *  the name stays in the tooltip and the chip's aria-label so the value can be
  *  bigger (HUD critique run 20261124-hud-critique-multi-ai, Director «procedi»). */
-const G_COMPACT = { pad: 4, socket: 26, glyph: 17, gap: 5, valueSize: 17, labelSize: 12 } as const;
+/* R-419: /game mounts THIS chip (GameTopChrome slim bar, slots 79×41 design px).
+ *  Glyph 17/26 (≈15px on screen) → 26/32 (≈23px): socket inside the 41-unit slot
+ *  height, 4+32+5+value ≤ 79 so «8/20» still fits the narrowest slot. */
+const G_COMPACT = { pad: 4, socket: 32, glyph: 26, gap: 5, valueSize: 17, labelSize: 12 } as const;
 
 const SCOPED_CSS = `
 [data-hudreal-resources] [data-hr-res]:focus { outline: none; }

@@ -10,6 +10,7 @@ scope_files:
   - src/ui/idleVillage/hudReal/HudRealCassettoHost.tsx
 fast_checks:
   - tests/unit/idleVillage/r374CassettoV2.test.ts
+  - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
 e2e_checks: []
 e2e_trigger_globs: []
 invariants:
@@ -122,7 +123,7 @@ invariants:
     test_refs:
       - tests/unit/idleVillage/r374CassettoV2.test.ts
   - id: cassetto-v2-disabled-cursor
-    source: director-ruling
+    source: director-spec
     source_ref: R-378 rev4 (Director 2026-11-25 «il divieto d'accesso grigio»)
     statement: >-
       la placca CONFIRM disabilitata porta `cursor: not-allowed` all'hover — il passaggio del mouse
@@ -131,7 +132,7 @@ invariants:
     test_refs:
       - tests/unit/idleVillage/r374CassettoV2.test.ts
   - id: cassetto-v2-well-marmo
-    source: director-ruling
+    source: director-spec
     source_ref: R-378 rev7 (Director 2026-11-25, fork3 board3-venature.png — scelta «C3 velo minimo»)
     statement: >-
       i pozzi interni sono «marmo vellutato»: la pietra del campo esterno (ground.webp) sotto un velo
@@ -143,7 +144,7 @@ invariants:
     test_refs:
       - tests/unit/idleVillage/r374CassettoV2.test.ts
   - id: cassetto-v2-captions-floor-12
-    source: director-ruling
+    source: director-spec
     source_ref: R-378 rev5 (Director 2026-11-25 «oro + saliente e anche + grande … solo leader»)
     statement: >-
       il floor tipografico del cassetto è 12px (CASSETTO_MIN_LABEL_PX=12, era 11 — a 1280×800 metà
@@ -154,4 +155,63 @@ invariants:
     test_refs:
       - tests/unit/idleVillage/r374CassettoV2.test.ts
       - tests/unit/idleVillage/questContentLocale.test.ts
+  - id: R-421-stake-well
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «Ricomposto va bene, ma % di morte e % di successo devono essere mostrate»)
+    statement: >-
+      Rischio e ricompensa stanno in UN solo pozzo «posta in gioco» con cornice dipinta: teschio a sinistra, forziere
+      specchiato a destra, filetto oro con gemma smeraldo in mezzo. Le due % restano sempre: % morte sopra la scala dei
+      teschi, % vittoria (verde) sopra la ricompensa concreta; prima della simulazione tengono il trattino tenue
+      (regola 2026-11-20). Niente etichette (OB-7 app-5), niente scala forzieri (R-378). AMENDA cassetto-v2-reward-visible
+      per la disposizione (due pozzi → uno).
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
+  - id: R-421-party-protagonist
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «Ricomposto va bene»; board opzione 2 = 1 + gerarchia)
+    statement: >-
+      Il pozzo squadra è il protagonista: tutti i posti di una quest a quattro sono visibili senza banda (PARTY_VISIBLE=4,
+      la banda appare solo oltre quattro), il primo posto vuoto respira (alone oro→smeraldo, :has, reduced-motion fermo),
+      e le provviste vivono NELLO STESSO pozzo sotto un filetto: nicchie = socket ornato dello Stash, nicchia vuota =
+      fantasma desaturato del glifo consumabili dello Stash (niente «+»). Lo strato invisibile del seat hud64 non fa più
+      scorrere la riga (overflow-x clip). AMENDA cassetto-v2-seats-autofit (3 visibili + peek) e cassetto-v2-object-glyphs.
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
+  - id: R-421-journey-line
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «Ricomposto va bene»)
+    statement: >-
+      Il viaggio è UNA riga sottile senza pozzo né pillola: glifo inciso + giorni per tappa (nome tappa nel tooltip e nel
+      nome accessibile), giunti smeraldo, «= totale» in fondo (nome accessibile = journeyTotal). AMENDA la striscia
+      pillola 2026-11-21 per /game (gli asset journey-pill restano sul disco).
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
+  - id: R-421-marble
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «Ricomposto va bene»); materiale = R-420
+    statement: >-
+      I pozzi del cassetto vestono lo stesso marmo di Roster/Stash (R-420): pietra schiarita cotta in ground-lifted.webp
+      (stesso filtro di --skin-hud-marble-stone-filter, scripts/hud-real/build-marble-lifted.py), stessa scala delle
+      venature, token di luce --skin-hud-marble-light; il filetto oro interno resta. AMENDA cassetto-v2-well-marmo (velo C3).
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
+  - id: R-421-title-ornament
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «c'è una piccola imperfezione tra il titolo e la descrizione, va fixato»)
+    statement: >-
+      L'ornamento con gemma tra titolo e descrizione è cart-gem-clean.webp: nessuna isola d'oro staccata (la fetta del
+      golden ne portava una in alto a destra, sotto la «M» del titolo). Originale cart-gem.webp intatto
+      (scripts/hud-real/clean-cart-gem-speck.py).
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
+  - id: R-421-reward-chests
+    source: director-spec
+    source_ref: R-421 (Director 2026-12-02 «Forzieri + oro piccolo»)
+    statement: >-
+      Nel pozzo «posta in gioco» la ricompensa si legge come i teschi: scala di forzieri (chest.webp) accesi dal tier
+      autorato del POI (main 5/5, normal 3/5 — tier mancante = normal, come il marker sulla mappa), nota prima della
+      simulazione, specchiata (si accende dal forziere grande verso l'esterno); l'oro concreto resta in piccolo accanto
+      alla % di vittoria. AMENDA R-378 2026-11-24 «elimina i 5 forzieri speculari ai 5 teschi».
+    test_refs:
+      - tests/unit/idleVillage/r421CassettoRecomposed.test.tsx
 ---

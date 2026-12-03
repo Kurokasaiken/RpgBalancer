@@ -25,6 +25,16 @@ export interface WanderlustStatBarProps {
   showValue?: boolean;
   /** Drop the visible label (it stays as the bar's accessible name). For dense rows. */
   hideLabel?: boolean;
+  /** Fixed width (px) of the value column, so stacked bars keep identical track lengths whatever the digits. */
+  valueMinWidth?: number;
+  /** `muted`: the numbers step back behind the name (dense roster rows). */
+  valueTone?: 'body' | 'muted';
+  /** Override the size preset's value font size (any CSS length or token, R-419). */
+  valueFontSize?: string;
+  /** Override the value font family (R-419: roster numbers use the game serif). */
+  valueFontFamily?: string;
+  /** R-420: colour the fill and the number by how full the bar is (amber < 60%, red < 40%). */
+  toneByFill?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -45,6 +55,26 @@ const VARIANT_COLORS: Record<StatBarVariant, { start: string; end: string; shado
     start: 'var(--skin-statbar-fatigue-start, #9e5a4a)',
     end: 'var(--skin-statbar-fatigue-end, #d98a4a)',
     shadow: 'var(--skin-statbar-fatigue-glow, rgba(217,138,74,0.6))',
+  },
+};
+
+/** R-420 (Director 2026-12-02 «2 — Con colore»): a bar that reads how full it is —
+ *  under 60% it warms to amber, under 40% it turns red (fill and number). */
+export type StatBarFillTone = 'warn' | 'danger';
+export const statBarFillTone = (percent: number): StatBarFillTone | null =>
+  percent < 40 ? 'danger' : percent < 60 ? 'warn' : null;
+const FILL_TONE_COLORS: Record<StatBarFillTone, { start: string; end: string; shadow: string; text: string }> = {
+  warn: {
+    start: 'var(--skin-statbar-warn-start)',
+    end: 'var(--skin-statbar-warn-end)',
+    shadow: 'var(--skin-statbar-warn-glow)',
+    text: 'var(--skin-statbar-warn-text)',
+  },
+  danger: {
+    start: 'var(--skin-statbar-danger-start)',
+    end: 'var(--skin-statbar-danger-end)',
+    shadow: 'var(--skin-statbar-danger-glow)',
+    text: 'var(--skin-statbar-danger-text)',
   },
 };
 
@@ -83,11 +113,17 @@ export const WanderlustStatBar: React.FC<WanderlustStatBarProps> = ({
   size = 'md',
   showValue = true,
   hideLabel = false,
+  valueMinWidth,
+  valueTone = 'body',
+  valueFontSize,
+  valueFontFamily,
+  toneByFill = false,
   className,
   style,
 }) => {
   const percent = maxValue > 0 ? Math.max(0, Math.min(100, (value / maxValue) * 100)) : 0;
-  const colors = VARIANT_COLORS[variant];
+  const fillTone = toneByFill ? statBarFillTone(percent) : null;
+  const colors = fillTone ? FILL_TONE_COLORS[fillTone] : VARIANT_COLORS[variant];
   const sizeConfig = SIZE_CONFIG[size];
   const isMateric = useMatericSkin();
 
@@ -145,7 +181,7 @@ export const WanderlustStatBar: React.FC<WanderlustStatBarProps> = ({
         left: 0,
         height: '100%',
         width: `${percent}%`,
-        backgroundImage: fillConfig.backgroundImage,
+        backgroundImage: fillTone ? `linear-gradient(90deg, ${colors.start}, ${colors.end})` : fillConfig.backgroundImage,
         backgroundSize: fillConfig.backgroundSize,
         backgroundBlendMode: fillConfig.backgroundBlendMode,
         borderRadius: fillConfig.borderRadius,
@@ -167,15 +203,16 @@ export const WanderlustStatBar: React.FC<WanderlustStatBarProps> = ({
       };
 
   const valueStyle: CSSProperties = {
-    fontFamily: FONT.sans,
-    fontSize: sizeConfig.valueSize,
+    fontFamily: valueFontFamily ?? FONT.sans,
+    fontSize: valueFontSize ?? sizeConfig.valueSize,
     fontWeight: 600,
     letterSpacing: '0.04em',
-    color: COLOR.body,
+    color: fillTone ? FILL_TONE_COLORS[fillTone].text : valueTone === 'muted' ? 'var(--skin-text-secondary, rgba(237,224,196,0.62))' : COLOR.body,
     textShadow: ENGRAVE.faint,
     whiteSpace: 'nowrap',
     fontVariantNumeric: 'tabular-nums',
-    minWidth: '40px',
+    minWidth: valueMinWidth ? `${valueMinWidth}px` : '40px',
+    ...(valueMinWidth ? { width: `${valueMinWidth}px`, flexShrink: 0 } : null),
     textAlign: 'right',
   };
 
@@ -200,7 +237,7 @@ export const WanderlustStatBar: React.FC<WanderlustStatBarProps> = ({
     <div className={className} style={containerStyle}>
       {!hideLabel && <span style={labelStyle}>{label}</span>}
       <div style={trackStyle} {...(hideLabel ? { role: 'img', 'aria-label': `${label} ${value}/${maxValue}` } : {})}>
-        <div style={fillStyle}>
+        <div style={fillStyle} data-fill-tone={fillTone ?? undefined}>
           <div style={fillHighlightStyle} />
         </div>
       </div>

@@ -11,6 +11,7 @@ fast_checks:
   - tests/unit/idleVillage/questShellLayout.test.ts
   - tests/unit/idleVillage/stageStripsLayer.test.tsx
   - tests/unit/idleVillage/stageZonesSolver.test.ts
+  - tests/unit/idleVillage/stageMinimizeControl.test.tsx
 e2e_checks: []
 e2e_trigger_globs: []
 invariants:
@@ -23,6 +24,16 @@ invariants:
       ruling Director 'il componente quest puo' andare sopra l'HUD')
     test_refs:
       - tests/unit/idleVillage/stageZonesSolver.test.ts
+  - id: R-416-minimize-off
+    source: director-spec
+    source_ref: R-416
+    statement: >-
+      Il controllo minimizza dei pannelli free-windows (R-413) e' spento di default
+      (`stageZones.minimizeControl.enabled = false`, Director 2026-12-02 «non ci serve piu' il −»);
+      se riattivato siede accanto al close del pannello (`seat: beside-close`, misurato su
+      `[data-panel-close]`), mai all'angolo del rect sopra la cornice dipinta.
+    test_refs:
+      - tests/unit/idleVillage/stageMinimizeControl.test.tsx
 ---
 # use-game-stage-zones
 

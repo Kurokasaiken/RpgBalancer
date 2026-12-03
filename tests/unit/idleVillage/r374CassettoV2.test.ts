@@ -36,9 +36,13 @@ describe('R-374 cassetto V2 — audit fixes', () => {
   // INV:cassetto-v2-well-clearance — well contents clear the painted frame band AND inner frames clear the outer one.
   // OB-7 app-2: the shared axis shifts right — padL 148 u (~47 u clear of the rail edge ~101 u), padR 52 u.
   it('well contents clear the painted frame band', () => {
-    expect(V2).toContain('padding: `${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U)} ${u(PARTY_PAD_B_U)}`'); /* party rack — pads clear the frame edges (R-378 cont.) */
-    expect(V2).toContain('padding: `${u(40)} ${u(28)} ${u(34)}`'); /* bag niches */
-    expect(V2).toContain('padding: `${u(44)} 0 ${u(30)}`'); /* journey strip */
+    /* R-421 (Director 2026-12-02 «Ricomposto»): the rack hands PARTY_HALO_U to the scroller's halo padding (seats stay at
+     *  PARTY_PAD_X_U); the supplies sit under the seats and clear the frame's bottom band (BAG_PAD_B_U); the journey is a
+     *  frameless one-line strip, so it has no frame band to clear. */
+    expect(V2).toContain('padding: `${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U - PARTY_HALO_U)} ${u(PARTY_PAD_B_U)}`');
+    expect(V2).toContain('padding: `${u(20)} ${u(PARTY_HALO_U)} ${u(30)}`');
+    expect(V2).toContain('paddingBottom: u(BAG_PAD_B_U)');
+    expect(V2).toMatch(/BAG_PAD_B_U\s*=\s*PARTY_FRAME_U\.y/);
     expect(V2).toContain('const PAD_L_U = 148'); /* inner frames clear of the rail (edge ~101 u) */
     expect(V2).toContain('const PAD_R_U = 52'); /* …and of the right rim — content centred on u560 */
     expect(V2).toContain('paddingLeft: u(PAD_L_U)');
@@ -79,7 +83,7 @@ describe('R-374 cassetto V2 — audit fixes', () => {
     expect(V2).toContain('gap: ${u(PARTY_GAP_U)}');
     expect(V2).toContain('--cassetto-seat-scale'); /* the 64px-fixed hud64 visual scales with the column */
     expect(V2).toContain('transform: scale(var(--cassetto-seat-scale');
-    expect(V2).toContain('${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U)} ${u(PARTY_PAD_B_U)}'); /* rack clears the frame band */
+    expect(V2).toContain('${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U - PARTY_HALO_U)} ${u(PARTY_PAD_B_U)}'); /* rack clears the frame band (R-421: halo pad handed to the scroller) */
   });
 
   // INV:cassetto-v2-seats-autofit — rev3-cont. (Director 2026-11-24 «il primo componente sembra mai
@@ -97,13 +101,15 @@ describe('R-374 cassetto V2 — audit fixes', () => {
 
   // INV:cassetto-v2-reward-visible — OB-7 app-5 (Director 2026-11-21): no RISK/REWARD labels, % ON TOP of the
   // lit/dimmed emblem scale; the CONCRETE reward visible under the victory %. Amended R-378 (Director
-  // 2026-11-24 «elimina i 5 forzieri speculari ai 5 teschi»): the chest scale is gone — skulls stay.
-  it('risk/reward wells: no labels, % on top, skull scale only + visible reward chips', () => {
+  // 2026-11-24 «elimina i 5 forzieri speculari ai 5 teschi»): the chest scale was gone — skulls stay.
+  // Amended again R-421 (Director 2026-12-02 «Forzieri + oro piccolo»): the chest scale is back as
+  // `cassetto-reward-level` (tier, mirrored) with the concrete gold kept beside the victory % (r421 test).
+  it('risk/reward wells: no labels, % on top, skull scale + chest scale (R-421) + visible reward chips', () => {
     expect(V2).not.toContain('data-testid="cassetto-risk-label"');
     expect(V2).not.toContain('data-testid="cassetto-reward-label"');
     expect(V2).toContain('testId="cassetto-risk-value"'); /* skulls stay */
     expect(V2).not.toContain('cassetto-reward-value');
-    expect(V2).not.toContain('data-chest');
+    expect(V2).toContain('testId="cassetto-reward-level"');
     expect(V2).toContain('data-testid="cassetto-reward-items"');
     const quest = V2.slice(V2.indexOf('interface CassettoQuest'), V2.indexOf('export interface CassettoLoadoutSlot'));
     expect(quest).toContain('rewardLevel');
@@ -144,9 +150,14 @@ describe('R-374 cassetto V2 — audit fixes', () => {
     expect(V2).toContain('maskImage');
   });
 
-  // INV:cassetto-v2-object-glyphs — Director rev2: the empty niche keeps the «+» affordance (pouch glyph reverted).
-  it('empty bag niche paints «+», not a pouch glyph', () => {
-    expect(V2).toContain('>+</span>');
+  // INV:cassetto-v2-object-glyphs — Director rev2: the empty niche kept the «+» (pouch glyph reverted).
+  // Amended R-421 (Director 2026-12-02 «Ricomposto va bene», board option 1 «nicchie come lo Stash, segno pozione»):
+  // the niche is the Stash's ornate socket and an empty one shows a desaturated ghost of the Stash consumables glyph.
+  it('empty bag niche is a Stash socket with a ghost consumable (no «+», no pouch)', () => {
+    expect(V2).toContain("BAG_SOCKET_SRC = '/assets/ui/hud-real/controls/square-socket-ornate.webp'");
+    expect(V2).toContain("BAG_GHOST_SRC = '/assets/ui/hud-real/controls/stash-filter-icon-consumable-gemini.webp'");
+    expect(V2).toContain('data-bag-ghost=""');
+    expect(V2).not.toContain('>+</span>');
     expect(V2).not.toContain('ico-pouch');
   });
 
@@ -168,10 +179,12 @@ describe('R-378 rev4/rev5/rev6 — fork rulings Director 2026-11-25', () => {
   // «le venature devono essere + visibili») + emerald top glow + deep bottom vignette + gold rim light.
   // Supersedes rev6 pure-gradient «velluto» («debolucci») — the marble direction rejected in round 1 at
   // 45-62% veil is what the Director chose once the veil dropped to minimum.
-  it('wells use the veiled-marble recipe C3 (ground.webp visible, rim light, vignette)', () => {
-    expect(V2).toContain('ground.webp');
-    expect(V2).toContain('linear-gradient(rgba(4,22,24,.12), rgba(2,12,16,.22))');
-    expect(V2).toContain('radial-gradient(ellipse 150% 130% at 50% 118%');
+  // Amended R-421 (Director 2026-12-02 «Ricomposto va bene»): the fill is now the R-420 Roster/Stash marble — the same
+  // stone lift baked into ground-lifted.webp, the same vein scale, the shared top-light token — one material in the HUD.
+  it('wells wear the R-420 marble (lifted stone, shared light token) and keep the rim light', () => {
+    expect(V2).toContain('ground-lifted.webp');
+    expect(V2).toContain("'var(--skin-hud-marble-light, none)'");
+    expect(V2).toContain('background: wellMarble(30, 12)');
     expect(V2).toContain('inset 0 1px 0 rgba(255,222,140,.30)'); /* gold rim light */
     expect(V2).not.toContain("'linear-gradient(180deg, #04222b 0%, #01141c 50%, #03302a 100%)'"); /* rev6 flat base superseded */
   });
@@ -181,9 +194,9 @@ describe('R-378 rev4/rev5/rev6 — fork rulings Director 2026-11-25', () => {
   it('captions floor is 12px and small captions are salient gold', () => {
     expect(V2).toContain('CASSETTO_MIN_LABEL_PX = 12');
     expect(V2).not.toContain('CASSETTO_MIN_LABEL_PX = 11');
-    // «oro + saliente»: journey days + total leave the muted champagne for full gold ink at weight 600
-    expect(V2).toContain("fontSize: fzMin(24), fontWeight: 600, letterSpacing: '0.06em', color: C.goldInk");
-    expect(V2).toContain("fontSize: fzMin(26), fontWeight: 600, letterSpacing: '0.12em'");
+    // «oro + saliente»: journey days + total in full ink, weight ≥ 600 (R-421: one-line strip, both at fzMin(26) / 700)
+    expect(V2).toContain("fontSize: fzMin(26), fontWeight: 700, letterSpacing: '0.04em', color: i === ACTIVE_LEG ? '#fff6cf' : C.goldInk");
+    expect(V2).toContain("fontSize: fzMin(26), fontWeight: 700, letterSpacing: '0.08em', color: C.title");
     // seat labels carry the weight too (scoped rack override)
     expect(V2).toContain('font-weight: 600 !important');
   });

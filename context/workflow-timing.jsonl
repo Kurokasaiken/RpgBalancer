@@ -365,6 +365,7 @@
 {"entity":"PLAN-032","kind":"debate","at":"2026-10-12T12:19:06.000Z","confidence":"high","meta":"end"}
 {"entity":"PLAN-032","kind":"debate","at":"2026-10-12T12:19:12.000Z","confidence":"high","meta":"start","durMs":4571000}
 {"entity":"PLAN-032","kind":"verify-artifact","at":"2026-10-12T12:23:33.788Z","confidence":"low"}
+{"entity":"PLAN-032","kind":"plan-created","at":"2026-10-12T14:47:00+02:00","confidence":"high"}
 {"entity":"PLAN-032","kind":"stamp-open","at":"2026-10-12T14:47:00+02:00","confidence":"high"}
 {"entity":"PLAN-032","kind":"verify-artifact","at":"2026-10-12T12:48:33.131Z","confidence":"low"}
 {"entity":"PLAN-032","kind":"verify-artifact","at":"2026-10-12T12:48:36.185Z","confidence":"low"}
@@ -424,11 +425,6 @@
 {"entity":"PLAN-032","kind":"verify-artifact","at":"2026-10-14T19:45:12.669Z","confidence":"low"}
 {"entity":"PLAN-032","kind":"bundle","at":"2026-10-14T19:45:12.674Z","confidence":"high"}
 {"entity":"PLAN-032","kind":"stamp-close","at":"2026-10-14T19:45:12.674Z","confidence":"high"}
-{"entity":"PLAN-032","kind":"commit","at":"2026-10-15T15:37:30+02:00","cls":"mixed","confidence":"low","meta":"GameFrame HUD: merchant, stash, hero sheet, bag strip, level-up + cursor set"}
-{"entity":"PLAN-032","kind":"commit","at":"2026-10-15T15:37:30+02:00","cls":"mixed","confidence":"low","meta":"GameFrame HUD: merchant, stash, hero sheet, bag strip, level-up + cursor set"}
-{"entity":"PLAN-032","kind":"plan-created","at":"2026-10-15T15:37:30+02:00","confidence":"high"}
-{"entity":"PLAN-032","kind":"commit","at":"2026-10-15T22:11:13Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"PLAN-032","kind":"commit","at":"2026-10-15T22:11:13Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"PLAN-033","kind":"plan-created","at":"2026-10-12T14:47:00+02:00","confidence":"high"}
 {"entity":"PLAN-033","kind":"stamp-open","at":"2026-10-12T14:47:00+02:00","confidence":"high"}
 {"entity":"PLAN-033","kind":"verify-artifact","at":"2026-10-19T09:41:19.122Z","confidence":"low"}
@@ -477,10 +473,6 @@
 {"entity":"PLAN-034","kind":"verify-artifact","at":"2026-08-05T17:49:54.308Z","confidence":"low"}
 {"entity":"PLAN-034","kind":"verify-artifact","at":"2026-08-05T17:49:54.328Z","confidence":"low"}
 {"entity":"PLAN-034","kind":"verify-artifact","at":"2026-08-05T17:49:54.329Z","confidence":"low"}
-{"entity":"PLAN-034","kind":"commit","at":"2026-10-14T14:40:33+02:00","cls":"docs","confidence":"high","meta":"PLAN-034: chiusura trailer-audit remediation (riga kanban pre-gate)"}
-{"entity":"PLAN-034","kind":"commit","at":"2026-10-14T14:40:33+02:00","cls":"docs","confidence":"high","meta":"PLAN-034: chiusura trailer-audit remediation (riga kanban pre-gate)"}
-{"entity":"PLAN-034","kind":"commit","at":"2026-10-15T15:37:30+02:00","cls":"mixed","confidence":"low","meta":"GameFrame HUD: merchant, stash, hero sheet, bag strip, level-up + cursor set"}
-{"entity":"PLAN-034","kind":"commit","at":"2026-10-15T15:37:30+02:00","cls":"mixed","confidence":"low","meta":"GameFrame HUD: merchant, stash, hero sheet, bag strip, level-up + cursor set"}
 {"entity":"PLAN-034","kind":"plan-created","at":"2026-10-15T15:37:30+02:00","confidence":"high"}
 {"entity":"PLAN-034","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-034","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
@@ -512,12 +504,8 @@
 {"entity":"PLAN-035","kind":"verify-artifact","at":"2026-10-15T20:41:28.453Z","confidence":"low"}
 {"entity":"PLAN-035","kind":"bundle","at":"2026-10-15T20:52:38.618Z","confidence":"high"}
 {"entity":"PLAN-035","kind":"stamp-close","at":"2026-10-15T20:52:38.618Z","confidence":"high"}
-{"entity":"PLAN-035","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
-{"entity":"PLAN-035","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
 {"entity":"PLAN-035","kind":"plan-created","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-035","kind":"stamp-open","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
-{"entity":"PLAN-035","kind":"commit","at":"2026-10-16T00:39:10Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"PLAN-035","kind":"commit","at":"2026-10-16T00:39:10Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"PLAN-036","kind":"debate","at":"2026-08-05T16:32:30.713Z","confidence":"high","meta":"start","durMs":171931}
 {"entity":"PLAN-036","kind":"debate","at":"2026-08-05T16:35:22.644Z","confidence":"high","meta":"end"}
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-08-05T16:35:22.644Z","confidence":"low"}
@@ -528,8 +516,6 @@
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-08-05T16:50:50.649Z","confidence":"low"}
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-08-05T16:50:53.531Z","confidence":"low"}
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-08-05T16:51:25.100Z","confidence":"low"}
-{"entity":"PLAN-036","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
-{"entity":"PLAN-036","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
 {"entity":"PLAN-036","kind":"plan-created","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-036","kind":"stamp-open","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-10-15T22:19:49.736Z","confidence":"low"}
@@ -543,11 +529,7 @@
 {"entity":"PLAN-036","kind":"verify-artifact","at":"2026-10-15T22:24:56.175Z","confidence":"low"}
 {"entity":"PLAN-036","kind":"bundle","at":"2026-10-15T22:24:59.971Z","confidence":"high"}
 {"entity":"PLAN-036","kind":"stamp-close","at":"2026-10-15T22:24:59.971Z","confidence":"high"}
-{"entity":"PLAN-036","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-036","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-037","kind":"verify-artifact","at":"2026-08-06T14:22:11.491Z","confidence":"low"}
-{"entity":"PLAN-037","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
-{"entity":"PLAN-037","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
 {"entity":"PLAN-037","kind":"plan-created","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-037","kind":"stamp-open","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-037","kind":"verify-artifact","at":"2026-10-15T23:02:40.820Z","confidence":"low"}
@@ -577,8 +559,6 @@
 {"entity":"PLAN-037","kind":"verify-artifact","at":"2026-10-16T08:22:17.491Z","confidence":"low"}
 {"entity":"PLAN-037","kind":"bundle","at":"2026-10-16T08:23:41.167Z","confidence":"high"}
 {"entity":"PLAN-037","kind":"stamp-close","at":"2026-10-16T08:23:41.167Z","confidence":"high"}
-{"entity":"PLAN-037","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-037","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T08:46:27.541Z","confidence":"low"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T08:50:20.640Z","confidence":"low"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T08:50:26.857Z","confidence":"low"}
@@ -591,8 +571,6 @@
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T09:57:03.545Z","confidence":"low"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T09:57:09.182Z","confidence":"low"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-08-10T09:57:44.234Z","confidence":"low"}
-{"entity":"PLAN-038","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
-{"entity":"PLAN-038","kind":"commit","at":"2026-10-16T00:09:39+02:00","cls":"mixed","confidence":"low","meta":"feat(ops): OPS-SHUTDOWN v3 — governed shutdown manager core + WIP game work"}
 {"entity":"PLAN-038","kind":"plan-created","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-038","kind":"stamp-open","at":"2026-10-16T00:09:39+02:00","confidence":"high"}
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-10-15T23:16:21.321Z","confidence":"low"}
@@ -603,10 +581,6 @@
 {"entity":"PLAN-038","kind":"verify-artifact","at":"2026-10-15T23:22:36.630Z","confidence":"low"}
 {"entity":"PLAN-038","kind":"bundle","at":"2026-10-15T23:22:36.645Z","confidence":"high"}
 {"entity":"PLAN-038","kind":"stamp-close","at":"2026-10-15T23:22:36.645Z","confidence":"high"}
-{"entity":"PLAN-038","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-038","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-039","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-039","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-039","kind":"plan-created","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
 {"entity":"PLAN-040","kind":"debate","at":"2026-10-16T07:02:37.000Z","confidence":"high","meta":"start","durMs":1403000}
 {"entity":"PLAN-040","kind":"verify-artifact","at":"2026-10-16T07:08:24.687Z","confidence":"low"}
@@ -918,15 +892,9 @@
 {"entity":"PLAN-040","kind":"stamp-close","at":"2026-10-16T11:25:00.000Z","confidence":"high"}
 {"entity":"PLAN-040","kind":"stamp-open","at":"2026-10-16T11:25:00.000Z","confidence":"high"}
 {"entity":"PLAN-040","kind":"verify-artifact","at":"2026-10-16T12:45:06.685Z","confidence":"low"}
-{"entity":"PLAN-040","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-040","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-040","kind":"plan-created","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
 {"entity":"PLAN-041","kind":"verify-artifact","at":"2026-08-14T10:11:43.116Z","confidence":"low"}
-{"entity":"PLAN-041","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-041","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-041","kind":"plan-created","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
-{"entity":"PLAN-041","kind":"commit","at":"2026-10-16T18:04:28+02:00","cls":"other","confidence":"low","meta":"chore(repo): pulizia root junk + .vercelignore completa (fix upload 49k)"}
-{"entity":"PLAN-041","kind":"commit","at":"2026-10-16T18:04:28+02:00","cls":"other","confidence":"low","meta":"chore(repo): pulizia root junk + .vercelignore completa (fix upload 49k)"}
 {"entity":"PLAN-042","kind":"debate","at":"2026-10-16T08:54:35.000Z","confidence":"high","meta":"start","durMs":4506000}
 {"entity":"PLAN-042","kind":"verify-artifact","at":"2026-10-16T09:03:27.017Z","confidence":"low"}
 {"entity":"PLAN-042","kind":"verify-artifact","at":"2026-10-16T09:26:41.058Z","confidence":"low"}
@@ -956,17 +924,11 @@
 {"entity":"PLAN-042","kind":"verify-artifact","at":"2026-10-16T13:29:15.197Z","confidence":"low"}
 {"entity":"PLAN-042","kind":"bundle","at":"2026-10-16T13:29:15.533Z","confidence":"high"}
 {"entity":"PLAN-042","kind":"stamp-close","at":"2026-10-16T13:34:47.914Z","confidence":"high"}
-{"entity":"PLAN-042","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-042","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-042","kind":"plan-created","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
-{"entity":"PLAN-042","kind":"commit","at":"2026-10-16T18:05:08+02:00","cls":"mixed","confidence":"low","meta":"chore(repo): applica le cancellazioni del cleanup (rimaste unstaged)"}
-{"entity":"PLAN-042","kind":"commit","at":"2026-10-16T18:05:08+02:00","cls":"mixed","confidence":"low","meta":"chore(repo): applica le cancellazioni del cleanup (rimaste unstaged)"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-08-11T08:27:33.105Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-08-11T08:39:18.880Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-08-11T08:41:24.278Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-08-11T08:43:34.614Z","confidence":"low"}
-{"entity":"PLAN-043","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"PLAN-043","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"low","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"PLAN-043","kind":"plan-created","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
 {"entity":"PLAN-043","kind":"stamp-open","at":"2026-10-16T16:42:39+02:00","confidence":"high"}
 {"entity":"PLAN-043","kind":"debate","at":"2026-10-17T06:31:31.000Z","confidence":"high","meta":"start","durMs":2280000}
@@ -1103,8 +1065,6 @@
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-10-18T00:58:06.764Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-10-18T00:58:12.314Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"stamp-close","at":"2026-10-18T00:58:13.240Z","confidence":"high"}
-{"entity":"PLAN-043","kind":"commit","at":"2026-10-18T13:20:20+02:00","cls":"mixed","confidence":"high","meta":"PLAN-043 rev.4: superficie /game quest — WS-0..WS-5 implementazione estesa"}
-{"entity":"PLAN-043","kind":"commit","at":"2026-10-18T13:20:20+02:00","cls":"mixed","confidence":"high","meta":"PLAN-043 rev.4: superficie /game quest — WS-0..WS-5 implementazione estesa"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-10-19T08:56:47.585Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-10-19T09:12:11.222Z","confidence":"low"}
 {"entity":"PLAN-043","kind":"verify-artifact","at":"2026-10-19T09:14:30.389Z","confidence":"low"}
@@ -1182,8 +1142,6 @@
 {"entity":"PLAN-044","kind":"verify-artifact","at":"2026-10-17T23:10:53.679Z","confidence":"low"}
 {"entity":"PLAN-044","kind":"verify-artifact","at":"2026-10-17T23:10:53.680Z","confidence":"low"}
 {"entity":"PLAN-044","kind":"stamp-close","at":"2026-10-17T23:10:54.547Z","confidence":"high"}
-{"entity":"PLAN-044","kind":"commit","at":"2026-10-18T13:19:33+02:00","cls":"mixed","confidence":"high","meta":"PLAN-044/045: gate meccanici di verifica — contracts, red-first, coverage except"}
-{"entity":"PLAN-044","kind":"commit","at":"2026-10-18T13:19:33+02:00","cls":"mixed","confidence":"high","meta":"PLAN-044/045: gate meccanici di verifica — contracts, red-first, coverage except"}
 {"entity":"PLAN-044","kind":"plan-created","at":"2026-10-18T13:19:33+02:00","confidence":"high"}
 {"entity":"PLAN-044","kind":"stamp-open","at":"2026-10-18T13:19:33+02:00","confidence":"high"}
 {"entity":"PLAN-044","kind":"verify-artifact","at":"2026-10-18T12:15:40.488Z","confidence":"low"}
@@ -1327,8 +1285,6 @@
 {"entity":"PLAN-045","kind":"debate","at":"2026-10-17T17:34:23.000Z","confidence":"high","meta":"end"}
 {"entity":"PLAN-045","kind":"verify-artifact","at":"2026-10-17T17:34:55.406Z","confidence":"low"}
 {"entity":"PLAN-045","kind":"verify-artifact","at":"2026-10-17T19:49:22.731Z","confidence":"low"}
-{"entity":"PLAN-045","kind":"commit","at":"2026-10-18T13:19:33+02:00","cls":"mixed","confidence":"low","meta":"PLAN-044/045: gate meccanici di verifica — contracts, red-first, coverage except"}
-{"entity":"PLAN-045","kind":"commit","at":"2026-10-18T13:19:33+02:00","cls":"mixed","confidence":"low","meta":"PLAN-044/045: gate meccanici di verifica — contracts, red-first, coverage except"}
 {"entity":"PLAN-045","kind":"plan-created","at":"2026-10-18T13:19:33+02:00","confidence":"high"}
 {"entity":"PLAN-045","kind":"stamp-open","at":"2026-10-18T13:19:33+02:00","confidence":"high"}
 {"entity":"PLAN-045","kind":"verify-artifact","at":"2026-10-18T15:07:14.841Z","confidence":"low"}
@@ -1414,8 +1370,6 @@
 {"entity":"PLAN-045","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-045","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-045-INTENT-GATE","kind":"stamp-close","at":"2026-10-18T17:07:39.794Z","confidence":"high"}
-{"entity":"PLAN-046","kind":"commit","at":"2026-10-18T13:19:57+02:00","cls":"mixed","confidence":"high","meta":"PLAN-046 R-213: depth-parallax quest scenes — spike verticale (Mesh+GlProgram, c"}
-{"entity":"PLAN-046","kind":"commit","at":"2026-10-18T13:19:57+02:00","cls":"mixed","confidence":"high","meta":"PLAN-046 R-213: depth-parallax quest scenes — spike verticale (Mesh+GlProgram, c"}
 {"entity":"PLAN-046","kind":"plan-created","at":"2026-10-18T13:19:57+02:00","confidence":"high"}
 {"entity":"PLAN-046","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-046","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
@@ -2327,8 +2281,6 @@
 {"entity":"PLAN-063","kind":"debate","at":"2026-10-16T14:06:53.000Z","confidence":"high","meta":"start","durMs":2081000}
 {"entity":"PLAN-063","kind":"verify-artifact","at":"2026-10-16T14:17:04.813Z","confidence":"low"}
 {"entity":"PLAN-063","kind":"debate","at":"2026-10-16T14:41:34.000Z","confidence":"high","meta":"end"}
-{"entity":"PLAN-063","kind":"commit","at":"2026-10-16T17:27:17+02:00","cls":"governance","confidence":"high","meta":"PLAN-063: skill hygiene — AI-debt in auditor-sentinel, scope anchors mw-*"}
-{"entity":"PLAN-063","kind":"commit","at":"2026-10-16T17:27:17+02:00","cls":"governance","confidence":"high","meta":"PLAN-063: skill hygiene — AI-debt in auditor-sentinel, scope anchors mw-*"}
 {"entity":"PLAN-063","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-063","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-063","kind":"plan-created","at":"2026-10-22T15:11:12+02:00","confidence":"high"}
@@ -2808,6 +2760,29 @@
 {"entity":"PLAN-076","kind":"verify-artifact","at":"2026-10-23T06:42:39.958Z","confidence":"low"}
 {"entity":"PLAN-076","kind":"verify-artifact","at":"2026-10-23T06:42:39.958Z","confidence":"low"}
 {"entity":"PLAN-076","kind":"verify-artifact","at":"2026-10-23T06:42:39.958Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"debate","at":"2026-11-28T11:39:42.000Z","confidence":"high","meta":"start","durMs":9743000}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T11:40:12.102Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T11:49:19.716Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:08:11.835Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:08:31.241Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:09:18.034Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:24.461Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.340Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.384Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.385Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.385Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.386Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:11:36.386Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:22:42.384Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:22:42.386Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:23:38.897Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T12:23:57.555Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T13:05:47.778Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T13:05:53.470Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T14:02:31.727Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"verify-artifact","at":"2026-11-28T14:03:53.043Z","confidence":"low"}
+{"entity":"PLAN-076","kind":"debate","at":"2026-11-28T14:22:05.000Z","confidence":"high","meta":"end"}
+{"entity":"PLAN-076","kind":"commit","at":"2026-11-28T17:14:00+01:00","cls":"mixed","confidence":"high","meta":"PLAN-076 T-003+T-006: launchProbeBrowser gate + probe-launch-lint + tmp-prune TT"}
 {"entity":"PLAN-077","kind":"stamp-open","at":"2026-10-22T12:45:32.782Z","confidence":"high"}
 {"entity":"PLAN-077","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
 {"entity":"PLAN-077","kind":"commit","at":"2026-10-22T15:11:12+02:00","cls":"mixed","confidence":"low","meta":"Checkpoint worktree condiviso — R-239/240/241/245/246/248/253/254/255/256/257/25"}
@@ -2860,6 +2835,7 @@
 {"entity":"PLAN-077","kind":"verify-artifact","at":"2026-10-22T22:25:49.941Z","confidence":"low"}
 {"entity":"PLAN-077","kind":"commit","at":"2026-10-23T01:17:00+02:00","cls":"mixed","confidence":"low","meta":"chore(ops): pre-shutdown auto-commit 2026-10-22T23:17:00.756Z"}
 {"entity":"PLAN-077","kind":"commit","at":"2026-10-23T01:17:00+02:00","cls":"mixed","confidence":"low","meta":"chore(ops): pre-shutdown auto-commit 2026-10-22T23:17:00.756Z"}
+{"entity":"PLAN-077","kind":"verify-artifact","at":"2026-11-28T15:06:31.954Z","confidence":"low"}
 {"entity":"PLAN-078","kind":"commit","at":"2026-10-22T16:07:07+02:00","cls":"docs","confidence":"high","meta":"docs(plan): add PLAN-078 Quality Sentinel"}
 {"entity":"PLAN-078","kind":"commit","at":"2026-10-22T16:07:07+02:00","cls":"docs","confidence":"high","meta":"docs(plan): add PLAN-078 Quality Sentinel"}
 {"entity":"PLAN-078","kind":"plan-created","at":"2026-10-22T16:07:07+02:00","confidence":"high"}
@@ -3084,8 +3060,7 @@
 {"entity":"PLAN-087","kind":"plan-created","at":"2026-10-24T21:18:43+02:00","confidence":"high"}
 {"entity":"PLAN-087","kind":"commit","at":"2026-10-24T21:51:52+02:00","cls":"mixed","confidence":"high","meta":"PLAN-087 pilot: santuario-valle wide-plate — panel+scene from same canvas, sprit"}
 {"entity":"PLAN-087","kind":"commit","at":"2026-10-24T21:51:52+02:00","cls":"mixed","confidence":"high","meta":"PLAN-087 pilot: santuario-valle wide-plate — panel+scene from same canvas, sprit"}
-{"entity":"PLAN-087","kind":"commit","at":"2026-10-25T08:01:37+01:00","cls":"docs","confidence":"low","meta":"research: mood-keys batch — 12 scene 4 mood, ref-signature failure + REF-CLEAN l"}
-{"entity":"PLAN-087","kind":"commit","at":"2026-10-25T08:01:37+01:00","cls":"docs","confidence":"low","meta":"research: mood-keys batch — 12 scene 4 mood, ref-signature failure + REF-CLEAN l"}
+{"entity":"PLAN-087","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"low","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
 {"entity":"PLAN-088","kind":"commit","at":"2026-10-24T23:06:31+02:00","cls":"docs","confidence":"high","meta":"PLAN-088: scene prompt form v2 — 4-job split + canary-verified AI critique incor"}
 {"entity":"PLAN-088","kind":"commit","at":"2026-10-24T23:06:31+02:00","cls":"docs","confidence":"high","meta":"PLAN-088: scene prompt form v2 — 4-job split + canary-verified AI critique incor"}
 {"entity":"PLAN-088","kind":"plan-created","at":"2026-10-24T23:06:31+02:00","confidence":"high"}
@@ -4023,6 +3998,7 @@
 {"entity":"PLAN-130","kind":"bundle","at":"2026-11-21T11:06:21.650Z","confidence":"high"}
 {"entity":"PLAN-130","kind":"commit","at":"2026-11-21T12:51:33+01:00","cls":"mixed","confidence":"high","meta":"PLAN-130 piece-kit: registry + gate + decomposizione cassetto per hud-lab"}
 {"entity":"PLAN-130","kind":"plan-created","at":"2026-11-21T12:51:33+01:00","confidence":"high"}
+{"entity":"PLAN-130","kind":"commit","at":"2026-11-26T23:59:31+01:00","cls":"mixed","confidence":"low","meta":"wip: integrale lavoro in corso PLAN-134/135/136/137 + propagazione resource-life"}
 {"entity":"PLAN-131","kind":"debate","at":"2026-11-21T15:07:08.000Z","confidence":"high","meta":"start","durMs":6124000}
 {"entity":"PLAN-131","kind":"verify-artifact","at":"2026-11-21T15:07:34.447Z","confidence":"low"}
 {"entity":"PLAN-131","kind":"verify-artifact","at":"2026-11-21T15:13:17.327Z","confidence":"low"}
@@ -4147,6 +4123,7 @@
 {"entity":"PLAN-134","kind":"verify-artifact","at":"2026-11-26T17:00:35.465Z","confidence":"low"}
 {"entity":"PLAN-134","kind":"verify-artifact","at":"2026-11-26T17:01:41.440Z","confidence":"low"}
 {"entity":"PLAN-134","kind":"verify-artifact","at":"2026-11-26T17:01:41.441Z","confidence":"low"}
+{"entity":"PLAN-134","kind":"commit","at":"2026-11-26T23:59:31+01:00","cls":"mixed","confidence":"high","meta":"wip: integrale lavoro in corso PLAN-134/135/136/137 + propagazione resource-life"}
 {"entity":"PLAN-135","kind":"debate","at":"2026-11-26T05:40:01.000Z","confidence":"high","meta":"start","durMs":5293000}
 {"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T05:42:09.782Z","confidence":"low"}
 {"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T05:43:33.798Z","confidence":"low"}
@@ -4267,8 +4244,95 @@
 {"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:10:03.355Z","confidence":"low"}
 {"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:10:03.630Z","confidence":"low"}
 {"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:10:50.142Z","confidence":"low"}
-{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:11:22.655Z","confidence":"low"}
-{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:16:50.711Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-26T18:16:56.405Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-11-27T18:18:05.320Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:39:30.837Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:39:32.139Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:39:39.767Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:40:30.623Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:45:57.867Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:45:57.924Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:46:51.719Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:47:41.387Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:48:21.296Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:49:25.663Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:50:40.834Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:51:50.592Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T14:51:51.819Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:14:05.008Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:17:36.730Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:17:36.795Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:17:43.878Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:20:20.648Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:22:52.746Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:27:07.489Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:28:27.540Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:30:27.757Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:30:28.214Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:30:28.450Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:35:17.035Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:35:17.124Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:39:40.759Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:39:42.212Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:53:09.256Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:53:09.519Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:53:56.031Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:57:53.783Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T15:58:09.748Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:25:34.695Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:34:56.058Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:34:56.363Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:36:33.354Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:36:33.763Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:37:14.361Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:37:55.157Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:38:27.410Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:38:27.527Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:41:21.681Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:49:07.339Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:49:07.392Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:49:14.142Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:50:47.094Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:50:47.190Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:56:45.041Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:56:45.317Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:58:44.306Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:58:44.383Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:59:04.566Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T16:59:04.645Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:08:19.995Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:08:20.089Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:11:30.991Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:11:31.071Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:15:55.314Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:15:55.401Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:20:35.787Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:24:51.065Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T17:24:51.207Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:21:57.803Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:21:58.068Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:25:22.247Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:36:15.004Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:37:12.660Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:37:13.472Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:41:43.523Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:41:44.085Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:43:54.119Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:43:54.165Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:43:54.202Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:43:54.253Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:44:23.409Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:44:23.767Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:44:23.790Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:46:56.246Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:46:57.356Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:46:57.842Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:46:57.892Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T19:46:57.972Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T20:52:44.244Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T20:53:45.922Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T20:53:47.288Z","confidence":"low"}
+{"entity":"PLAN-135","kind":"verify-artifact","at":"2026-12-01T20:54:33.717Z","confidence":"low"}
 {"entity":"PLAN-136","kind":"debate","at":"2026-11-26T17:55:30.153Z","confidence":"high","meta":"start","durMs":367743}
 {"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T17:56:17.518Z","confidence":"low"}
 {"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T17:59:24.867Z","confidence":"low"}
@@ -4299,6 +4363,654 @@
 {"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T18:05:00.224Z","confidence":"low"}
 {"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T18:06:47.738Z","confidence":"low"}
 {"entity":"PLAN-136","kind":"stamp-open","at":"2026-11-26T18:16:50.603Z","confidence":"high"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:10:25.767Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:10:25.780Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:10:25.791Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:10:25.806Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:10:25.966Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:11:19.787Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:13:15.710Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"verify-artifact","at":"2026-11-26T19:13:21.653Z","confidence":"low"}
+{"entity":"PLAN-136","kind":"commit","at":"2026-11-26T23:59:31+01:00","cls":"mixed","confidence":"low","meta":"wip: integrale lavoro in corso PLAN-134/135/136/137 + propagazione resource-life"}
+{"entity":"PLAN-136","kind":"plan-created","at":"2026-11-26T23:59:31+01:00","confidence":"high"}
+{"entity":"PLAN-136","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"low","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"PLAN-137","kind":"debate","at":"2026-11-26T22:06:58.000Z","confidence":"high","meta":"start","durMs":4501910}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:07:39.735Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:07:39.735Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:07:39.735Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:07:39.735Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:07:39.735Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:11:41.126Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:11:42.951Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:11:43.118Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:11:43.125Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:12:44.394Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:12:45.208Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:12:45.283Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:12:45.284Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:13:21.031Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:13:23.188Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:13:24.251Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:14:21.622Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:14:23.769Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:14:23.889Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:14:23.936Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:15:54.070Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:15:55.771Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:15:55.802Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:15:55.803Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:16:12.905Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:23:21.260Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:23:21.743Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:23:31.235Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:23:31.831Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:32:22.004Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:32:22.004Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:32:22.005Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:32:22.005Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:32:22.006Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:33:12.583Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:33:15.496Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:33:16.415Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:33:26.795Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:34:35.112Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:35:41.904Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:37:21.438Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:37:22.003Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:37:22.574Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:37:23.139Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:46:27.638Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:46:28.107Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:48:27.022Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:48:28.040Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:48:29.056Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.339Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.452Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.552Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.553Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.651Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:28.651Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:32.616Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:50:33.529Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T22:58:23.250Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"commit","at":"2026-11-26T23:59:31+01:00","cls":"mixed","confidence":"low","meta":"wip: integrale lavoro in corso PLAN-134/135/136/137 + propagazione resource-life"}
+{"entity":"PLAN-137","kind":"plan-created","at":"2026-11-26T23:59:31+01:00","confidence":"high"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:02:20.559Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:02:30.084Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:02:30.131Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:02:30.132Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:06:34.892Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:06:35.524Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:06:35.640Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:06:35.640Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:12:35.273Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:13:17.989Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:13:54.426Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:14:01.390Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:14:02.705Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:14:02.772Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:14:02.773Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:16:05.572Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:16:25.841Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:16:32.390Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:16:32.640Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:16:32.640Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:17:22.506Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:20:26.127Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:20:48.183Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:20:48.183Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:21:05.613Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-26T23:21:46.383Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"debate","at":"2026-11-26T23:21:59.910Z","confidence":"high","meta":"end"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T03:53:56.993Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T06:24:26.736Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T08:11:09.265Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:16:49.610Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:16:49.651Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:16:49.691Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:16:49.710Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:16:49.741Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:18:32.029Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:25:53.434Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"verify-artifact","at":"2026-11-27T17:27:37.119Z","confidence":"low"}
+{"entity":"PLAN-137","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"low","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"PLAN-138","kind":"debate","at":"2026-11-27T22:17:16.000Z","confidence":"high","meta":"start","durMs":34592000}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:37.601Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:47.026Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:47.036Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:47.046Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:47.054Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:17:47.065Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:27:39.086Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:27:39.299Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:27:39.306Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:27:39.306Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:30:07.726Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:30:10.753Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:30:10.757Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:33:57.209Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:20.416Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.349Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.358Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.366Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.373Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.382Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:37:31.388Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:45:37.050Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:49:40.821Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:49:41.058Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:49:41.069Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:49:41.070Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:50:19.492Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:50:31.608Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:50:31.608Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:14.503Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:28.493Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:28.496Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:28.500Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:28.504Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T22:52:28.509Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:04:51.461Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.516Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.571Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.574Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.578Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.582Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:07:02.587Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:21:45.825Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:21:46.747Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:32:56.299Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:32:56.492Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-27T23:32:58.439Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T00:16:31.480Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T00:16:31.676Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T00:16:31.693Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T05:40:56.382Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:28:13.895Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:28:14.092Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:28:14.109Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:48:58.736Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:48:58.970Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:48:58.987Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T07:48:58.987Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"debate","at":"2026-11-28T07:53:48.000Z","confidence":"high","meta":"end"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T09:14:38+01:00","cls":"mixed","confidence":"high","meta":"PLAN-138 baptized + T0 step 1: frozen baseline-failures (49 closure:lint debts)"}
+{"entity":"PLAN-138","kind":"plan-created","at":"2026-11-28T09:14:38+01:00","confidence":"high"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T09:20:59+01:00","cls":"mixed","confidence":"high","meta":"PLAN-138 T0: extraction spike GO-B-only + shell geometry budgets"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:20:59.386Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:20:59.457Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:20:59.554Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:20:59.631Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:21:37.240Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:22:07.279Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:22:07.280Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:22:33.938Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:22:54.913Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T09:23:05+01:00","cls":"mixed","confidence":"high","meta":"PLAN-138 T1: band inventory — 36 paintings, gate D5 PASS"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:13.018Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:36.138Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:41.896Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:42.006Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:42.412Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:42.449Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-28T08:24:42.582Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T09:26:21+01:00","cls":"config","confidence":"high","meta":"PLAN-138 T0: corroborating spike — GO-B-only confirmed, POI hit-area bound noted"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T10:01:47+01:00","cls":"mixed","confidence":"high","meta":"PLAN-138 T4 board v2 + handoff: 3D pop-out mechanism working"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"low","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:05.037Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:05.441Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:23.378Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:23.491Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:23.495Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:35:52.972Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:36:37.623Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:37:44.034Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:39:41.432Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:39:41.867Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:39:41.922Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:40:08.933Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:49:59.903Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:52:45.505Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:52:45.550Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:33.258Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:33.452Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:33.669Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:33.728Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:33.932Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:34.212Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:34.260Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:34.420Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:53:34.631Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:57:14.734Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:57:14.839Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:57:45.964Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.196Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.361Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.576Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.623Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.779Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:13.978Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:14.016Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:14.166Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T19:58:14.360Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:40.949Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:41.104Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:41.153Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:41.309Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:41.348Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:05:41.505Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:28:40.489Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:29:56.736Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:29:56.878Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-11-30T21:29:56.927Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:26:43.121Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:26:43.123Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:26:43.124Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:47:32.694Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:47:41.403Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:47:41.494Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:47:41.496Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:47:41.799Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:48:54.311Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:48:56.545Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:48:56.655Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:49:46.217Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:57:20.242Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T08:59:19.902Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:09:36.159Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:18:03.250Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:31:32.615Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:38:09.163Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:39:28.503Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:39:28.506Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:39:28.508Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:39:28.518Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:45:50.536Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:48:56.802Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T09:55:46.639Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T10:00:14.342Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"verify-artifact","at":"2026-12-01T10:07:15.835Z","confidence":"low"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-12-01T19:30:33+01:00","cls":"mixed","confidence":"high","meta":"Mount the Castle Siege hero events bar on /game (PLAN-138 r021)"}
+{"entity":"PLAN-138","kind":"commit","at":"2026-12-01T19:35:24+01:00","cls":"assets","confidence":"low","meta":"Register the Time body painting refs and the body tools"}
+{"entity":"PLAN-139","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"low","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"PLAN-139","kind":"plan-created","at":"2026-11-28T22:58:05+01:00","confidence":"high"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-10-30T19:59:38.020Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-10-30T20:00:05.129Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-10T15:25:31.656Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:02.519Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:03.176Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:03.529Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:06.997Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:08.494Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:16.372Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:19.340Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:20.297Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:29.119Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:32.452Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:33.370Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:34.572Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:35.041Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:35.234Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:35.390Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:53:37.375Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:18.346Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:29.723Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:30.836Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:34.145Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:37.621Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:39.660Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:41.228Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:45.140Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:46.910Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:48.244Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:54:59.159Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:09.517Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:11.825Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:23.771Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:26.890Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:28.800Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:28.903Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:28.999Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:30.710Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:31.023Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:34.503Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:34.700Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:36.550Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:37.697Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:38.902Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:40.239Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:42.044Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:43.460Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.021Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.026Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.032Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.035Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.037Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.039Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.040Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.041Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.048Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T08:55:52.059Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"debate","at":"2026-11-30T10:50:02.000Z","confidence":"high","meta":"start","durMs":17348000}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T10:50:10.940Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T10:54:55.126Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T10:55:22.253Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T10:55:22.309Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T10:55:22.319Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:00:10.790Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:00:39.288Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:00:39.318Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:00:39.319Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:02:54.937Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:02:57.844Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:02:57.881Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:02:57.889Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:05:21.138Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:05:21.864Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:05:21.883Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:05:21.883Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:06:42.668Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:06:46.088Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:06:46.146Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:17:49.711Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:17:53.049Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:17:53.082Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:17:53.083Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:22:24.911Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:32:02.448Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:32:04.051Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:32:04.093Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:32:04.094Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:38:01.717Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:49:44.198Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:49:48.581Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:49:48.625Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T11:49:48.625Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:13:58.578Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:13:59.898Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:13:59.950Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:19:05.675Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:19:07.672Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:19:07.760Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:19:07.761Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:35:26.883Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:35:31.159Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:35:31.241Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:59:00.338Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:59:01.932Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:59:01.991Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T12:59:02.005Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:03:50.065Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:16:33.307Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:16:36.110Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:16:36.243Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:23:22.374Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:23:24.343Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:23:24.487Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:36:23.692Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:36:48.438Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T13:45:16.172Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:12:25.677Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:12:29.976Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:12:30.127Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:12:30.136Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:43:36.371Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T14:44:16.387Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"debate","at":"2026-11-30T15:39:10.000Z","confidence":"high","meta":"end"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:17:42+01:00","cls":"assets","confidence":"high","meta":"PLAN-140 F0: freeze rc-attempt1 baseline (R-399 wave-3 in-flight state)"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:17:59+01:00","cls":"docs","confidence":"high","meta":"PLAN-140 baptized: mappa2 rc rebuild-by-layer (r006)"}
+{"entity":"PLAN-140","kind":"plan-created","at":"2026-11-30T17:17:59+01:00","confidence":"high"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:17:59.766Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:18:26+01:00","cls":"mixed","confidence":"high","meta":"PLAN-140 F0: single rc manifest (rc/manifest.json)"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:25:06.771Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:29:18.649Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:29:27.745Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:29:56+01:00","cls":"mixed","confidence":"high","meta":"PLAN-140 F1a: single rc root + ?rcRoot=staging and ?layers= dev seams"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:34:44.850Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:35:18+01:00","cls":"code","confidence":"high","meta":"PLAN-140 F1b: ab-capture bench (seed + frozen clock + camera seams)"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:14.549Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:14.763Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:14.966Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:15.163Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:15.349Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:15.548Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:15.733Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:15.930Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:16.198Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:16.406Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:16.619Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:16.834Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:17.032Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:17.241Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:17.441Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:17.649Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:17.969Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:18.495Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:19.198Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:19.574Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:19.887Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:20.210Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:20.585Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:20.923Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:43:20.926Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:47:01.546Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:48:17.850Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T17:54:51+01:00","cls":"code","confidence":"high","meta":"PLAN-140 F1c: defect-check + mutate + calibrate stack"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:57:15.375Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:57:53.166Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:58:17.251Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:58:17.252Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T16:58:17.436Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:01:56.419Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-11-30T18:03:09+01:00","cls":"code","confidence":"high","meta":"PLAN-140 F1d: mutation sweep — 16/24 fired, per-class coverage in ≥1 view"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:09:23.519Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:10:13.022Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:10:36.591Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:11:14.265Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:11:38.798Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:12:17.659Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:12:42.081Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:13:49.955Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:14:14.279Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:15:43.422Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:17:32.046Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:17:50.010Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:17:50.967Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:18:21.673Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T17:19:55.334Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T18:56:28.398Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:00:03.730Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:01:14.570Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:01:28.843Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:10:39.904Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:20.216Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:20.634Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.016Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.018Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.041Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.058Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.159Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.551Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:21.556Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:20:36.703Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:02.977Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:03.309Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:03.702Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.024Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.276Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.467Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.550Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.698Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.912Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.933Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.962Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:04.989Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:05.024Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:05.024Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:30.327Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:30.656Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.055Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.367Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.589Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.773Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.852Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:31.933Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.106Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.126Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.153Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.180Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.215Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:26:32.215Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:08.937Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:09.360Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:09.699Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:09.700Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:10.085Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:10.101Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:27:10.103Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:29:11.503Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:29:22.697Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:29:41.137Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:30:51.781Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:33:56.110Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:34:03.187Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:53:41.576Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:53:56.645Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:53:57.439Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:53:58.007Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:34.075Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:34.519Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:34.909Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:34.910Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:35.297Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:35.816Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:35.825Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:35.846Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:55:35.849Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:31.133Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:31.564Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:31.981Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:31.982Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:32.361Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:32.706Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:32.712Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:32.728Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:56:32.731Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:58:42.468Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:58:53.034Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T19:59:24.938Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T20:01:21.930Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-11-30T20:01:33.802Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:24:12.063Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:24:42.126Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:24:55.537Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:24:59.257Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:24:59.712Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.004Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.006Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.367Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.590Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.595Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.611Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:25:00.616Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:26:56.161Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:47.019Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:56.777Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:56.777Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.391Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.391Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.803Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.803Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.805Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:57.805Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:58.204Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:58.227Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:58.274Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:38:58.275Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:39:20.608Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:42:14.046Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T08:54:14.286Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:05:08.179Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:38:05.607Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:38:08.285Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:38:11.512Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:38:14.545Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T09:43:40.996Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T10:11:59.782Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-12-01T11:12:11+01:00","cls":"mixed","confidence":"high","meta":"PLAN-140: /game default back to canonical v2 look (Director ruling)"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:54.765Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:55.221Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:55.537Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:56.847Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:57.565Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:20:57.592Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:22.313Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:22.678Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:22.882Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:23.113Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:23.369Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:22:23.377Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:13.157Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:13.529Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:13.748Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:13.976Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:14.216Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:23:14.225Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:25:00.463Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:03.021Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:07.046Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:08.813Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:13.154Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:16.909Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:17.047Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:27:50.456Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:22.187Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:23.400Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:24.061Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:25.244Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:25.869Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:29:25.901Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:30:25.588Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:30:46.973Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:32:40.527Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T11:33:12.365Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.423Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.424Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.780Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.781Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.970Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.970Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.977Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:35:54.978Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:37:53.908Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:37:54.281Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:37:54.478Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:37:54.479Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:39:25.144Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:41:47.115Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:41:47.496Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:41:47.660Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:41:47.661Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:42:00.472Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:51:09.360Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:51:09.407Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:51:09.444Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:51:09.474Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:51:19.732Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:52:13.035Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:52:44.940Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T13:59:00.317Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T14:17:47.437Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T14:17:50.390Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T14:17:52.474Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T14:17:52.779Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"verify-artifact","at":"2026-12-01T14:18:04.226Z","confidence":"low"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-12-01T19:35:03+01:00","cls":"assets","confidence":"low","meta":"Add the /mapV2 staging preview and the mappa2 rebuild benches"}
+{"entity":"PLAN-140","kind":"commit","at":"2026-12-01T19:35:59+01:00","cls":"mixed","confidence":"low","meta":"Close out the roster-Stash shell measurements and the session ledgers"}
+{"entity":"PLAN-141","kind":"commit","at":"2026-12-01T19:35:03+01:00","cls":"assets","confidence":"low","meta":"Add the /mapV2 staging preview and the mappa2 rebuild benches"}
+{"entity":"PLAN-141","kind":"plan-created","at":"2026-12-01T19:35:03+01:00","confidence":"high"}
+{"entity":"PLAN-141","kind":"commit","at":"2026-12-01T19:54:39+01:00","cls":"mixed","confidence":"low","meta":"Harden the roster-Stash witness probe"}
+{"entity":"PLAN-142","kind":"stamp-open","at":"2026-12-02T11:34:25.651Z","confidence":"high"}
 {"entity":"PLAN-2","kind":"debate","at":"2026-09-10T13:58:42.658Z","confidence":"high","meta":"start","durMs":1037918}
 {"entity":"PLAN-2","kind":"verify-artifact","at":"2026-09-10T13:58:42.659Z","confidence":"low"}
 {"entity":"PLAN-2","kind":"verify-artifact","at":"2026-09-10T13:58:42.659Z","confidence":"low"}
@@ -4397,46 +5109,6 @@
 {"entity":"R-169","kind":"verify-artifact","at":"2026-10-12T14:44:17.361Z","confidence":"low"}
 {"entity":"R-169","kind":"verify-artifact","at":"2026-10-12T15:20:13.822Z","confidence":"low"}
 {"entity":"R-169","kind":"verify-artifact","at":"2026-10-12T15:20:17.291Z","confidence":"low"}
-{"entity":"R-169","kind":"commit","at":"2026-10-12T19:16:26Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-169","kind":"commit","at":"2026-10-12T19:16:26Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-171","kind":"commit","at":"2026-10-12T18:14:04+02:00","cls":"docs","confidence":"high","meta":"R-171: analisi comparativa bilanciamento Invasione Goblin v0.2 (200 seed x 5 pol"}
-{"entity":"R-171","kind":"commit","at":"2026-10-12T18:14:04+02:00","cls":"docs","confidence":"high","meta":"R-171: analisi comparativa bilanciamento Invasione Goblin v0.2 (200 seed x 5 pol"}
-{"entity":"R-171","kind":"commit","at":"2026-10-12T19:17:16Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-171","kind":"commit","at":"2026-10-12T19:17:16Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-173","kind":"commit","at":"2026-10-12T18:36:27+02:00","cls":"docs","confidence":"high","meta":"R-173: audit integrazione Invasione Goblin lab <-> meccaniche reali"}
-{"entity":"R-173","kind":"commit","at":"2026-10-12T18:36:27+02:00","cls":"docs","confidence":"high","meta":"R-173: audit integrazione Invasione Goblin lab <-> meccaniche reali"}
-{"entity":"R-173","kind":"commit","at":"2026-10-13T01:28:06Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-173","kind":"commit","at":"2026-10-13T01:28:06Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-174","kind":"commit","at":"2026-10-12T19:37:24+02:00","cls":"docs","confidence":"high","meta":"R-174: goblin lab v0.3 inc 0+A — roster ResidentState reale + esclusivita'"}
-{"entity":"R-174","kind":"commit","at":"2026-10-12T19:37:24+02:00","cls":"docs","confidence":"high","meta":"R-174: goblin lab v0.3 inc 0+A — roster ResidentState reale + esclusivita'"}
-{"entity":"R-174","kind":"commit","at":"2026-10-13T01:28:55Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-174","kind":"commit","at":"2026-10-13T01:28:55Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-175","kind":"commit","at":"2026-10-13T09:34:47+02:00","cls":"docs","confidence":"high","meta":"R-175: goblin lab v0.3 inc B — quest = offerte metaLayer, migranti come opportun"}
-{"entity":"R-175","kind":"commit","at":"2026-10-13T09:34:47+02:00","cls":"docs","confidence":"high","meta":"R-175: goblin lab v0.3 inc B — quest = offerte metaLayer, migranti come opportun"}
-{"entity":"R-175","kind":"commit","at":"2026-10-13T16:15:49Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-175","kind":"commit","at":"2026-10-13T16:15:49Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T11:41:31+02:00","cls":"docs","confidence":"high","meta":"R-176: dibattito multi-AI sul piano macro-sim (artifact-r003) + S0 determinismo/"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T11:41:31+02:00","cls":"docs","confidence":"high","meta":"R-176: dibattito multi-AI sul piano macro-sim (artifact-r003) + S0 determinismo/"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T12:04:33+02:00","cls":"docs","confidence":"high","meta":"R-176/S1: scenario layer (patch+configHash), personas, RunReport, prima matrice "}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T12:04:33+02:00","cls":"docs","confidence":"high","meta":"R-176/S1: scenario layer (patch+configHash), personas, RunReport, prima matrice "}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T13:20:38+02:00","cls":"docs","confidence":"high","meta":"R-176: S1.5 patch coverage + S2 wound tiers + persona optimizer + matrice 300x3x"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T13:20:38+02:00","cls":"docs","confidence":"high","meta":"R-176: S1.5 patch coverage + S2 wound tiers + persona optimizer + matrice 300x3x"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T15:59:26+02:00","cls":"docs","confidence":"high","meta":"R-176/S3: esperimento resolver A/B/C — evidence pack per D4"}
-{"entity":"R-176","kind":"commit","at":"2026-10-13T15:59:26+02:00","cls":"docs","confidence":"high","meta":"R-176/S3: esperimento resolver A/B/C — evidence pack per D4"}
-{"entity":"R-176","kind":"commit","at":"2026-10-14T00:27:18Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-176","kind":"commit","at":"2026-10-14T00:27:18Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-179","kind":"commit","at":"2026-10-13T17:40:44+02:00","cls":"docs","confidence":"high","meta":"R-179/Inc F: economia per-persona canonica nel goblin-lab"}
-{"entity":"R-179","kind":"commit","at":"2026-10-13T17:40:44+02:00","cls":"docs","confidence":"high","meta":"R-179/Inc F: economia per-persona canonica nel goblin-lab"}
-{"entity":"R-179","kind":"commit","at":"2026-10-14T00:28:39Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-179","kind":"commit","at":"2026-10-14T00:28:39Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-182","kind":"commit","at":"2026-10-13T20:04:35+02:00","cls":"docs","confidence":"high","meta":"R-182/Inc E: invasione come missione canonica per-membro nel goblin-lab"}
-{"entity":"R-182","kind":"commit","at":"2026-10-13T20:04:35+02:00","cls":"docs","confidence":"high","meta":"R-182/Inc E: invasione come missione canonica per-membro nel goblin-lab"}
-{"entity":"R-182","kind":"commit","at":"2026-10-14T05:18:39Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-182","kind":"commit","at":"2026-10-14T05:18:39Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"R-184","kind":"commit","at":"2026-10-14T09:20:06+02:00","cls":"mixed","confidence":"high","meta":"R-184: ciclo di vita residenti — fix transizioni canonici + invarianti lab"}
-{"entity":"R-184","kind":"commit","at":"2026-10-14T09:20:06+02:00","cls":"mixed","confidence":"high","meta":"R-184: ciclo di vita residenti — fix transizioni canonici + invarianti lab"}
-{"entity":"R-184","kind":"commit","at":"2026-10-14T15:20:16Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-184","kind":"commit","at":"2026-10-14T15:20:16Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-185","kind":"verify-artifact","at":"2026-10-14T13:42:15.356Z","confidence":"low"}
 {"entity":"R-185","kind":"verify-artifact","at":"2026-10-14T13:42:59.879Z","confidence":"low"}
 {"entity":"R-185","kind":"verify-artifact","at":"2026-10-14T15:00:15.015Z","confidence":"low"}
@@ -4483,72 +5155,16 @@
 {"entity":"R-185","kind":"verify-artifact","at":"2026-10-14T15:39:59.110Z","confidence":"low"}
 {"entity":"R-185","kind":"verify-artifact","at":"2026-10-14T15:42:52.501Z","confidence":"low"}
 {"entity":"R-185","kind":"bundle","at":"2026-10-14T15:44:11.013Z","confidence":"high"}
-{"entity":"R-185","kind":"commit","at":"2026-10-14T17:45:56+02:00","cls":"mixed","confidence":"high","meta":"R-185 dogfood visivo: gate verificato end-to-end + fix ambiente"}
-{"entity":"R-185","kind":"commit","at":"2026-10-14T17:45:56+02:00","cls":"mixed","confidence":"high","meta":"R-185 dogfood visivo: gate verificato end-to-end + fix ambiente"}
-{"entity":"R-185","kind":"commit","at":"2026-10-14T19:32:56Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-185","kind":"commit","at":"2026-10-14T19:32:56Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:33:39+02:00","cls":"docs","confidence":"high","meta":"R-186: piano convergenza settlement — un contratto di conseguenze sui due aggreg"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:33:39+02:00","cls":"docs","confidence":"high","meta":"R-186: piano convergenza settlement — un contratto di conseguenze sui due aggreg"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T08:36:06Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T08:36:06Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
 {"entity":"R-186","kind":"debate","at":"2026-10-14T08:45:38.000Z","confidence":"high","meta":"start","durMs":4014000}
 {"entity":"R-186","kind":"verify-artifact","at":"2026-10-14T09:12:52.558Z","confidence":"low"}
 {"entity":"R-186","kind":"verify-artifact","at":"2026-10-14T09:26:55.543Z","confidence":"low"}
 {"entity":"R-186","kind":"debate","at":"2026-10-14T09:52:32.000Z","confidence":"high","meta":"end"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T11:53:20+02:00","cls":"docs","confidence":"high","meta":"R-186: piano r003 convergente da dibattito multi-AI web (4/4 ACCEPT)"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T11:53:20+02:00","cls":"docs","confidence":"high","meta":"R-186: piano r003 convergente da dibattito multi-AI web (4/4 ACCEPT)"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T09:59:10Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T09:59:10Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T12:11:49+02:00","cls":"mixed","confidence":"high","meta":"R-186: kernel condiviso delle conseguenze residente (artifact-r003)"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T12:11:49+02:00","cls":"mixed","confidence":"high","meta":"R-186: kernel condiviso delle conseguenze residente (artifact-r003)"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:14:22Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:14:22Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:22:25Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T10:22:25Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T15:21:21Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T15:21:21Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T15:31:45Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T15:31:45Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T19:33:56Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T19:33:56Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T22:37:24Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-14T22:37:24Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T00:53:55Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T00:53:55Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T05:38:12Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T05:38:12Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T10:19:58Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T10:19:58Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T13:44:56Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T13:44:56Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T15:11:35Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T15:11:35Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T19:12:37Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T19:12:37Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:12:20Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:12:20Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:21:54Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:21:54Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:25:49Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-15T22:25:49Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T00:40:01Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T00:40:01Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T05:07:09Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T05:07:09Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T09:48:43Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T09:48:43Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T14:23:23Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
-{"entity":"R-186","kind":"commit","at":"2026-10-16T14:23:23Z","cls":"config","confidence":"high","meta":"AI worker: R-186 [ci skip]"}
 {"entity":"R-188","kind":"verify-artifact","at":"2026-10-14T13:16:40.609Z","confidence":"low"}
 {"entity":"R-188","kind":"verify-artifact","at":"2026-10-14T13:16:44.441Z","confidence":"low"}
 {"entity":"R-188","kind":"verify-artifact","at":"2026-10-14T13:16:44.497Z","confidence":"low"}
 {"entity":"R-188","kind":"verify-artifact","at":"2026-10-14T13:16:44.514Z","confidence":"low"}
 {"entity":"R-188","kind":"verify-artifact","at":"2026-10-14T13:16:44.543Z","confidence":"low"}
 {"entity":"R-188","kind":"bundle","at":"2026-10-14T13:16:44.544Z","confidence":"high"}
-{"entity":"R-188","kind":"commit","at":"2026-10-14T15:30:37Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-188","kind":"commit","at":"2026-10-14T15:30:37Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T14:40:43+02:00","cls":"mixed","confidence":"high","meta":"R-189: gate tecnico di chiusura - manifest, validatore, gate ledger"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T14:40:43+02:00","cls":"mixed","confidence":"high","meta":"R-189: gate tecnico di chiusura - manifest, validatore, gate ledger"}
 {"entity":"R-189","kind":"verify-artifact","at":"2026-10-14T14:42:05.331Z","confidence":"low"}
 {"entity":"R-189","kind":"verify-artifact","at":"2026-10-14T14:42:10.356Z","confidence":"low"}
 {"entity":"R-189","kind":"verify-artifact","at":"2026-10-14T14:42:10.431Z","confidence":"low"}
@@ -4560,12 +5176,6 @@
 {"entity":"R-189","kind":"verify-artifact","at":"2026-10-14T14:42:28.857Z","confidence":"low"}
 {"entity":"R-189","kind":"verify-artifact","at":"2026-10-14T14:44:13.610Z","confidence":"low"}
 {"entity":"R-189","kind":"bundle","at":"2026-10-14T14:46:37.964Z","confidence":"high"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T16:47:40+02:00","cls":"governance","confidence":"high","meta":"R-189: gate - persistenza command-results, hash command-log, verifier su tutte l"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T16:47:40+02:00","cls":"governance","confidence":"high","meta":"R-189: gate - persistenza command-results, hash command-log, verifier su tutte l"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T18:01:16+02:00","cls":"mixed","confidence":"high","meta":"R-189 adozione: CTR-game-004 invasione + regola manifest nel mandato"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T18:01:16+02:00","cls":"mixed","confidence":"high","meta":"R-189 adozione: CTR-game-004 invasione + regola manifest nel mandato"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T22:36:21Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-189","kind":"commit","at":"2026-10-14T22:36:21Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-190","kind":"verify-artifact","at":"2026-10-14T15:21:11.948Z","confidence":"low"}
 {"entity":"R-190","kind":"verify-artifact","at":"2026-10-14T15:23:56.044Z","confidence":"low"}
 {"entity":"R-190","kind":"verify-artifact","at":"2026-10-14T15:26:03.792Z","confidence":"low"}
@@ -4574,10 +5184,6 @@
 {"entity":"R-190","kind":"verify-artifact","at":"2026-10-14T15:27:29.346Z","confidence":"low"}
 {"entity":"R-190","kind":"verify-artifact","at":"2026-10-14T15:27:29.346Z","confidence":"low"}
 {"entity":"R-190","kind":"bundle","at":"2026-10-14T15:27:29.352Z","confidence":"high"}
-{"entity":"R-190","kind":"commit","at":"2026-10-14T17:29:16+02:00","cls":"mixed","confidence":"high","meta":"R-190: pagina \"Test Macro Gameplay\" in /test-hub + fix exhausted canonico"}
-{"entity":"R-190","kind":"commit","at":"2026-10-14T17:29:16+02:00","cls":"mixed","confidence":"high","meta":"R-190: pagina \"Test Macro Gameplay\" in /test-hub + fix exhausted canonico"}
-{"entity":"R-190","kind":"commit","at":"2026-10-14T18:13:59+02:00","cls":"governance","confidence":"low","meta":"gate: token di chiusura valutato solo sulla riga Chiusura (la parola 'bundle:' n"}
-{"entity":"R-190","kind":"commit","at":"2026-10-14T18:13:59+02:00","cls":"governance","confidence":"low","meta":"gate: token di chiusura valutato solo sulla riga Chiusura (la parola 'bundle:' n"}
 {"entity":"R-192","kind":"verify-artifact","at":"2026-10-14T16:37:43.327Z","confidence":"low"}
 {"entity":"R-192","kind":"verify-artifact","at":"2026-10-14T18:25:31.312Z","confidence":"low"}
 {"entity":"R-192","kind":"verify-artifact","at":"2026-10-14T18:25:31.341Z","confidence":"low"}
@@ -4614,18 +5220,12 @@
 {"entity":"R-192","kind":"verify-artifact","at":"2026-10-14T18:26:56.665Z","confidence":"low"}
 {"entity":"R-192","kind":"verify-artifact","at":"2026-10-14T18:34:28.005Z","confidence":"low"}
 {"entity":"R-192","kind":"bundle","at":"2026-10-14T18:34:50.679Z","confidence":"high"}
-{"entity":"R-192","kind":"commit","at":"2026-10-14T20:36:21+02:00","cls":"mixed","confidence":"high","meta":"R-192: fix pageerror Pixi RenderTargetSystem.push su /game"}
-{"entity":"R-192","kind":"commit","at":"2026-10-14T20:36:21+02:00","cls":"mixed","confidence":"high","meta":"R-192: fix pageerror Pixi RenderTargetSystem.push su /game"}
-{"entity":"R-192","kind":"commit","at":"2026-10-15T00:53:09Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-192","kind":"commit","at":"2026-10-15T00:53:09Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-193","kind":"verify-artifact","at":"2026-10-14T19:53:07.033Z","confidence":"low"}
 {"entity":"R-193","kind":"verify-artifact","at":"2026-10-14T19:53:24.084Z","confidence":"low"}
 {"entity":"R-193","kind":"verify-artifact","at":"2026-10-14T19:53:41.258Z","confidence":"low"}
 {"entity":"R-193","kind":"verify-artifact","at":"2026-10-14T19:53:41.301Z","confidence":"low"}
 {"entity":"R-193","kind":"verify-artifact","at":"2026-10-14T19:53:41.301Z","confidence":"low"}
 {"entity":"R-193","kind":"bundle","at":"2026-10-14T19:53:41.304Z","confidence":"high"}
-{"entity":"R-193","kind":"commit","at":"2026-10-15T05:37:23Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-193","kind":"commit","at":"2026-10-15T05:37:23Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-194","kind":"verify-artifact","at":"2026-10-15T16:54:09.095Z","confidence":"low"}
 {"entity":"R-194","kind":"debate","at":"2026-10-15T17:57:13.000Z","confidence":"high","meta":"start","durMs":887000}
 {"entity":"R-194","kind":"verify-artifact","at":"2026-10-15T17:58:42.163Z","confidence":"low"}
@@ -4645,8 +5245,6 @@
 {"entity":"R-194","kind":"verify-artifact","at":"2026-10-15T18:46:00.337Z","confidence":"low"}
 {"entity":"R-194","kind":"verify-artifact","at":"2026-10-15T18:46:00.337Z","confidence":"low"}
 {"entity":"R-194","kind":"debate","at":"2026-10-15T18:50:39.000Z","confidence":"high","meta":"end"}
-{"entity":"R-194","kind":"commit","at":"2026-10-16T00:19:47+02:00","cls":"docs","confidence":"low","meta":"chore(ops): pre-shutdown auto-commit 2026-10-15T22:19:47.566Z"}
-{"entity":"R-194","kind":"commit","at":"2026-10-16T00:19:47+02:00","cls":"docs","confidence":"low","meta":"chore(ops): pre-shutdown auto-commit 2026-10-15T22:19:47.566Z"}
 {"entity":"R-195","kind":"verify-artifact","at":"2026-10-15T17:05:43.155Z","confidence":"low"}
 {"entity":"R-195","kind":"verify-artifact","at":"2026-10-15T17:05:43.974Z","confidence":"low"}
 {"entity":"R-195","kind":"verify-artifact","at":"2026-10-15T17:10:31.515Z","confidence":"low"}
@@ -4701,8 +5299,6 @@
 {"entity":"R-195","kind":"verify-artifact","at":"2026-10-15T18:55:54.714Z","confidence":"low"}
 {"entity":"R-195","kind":"verify-artifact","at":"2026-10-15T19:02:11.257Z","confidence":"low"}
 {"entity":"R-195","kind":"debate","at":"2026-10-15T19:05:38.000Z","confidence":"high","meta":"end"}
-{"entity":"R-195","kind":"commit","at":"2026-10-15T22:21:03Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-195","kind":"commit","at":"2026-10-15T22:21:03Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-196","kind":"debate","at":"2026-10-15T17:15:30.000Z","confidence":"high","meta":"start","durMs":3292000}
 {"entity":"R-196","kind":"verify-artifact","at":"2026-10-15T17:22:37.343Z","confidence":"low"}
 {"entity":"R-196","kind":"verify-artifact","at":"2026-10-15T17:23:52.383Z","confidence":"low"}
@@ -4740,8 +5336,8 @@
 {"entity":"R-196","kind":"verify-artifact","at":"2026-10-15T20:54:21.643Z","confidence":"low"}
 {"entity":"R-196","kind":"verify-artifact","at":"2026-10-15T20:57:20.369Z","confidence":"low"}
 {"entity":"R-196","kind":"bundle","at":"2026-10-15T20:57:33.125Z","confidence":"high"}
-{"entity":"R-196","kind":"commit","at":"2026-10-15T22:24:57Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-196","kind":"commit","at":"2026-10-15T22:24:57Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
+{"entity":"R-197","kind":"commit","at":"2026-11-28T17:14:00+01:00","cls":"mixed","confidence":"high","meta":"PLAN-076 T-003+T-006: launchProbeBrowser gate + probe-launch-lint + tmp-prune TT"}
+{"entity":"R-197","kind":"commit","at":"2026-11-28T17:14:33+01:00","cls":"code","confidence":"low","meta":"governance: probe-launch-lint stagedGlobs — no brace expansion in matchGlob"}
 {"entity":"R-198","kind":"verify-artifact","at":"2026-10-15T20:43:24.584Z","confidence":"low"}
 {"entity":"R-198","kind":"verify-artifact","at":"2026-10-15T20:43:34.715Z","confidence":"low"}
 {"entity":"R-198","kind":"verify-artifact","at":"2026-10-15T20:43:35.949Z","confidence":"low"}
@@ -4749,8 +5345,6 @@
 {"entity":"R-198","kind":"verify-artifact","at":"2026-10-15T20:43:54.114Z","confidence":"low"}
 {"entity":"R-198","kind":"verify-artifact","at":"2026-10-15T20:43:54.114Z","confidence":"low"}
 {"entity":"R-198","kind":"bundle","at":"2026-10-15T20:43:54.116Z","confidence":"high"}
-{"entity":"R-198","kind":"commit","at":"2026-10-16T00:22:13+02:00","cls":"mixed","confidence":"low","meta":"fix(ops): shutdown daemon armed — terminal-session recovery bug + bootstrap patt"}
-{"entity":"R-198","kind":"commit","at":"2026-10-16T00:22:13+02:00","cls":"mixed","confidence":"low","meta":"fix(ops): shutdown daemon armed — terminal-session recovery bug + bootstrap patt"}
 {"entity":"R-199","kind":"verify-artifact","at":"2026-10-15T21:54:07.382Z","confidence":"low"}
 {"entity":"R-199","kind":"verify-artifact","at":"2026-10-15T21:54:26.610Z","confidence":"low"}
 {"entity":"R-199","kind":"verify-artifact","at":"2026-10-15T21:57:48.009Z","confidence":"low"}
@@ -4777,10 +5371,6 @@
 {"entity":"R-199","kind":"bundle","at":"2026-10-16T06:54:20.106Z","confidence":"high"}
 {"entity":"R-199","kind":"verify-artifact","at":"2026-10-16T06:55:23.337Z","confidence":"low"}
 {"entity":"R-199","kind":"verify-artifact","at":"2026-10-16T07:28:36.761Z","confidence":"low"}
-{"entity":"R-199","kind":"commit","at":"2026-10-16T10:17:46+02:00","cls":"governance","confidence":"low","meta":"rule 16: vieta anche l'attivazione implicita via CDP attach a browser headed"}
-{"entity":"R-199","kind":"commit","at":"2026-10-16T10:17:46+02:00","cls":"governance","confidence":"low","meta":"rule 16: vieta anche l'attivazione implicita via CDP attach a browser headed"}
-{"entity":"R-199","kind":"commit","at":"2026-10-16T09:47:51Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-199","kind":"commit","at":"2026-10-16T09:47:51Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-2","kind":"debate","at":"2026-08-17T18:35:01.951Z","confidence":"high","meta":"start","durMs":0}
 {"entity":"R-2","kind":"debate","at":"2026-08-17T18:35:01.951Z","confidence":"high","meta":"end"}
 {"entity":"R-2","kind":"verify-artifact","at":"2026-08-17T18:35:01.951Z","confidence":"low"}
@@ -4860,18 +5450,12 @@
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-15T21:56:51.015Z","confidence":"low"}
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-15T22:00:08.582Z","confidence":"low"}
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-15T22:01:06.539Z","confidence":"low"}
-{"entity":"R-200","kind":"commit","at":"2026-10-16T00:12:37+02:00","cls":"docs","confidence":"high","meta":"docs(ops): OPS-SHUTDOWN v3 evidence log + R-200 status update"}
-{"entity":"R-200","kind":"commit","at":"2026-10-16T00:12:37+02:00","cls":"docs","confidence":"high","meta":"docs(ops): OPS-SHUTDOWN v3 evidence log + R-200 status update"}
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-15T22:12:43.663Z","confidence":"low"}
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-15T22:22:13.694Z","confidence":"low"}
 {"entity":"R-200","kind":"debate","at":"2026-10-15T22:28:25.000Z","confidence":"high","meta":"end"}
 {"entity":"R-200","kind":"verify-artifact","at":"2026-10-16T09:56:41.305Z","confidence":"low"}
-{"entity":"R-200","kind":"commit","at":"2026-10-16T14:22:12Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-200","kind":"commit","at":"2026-10-16T14:22:12Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-204","kind":"verify-artifact","at":"2026-10-15T22:21:45.831Z","confidence":"low"}
 {"entity":"R-204","kind":"verify-artifact","at":"2026-10-15T22:22:26.264Z","confidence":"low"}
-{"entity":"R-204","kind":"commit","at":"2026-10-16T05:06:00Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"R-204","kind":"commit","at":"2026-10-16T05:06:00Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
 {"entity":"R-208","kind":"verify-artifact","at":"2026-10-16T10:52:30.549Z","confidence":"low"}
 {"entity":"R-208","kind":"verify-artifact","at":"2026-10-16T10:52:33.988Z","confidence":"low"}
 {"entity":"R-208","kind":"verify-artifact","at":"2026-10-16T10:52:35.037Z","confidence":"low"}
@@ -4881,8 +5465,6 @@
 {"entity":"R-208","kind":"verify-artifact","at":"2026-10-16T10:52:37.495Z","confidence":"low"}
 {"entity":"R-208","kind":"verify-artifact","at":"2026-10-16T10:52:37.496Z","confidence":"low"}
 {"entity":"R-208","kind":"bundle","at":"2026-10-16T10:52:37.498Z","confidence":"high"}
-{"entity":"R-208","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"high","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
-{"entity":"R-208","kind":"commit","at":"2026-10-16T16:42:39+02:00","cls":"mixed","confidence":"high","meta":"feat(game): quest skill-check overlays, village registry, R-208 single-agent piv"}
 {"entity":"R-211","kind":"verify-artifact","at":"2026-10-17T14:54:00.161Z","confidence":"low"}
 {"entity":"R-211","kind":"verify-artifact","at":"2026-10-17T14:54:52.700Z","confidence":"low"}
 {"entity":"R-211","kind":"verify-artifact","at":"2026-10-17T14:55:49.173Z","confidence":"low"}
@@ -4892,10 +5474,6 @@
 {"entity":"R-211","kind":"verify-artifact","at":"2026-10-17T14:55:54.889Z","confidence":"low"}
 {"entity":"R-211","kind":"verify-artifact","at":"2026-10-17T14:55:54.889Z","confidence":"low"}
 {"entity":"R-211","kind":"bundle","at":"2026-10-17T14:55:54.892Z","confidence":"high"}
-{"entity":"R-211","kind":"commit","at":"2026-10-18T13:19:28+02:00","cls":"mixed","confidence":"high","meta":"shutdownManager: governance R-211/R-212 — quiet window giorni, backstop non-bloc"}
-{"entity":"R-211","kind":"commit","at":"2026-10-18T13:19:28+02:00","cls":"mixed","confidence":"high","meta":"shutdownManager: governance R-211/R-212 — quiet window giorni, backstop non-bloc"}
-{"entity":"R-211","kind":"commit","at":"2026-10-18T13:20:32+02:00","cls":"docs","confidence":"low","meta":"governance: desiderata v32/v33/v34, RICHIESTE update, plans/INDEX + handoff"}
-{"entity":"R-211","kind":"commit","at":"2026-10-18T13:20:32+02:00","cls":"docs","confidence":"low","meta":"governance: desiderata v32/v33/v34, RICHIESTE update, plans/INDEX + handoff"}
 {"entity":"R-212","kind":"verify-artifact","at":"2026-10-17T17:40:16.049Z","confidence":"low"}
 {"entity":"R-212","kind":"verify-artifact","at":"2026-10-17T17:40:40.065Z","confidence":"low"}
 {"entity":"R-212","kind":"verify-artifact","at":"2026-10-17T17:41:07.880Z","confidence":"low"}
@@ -4905,10 +5483,6 @@
 {"entity":"R-212","kind":"verify-artifact","at":"2026-10-17T17:41:20.391Z","confidence":"low"}
 {"entity":"R-212","kind":"verify-artifact","at":"2026-10-17T17:41:20.391Z","confidence":"low"}
 {"entity":"R-212","kind":"bundle","at":"2026-10-17T17:41:20.393Z","confidence":"high"}
-{"entity":"R-212","kind":"commit","at":"2026-10-18T13:19:28+02:00","cls":"mixed","confidence":"high","meta":"shutdownManager: governance R-211/R-212 — quiet window giorni, backstop non-bloc"}
-{"entity":"R-212","kind":"commit","at":"2026-10-18T13:19:28+02:00","cls":"mixed","confidence":"high","meta":"shutdownManager: governance R-211/R-212 — quiet window giorni, backstop non-bloc"}
-{"entity":"R-212","kind":"commit","at":"2026-10-18T13:24:39+02:00","cls":"config","confidence":"low","meta":"fix(tsconfig): ignoreDeprecations 6.0 -> 5.0 (valore invalido su tsc 5.9, TS5103"}
-{"entity":"R-212","kind":"commit","at":"2026-10-18T13:24:39+02:00","cls":"config","confidence":"low","meta":"fix(tsconfig): ignoreDeprecations 6.0 -> 5.0 (valore invalido su tsc 5.9, TS5103"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T06:33:29.023Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T06:33:29.024Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T10:40:10.035Z","confidence":"low"}
@@ -4943,8 +5517,6 @@
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T11:06:09.459Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T11:06:09.460Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T11:06:25.998Z","confidence":"low"}
-{"entity":"R-213","kind":"commit","at":"2026-10-18T13:19:57+02:00","cls":"mixed","confidence":"high","meta":"PLAN-046 R-213: depth-parallax quest scenes — spike verticale (Mesh+GlProgram, c"}
-{"entity":"R-213","kind":"commit","at":"2026-10-18T13:19:57+02:00","cls":"mixed","confidence":"high","meta":"PLAN-046 R-213: depth-parallax quest scenes — spike verticale (Mesh+GlProgram, c"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T16:40:44.693Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T16:40:44.695Z","confidence":"low"}
 {"entity":"R-213","kind":"verify-artifact","at":"2026-10-18T16:40:44.697Z","confidence":"low"}
@@ -4987,8 +5559,6 @@
 {"entity":"R-215","kind":"verify-artifact","at":"2026-10-18T10:06:10.132Z","confidence":"low"}
 {"entity":"R-215","kind":"verify-artifact","at":"2026-10-18T10:06:10.972Z","confidence":"low"}
 {"entity":"R-215","kind":"bundle","at":"2026-10-18T10:07:14.317Z","confidence":"high"}
-{"entity":"R-215","kind":"commit","at":"2026-10-18T13:20:24+02:00","cls":"tests","confidence":"low","meta":"quest planner drag-feedback: fix CustomDragOverlay + test portal/drag-feedback"}
-{"entity":"R-215","kind":"commit","at":"2026-10-18T13:20:24+02:00","cls":"tests","confidence":"low","meta":"quest planner drag-feedback: fix CustomDragOverlay + test portal/drag-feedback"}
 {"entity":"R-223","kind":"verify-artifact","at":"2026-10-18T18:15:12.046Z","confidence":"low"}
 {"entity":"R-223","kind":"verify-artifact","at":"2026-10-18T18:21:44.651Z","confidence":"low"}
 {"entity":"R-223","kind":"verify-artifact","at":"2026-10-18T18:34:16.594Z","confidence":"low"}
@@ -6540,52 +7110,352 @@
 {"entity":"R-389","kind":"verify-artifact","at":"2026-11-26T16:23:28.313Z","confidence":"low"}
 {"entity":"R-389","kind":"verify-artifact","at":"2026-11-26T16:23:28.314Z","confidence":"low"}
 {"entity":"R-389","kind":"bundle","at":"2026-11-26T16:23:29.433Z","confidence":"high"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T08:22:26Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T08:22:26Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T08:23:23Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T08:23:23Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T16:14:52Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T16:14:52Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T21:21:11Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T21:21:11Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T21:22:21Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-13T21:22:21Z","cls":"config","confidence":"low","meta":"AI worker: MP-00 [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T05:17:49Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T05:17:49Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T08:34:44Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T08:34:44Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T09:55:24Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T09:55:24Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T10:13:17Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T10:13:17Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T10:21:27Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-14T10:21:27Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T10:19:01Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T10:19:01Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T13:43:45Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T13:43:45Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T15:47:25+02:00","cls":"code","confidence":"low","meta":"fix(build): GoblinEventLabPage importa solo V17 (V1-V16 gitignored)"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T15:47:25+02:00","cls":"code","confidence":"low","meta":"fix(build): GoblinEventLabPage importa solo V17 (V1-V16 gitignored)"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T16:48:52+02:00","cls":"assets","confidence":"low","meta":"fix(deploy): asset runtime ignorati dal .gitignore bloccavano il boot"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T16:48:52+02:00","cls":"assets","confidence":"low","meta":"fix(deploy): asset runtime ignorati dal .gitignore bloccavano il boot"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T16:59:15+02:00","cls":"mixed","confidence":"low","meta":"fix(deploy): cache-bust asset avvelenati da immutable su /assets/*"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T16:59:15+02:00","cls":"mixed","confidence":"low","meta":"fix(deploy): cache-bust asset avvelenati da immutable su /assets/*"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T15:10:20Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T15:10:20Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T18:07:06+02:00","cls":"code","confidence":"low","meta":"feat(game): Tuning e Director panel attivi anche in production"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T18:07:06+02:00","cls":"code","confidence":"low","meta":"feat(game): Tuning e Director panel attivi anche in production"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T20:12:57+02:00","cls":"mixed","confidence":"low","meta":"fix(game): medallion portraits, hold-to-drag, cloud coverage, panel drag"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T20:12:57+02:00","cls":"mixed","confidence":"low","meta":"fix(game): medallion portraits, hold-to-drag, cloud coverage, panel drag"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T20:13:45+02:00","cls":"assets","confidence":"low","meta":"chore(game): commit working tree (medallion portraits, drag, clouds, panels, map"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T20:13:45+02:00","cls":"assets","confidence":"low","meta":"chore(game): commit working tree (medallion portraits, drag, clouds, panels, map"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T19:11:37Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-15T19:11:37Z","cls":"mixed","confidence":"low","meta":"Coordinator: auto-migrate and dispatch [ci skip]"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-16T00:10:03+02:00","cls":"tests","confidence":"low","meta":"chore(game): quest lifecycle spec update (in-flight work)"}
-{"entity":"unattributed","kind":"commit","at":"2026-10-16T00:10:03+02:00","cls":"tests","confidence":"low","meta":"chore(game): quest lifecycle spec update (in-flight work)"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:48:48.946Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:48:49.014Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:52:53.744Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:52:57.569Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:53:25.666Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:53:30.719Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:53:52.941Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:53:55.910Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:17.138Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:32.776Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:35.747Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:48.438Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:48.455Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:54:48.496Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:02.045Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:03.579Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:19.599Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:21.357Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:21.445Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:27.551Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:27.557Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:27.563Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:27.573Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:55:58.248Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:56:04.059Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:56:04.065Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T08:56:51.966Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:18.738Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.215Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.224Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.232Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.239Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.248Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:19.255Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:42.968Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:42.977Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:42.984Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:42.992Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.011Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.019Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.025Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.032Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.051Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.059Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.065Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:01:43.072Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.067Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.074Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.081Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.088Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.095Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:02:25.102Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.105Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.113Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.120Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.126Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.134Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:04.140Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:29.923Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:03:48.982Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.340Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.348Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.354Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.361Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.368Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.375Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:04:29.381Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:07.397Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:07.404Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:07.411Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:07.418Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.298Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.306Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.328Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.335Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.356Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:05:37.363Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:11:25.254Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:16:02.579Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:25:27.296Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:25:27.368Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:25:32.371Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:25:32.509Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:29:31.351Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:29:58.484Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:29:59.509Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:30:18.801Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:30:19.141Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:31:39.017Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:31:39.369Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:31:39.544Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:33:13.264Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:33:32.664Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:33:33.145Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:34:48.579Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:35:00.955Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:35:01.097Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:36:28.156Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:37:11.926Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:37:52.911Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:37:53.515Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:41:17.799Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:41:17.907Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:42:37.592Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:42:38.535Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:42:39.644Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:44:57.118Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:44:57.195Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:45:28.088Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:49:30.677Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:53:15.153Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:53:29.698Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:12.467Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:26.612Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:26.778Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:26.779Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:34.517Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:55:34.603Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:56:31.175Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:56:31.374Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:57:39.046Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:57:39.126Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:59:02.883Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:59:46.492Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T09:59:48.223Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:12:37.854Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:17:47.756Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:18:04.785Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:18:04.922Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:18:05.196Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:18:27.812Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:38:10.477Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:43:52.258Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:45:02.838Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:45:15.930Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:45:23.951Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:45:31.037Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:45:44.783Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:50:36.804Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:52:59.848Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T10:53:07.076Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T11:06:22.852Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T11:07:11.999Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T11:12:39.130Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T11:19:04.762Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T11:20:38.191Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:39:23.146Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:40:20.855Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:45:19.297Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:49:37.243Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:49:37.358Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:49:37.645Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T13:49:37.968Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:00:15.613Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:00:15.654Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:00:15.684Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:01:28.007Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:01:28.050Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:06:17.820Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:06:57.303Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:16:33.362Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:17:56.838Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:17:57.171Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:32:51.789Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:34:28.414Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:37:43.248Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:39:03.865Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:39:03.922Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:39:03.966Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:41:49.151Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:41:49.535Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:41:49.726Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:45:57.131Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:46:30.565Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:48:01.861Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:51:19.715Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:52:04.842Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T14:52:26.411Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T15:00:31.089Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T15:04:05.968Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-27T15:11:15.311Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T08:20:36.588Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T08:20:59.447Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T09:27:36.125Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T09:27:37.763Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T09:29:11.275Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T09:31:28.378Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:10:23.045Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:11:14.937Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:11:34.015Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:11:35.953Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:41:20.854Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:42:29.105Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:42:49.479Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:43:25.419Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:43:27.557Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:45:17.503Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:49:14.668Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:50:21.030Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:52:13.116Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:53:36.153Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:54:32.052Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T10:55:43.667Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:11:58.399Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:13:04.130Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:32:38.092Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:32:39.893Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:42:52.700Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:42:53.991Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:44:34.523Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:44:36.199Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:46:19.608Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:49:00.520Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T11:52:00.016Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:04:53.568Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:06:39.045Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:07:28.305Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:07:43.526Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:14:30.210Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:14:54.203Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:15:50.397Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:19:38.485Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:21:23.942Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:23:06.005Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:23:44.076Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:24:00.098Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:24:00.377Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:24:03.117Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:24:03.118Z","confidence":"low"}
+{"entity":"R-392","kind":"verify-artifact","at":"2026-11-28T12:24:43.074Z","confidence":"low"}
+{"entity":"R-398","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"high","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"R-399","kind":"commit","at":"2026-11-28T22:58:05+01:00","cls":"assets","confidence":"high","meta":"Preserve golden mappa2 + sweep in-flight work (R-398/R-399 + parallel lanes)"}
+{"entity":"R-399","kind":"commit","at":"2026-11-30T17:17:42+01:00","cls":"assets","confidence":"high","meta":"PLAN-140 F0: freeze rc-attempt1 baseline (R-399 wave-3 in-flight state)"}
+{"entity":"R-399","kind":"commit","at":"2026-11-30T20:20:51+01:00","cls":"code","confidence":"low","meta":"plan140: paint attempt 4 — full-color paint quilt at native amplitude"}
+{"entity":"R-403","kind":"commit","at":"2026-12-01T12:40:46+01:00","cls":"mixed","confidence":"high","meta":"R-403: mount Stash frame on compact roster"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:47:16.076Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:53:42.359Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:53:50.422Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:53:50.423Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:53:50.424Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:53:52.286Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:54:13.298Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:54:13.299Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:56:58.188Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:57:01.747Z","confidence":"low"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T11:58:53.125Z","confidence":"low"}
+{"entity":"R-404","kind":"bundle","at":"2026-12-01T11:58:53.143Z","confidence":"high"}
+{"entity":"R-404","kind":"verify-artifact","at":"2026-12-01T12:00:03.006Z","confidence":"low"}
+{"entity":"R-404","kind":"commit","at":"2026-12-01T19:34:24+01:00","cls":"mixed","confidence":"high","meta":"Restore the engraved nav glyphs in the dock (R-404)"}
+{"entity":"R-404","kind":"commit","at":"2026-12-01T19:35:36+01:00","cls":"code","confidence":"low","meta":"Wire the browser close guard into the allowlisted probes"}
+{"entity":"R-405","kind":"commit","at":"2026-12-01T15:36:29+01:00","cls":"mixed","confidence":"high","meta":"R-405: compact roster footprint toward Stash size, always 4 visible PGs"}
+{"entity":"R-406","kind":"commit","at":"2026-12-01T16:02:20+01:00","cls":"mixed","confidence":"high","meta":"R-406: remove the four corner dots from the roster frame"}
+{"entity":"R-407","kind":"commit","at":"2026-12-01T16:20:25+01:00","cls":"mixed","confidence":"high","meta":"R-407: dense roster — less empty space, five visible rows"}
+{"entity":"R-408","kind":"commit","at":"2026-12-01T16:29:42+01:00","cls":"mixed","confidence":"high","meta":"R-408: test-hub spacing around the roster — rows flush with the frame"}
+{"entity":"R-409","kind":"commit","at":"2026-12-01T16:40:21+01:00","cls":"mixed","confidence":"high","meta":"R-409: shrink roster header controls toward title scale, pack tighter"}
+{"entity":"R-409","kind":"commit","at":"2026-12-01T16:45:23+01:00","cls":"mixed","confidence":"low","meta":"R-409b: less space from the frame's top edge"}
+{"entity":"R-410","kind":"commit","at":"2026-12-01T17:44:13+01:00","cls":"mixed","confidence":"high","meta":"R-410: slice the painted Stash frame into a kit for the roster"}
+{"entity":"R-410","kind":"commit","at":"2026-12-01T19:28:45+01:00","cls":"mixed","confidence":"low","meta":"Simplify the stage-zone solver and drop the rejection toast"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:44:33.753Z","confidence":"low"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:50:55.541Z","confidence":"low"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:51:28.716Z","confidence":"low"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:51:28.725Z","confidence":"low"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:51:28.735Z","confidence":"low"}
+{"entity":"R-411","kind":"verify-artifact","at":"2026-12-01T16:51:28.742Z","confidence":"low"}
+{"entity":"R-411","kind":"commit","at":"2026-12-01T17:56:13+01:00","cls":"mixed","confidence":"high","meta":"R-411: sink roster row surfaces toward the Stash interior tones"}
+{"entity":"R-411","kind":"commit","at":"2026-12-01T19:29:39+01:00","cls":"mixed","confidence":"low","meta":"Paint the stash item cut-outs and shell the roster in the Stash panel"}
+{"entity":"R-412","kind":"commit","at":"2026-12-01T18:11:46+01:00","cls":"docs","confidence":"high","meta":"R-412: spec for the roster inside the painted Stash panel"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:40:52.047Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:42:55.468Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:46:09.118Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:46:38.244Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:48:49.304Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:48:50.977Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:50:05.344Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:56:02.353Z","confidence":"low"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T18:56:03.081Z","confidence":"low"}
+{"entity":"R-412","kind":"bundle","at":"2026-12-01T19:02:32.816Z","confidence":"high"}
+{"entity":"R-412","kind":"verify-artifact","at":"2026-12-01T19:02:32.818Z","confidence":"low"}
+{"entity":"R-412","kind":"commit","at":"2026-12-01T20:07:58+01:00","cls":"mixed","confidence":"low","meta":"Close the roster-Stash shell contract coverage"}
+{"entity":"R-413","kind":"commit","at":"2026-12-01T19:34:43+01:00","cls":"mixed","confidence":"high","meta":"Free-windows docking for stage panels (R-413)"}
+{"entity":"R-413","kind":"commit","at":"2026-12-01T20:09:13+01:00","cls":"code","confidence":"high","meta":"Wire the stage minimize control and pin the stash dock height (R-413)"}
+{"entity":"R-414","kind":"commit","at":"2026-12-02T09:55:28+01:00","cls":"mixed","confidence":"high","meta":"Restore the roster cornerless frame and unify the painted scrollbar (R-414)"}
+{"entity":"R-414","kind":"commit","at":"2026-12-02T10:04:28+01:00","cls":"docs","confidence":"high","meta":"Record the R-414 resume debts in the roster shell contract"}
+{"entity":"R-414","kind":"commit","at":"2026-12-02T10:38:18+01:00","cls":"code","confidence":"low","meta":"Restack the compact roster row: bars piled, level badge under the name"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:14:38.471Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:14:38.595Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:14:38.721Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:14:38.843Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:14:38.863Z","confidence":"high","meta":"start","durMs":73268}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:15:52.119Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:15:52.123Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:15:52.128Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:15:52.131Z","confidence":"high","meta":"end"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:15:57.156Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:15:57.294Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:19.475Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:19.475Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:16:19.476Z","confidence":"high","meta":"start","durMs":723}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:19.476Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:16:20.199Z","confidence":"high","meta":"end"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:20.249Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:23.799Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:16:28.174Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:17:35.478Z","confidence":"high","meta":"start","durMs":321331}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:17:35.479Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:17:35.479Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:17:35.480Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:17:42.697Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:21.865Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:25.491Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:56.807Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:56.808Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:56.808Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:22:56.809Z","confidence":"high","meta":"end"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:56.809Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:56.812Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:22:57.019Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:26:23.638Z","confidence":"high","meta":"start","durMs":299423}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:26:23.639Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:26:23.639Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:26:23.640Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:26:23.647Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:26:24.390Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:16.804Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:20.346Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.060Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.060Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.060Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:31:23.061Z","confidence":"high","meta":"end"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.061Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.063Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:31:23.196Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:32:22.513Z","confidence":"high","meta":"start","durMs":11}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:22.514Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:22.515Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:22.515Z","confidence":"low"}
+{"entity":"R-415","kind":"debate","at":"2026-12-02T11:32:22.524Z","confidence":"high","meta":"end"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:36.439Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:41.001Z","confidence":"low"}
+{"entity":"R-415","kind":"verify-artifact","at":"2026-12-02T11:32:41.686Z","confidence":"low"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-20T21:25:21+02:00","cls":"code","confidence":"low","meta":"feat(quest): journey route — winding bronze path under the POI, no decision dot"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-20T21:25:21+02:00","cls":"code","confidence":"low","meta":"feat(quest): journey route — winding bronze path under the POI, no decision dot"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-24T17:48:32+02:00","cls":"config","confidence":"low","meta":"chore(verification): inventory regen post-commit (468 STRICT_FILES)"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-24T17:48:32+02:00","cls":"config","confidence":"low","meta":"chore(verification): inventory regen post-commit (468 STRICT_FILES)"}
+{"entity":"unattributed","kind":"commit","at":"2026-10-25T08:01:37+01:00","cls":"docs","confidence":"low","meta":"research: mood-keys batch — 12 scene 4 mood, ref-signature failure + REF-CLEAN l"}
+{"entity":"unattributed","kind":"commit","at":"2026-10-25T08:01:37+01:00","cls":"docs","confidence":"low","meta":"research: mood-keys batch — 12 scene 4 mood, ref-signature failure + REF-CLEAN l"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-25T10:28:07+01:00","cls":"docs","confidence":"low","meta":"learn: mood-keys session patterns — T-25..T-28, DECISION_LOG 4-key ruling, P-009"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-25T10:28:07+01:00","cls":"docs","confidence":"low","meta":"learn: mood-keys session patterns — T-25..T-28, DECISION_LOG 4-key ruling, P-009"}
 {"entity":"unattributed","kind":"commit","at":"2026-10-25T12:33:24+01:00","cls":"docs","confidence":"low","meta":"mood-keys: draws 2-3 per scene + contact sheets for Director selection"}
@@ -6919,3 +7789,5 @@
 {"entity":"unattributed","kind":"commit","at":"2026-11-26T12:44:20+01:00","cls":"mixed","confidence":"low","meta":"test(map): record plan135 pilot dimension hard stop"}
 {"entity":"unattributed","kind":"commit","at":"2026-11-26T14:44:45+01:00","cls":"mixed","confidence":"low","meta":"test(map): record plan135 pilot quality hard stop"}
 {"entity":"unattributed","kind":"commit","at":"2026-11-26T15:10:40+01:00","cls":"mixed","confidence":"low","meta":"test(map): record plan135 multiref retry outcome"}
+{"entity":"unattributed","kind":"commit","at":"2026-11-30T20:02:15+01:00","cls":"code","confidence":"low","meta":"plan140: paint attempt 2 — textured fill, coral preserve, chromatic seam fix"}
+{"entity":"unattributed","kind":"commit","at":"2026-11-30T20:10:52+01:00","cls":"code","confidence":"low","meta":"plan140: paint attempt 3 — quilted multi-band sea texture fill"}

@@ -447,7 +447,8 @@
     "stats": {
       "hp": "Health",
       "stamina": "Stamina",
-      "xpTitle": "{name} · {xp} XP"
+      "xpTitle": "{name} · {xp} XP",
+      "staminaShort": "STA"
     },
     "ineligibleReason": {
       "status-dead": "Dead",
@@ -1018,7 +1019,9 @@
         "granary": "Granary finished",
         "harvest": "Wheat harvest ready",
         "caravan": "A merchant caravan arrives",
-        "castleSiege": "Castle Siege"
+        "castleSiege": "Castle Siege",
+        "knightsTournament": "Knights Tournament",
+        "mageRequest": "Mage Request"
       },
       "move": "Move panel",
       "all": "All",
@@ -1125,7 +1128,8 @@
         "ariaLabel": "Sort residents by stat",
         "placeholder": "Sort by…",
         "asc": "Ascending",
-        "desc": "Descending"
+        "desc": "Descending",
+        "directionHint": "Reverse the selected stat ordering"
       },
       "zanara": {
         "expand": "Open the full roster",
@@ -1224,7 +1228,10 @@
       "pack": "Pack",
       "capacityShort": "{count} / {max}",
       "usableInExpeditions": "Usable in expeditions",
-      "viewToggle": "Switch grid / list view"
+      "viewToggle": "Switch grid / list view",
+      "use": "Use",
+      "useHint": "Same action as clicking the item: pack it into the first free bag slot.",
+      "filterHint": "Show only this kind of goods"
     },
     "buildings": {
       "stash": {

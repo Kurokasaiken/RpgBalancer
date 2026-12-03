@@ -1,5 +1,5 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { VILLAGE_STASH_CONFIG, villageStashSchema } from '@/balancing/config/idleVillage/villageStashConfig';
 import { defaultQuestItems } from '@/balancing/config/idleVillage/quests/questItems';
@@ -118,6 +118,38 @@ describe('VillageStashPanel', () => {
     });
   });
 
+  it('uses painted stash-icon art on every shelf row, never the emoji/glyph fallback (R-417 audit)', () => {
+    renderPanel();
+    const rows = within(screen.getByRole('list')).getAllByRole('listitem');
+    expect(rows).toHaveLength(CFG.items.length);
+    rows.forEach((row) => {
+      expect(row.querySelector('img[src*="/assets/ui/hud-real/stash-icons/"]'), 'painted item art').not.toBeNull();
+    });
+  });
+
+  // INV:village-stash-panel.INV-8 — quantity stays a dedicated high-contrast ×N badge.
+  it('keeps every quantity on a dedicated high-contrast badge (R-417)', () => {
+    renderPanel();
+    const first = CFG.items[0];
+    const badge = screen.getByTestId(`stash-qty-${first.itemId}`);
+    expect(badge).toHaveAttribute('data-qty-badge');
+    expect(badge).toHaveTextContent(`×${first.qty}`);
+    // R-419 (Director 2026-12-02 «1 — dentro i pannelli»): on the shelf the badge is the
+    // compact corner chip on the 12px floor, clear of the painted icon (was 14px over it).
+    const chip = within(badge).getByTestId('stash-qty-badge');
+    expect(chip).toHaveAttribute('data-qty-compact', '');
+    expect(chip).toHaveStyle({ fontSize: '12px' });
+  });
+
+  // INV:village-stash-panel.INV-8 — icon-only filters explain themselves through HudTooltip.
+  it('explains the icon-only kind filters through the HUD tooltip grammar (R-417)', async () => {
+    renderPanel();
+    const filter = screen.getByTestId('stash-filter-consumable');
+    expect(filter).not.toHaveAttribute('title');
+    fireEvent.focus(filter);
+    await waitFor(() => expect(filter).toHaveAttribute('aria-describedby'));
+  });
+
   it('shows no counter and no interactive controls in rows', () => {
     renderPanel();
     // Director 2026-11-20: no «N / max» counter anywhere in the panel.
@@ -174,6 +206,65 @@ describe('VillageStashPanel — PLAN-073 dual mode', () => {
     expect(screen.queryByTestId(`stash-item-${first}`)).toBeNull();
     /* And the ledger event was emitted for the live regions. */
     expect(useVillageStashStore.getState().lastEvent).toMatchObject({ kind: 'assign', poiId: POI, itemId: first });
+  });
+
+
+  // INV:village-stash-panel.INV-7 — Use is the same first-free-slot authority as the cell click.
+  it('the anchored card Use control invokes the same first-free-slot authority as the cell click', async () => {
+    setLedger({ hydration: 'ready', activeStashOwner: POI });
+    renderPanel();
+    const first = CFG.items[0].itemId;
+    fireEvent.mouseEnter(screen.getByTestId(`stash-item-${first}`));
+    const card = await screen.findByTestId('stash-item-card');
+    /* R-417 visual correction (Director 2026-12-03): the mockup card has no
+     *  caption line — the hint appears only when the action is blocked. */
+    expect(card).not.toHaveTextContent('gameFrame.stash.useHint');
+    fireEvent.click(within(card).getByRole('button', { name: 'gameFrame.stash.use' }));
+    expect(useVillageStashStore.getState().bags[POI]?.[0]).toBe(first);
+    expect(useVillageStashStore.getState().lastEvent).toMatchObject({ kind: 'assign', poiId: POI, itemId: first });
+  });
+
+  // INV:village-stash-panel.INV-7 — read-only keeps the rich anchored vocabulary without Use.
+  it('read-only shelves open the same rich anchored vocabulary without a mutation affordance', async () => {
+    setLedger({ hydration: 'ready' });
+    renderPanel();
+    const first = CFG.items[0].itemId;
+    // Read-only rows are listitems rather than buttons, so the hover target is the listitem itself.
+    const row = within(screen.getByTestId('stash-shelf')).getAllByRole('listitem')[0];
+    fireEvent.mouseEnter(row);
+    const card = await screen.findByTestId('stash-item-card');
+    expect(card).toHaveTextContent('gameFrame.stash.openHint');
+    expect(within(card).queryByRole('button', { name: 'gameFrame.stash.use' })).toBeNull();
+  });
+
+  // INV:village-stash-panel.INV-7 — pinning survives the hover crossing until explicit close.
+  it('pinning the anchored card survives the hover crossing until explicitly closed', async () => {
+    setLedger({ hydration: 'ready', activeStashOwner: POI });
+    renderPanel();
+    const first = CFG.items[0].itemId;
+    const cell = screen.getByTestId(`stash-item-${first}`);
+    fireEvent.mouseEnter(cell);
+    const card = await screen.findByTestId('stash-item-card');
+    fireEvent.click(within(card).getByRole('button', { name: 'floatingPanel.pin' }));
+    fireEvent.mouseLeave(cell);
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    expect(screen.getByTestId('stash-item-card')).toBeInTheDocument();
+    fireEvent.click(within(screen.getByTestId('stash-item-card')).getByRole('button', { name: 'floatingPanel.close' }));
+    expect(screen.queryByTestId('stash-item-card')).toBeNull();
+  });
+
+  // INV:village-stash-panel.INV-7 — bag-full disables Use with the ledger-derived reason.
+  it('the anchored card disables Use with the ledger-derived reason when the bag is full', async () => {
+    const first = CFG.items[0].itemId;
+    const fillers = CFG.items.map((i) => i.itemId).filter((id) => id !== first).slice(0, QUEST_STASH.bagSlots);
+    setLedger({ hydration: 'ready', activeStashOwner: POI, bags: { [POI]: fillers } });
+    renderPanel();
+    fireEvent.mouseEnter(screen.getByTestId(`stash-item-${first}`));
+    const card = await screen.findByTestId('stash-item-card');
+    const use = within(card).getByRole('button', { name: 'gameFrame.stash.use' });
+    expect(use).toBeDisabled();
+    expect(card).toHaveTextContent('gameFrame.stash.bagFullHint');
+    expect(useVillageStashStore.getState().bags[POI]).toEqual(fillers);
   });
 
   it('a second planner\'s reservation shows the elsewhere counter, never the row affordance', () => {

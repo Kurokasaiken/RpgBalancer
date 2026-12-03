@@ -524,12 +524,18 @@
   height: 100%;
   object-fit: cover;
   object-position: top left;
+  transform: scale(1.03);
+}
+
+.ws-event-shroud__half--left .ws-event-shroud__image {
+  transform-origin: 100% 50%;
 }
 
 /* The right half's clouds sit on the right of its image: anchor the crop there, or a narrow window shows only the
    image's empty left side. */
 .ws-event-shroud__half--right .ws-event-shroud__image {
   object-position: top right;
+  transform-origin: 0% 50%;
 }
 
 /* ── WorldSurfaceEventCard (world-space layer) ──────────────────────── */

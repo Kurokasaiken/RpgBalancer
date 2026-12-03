@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import styles from '../components/DragTestContainer.module.css';
 import { EngravedIcon } from '@/ui/idleVillage/components/gameFrame/engravedIcons';
+import { HudTooltip } from '@/ui/idleVillage/components/gameFrame/HudTooltip';
 import { getFilterStatKeys, getStatDisplayConfig, type FilterStatKey } from '@/ui/idleVillage/config/rosterFilterConfig';
 import { getRosterSortModes, type RosterSortMode } from '@/ui/idleVillage/config/rosterSortConfig';
 import type { ResidentState } from '@/engine/game/idleVillage/TimeEngine';
@@ -8,6 +9,7 @@ import { formatResidentLabel } from '@/ui/idleVillage/residentName';
 import PgCard, { type PgCardProps } from '@/ui/idleVillage/components/PgCard';
 import WanderlustRosterCardV2 from '@/ui/idleVillage/rosterV2/WanderlustRosterCardV2';
 import { HeroLevelDecor } from '@/ui/idleVillage/rosterV2/HeroLevelDecor';
+import { heroLevelView } from '@/ui/idleVillage/rosterV2/heroLevelViewModel';
 import type { GetResidentCompatibility, ResidentCompatibilityState } from '../components/ResidentRosterTypes';
 import type { DropValidationResult } from '@/ui/idleVillage/config/residentDropRules';
 import { createSandboxDiagnostics } from '@/ui/idleVillage/utils/sandboxDiagnostics';
@@ -26,7 +28,7 @@ import { stashFrameFrame } from '@/generated/slicekit/stashFrameFrame';
 import { stashPaintedFrame } from '@/generated/slicekit/stashPaintedFrame';
 import { frameTopRimPx, thinFrameManifest, type SliceKitFrameManifest } from '@/ui/idleVillage/skins/primitives/sliceKitManifest';
 import { preloadControlsArt } from '@/ui/idleVillage/skins/controlsArt';
-import { RosterStashPanel } from '@/ui/idleVillage/components/gameFrame/RosterStashPanel';
+import { RosterStashPanel, ROSTER_STASH_ROWS_ZONE, ROSTER_STASH_SCROLL_SEAT } from '@/ui/idleVillage/components/gameFrame/RosterStashPanel';
 
 /* PLAN-127 slice-kit frame candidates: the roster HUD plaque uses the
  *  reusable Stash frame (`stash-frame`) by default. `?frame=` can still pick
@@ -863,6 +865,8 @@ function DragTestContainerV2({
             isHero={resident.isHero}
             xp={resident.xp}
             compact={isCompact}
+            /* R-423: the meta line reserves the level seat only for a leveled hero. */
+            hasLevel={heroLevelView(resident).level !== null}
             statusKind={
               !isCompact
                 ? undefined
@@ -878,6 +882,13 @@ function DragTestContainerV2({
                 ? 'exhausted'
                 : resident.status === 'away'
                 ? 'away'
+                : /* R-416: a daytime resident that cannot be dragged (busy in a
+                   *  job, over the fatigue gate) must SAY why with the state pip —
+                   *  a dimmed row alone read as a bug. Night dims everyone. */
+                  isDayPhase && !interactive
+                ? resident.fatigue > dragConfig.thresholds.maxFatigueThreshold
+                  ? 'exhausted'
+                  : 'assigned'
                 : 'active'
             }
             className="w-full"
@@ -1179,7 +1190,8 @@ function DragTestContainerV2({
                 over the whole pill (see skinScope.css) so every point of the
                 visible control opens the picker; the value text is rendered by
                 the replica span since the select itself is transparent. */}
-            <label data-ctl="round" data-state={filters.status !== 'all' ? 'selected' : undefined} title={t(`gameFrame.roster.filter.${filters.status}`)}>
+            <HudTooltip label={t('gameFrame.roster.filter.ariaLabel')} hint={t(`gameFrame.roster.filter.${filters.status}`)} side="bottom">
+            <label data-ctl="round" data-state={filters.status !== 'all' ? 'selected' : undefined}>
               <EngravedIcon id="cmd-filter" className="h-3 w-3 shrink-0" />
               <span data-roster-pill-value aria-hidden="true">
                 {t(`gameFrame.roster.filter.${filters.status}`)}
@@ -1199,11 +1211,13 @@ function DragTestContainerV2({
                 <option value="dead">{t('gameFrame.roster.filter.dead')}</option>
               </select>
             </label>
+            </HudTooltip>
 
             {/* Ordering control: restores the V1 surface — the four rosterSortConfig
                 modes plus dynamic statSnapshot stats, applied after status filtering
                 and inside the hero/active/blocked groups. */}
-            <label data-ctl="round" data-state={sortSelection ? 'selected' : undefined} title={sortSelectionLabel}>
+            <HudTooltip label={t('gameFrame.roster.sort.ariaLabel')} hint={sortSelectionLabel} side="bottom">
+            <label data-ctl="round" data-state={sortSelection ? 'selected' : undefined}>
               <EngravedIcon id="cmd-menu" className="h-3 w-3 shrink-0" />
               <span data-roster-pill-value aria-hidden="true">{sortSelectionLabel}</span>
               <select
@@ -1230,6 +1244,8 @@ function DragTestContainerV2({
                 ))}
               </select>
             </label>
+            </HudTooltip>
+            <HudTooltip label={statSortDirection === 'asc' ? t('gameFrame.roster.sort.asc') : t('gameFrame.roster.sort.desc')} hint={t('gameFrame.roster.sort.directionHint')} side="bottom" wrap>
             <button
               type="button"
               onClick={() => setStatSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'))}
@@ -1240,6 +1256,7 @@ function DragTestContainerV2({
             >
               <EngravedIcon id="cmd-sort" className="h-3.5 w-3.5" />
             </button>
+            </HudTooltip>
 
             {headerControls}
             {!useRosterStashShell && onClose && (
@@ -1303,10 +1320,10 @@ function DragTestContainerV2({
             dataTestId="roster-painted-scroll-track"
             style={{
               position: 'absolute',
-              left: `${((1038 - 45) / (1101 - 45)) * 100}%`,
-              top: `${((190 - 130) / (790 - 130)) * 100}%`,
-              width: `${(49 / (1101 - 45)) * 100}%`,
-              height: `${(535 / (790 - 130)) * 100}%`,
+              left: `${((ROSTER_STASH_SCROLL_SEAT.left - ROSTER_STASH_ROWS_ZONE.left) / (ROSTER_STASH_ROWS_ZONE.right - ROSTER_STASH_ROWS_ZONE.left)) * 100}%`,
+              top: `${((ROSTER_STASH_SCROLL_SEAT.top - ROSTER_STASH_ROWS_ZONE.top) / (ROSTER_STASH_ROWS_ZONE.bottom - ROSTER_STASH_ROWS_ZONE.top)) * 100}%`,
+              width: `${(ROSTER_STASH_SCROLL_SEAT.width / (ROSTER_STASH_ROWS_ZONE.right - ROSTER_STASH_ROWS_ZONE.left)) * 100}%`,
+              height: `${(ROSTER_STASH_SCROLL_SEAT.height / (ROSTER_STASH_ROWS_ZONE.bottom - ROSTER_STASH_ROWS_ZONE.top)) * 100}%`,
               zIndex: 3,
             }}
           />

@@ -1,0 +1,51 @@
+{
+ "strumento": "eventi-alfa/v1",
+ "evento": "suggerito-dal-disegno",
+ "pannelloModo": "fronte",
+ "fronte": [
+  [
+   683,
+   238
+  ],
+  [
+   727,
+   270
+  ],
+  [
+   813,
+   297
+  ],
+  [
+   872,
+   347
+  ],
+  [
+   898,
+   397
+  ],
+  [
+   983,
+   415
+  ]
+ ],
+ "fronteLarghezza": 170,
+ "fronteCurva": 1.5,
+ "fronteGrana": 0.15,
+ "fronteVisibilita": 0,
+ "fronteAreaVisibile": 0,
+ "veloForza": 0.62,
+ "veloLarghezza": 230,
+ "veloCurva": 1.2,
+ "altoModo": "sagoma",
+ "altoForza": 1.0,
+ "altoInizioX": 593,
+ "altoFineX": 713,
+ "altoCurva": 1.0,
+ "altoInclinazione": 0.4,
+ "inizioX": 700,
+ "fineX": 930,
+ "curva": 3.0,
+ "righe": "panel",
+ "nota": "suggerimento automatico: fine = dove il contrasto del dipinto arriva al 50% del suo massimo (+70 px)",
+ "contrastoPlateau": 39.3
+}

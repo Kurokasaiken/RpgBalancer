@@ -59,7 +59,7 @@ describe('Navbar engraved-icon contract (R-404, supersedes Night 11 pictograms)'
     expect(page).toContain('alsoActiveNavIds={[');
   });
 
-  it('mounts the older engraved pictograms, with stash on its newest approved chest asset', () => {
+  it('mounts engraved pictograms except the painted stash chest and the R-417 solid-group roster', () => {
     render(createElement(HudRealNav, {
       navItems: DEFAULT_GAME_FRAME_CONFIG.navItems,
       activeNavId: 'map',
@@ -69,13 +69,18 @@ describe('Navbar engraved-icon contract (R-404, supersedes Night 11 pictograms)'
     const expected: Array<[string, string]> = [
       ['village', 'nav-village'],
       ['map', 'nav-map'],
-      ['roster', 'nav-company'],
     ];
     for (const [navId, glyphId] of expected) {
       const button = document.querySelector(`[data-nav-id="${navId}"]`);
       expect(button?.querySelector(`[data-engraved="${glyphId}"]`)).toBeInTheDocument();
       expect(button?.querySelector('img')).not.toBeInTheDocument();
     }
+
+    const rosterButton = document.querySelector('[data-nav-id="roster"]');
+    const rosterImage = rosterButton?.querySelector('img');
+    expect(rosterImage).toBeInTheDocument();
+    expect(rosterImage).toHaveAttribute('src', '/assets/ui/nav/nav-roster-painted-128.webp');
+    expect(rosterButton?.querySelector('[data-engraved="nav-company"]')).not.toBeInTheDocument();
 
     const stashButton = document.querySelector('[data-nav-id="villageStash"]');
     const stashImage = stashButton?.querySelector('img');
@@ -89,7 +94,7 @@ describe('Navbar engraved-icon contract (R-404, supersedes Night 11 pictograms)'
     expect(source).toContain('bar-dark-medallion-v2.webp');
     expect(source).toContain("village: 'nav-village'");
     expect(source).toContain("map: 'nav-map'");
-    expect(source).toContain("roster: 'nav-company'");
+    expect(source).not.toContain("roster: 'nav-company'");
     expect(source).not.toContain("villageStash: 'nav-stash'");
     expect(source).not.toContain('icons-night11');
     expect(source).not.toContain('bar-night11-v2.webp');

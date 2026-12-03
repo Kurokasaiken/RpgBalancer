@@ -76,6 +76,8 @@ const IgnitionRing: React.FC<{ rect: Rect; eventId: string; reducedMotion: boole
 const BADGE_OVERHANG_PX = 6;
 /** Minimum air between the badge and the first letter of the name. */
 const BADGE_NAME_GAP_PX = 2;
+/** R-416: compact rows — how far the LV shield climbs over the medallion rim, so it stays inside the 40px row. */
+const COMPACT_SHIELD_OVERLAP_PX = 10;
 
 export interface HeroLevelDecorProps {
   /** The canonical resident this card renders. */
@@ -90,6 +92,8 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
   /** Badge right edge (wrapper-relative) and the wrapper width it is measured against. */
   const [badgeAnchor, setBadgeAnchor] = useState<{ right: number; wrapperWidth: number; nameMidY?: number } | null>(null);
   const [isCompactBadge, setIsCompactBadge] = useState(false);
+  /** R-423: compact shield seated in the row's meta line (left-aligned, no centring shift). */
+  const [isSeatedBadge, setIsSeatedBadge] = useState(false);
   const [flare, setFlare] = useState<HeroLevelUpEvent | null>(null);
   const [floater, setFloater] = useState<{ eventId: string; text: string; rect: Rect } | null>(null);
   const reducedMotion = useRef(prefersReducedMotion()).current;
@@ -120,18 +124,30 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
        *  the ring. The top-right contract stays for other densities. */
       const isCompact = wrapper.querySelector('[data-density="compact"]') !== null;
       if (isCompact) {
-        const nameEl = wrapper.querySelector<HTMLElement>('[data-roster-name]');
-        const nr = nameEl?.getBoundingClientRect();
-        /* Dense row (Director 2026-12-02): the LV chip sits UNDER the name, at the
-         *  name's left edge — a rank subtitle, not a detached right-end chip. */
+        /* R-423 (Director 2026-12-03, amends R-416): when the row reserves a
+         *  level seat in the meta line under the name, the shield sits on it,
+         *  left-aligned — no longer crossing the medallion rim. */
+        const seat = wrapper.querySelector<HTMLElement>('[data-roster-level-seat]');
+        if (seat) {
+          const sr = seat.getBoundingClientRect();
+          setBadgeAnchor({ right: sr.left - wr.left, wrapperWidth: wr.width, nameMidY: sr.top - wr.top });
+          setIsSeatedBadge(true);
+          setIsCompactBadge(true);
+          return;
+        }
+        setIsSeatedBadge(false);
+        /* R-416 (Director 2026-12-02): the LV shield hangs from the medallion —
+         *  centred under the portrait, overlapping its lower rim (R-353
+         *  reference), never a chip under the name or at the row's end. */
         setBadgeAnchor({
-          right: nr ? wr.width - (nr.left - wr.left) : wr.width - 10,
+          right: pr.left - wr.left + pr.width / 2,
           wrapperWidth: wr.width,
-          nameMidY: nr ? nr.bottom - wr.top + 2 : undefined,
+          nameMidY: pr.bottom - wr.top - COMPACT_SHIELD_OVERLAP_PX,
         });
         setIsCompactBadge(true);
         return;
       }
+      setIsSeatedBadge(false);
       setIsCompactBadge(false);
       const corner = pr.right - wr.left + BADGE_OVERHANG_PX;
       const name = wrapper.querySelector<HTMLElement>('[data-roster-name]');
@@ -216,11 +232,13 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
               style={{
                 position: 'absolute',
                 right: badgeAnchor && !isCompactBadge ? badgeAnchor.wrapperWidth - badgeAnchor.right : undefined,
-                left: badgeAnchor && isCompactBadge ? badgeAnchor.wrapperWidth - badgeAnchor.right : undefined,
+                left: badgeAnchor && isCompactBadge ? badgeAnchor.right : undefined,
+                transform: isCompactBadge && !isSeatedBadge ? 'translateX(-50%)' : undefined,
                 top: isCompactBadge ? (badgeAnchor?.nameMidY ?? portraitRect.top + portraitRect.height / 2) : portraitRect.top - 7,
                 whiteSpace: 'nowrap',
                 fontFamily: 'var(--skin-font-display)',
-                fontSize: isCompactBadge ? 9 : 12,
+                /* R-419: compact LV digit 9→11px via roster token. */
+                fontSize: isCompactBadge ? 'var(--skin-roster-compact-level-size, 11px)' : 12,
                 fontWeight: 700,
                 fontVariantNumeric: 'tabular-nums',
                 lineHeight: 1,
@@ -239,15 +257,18 @@ export const HeroLevelDecor: React.FC<HeroLevelDecorProps> = ({ resident }) => {
               {isCompactBadge ? (
                 <>
                   <span
+                    data-hero-level-shield=""
                     style={{
-                      background: 'var(--skin-hud-lacquer-deep)',
+                      background: 'linear-gradient(180deg, var(--skin-hud-lacquer-deep), color-mix(in srgb, var(--skin-hud-lacquer-deep) 70%, black))',
                       border: '1px solid var(--skin-icon-color)',
-                      borderRadius: 4,
-                      padding: '1px 4px',
+                      /* Shield cut: flat top, pointed lower edge. */
+                      borderRadius: '3px 3px 7px 7px',
+                      padding: '1px 4px 2px',
+                      boxShadow: '0 1px 2px rgba(0,0,0,0.85)',
                       textShadow: '0 1px 1px rgba(0,0,0,0.8)',
                     }}
                   >
-                    {t('gameFrame.heroLevel.badge', { n: level })}
+                    {level}
                   </span>
                 </>
               ) : (

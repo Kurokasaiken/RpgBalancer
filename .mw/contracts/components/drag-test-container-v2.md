@@ -107,6 +107,16 @@ invariants:
       quindi restano cinque righe compatte visibili (5×34 + 4×2 = 178px) con scroll oltre il quinto PG.
     test_refs:
       - tests/unit/idleVillage/rosterV2Controls.test.tsx
+  - id: drag-test-container-v2.INV-9
+    source: director-spec
+    source_ref: R-417
+    statement: >-
+      R-417/PLAN-142 T-004: i controlli icon-only filter/sort dell'header roster non usano `title` nativo:
+      la pill/wrapper riceve la grammatica condivisa `HudTooltip`, aperta da hover e focus keyboard, così la
+      funzione dei controlli resta riconoscibile senza memorizzare i glifi.
+    test_refs:
+      - tests/unit/idleVillage/rosterV2Controls.test.tsx
+
 ---
 # drag-test-container-v2
 

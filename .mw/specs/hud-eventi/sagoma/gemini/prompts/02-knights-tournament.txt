@@ -1,0 +1,19 @@
+Image 1 is the canvas: flat pure magenta #FF00FF with one flat grey shape. Paint ONE scene that fills exactly the grey shape — same position, same size, same outline — and nothing else. Everything outside the shape stays flat pure magenta #FF00FF: no gradient, no glow, no shadow on the magenta. The grey is only a placeholder: no grey may remain.
+
+Image 2 is a finished example for another event (a castle under siege): this is the kind of image we need back, the scene alone on magenta filling the same shape. Use the shape the way image 2 does. Do not copy its subject, its composition or its objects: the example only shows how the shape is used, not what to paint.
+
+Image 3 shows how we use your image: we put our own game bar (the green and gold panel with the gem, on the left) under the long flat-bottomed band of the shape, and we make the scene fade in out of the panel ourselves. So never paint the bar: no frame, no gold lines, no gem, no panel, no border, no medallion. Image 4 is our approved knights reference: use its palette, costume craft and brushwork as style, not as a composition to copy.
+
+The event: a company of knights is riding toward the player's lands for a ceremonial tournament: honour, spectacle and arrival, not war.
+
+You are free to decide what the scene shows and how it looks. We only ask for these things:
+- The long flat-bottomed band: the scene stands on its flat bottom edge, which is the ground line. Its left end is the darkest part, almost as dark as deep green-black, and it gets slowly lighter toward the right, with no sudden jump from dark to bright.
+- A heavy foreground mass in the lower-right bulge that hangs below the ground line: one striking foreground element of your choice, bigger and nearer than everything else, with a crisp heavy edge, that makes the viewer stop and look. It must belong to this event.
+- A striking element of your choice in the top part of the shape, above the band, rising out of the scene in a soft, semi-transparent way, taller on the left and lower on the right. It must belong to this event too.
+- The ragged right end: loose dry brushstrokes the colour of parchment, fanning slightly upward and fraying into the magenta. No straight edge, no vertical cut, no rectangle.
+
+Mood and colour: bright ceremonial late afternoon, noble and festive but still painted with weight; warm parchment light against deep green shadow. Give it depth in several planes with a jump in scale, a readable silhouette even when shown very small, and one small saturated accent of your choice, in a gemstone colour (ruby, emerald, sapphire, amber or another). Surprise us: take the composition, the light and the details wherever they make the image most interesting.
+
+Style: our hand-painted style — broad oil brushwork with thick impasto, Jaime Jones-like confident strokes, Rude Beauty palette. Image 4 is also our approved style reference: match its brushwork and colour handling, not its content.
+
+No text, no letters, no logos anywhere. No round portal, no rainbow light, no new decorative frame.

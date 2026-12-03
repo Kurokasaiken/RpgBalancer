@@ -10,6 +10,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { WorldSurfaceEventCard } from '@/ui/idleVillage/components/WorldSurfaceEventCard';
 
+const telemetryMock = vi.hoisted(() => ({ trackTelemetryEvent: vi.fn() }));
+vi.mock('@/analytics/telemetry/telemetryProvider', () => telemetryMock);
+
 /* jsdom has no matchMedia (the goblin window reads prefers-reduced-motion). */
 window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
 
@@ -41,4 +44,32 @@ describe('WorldSurfaceEventCard — action armed after the reveal (R-234)', () =
     expect(onComplete).not.toHaveBeenCalled();
     await waitFor(() => expect(action).not.toBeDisabled(), { timeout: 3000 });
   }, 15000);
+
+
+  // INV:game-top-chrome.INV-15 / PLAN-143 T-006 — the trailer branch advances by a
+  // first-class timer after the same arming gate, with no ack telemetry and no WebAudio.
+  it('auto-confirms in trailer mode without telemetry or AudioContext creation', async () => {
+    const audioCtor = vi.fn();
+    Object.defineProperty(window, 'AudioContext', { value: audioCtor, writable: true, configurable: true });
+    telemetryMock.trackTelemetryEvent.mockClear();
+    const onComplete = vi.fn();
+    render(
+      <WorldSurfaceEventCard
+        {...baseProps}
+        visible
+        onComplete={onComplete}
+        interactionMode="trailer"
+        autoConfirmDelayMs={20}
+        audioEnabled={false}
+      />,
+    );
+    const action = screen.getByTestId('world-event-card-body').querySelector('button')!;
+    expect(action).toBeDisabled();
+    await waitFor(() => expect(action).not.toBeDisabled(), { timeout: 3000 });
+    expect(onComplete).not.toHaveBeenCalled();
+    await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1), { timeout: 1000 });
+    expect(telemetryMock.trackTelemetryEvent).not.toHaveBeenCalled();
+    expect(audioCtor).not.toHaveBeenCalled();
+  }, 15000);
+
 });

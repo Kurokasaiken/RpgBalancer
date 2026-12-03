@@ -11,6 +11,17 @@ contracts: [pixi-world-map (INV-10 Mode B-amend, INV-11 Mode B-amend, INV-12 Mod
 
 # PLAN-135 — Vista di partenza libera dalla HUD: apron dipinto attorno a mappa2
 
+> **CORREZIONE MASTER — Director ruling 2026-12-03 (vincolante, pregiudica ogni riga del piano che cita la sorgente):**
+> il master canonico di riferimento è **`layers/base_flat.nocanopy.hi.webp`** (5504×3072) — «la mappa che
+> adesso c'è in /game, che non ha quel quadrato bianco». **`base_flat.nocanopy.hiraw.webp` NON è il master**:
+> contiene artefatti di generative-fill cotti (il quadrato lattiginoso nella laguna SE hi x3800–5100
+> y1800–2900, alberi subacquei, mare sovra-brillante). Le caustiche sono effetti overlay del gioco, non
+> vanno cotte nel base («D è il peggiore, non ci deve essere quel biancore» — il fix donor-texture iter4 è
+> morto, mai reintegrarlo). Ogni uso di hiraw come piatto/riferimento va considerato nullo: le tile/strisce
+> generate condizionate al bordo hiraw vanno rigenerate con piatto hi. Nessuna cura tonale a posteriori
+> (ruling Director: «non ha alcun senso») — si rigenera dalla sorgente giusta, punto. Nota layering /game:
+> il layer `sea` (`Mare*.webp`) è disegnato SOPRA `base_flat`, ecco perché il quadrato non si vede in gioco.
+
 ## 1. Il problema, misurato
 
 A riposo la barra risorse/giorno copre la cima delle montagne e la cascata. Il dipinto mappa2 è 2752×1536
@@ -754,10 +765,139 @@ y=200..1736. Margini: 560px lati, 200px nord, 0 sud.
 - **T2-N-pkg**: pacchetto striscia N — PNG striscia con ancora canonica (~35%),
   ritaglio amalgam-v9 corrispondente, prompt specifico in
   `.mw/runs/plan135/strips/N/`. Acceptance: i 3 file esistono.
+  **Stato 2026-12-01: pacchetto preparato** — `N-input-3872x308.png` (banda
+  bianca 200px + ancora canonica 108px = 35.06% del totale, pixel anchor copiati
+  lossless da `base_flat.nocanopy.v2.webp`, sha256 `2eeb57f5…da09`),
+  `N-reference-amalgam-v9-1875x149.png` (sha256 `9de579c7…c1`), `PROMPT-N.md`
+  (sha256 `9fcbaf24…16`); verifica script locale: dimensioni attese, bande
+  bianche pure, anchor pixel-exact.
 - **T2-N-comp**: dopo generazione Director — compositing parte nuova, controllo
   continuità pixel al bordo (max delta colore lungo la cucitura), color-match,
   prima/dopo per il Director. Acceptance: nessuna cucitura visibile a occhio +
   delta metrico sotto soglia concordata.
+  **Stato 2026-12-01: generazione N eseguita ma NON ingested.** Run agente via
+  Gemini/CDP background (chat `https://gemini.google.com/app/8e529a18904b39d8`),
+  output `.mw/runs/plan135/strips/N/gen-N-0.png` sha256 `530b66cd…64f9`.
+  Hard fail dimensionale: `2928×232` contro input/prompt `3872×308`. Compositi
+  upscalati/shifted prodotti solo come diagnostica (`N-composite-*.png`,
+  report `N-generation-report.json`): la cucitura resta molto sopra baseline
+  canonica (water seam scalar ~18.7 contro ~1.16 interno canonico dopo
+  color-match+shift) e mostra disallineamento/repaint strutturale dell'ancora.
+  Nessun pixel canonico modificato; nessuna striscia produzione accettata.
+  Retry autorizzato dal Director nella stessa chat: output `gen-N-retry1-0.png`
+  sha256 `3da01d52…1c1a`, ancora `2928×232` e con un oggetto vietato tipo
+  ancora/simbolo nel margine est, più banding orizzontale nella fascia alta;
+  respinto senza compositing. Il retry same-chat non è una strada utile.
+  Director sceglie poi la strada tile native Gemini: pacchetto `strips/N/tiles/`
+  costruito da `crop-plan.json` (`top-01..top-04`, input trasparenti `1376×768`,
+  anchor da `base_flat.nocanopy.v2.webp`, prompt custom; manifest
+  `N-tile-manifest.json`). Tutte e 4 le tile sono state generate in background
+  con dimensione esatta `1376×768` e tab Canary puliti.
+  **Esito validazione+stitching diagnostico 2026-12-01: batch tile N respinto,
+  nessuna tile ingested.** `top-01` passa le metriche frozen ma ha ombre
+  sommerse rettangolari/bloccate nella riserva di mare aperto; `top-02` ha
+  mismatch colore/struttura tale che anche dopo color alignment controllato il
+  bordo canonico resta una transizione brusca; `top-03` è l'unica candidate
+  tecnica pulita (non ingested, solo riferimento); `top-04` fallisce repaint
+  anchor (mean ΔE 9.20, p95 39.70), seam canvas, banding viola/orizzontale e
+  contenuto (rocce/atolli fuori regola). Composito v2 kept-only + feather mare
+  128px prodotto solo come evidenza: centro canonico byte-identico PASS, ma
+  zoom seam mostra salto tonale/strutturale; T-04 prevale sulle metriche verdi.
+  Report: `.mw/runs/plan135/strips/N/tiles/stitched-v2/N-tile-stitch-validation-report.json`;
+  board: `stitched-v2/N-before-after-stacked-board.png`,
+  `N-horizontal-seam-stacked-zoom.png`, `N-vertical-joins-and-risk-grid.png`.
+  Prossimo passo: rigenerazione di **tutte e 4 le tile** — ruling Director
+  2026-12-01: rigenerare anche `top-03` — usando `top-03` solo come riferimento
+  palette/densità, non come tile accettata. Prompt package già preparato in
+  `.mw/runs/plan135/strips/N/tiles/regen/` (4 prompt + README + index sha256);
+  raccomandazione: chat Gemini fresche, non repair iterativo degli output
+  respinti. Nessuna generazione avviata nel thread a budget basso. Resume
+  operativo/handoff: `.mw/runs/plan135/strips/N/tiles/RESUME.md`.
+  **Update rigenerazione 2026-12-02:** batch rigenerato e stitch diagnostico
+  `regen/stitched-v1` prodotto. `top-01..03` PASS frozen/seam; `top-04` ha
+  richiesto correzione strutturale north-only perché il crop d'angolo aveva
+  trasparenza a L, poi variante esplicita plate-locked. Risultato metrico:
+  canonical center byte-identico PASS, anchor repaint PASS, seam orizzontali e
+  join verticali PASS. Stato però **candidate diagnostico non approvato/non
+  ingested**: warning human-eye su `top-04` (transizione verticale attorno a
+  world x=2752, mare outer piatto, atolli assenti) e il postprocess plate-lock
+  richiede accettazione Director. Un anchored repair successivo è stato
+  respinto a occhio perché espandeva foresta/scogliere nella fascia nord e
+  aggiungeva rocce indipendenti; anche un retry v3 da chat fresca è stato
+  respinto perché introduceva grandi masse cliff/foresta nella fascia nord e
+  falliva la strict outer-water band. In seguito una variante corner-aware v4
+  su input originale a trasparenza L è diventata il miglior candidate
+  diagnostico: frozen/seam PASS dopo plate-lock esplicito, taglio verticale
+  artificiale rimosso, ma con warning Director-eye su incursione foresta/
+  scogliere (terra connessa fino circa a y=90 nella fascia nord 0..199) e
+  dipendenza della futura strip E dalla grande struttura shallow/atolloide.
+  Una successiva variante v5 più restrittiva elimina l'anello shallow/atolloide
+  e passa frozen/seam/canonical-byte con plate-lock esplicito; resta candidate
+  diagnostico non ingested perché la terra connessa sale comunque a circa
+  y=109-130 e il contesto est generato crea una grande obbligazione di
+  continuità foresta/scogliere per la futura strip E. Una variante v6
+  sea-dominant, generata in modalità visibile/interattiva su richiesta
+  esplicita Director, è il miglior candidate corrente: frozen/seam/canonical-byte
+  PASS, nessun anello atolloide, mare aperto dominante a destra. Resta non
+  ingested e subordinato a Director eye perché la chioma connessa entra comunque
+  nella parte bassa della fascia nord. Correzione geometrica successiva: il
+  contesto est sotto y=200 non è usato dalla strip N e non crea obbligazione
+  automatica per la futura strip E; è solo reference opzionale. Dopo
+  spiegazione il Director ha detto «procedi»: v6 è registrata come candidate
+  tecnica corrente della strip N per continuare la pipeline, restituendo però
+  non ingested in produzione e soggetta a occhio finale sul montaggio.
+  **Update W strip 2026-12-02:** `left-01..03` generati in catena con overlap
+  references. Frozen validation raw+plate-lock PASS per tutte e tre; stitched
+  diagnostico W metrico PASS (canonical center byte-identico, seam verticali,
+  join orizzontali, corner N/W). Human-eye però WARN/non accettato: resta una
+  linea verticale tonale/texture al bordo canonico. Un seam-repair mirato di
+  `left-01` passa i gate ma migliora solo marginalmente; evidenza che il
+  problema nasce dal ripristino byte-identico del plate rispetto al plate
+  internamente ridipinto da Gemini. Una fresh regen `left-01` è stata respinta
+  a occhio perché perdeva continuità strutturale nella roccia senza migliorare
+  abbastanza il mare. Test diagnostico successivo: inverse-repaint/low-frequency
+  sul solo apron non basta (migliora metriche ma non texture/geometria); la
+  variante concreta **edge-weld 2+24** — copia specchiata del bordo canonico
+  solo nell'apron, hold 2px + fade coseno 24px — produce il miglior candidate W
+  corrente: validazioni frozen PASS sulle tre tile, canonical center
+  byte-identico PASS, seam verticali canvas PASS, e a occhio agente la linea
+  verticale x=560 non è più una discontinuità netta nelle tre fasce esaminate.
+  Resta **non approvato Director e non ingested**. Diagnosi successiva dei
+  bordi orizzontali: i join tile/tile `left-01/02` e `left-02/03` non mostrano
+  una hard seam compositing nel mare aperto (profili outer-sea quasi piatti);
+  le variazioni middle/near sono contenuto costiero/reef. Il **corner N/W è
+  invece una hard seam strutturale**: step ~23 luminanza nel mare esterno
+  esattamente alla ownership boundary expanded y=200, perché la strip N è
+  incollata sopra e la strip W sotto senza crossfade corner; la divergenza
+  cromatica/texture fra generazioni indipendenti diventa quindi riga netta.
+  Questo difetto non è causato dal boundary-weld verticale e richiede una
+  strategia corner separata prima di qualunque ingestione. Test successivo
+  (probe `corner_weld_probe.py`, diagnostico non ingested): **mirror-weld del
+  bordo inferiore N dentro il top della strip W, hold 2px + fade coseno 64px**
+  riduce lo step al boundary da ~23 a ~0.02 luminanza (outer sea), canonical
+  center byte-identico PASS, e a occhio agente la riga netta sparisce senza
+  artefatti mirror leggibili — resta solo un gradiente tonale che legge come
+  profondità naturale. La variante corta 2+24 lascia invece una banda morbida
+  avvertibile. Candidate corner: mirror2+64. **Director APPROVED 2026-12-02**
+  la variante finale con armonizzazione tonale: pipeline W formalizzata in
+  `stitch_side_tiles.py` con post-steps deterministici documentati —
+  tonal-harmonize s070 attenuato (mare apron eredita toni canonici di confine
+  per riga, bassa-frequenza masked-sea, fade a zero entro riga 700) +
+  corner-weld mirror2+64. Output ufficiale
+  `.mw/runs/plan135/strips/side/stitched-left-boundaryweld-final-v1/`:
+  tutti i gate PASS, corner photoLum 0.0048, canonical byte-identico,
+  anchor ΔE 0. Resta non ingested finché la pipeline ASM non è approvata.
+  Evidenza:
+  `.mw/runs/plan135/strips/side/stitched-left-boundaryweld-v1/join-corner-diagnostics/north-west-corner-visual-profile.png`,
+  report `.mw/runs/plan135/strips/side/stitched-left-boundaryweld-v1/join-corner-diagnostics/join-corner-diagnostics-report.json`.
+  Evidenza boundary-weld verticale:
+  `.mw/runs/plan135/strips/side/stitched-left-boundaryweld-v1/LEFT-original-vs-boundaryweld-stacked-comparison.png`,
+  report stesso percorso `LEFT-tile-stitch-validation-report.json`.
+  Correzione tooling: il validatore pilota ora usa `base_flat.nocanopy.v2.webp`,
+  lo stesso riferimento degli input tile/runtime canonico; soglie frozen
+  invariate. Revalidazione nocanopy: tutte le top tile PASS. Nessuna
+  ingestione. Report:
+  `.mw/runs/plan135/strips/N/tiles/regen/stitched-v1/N-tile-stitch-validation-report.json`.
 - **T2-W1/W2, T2-E1/E2**: stesso ciclo (pkg → comp) per ovest ed est. W = massa
   giungla-cascate v1-style; E = arcipelago isole verdi anellate addensate contro
   il bordo canonico, svuotamento verso il frame.

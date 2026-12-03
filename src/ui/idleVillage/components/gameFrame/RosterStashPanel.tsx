@@ -1,12 +1,13 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SkinScope } from '@/ui/idleVillage/skins/primitives/SkinScope';
+import { HudMarbleWell } from './HudMarbleWell';
 
 /**
  * RosterStashPanel — painted shell for the compact roster (R-412).
  *
  * The panel reuses the exact construction of the Village Stash frame: the
- * regenerated `stash-frame-no-grid.webp` painting is the panel, while live DOM
+ * Stash painting (roster emblem variant, R-416) is the panel, while live DOM
  * content is seated above it at percentages measured on the source asset.
  * This component is deliberately a shell only: filtering, sorting, dragging,
  * roster state and row rendering stay in DragTestContainerV2.
@@ -26,11 +27,24 @@ export interface RosterStashPanelProps {
   titleId?: string;
 }
 
-export const ROSTER_STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-roster-nocorners.webp';
+/* R-416 (Director 2026-12-02, «va bene cm stash»): the shell is the Stash
+ *  painting itself — same rim, corners and gems — built by
+ *  `scripts/hud-real/build-roster-frame-emblem.py`: the chest becomes the party
+ *  emblem and the painted basin is re-seated to hold the rows (y 122..790). */
+export const ROSTER_STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-roster-emblem.webp';
+/** R-424: the bottom-corner brass/gem ornament alone (same box), mounted above the well so the frame stays on top. */
+export const ROSTER_STASH_CORNERS_SRC = '/assets/ui/hud-real/stash-frame-roster-emblem-corners.webp';
 
 /* Source-image pixel size; the shell keeps the painting's aspect ratio. */
-const ROSTER_STASH_BACKDROP_W = 1146;
-const ROSTER_STASH_BACKDROP_H = 831;
+export const ROSTER_STASH_BACKDROP_W = 1146;
+export const ROSTER_STASH_BACKDROP_H = 831;
+
+/** Rows zone = inside of the re-seated painted basin (asset px). */
+export const ROSTER_STASH_ROWS_ZONE = { left: 58, top: 130, right: 1090, bottom: 784 } as const;
+/** R-420: marble well under the rows — the painted basin's inner edge (asset px). */
+export const ROSTER_STASH_MARBLE_WELL = { left: 46, top: 122, right: 1099, bottom: 788 } as const;
+/** Painted scrollbar seat in the basin's right gutter (asset px) — Stash track art and width. */
+export const ROSTER_STASH_SCROLL_SEAT = { left: 1040, top: 140, width: 49, height: 636 } as const;
 
 /** Percent-position helper measured on the 1146×831 painted asset. */
 const P = (x: number, y: number, w: number, h: number) => ({
@@ -81,6 +95,16 @@ export function RosterStashPanel({
           aria-hidden
           draggable={false}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+        />
+        <HudMarbleWell zone={ROSTER_STASH_MARBLE_WELL} assetW={ROSTER_STASH_BACKDROP_W} assetH={ROSTER_STASH_BACKDROP_H} variant="black" />
+        <img
+          src={ROSTER_STASH_CORNERS_SRC}
+          alt=""
+          aria-hidden
+          draggable={false}
+          data-roster-frame-corners=""
+          /* z 2 = above the rows zone (z 1): the brass curve and gems paint OVER a card's corner (R-424: «il frame sopra, non sotto»). */
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 2 }}
         />
 
         {/* Title — same measured band and type scale as VillageStashPanel. */}
@@ -156,17 +180,16 @@ export function RosterStashPanel({
           </div>
         )}
 
-        {/* Rows zone measured on the painting: x 45..1101, y 130..790.
-         *  The container clips horizontally but lets the roster list own its
-         *  vertical scroll; painted shelf lines stay visible behind the rows. */}
+        {/* Rows zone = the inside of the re-seated painted basin, so no painted
+         *  rim line crosses a row. The roster list owns its vertical scroll. */}
         <div
           data-testid="roster-stash-rows"
           style={{
             position: 'absolute',
-            left: `${(45 / ROSTER_STASH_BACKDROP_W) * 100}%`,
-            top: `${(130 / ROSTER_STASH_BACKDROP_H) * 100}%`,
-            width: `${((1101 - 45) / ROSTER_STASH_BACKDROP_W) * 100}%`,
-            height: `${((790 - 130) / ROSTER_STASH_BACKDROP_H) * 100}%`,
+            left: `${(ROSTER_STASH_ROWS_ZONE.left / ROSTER_STASH_BACKDROP_W) * 100}%`,
+            top: `${(ROSTER_STASH_ROWS_ZONE.top / ROSTER_STASH_BACKDROP_H) * 100}%`,
+            width: `${((ROSTER_STASH_ROWS_ZONE.right - ROSTER_STASH_ROWS_ZONE.left) / ROSTER_STASH_BACKDROP_W) * 100}%`,
+            height: `${((ROSTER_STASH_ROWS_ZONE.bottom - ROSTER_STASH_ROWS_ZONE.top) / ROSTER_STASH_BACKDROP_H) * 100}%`,
             zIndex: 1,
           }}
         >

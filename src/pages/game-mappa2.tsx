@@ -57,7 +57,10 @@ import { HudRealNav } from '@/ui/idleVillage/hudReal/HudRealNav';
 import { HudRealVoce } from '@/ui/idleVillage/hudReal/HudRealVoce';
 import { voceMessageFor } from '@/ui/idleVillage/hudReal/voceFeed';
 import { VOCE_CONFIG } from '@/ui/idleVillage/config/voceConfig';
-import { nextEventModel } from '@/ui/idleVillage/components/gameFrame/nextEvent';
+import { heroEventPreviewIds, heroEventShowcaseEnabled, heroEventShowcaseEvent, nextEventModel } from '@/ui/idleVillage/components/gameFrame/nextEvent';
+import { mockInvasionHudEvent, useMockInvasionTheatre } from '@/ui/idleVillage/components/gameFrame/mockInvasionTheatre';
+import { HERO_EVENT_MOCKS_CONFIG } from '@/balancing/config/idleVillage/heroEventMocksConfig';
+import { EVENTS_BAR_CONFIG } from '@/balancing/config/idleVillage/eventsBarConfig';
 import { zoomFor } from '@/ui/idleVillage/hudReal/layout/hudLayoutB';
 import { placeGameHud, type BarPlacement } from '@/ui/idleVillage/hudReal/layout/gameHudPlacement';
 import { DEFAULT_GAME_FRAME_CONFIG } from '@/balancing/config/idleVillage/gameFrameConfig';
@@ -247,8 +250,11 @@ const POI_DEMO_MARKERS = [
   { id: 'demo-quest-forest', type: 'quest' as const, x: 0.47, y: 0.36, sizePx: 55, offset: 0.25, iconUrl: '/assets/ui/poi/emblems/emblem-recon-128.webp' },
 ] as const;
 const POI_DEMO_ON = import.meta.env.DEV && DEV_Q.get('poiDemo') !== '0';
-/** DEV seam (PLAN-138 r021): `?eventsPreview=castle-siege` puts a Castle Siege event in the ledger so its hero bar can be seen on /game. */
-const EVENTS_PREVIEW_CASTLE_SIEGE = import.meta.env.DEV && DEV_Q.get('eventsPreview') === 'castle-siege';
+/** PLAN-143: `/game` is quiet by default. The baptized Castle Siege hero showcase
+ * enters the ledger only through an explicit preview seam such as
+ * `?eventsPreview=castle-siege` (or a comma-separated mock list containing it). */
+const EVENTS_PREVIEW_IDS = heroEventPreviewIds(DEV_Q.get('eventsPreview'));
+const EVENTS_PREVIEW_CASTLE_SIEGE = heroEventShowcaseEnabled(DEV_Q.get('eventsPreview'));
 
 /** Every PixiWorldMap option that depends on the device profile (read once per map boot). */
 function mapOptionsFor(profile: TierProfile) {
@@ -317,13 +323,17 @@ export default function GameMappa2Page() {
   const [goblinLanded, setGoblinLanded] = useState(true);
   const [shroudCovered, setShroudCovered] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
+  /* PLAN-143: the same shroud/card machinery can play the persistent real path
+   * or the ephemeral Director trailer. Only the real path may freeze time or persist. */
+  const [theatreSource, setTheatreSource] = useState<'real' | 'mock'>('real');
+  const mockTheatre = useMockInvasionTheatre();
   /* Event theatre holds the clock (Director, 2026-10-12): the snapshot taken at
    * trigger is restored when the theatre ends; while frozen, the player's own
    * pause/speed inputs are muted (`inputLocked`/`locked`). */
   const [timeFrozen, setTimeFrozen] = useState(false);
   const timeFreezeSnapshot = useRef<{ wasPaused: boolean } | null>(null);
   /* The ledger row exists from the confirmation but stays hidden until the card folds into it. */
-  const [rowArriving, setRowArriving] = useState(false);
+  const [rowArriving, setRowArriving] = useState<string | null>(null);
   useTimeEngineLoop(gameplay, { inputLocked: timeFrozen });
   /* Time of day on the map — curve, preview and max speed from `gameFrameConfig.timeOfDay.map`; while paused the map keeps
    * the light it had; faster than `maxSpeed` it holds daylight (the dial still turns). */
@@ -426,6 +436,7 @@ export default function GameMappa2Page() {
    * half-drawn curtains. */
   useEffect(() => {
     if (shroudCovered) {
+      if (theatreSource !== 'real') return undefined;
       setTimeFrozen(true);
       if (!timeFreezeSnapshot.current) {
         const g = useMinimalGameplayStore.getState();
@@ -442,13 +453,16 @@ export default function GameMappa2Page() {
       if (snap && !snap.wasPaused) useMinimalGameplayStore.getState().resumeGame('auto');
     }, DEFAULT_GAME_FRAME_CONFIG.eventTheatre.freezeReleaseMs);
     return () => globalThis.clearTimeout(release);
-  }, [shroudCovered]);
+  }, [shroudCovered, theatreSource]);
 
   /* E2E seam (same as /gameOld): the march state the marker is drawn from, and
    * a trigger that stages the theatre without the Director panel. */
   useEffect(() => {
     const hooks = ((window as unknown as { __idleVillageTestHooks?: Record<string, unknown> }).__idleVillageTestHooks ??= {});
-    hooks.startInvasion = () => setShroudCovered(true);
+    hooks.startInvasion = () => {
+      setTheatreSource('real');
+      setShroudCovered(true);
+    };
     /* Registers the threat directly in the ledger (no theatre) — E2E probes
      * that need an eligible event without the card/shroud timing. */
     hooks.confirmInvasion = () => setInvasion({ dueDay: state.currentDay + INVASION_WARNING_DAYS, startDay: state.currentDay });
@@ -1080,8 +1094,24 @@ export default function GameMappa2Page() {
     const list: HudEvent[] = [];
     /* The threat lands in the ledger at the confirmation (`arriving` hides the
      * row until the card folds into it). */
-    if (invasion) list.push({ id: 'invasion', typeId: 'threat', title: t('gameFrame.events.fixtures.invasion'), daysLeft: invasionDaysLeft, at: { x: INVASION_VILLAGE.x, y: INVASION_VILLAGE.y }, arriving: rowArriving });
-    if (EVENTS_PREVIEW_CASTLE_SIEGE) list.push({ id: 'castle-siege', typeId: 'threat', title: t('gameFrame.events.fixtures.castleSiege'), daysLeft: 5, at: { x: 0.5, y: 0.5 } });
+    if (invasion) list.push({ id: 'invasion', typeId: 'threat', title: t('gameFrame.events.fixtures.invasion'), daysLeft: invasionDaysLeft, at: { x: INVASION_VILLAGE.x, y: INVASION_VILLAGE.y }, arriving: rowArriving === 'invasion' });
+    if (mockTheatre.confirmed) {
+      list.push({ ...mockInvasionHudEvent(t(HERO_EVENT_MOCKS_CONFIG.events[HERO_EVENT_MOCKS_CONFIG.theatre.triggerEventId].titleKey)), arriving: rowArriving === HERO_EVENT_MOCKS_CONFIG.theatre.triggerEventId });
+    }
+    if (EVENTS_PREVIEW_CASTLE_SIEGE) {
+      const showcase = heroEventShowcaseEvent(t('gameFrame.events.fixtures.castleSiege'));
+      if (showcase) list.push(showcase);
+    }
+    /* Explicit dev preview list (`?eventsPreview=castle-siege,knights-tournament,…`):
+     * visual mock rows only, never gameplay state. Castle uses the showcase config above;
+     * the Goblin trailer row is not duplicated when its manual theatre is already live. */
+    for (const previewId of EVENTS_PREVIEW_IDS) {
+      if (previewId === EVENTS_BAR_CONFIG.heroBar.showcase.eventId) continue;
+      if (previewId === HERO_EVENT_MOCKS_CONFIG.theatre.triggerEventId && mockTheatre.confirmed) continue;
+      const mock = HERO_EVENT_MOCKS_CONFIG.events[previewId];
+      if (!mock) continue;
+      list.push({ id: previewId, artId: mock.artId, typeId: mock.typeId, title: t(mock.titleKey), daysLeft: mock.daysLeft, at: { ...mock.at } });
+    }
     /* The quest offer rides the same reveal as the marker (R-200); an offer
      *  with no window has nothing to count down. */
     const goblinAvail = questPoiAvailability.get('poi-goblin');
@@ -1093,14 +1123,15 @@ export default function GameMappa2Page() {
       list.push({ id: 'quest-open', typeId: 'quest', title: expeditionGoblin.poiView.activity.label, daysLeft, at: { x: poiGoblin.x / MAPPA2_CANVAS.w, y: poiGoblin.y / MAPPA2_CANVAS.h } });
     }
     return list;
-  }, [invasion, invasionDaysLeft, rowArriving, questRevealed, autoRevealedIds, expeditionGoblin.poiView, expeditionGoblin.run, questPoiAvailability, poiGoblin, t]);
+  }, [invasion, invasionDaysLeft, mockTheatre.confirmed, rowArriving, questRevealed, autoRevealedIds, expeditionGoblin.poiView, expeditionGoblin.run, questPoiAvailability, poiGoblin, t]);
   /* R-338: the narrator's plaque reads the same nearest-event model as the ledger —
    *  nothing within its window means the feed is silent and only the bust stands. */
   const voceMessage = useMemo(() => voceMessageFor(nextEventModel(gameEvents), t), [gameEvents, t]);
   const voceMessageId = voceMessage?.id;
+  const voceIsMock = voceMessageId === `voce:${HERO_EVENT_MOCKS_CONFIG.theatre.triggerEventId}`;
   useEffect(() => {
-    if (voceMessageId) trackTelemetryEvent('voce_message', { messageId: voceMessageId });
-  }, [voceMessageId]);
+    if (voceMessageId && !voceIsMock) trackTelemetryEvent('voce_message', { messageId: voceMessageId });
+  }, [voceMessageId, voceIsMock]);
   /* The goblin walks from where it lands to the village over INVASION_MARCH_DAYS
    * game days (PLAN-033 T-004); progress is clamped, so after the march it waits. */
   const anchors = useMemo<PixiMapAnchor[]>(() => {
@@ -1112,6 +1143,14 @@ export default function GameMappa2Page() {
         x: (INVASION_LAND.x + (INVASION_VILLAGE.x - INVASION_LAND.x) * progress) * MAPPA2_CANVAS.w,
         y: (INVASION_LAND.y + (INVASION_VILLAGE.y - INVASION_LAND.y) * progress) * MAPPA2_CANVAS.h,
         node: <img data-testid="invasion-goblin-marker" src={goblinStickerImage} alt="" style={{ width: INVASION_MARKER_PX, pointerEvents: 'none', opacity: goblinLanded ? 1 : 0, filter: 'drop-shadow(0 12px 22px rgba(0,0,0,0.55))' }} />,
+      });
+    }
+    if (mockTheatre.confirmed) {
+      list.push({
+        id: 'mock-invasion-goblin',
+        x: INVASION_LAND.x * MAPPA2_CANVAS.w,
+        y: INVASION_LAND.y * MAPPA2_CANVAS.h,
+        node: <img data-testid="mock-invasion-goblin-marker" src={goblinStickerImage} alt="" style={{ width: INVASION_MARKER_PX, pointerEvents: 'none', opacity: mockTheatre.goblinLanded ? 1 : 0, filter: 'drop-shadow(0 12px 22px rgba(0,0,0,0.55))' }} />,
       });
     }
     /* Real quest POIs (S2.4, flat port): the medallion is the planning entry
@@ -1183,7 +1222,7 @@ export default function GameMappa2Page() {
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [invasion, currentDay, goblinLanded, poiDemo, state.currentTick, state.activeActivities, config.activities, questRevealed, autoRevealedIds, questPoiAvailability, consumedPoiIds, expeditionGoblin.poiView, expeditionGoblin.run, expeditionRovine.poiView, expeditionRovine.run]);
+  }, [invasion, currentDay, goblinLanded, mockTheatre.confirmed, mockTheatre.goblinLanded, poiDemo, state.currentTick, state.activeActivities, config.activities, questRevealed, autoRevealedIds, questPoiAvailability, consumedPoiIds, expeditionGoblin.poiView, expeditionGoblin.run, expeditionRovine.poiView, expeditionRovine.run]);
   /* Exit transformation (R-127): an anchor that leaves the set stays mounted
    *  one beat longer — its node re-rendered with `exiting` plays the same
    *  fade+shrink it entered with, so a POI never pops off the map. Ghosts are
@@ -1316,7 +1355,12 @@ export default function GameMappa2Page() {
    *  sheet), brass cursors and quest scene art — so the first roster open and
    *  every drag preview paint from decoded cache, not a visible fetch. */
   useEffect(() => {
-    void warmGameAssets();
+    const warmup = warmGameAssets();
+    const hooks = ((window as unknown as { __idleVillageTestHooks?: Record<string, unknown> }).__idleVillageTestHooks ??= {});
+    hooks.gameAssetsWarm = warmup;
+    return () => {
+      if (hooks.gameAssetsWarm === warmup) delete hooks.gameAssetsWarm;
+    };
   }, []);
   useEffect(() => {
     applySkinCssVariables(skinId);
@@ -1356,8 +1400,12 @@ export default function GameMappa2Page() {
          * reopens and arms the march + the ledger row. */
         id: 'invasion',
         label: t('gameFrame.director.invasion'),
-        active: !!invasion,
-        onTrigger: () => setShroudCovered(true),
+        active: !!invasion || mockTheatre.confirmed,
+        onTrigger: () => {
+          mockTheatre.begin();
+          setTheatreSource('mock');
+          setShroudCovered(true);
+        },
       },
       {
         /* R-200: «Show quest» jumps the reveal queue — one-way, never hides. */
@@ -1439,7 +1487,7 @@ export default function GameMappa2Page() {
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, legacyOpen, settlementLostActive, deadResidentCount, skinId, invasion, poiDemo, questShown, autoRevealedIds, questRun.run, activeQuestRun.run, expeditionGoblin, residentsById, panels],
+    [t, legacyOpen, settlementLostActive, deadResidentCount, skinId, invasion, mockTheatre.confirmed, poiDemo, questShown, autoRevealedIds, questRun.run, activeQuestRun.run, expeditionGoblin, residentsById, panels],
   );
 
   /* R-335/R-336: the ROSTER panel must sit inside `skin-scope` (see the
@@ -1627,8 +1675,8 @@ export default function GameMappa2Page() {
               title={voceMessage?.title}
               messageKey={voceMessage?.id}
               autoCloseMs={VOCE_CONFIG.autoCloseMs}
-              onDismiss={() => voceMessageId && trackTelemetryEvent('voce_dismiss', { messageId: voceMessageId })}
-              onReopen={() => voceMessageId && trackTelemetryEvent('voce_reopen', { messageId: voceMessageId })}
+              onDismiss={() => voceMessageId && !voceIsMock && trackTelemetryEvent('voce_dismiss', { messageId: voceMessageId })}
+              onReopen={() => voceMessageId && !voceIsMock && trackTelemetryEvent('voce_reopen', { messageId: voceMessageId })}
               labels={{
                 expand: t('gameFrame.voce.labels.expand'),
                 collapse: t('gameFrame.voce.labels.collapse'),
@@ -1825,23 +1873,42 @@ export default function GameMappa2Page() {
           daysRemaining={INVASION_WARNING_DAYS}
           showReminder={false}
           warm={ready}
-          landingSelector="[data-testid='invasion-goblin-marker']"
-          onLand={() => setGoblinLanded(true)}
-          rowSelector="[data-event-id='invasion']"
-          onArrive={() => setRowArriving(false)}
+          interactionMode={theatreSource === 'mock' ? 'trailer' : 'user'}
+          autoConfirmDelayMs={HERO_EVENT_MOCKS_CONFIG.theatre.autoConfirmDelayMs}
+          audioEnabled={theatreSource === 'mock' ? HERO_EVENT_MOCKS_CONFIG.theatre.audioEnabled : true}
+          landingSelector={theatreSource === 'mock' ? "[data-testid='mock-invasion-goblin-marker']" : "[data-testid='invasion-goblin-marker']"}
+          onLand={() => (theatreSource === 'mock' ? mockTheatre.land() : setGoblinLanded(true))}
+          rowSelector={theatreSource === 'mock' ? "[data-events-panel-row][data-event-id='mock-invasion']" : "[data-events-panel-row][data-event-id='invasion']"}
+          onArrive={() => setRowArriving(null)}
           cardSize={INVASION_CARD_SIZE}
           onComplete={() => {
             setShroudCovered(false);
-            // The marker mounts now but stays hidden until the sticker lands on it.
-            setGoblinLanded(false);
-            setInvasion({ dueDay: currentDay + INVASION_WARNING_DAYS, startDay: currentDay });
-            // The threat lands in the ledger: it opens and stays open, the card folds into the new row.
-            setRowArriving(true);
-            if (!panels.visible.events) panels.set('events', true);
+            const handoff = () => {
+              if (theatreSource === 'mock') {
+                // Ephemeral trailer path: local React state only — no INVASION_KEY write,
+                // no clock freeze, no gameplay consequence.
+                mockTheatre.confirm();
+              } else {
+                // The marker mounts now but stays hidden until the sticker lands on it.
+                setGoblinLanded(false);
+                setInvasion({ dueDay: currentDay + INVASION_WARNING_DAYS, startDay: currentDay });
+              }
+              // The threat lands in the ledger: it opens and stays open, the card folds into the new row.
+              setRowArriving(theatreSource === 'mock' ? HERO_EVENT_MOCKS_CONFIG.theatre.triggerEventId : 'invasion');
+              if (!panels.visible.events) panels.set('events', true);
+            };
+            // The mock has a peel-length grace period before the card measures its row. Split the
+            // expensive hidden marker/row/panel mount away from the peel/shroud state commit so one
+            // React commit does not crowd the same frame; the real user path keeps its legacy timing.
+            if (theatreSource === 'mock' && HERO_EVENT_MOCKS_CONFIG.theatre.handoffDelayMs > 0) {
+              window.setTimeout(handoff, HERO_EVENT_MOCKS_CONFIG.theatre.handoffDelayMs);
+            } else {
+              handoff();
+            }
           }}
           onClose={() => {
             setCardOpen(false);
-            setRowArriving(false);
+            setRowArriving(null);
           }}
         />
       </div>
@@ -1926,6 +1993,8 @@ export default function GameMappa2Page() {
           onClose={() => panels.set('director', false)}
           onReset={() => {
             setInvasion(null);
+            mockTheatre.reset();
+            setTheatreSource('real');
             setShroudCovered(false);
             setCardOpen(false);
             setQuestShown(false);

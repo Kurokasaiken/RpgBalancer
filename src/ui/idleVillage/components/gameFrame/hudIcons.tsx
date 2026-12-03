@@ -63,7 +63,7 @@ export const HUD_ICON_ASSETS: Record<PaintedHudIconId, string> = {
   /* R-367 (Director 2026-11-24): painted line-art pictograms — the approved cells
    * read at 28px where engraved tracings did not ("nn si capisce"). */
   world: '/assets/ui/nav/nav-map-128.webp',
-  company: '/assets/ui/nav/nav-group-128.webp',
+  company: '/assets/ui/nav/nav-roster-painted-128.webp',
   /* R-367 (Director 2026-11-24): village + chest re-generated in the same
    *  line-art voice as map/group; the stash rests on the ground — smaller
    *  and off-centre, «un forziere appoggiato a terra». */

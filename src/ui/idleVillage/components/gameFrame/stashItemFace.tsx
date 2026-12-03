@@ -46,20 +46,30 @@ export const STASH_PANEL_NAME_STYLE: CSSProperties = {
   textTransform: 'uppercase',
   color: 'var(--skin-title-color)',
 };
-/** Corner quantity badge — `×N` pinned bottom-right of the tile. */
-export const StashQtyBadge: React.FC<{ qty: number }> = ({ qty }) => (
+/** Corner quantity badge — `×N` pinned bottom-right of the tile.
+ *  `compact` (R-419, Director «1 — dentro i pannelli»): small chip seated on
+ *  the cell's bottom-right rim so it never covers the painted icon. */
+export const StashQtyBadge: React.FC<{ qty: number; compact?: boolean }> = ({ qty, compact = false }) => (
   <span
     aria-hidden
     data-testid="stash-qty-badge"
+    data-qty-compact={compact ? '' : undefined}
     style={{
       position: 'absolute',
-      right: 1,
-      bottom: 0,
+      right: compact ? -3 : 1,
+      bottom: compact ? -3 : 0,
       fontFamily: 'var(--skin-font-display)',
-      fontSize: 12,
+      /* compact stays on the 12px HUD text floor (hudGuards). */
+      fontSize: compact ? 12 : 14,
       lineHeight: 1,
+      padding: compact ? '1px 3px' : '2px 5px 3px',
+      borderRadius: 4,
+      border: '1px solid color-mix(in srgb, var(--skin-title-color) 42%, transparent)',
+      background: 'color-mix(in srgb, var(--skin-hud-lacquer-deep) 90%, black)',
+      boxShadow: '0 1px 2px rgba(0,0,0,0.65)',
       fontVariantNumeric: 'tabular-nums',
-      color: 'var(--skin-text-secondary)',
+      color: 'var(--skin-title-color)',
+      textShadow: '0 1px 1px rgba(0,0,0,0.85)',
     }}
   >
     ×{qty}
@@ -127,6 +137,16 @@ export interface StashItemTooltipData {
   covers?: string[];
   /** Stock copies available to the viewer (village remaining / bag stock). */
   stockQty: number;
+  /** R-417 rich anchored card layout: large painted icon + kind + action area. */
+  rich?: boolean;
+  /** `questItems` icon field — resolved by the shared painted/engraved icon component. */
+  icon?: string;
+  /** Real catalog kind (`equipment`, `consumable`, …), translated through the existing stash tab labels. */
+  kind?: string;
+  /** Optional action area. The shelf passes the Use control here; planner surfaces can omit it. */
+  action?: React.ReactNode;
+  /** Optional accessibility/hint line explaining the action availability. */
+  actionHint?: string;
 }
 
 const line: CSSProperties = {
@@ -135,19 +155,31 @@ const line: CSSProperties = {
   lineHeight: 1.35,
   color: 'var(--skin-text-primary)',
 };
+/** R-419 (Director «1 — dentro i pannelli»): the rich anchored card reads two
+ *  steps up from the compact tooltip (12→14 body, 11→13 covers, 10→12 hint,
+ *  15→17 name) — which also lifts the last two lines onto the 12px floor. */
+const richLine: CSSProperties = { ...line, fontSize: 14 };
 
 /**
  * The shared tooltip vocabulary — name (uppercase display), effect
  * description, key-stat coverage (when present), stock count. Both stash
  * surfaces mount this body inside the same lacquer surface.
  */
-export const StashItemTooltipBody: React.FC<StashItemTooltipData> = ({ labelKey, descKey, covers, stockQty }) => {
+export const StashItemTooltipBody: React.FC<StashItemTooltipData> = ({ labelKey, descKey, covers, stockQty, rich = false, icon, kind, action, actionHint }) => {
   const { t } = useTranslation('idleVillage');
-  return (
+  const name = rich ? (
+    /* R-417 mockup grammar: the card title is bright parchment title-case
+     *  serif — not the caps-gold panel headline. */
+    <div style={{ fontFamily: 'var(--skin-font-display)', fontSize: 17, letterSpacing: '0.02em', color: 'var(--skin-text-primary, #F5F2E8)', textShadow: '0 1px 2px rgba(0,0,0,0.7)', marginBottom: 2 }}>
+      {t(labelKey)}
+    </div>
+  ) : (
+    <div style={{ fontFamily: 'var(--skin-font-display)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--skin-title-color)', marginBottom: 4 }}>
+      {t(labelKey)}
+    </div>
+  );
+  const details = (
     <>
-      <div style={{ fontFamily: 'var(--skin-font-display)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--skin-title-color)', marginBottom: 4 }}>
-        {t(labelKey)}
-      </div>
       {descKey && <div style={line}>{t(descKey)}</div>}
       {covers && covers.length > 0 && (
         <div style={{ ...line, color: 'var(--skin-text-secondary)' }}>
@@ -156,5 +188,64 @@ export const StashItemTooltipBody: React.FC<StashItemTooltipData> = ({ labelKey,
       )}
       <div style={{ ...line, color: 'var(--skin-text-secondary)' }}>{t('questExpedition.bag.stock', { qty: stockQty })}</div>
     </>
+  );
+  if (!rich) {
+    return (
+      <>
+        {name}
+        {details}
+      </>
+    );
+  }
+  return (
+    <div data-testid="stash-item-rich-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '64px minmax(0, 1fr)', gap: 12, alignItems: 'center' }}>
+        <span
+          aria-hidden
+          data-stash-card-icon-frame=""
+          style={{
+            position: 'relative',
+            width: 64,
+            height: 64,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundImage: 'url(/assets/ui/hud-real/controls/square-socket-ornate.webp)',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            backgroundSize: '100% 100%',
+            color: 'var(--skin-title-color)',
+          }}
+        >
+          <VillageStashItemIcon icon={icon} size={44} />
+          <StashQtyBadge qty={stockQty} compact />
+        </span>
+        <div style={{ minWidth: 0 }}>
+          {name}
+          {kind && (
+            <div style={{ fontFamily: 'var(--skin-font-serif)', fontSize: 14, color: 'var(--skin-text-secondary)', marginBottom: 3 }}>
+              {t(`gameFrame.stash.tabs.${kind}`)}
+            </div>
+          )}
+        </div>
+      </div>
+      {descKey && <div style={{ ...richLine, fontStyle: 'italic', color: 'var(--skin-body-color, var(--skin-text-primary))' }}>{t(descKey)}</div>}
+      {covers && covers.length > 0 && (
+        <div style={{ ...richLine, fontSize: 13, color: 'var(--skin-text-secondary)' }}>
+          {t('questExpedition.bag.covers')} {covers.join(' · ')}
+        </div>
+      )}
+      <div aria-hidden style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, color-mix(in srgb, var(--skin-title-color) 50%, transparent))' }} />
+        <span style={{ width: 5, height: 5, transform: 'rotate(45deg)', background: 'color-mix(in srgb, var(--skin-title-color) 70%, transparent)', boxShadow: '0 0 4px color-mix(in srgb, var(--skin-title-color) 50%, transparent)' }} />
+        <span style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, color-mix(in srgb, var(--skin-title-color) 50%, transparent), transparent)' }} />
+      </div>
+      {(action || actionHint) && (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, paddingTop: 4 }}>
+          {action}
+          {actionHint && <div style={{ ...richLine, fontSize: 12, textAlign: 'center', color: 'var(--skin-text-secondary)' }}>{actionHint}</div>}
+        </div>
+      )}
+    </div>
   );
 };

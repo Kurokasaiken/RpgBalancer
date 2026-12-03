@@ -1,6 +1,7 @@
 import React from 'react';
 import { EngravedIcon, type EngravedIconId } from './engravedIcons';
 import { QUEST_STASH } from '@/balancing/config/idleVillage/quests/questStash';
+import { STASH_ICON_TINTS } from './stashIconTints';
 
 /**
  * `questItems` icon field → engraved glyph (PLAN-032 SP-2). The catalog uses
@@ -49,6 +50,14 @@ const ICON_TO_ASSET: Record<string, string> = {
   '🧪': '/assets/ui/hud-real/stash-icons/item-flask-green-128.webp',
   '🪙': '/assets/ui/hud-real/stash-icons/item-coin-128.webp',
   '🎒': '/assets/ui/hud-real/stash-icons/item-satchel-128.webp',
+};
+
+/** R-420 (Director «2 — Con colore»): the painted icon's dominant colour (hex,
+ *  generated table), or `null` for engraved fallbacks. */
+export const stashItemTint = (icon?: string): string | null => {
+  const asset = icon ? ICON_TO_ASSET[icon] : undefined;
+  if (!asset) return null;
+  return STASH_ICON_TINTS[asset.split('/').pop() ?? ''] ?? null;
 };
 
 /**

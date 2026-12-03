@@ -31,7 +31,7 @@ import { StashItemTile } from '@/ui/idleVillage/components/gameFrame/stashItemFa
 import type { ResourceReadoutItem } from '@/ui/idleVillage/components/gameFrame/ResourceReadout';
 import { CASSETTO_LAYOUT_CONFIG } from '@/balancing/config/idleVillage/cassettoLayoutConfig';
 import { CASSETTO_WIDE_BREAKPOINT, cassettoColumnSpec, cassettoColumnWidthFor } from './layout/cassettoColumn';
-import { paintedBoxFrame, paintedNiche, PAINTED_PIECES } from '@/ui/idleVillage/skins/primitives/paintedPieces';
+import { paintedBoxFrame, PAINTED_PIECES } from '@/ui/idleVillage/skins/primitives/paintedPieces';
 import { HudScrollBandX } from '@/ui/idleVillage/skins/primitives/HudScrollBandX';
 
 
@@ -80,8 +80,9 @@ export interface CassettoQuest {
   rewards: { icon: string; qty: string }[];
   /** Director ruling 2026-11-20: "% riuscita" next to the reward — the sim's `outcomePct.reward`. */
   successPct?: number;
-  /** Reward tier 1..`rewardLevelMax`, sourced from the POI's authored offer tier. R-378 (Director 2026-11-24):
-   *  the mirrored chest scale was REMOVED — the field stays in the model (tier data), nothing paints it. */
+  /** Reward tier 1..`rewardLevelMax`, sourced from the POI's authored offer tier. R-378 (Director 2026-11-24) had removed
+   *  the chest scale; R-421 (Director 2026-12-02 «Forzieri + oro piccolo») paints it again in the stake well, mirrored
+   *  opposite the skulls — known before the sim (authored), the concrete gold stays beside it, small. */
   rewardLevel?: number;
   rewardLevelMax?: number;
   /** DEPRECATED (hud-real-cassetto.INV-5 / cassetto-no-cost-cell): kept in the model for source compat, NEVER painted. */
@@ -204,14 +205,21 @@ const PARTY_FRAME_U = { x: 55, y: 44 }; /* wellStyle's paintedBoxFrame drawn edg
 const PARTY_BREATH_U = { x: 12, y: 12 };
 const PARTY_PAD_X_U = PARTY_FRAME_U.x + PARTY_BREATH_U.x; /* 67 */
 const PARTY_PAD_T_U = PARTY_FRAME_U.y + PARTY_BREATH_U.y; /* 56 */
-const PARTY_PAD_B_U = PARTY_FRAME_U.y + 6;                /* 50 */
+/* R-421 (Director 2026-12-02 «Ricomposto»): the supplies sit UNDER the seats in the same well, so the rack no longer
+ *  clears the frame's bottom band — the bag row does (BAG_PAD_B_U). */
+const PARTY_PAD_B_U = 16;
 const PARTY_INTERIOR_U = CONTENT_W_U - 2 * PARTY_PAD_X_U; /* 690 */
-const PARTY_VISIBLE = 3;
-const PARTY_GAP_U = 34;
-const PARTY_PEEK_U = 70;
+/* R-421 (Director 2026-12-02 «Ricomposto va bene»): every seat of a four-seat quest is visible — the band (and its
+ *  «loading bar» look) only appears past four; gap 34→24 u, peek 70→40 u so four columns fit the interior. */
+const PARTY_VISIBLE = 4;
+const PARTY_GAP_U = 24;
+const PARTY_PEEK_U = 24;
 const PARTY_SEAT_U = Math.round((PARTY_INTERIOR_U - (PARTY_VISIBLE - 1) * PARTY_GAP_U - PARTY_PEEK_U) / PARTY_VISIBLE); /* 172 */
 /** The seat visual's rendered edge in u — scales the fixed-64px hud64 assembly (`--cassetto-seat-scale`). */
-const PARTY_SLOT_U = 108;
+/* R-421: 108→112 u — bigger seats, but the painted bezel runs ~1.25× the visual, so four of them keep ~16 px of air. */
+const PARTY_SLOT_U = 112;
+/** R-421: side room inside the scroller so the first empty seat's halo is not cut by the scroller's own clip. */
+const PARTY_HALO_U = 18;
 /** The hud64 seat paints a FIXED 64 px box (SlotV12Renderer `domSizePx` — `sizePx` is ignored for it). */
 const HUD64_DOM_PX = 64;
 
@@ -254,6 +262,21 @@ const RACK_SCOPED_CSS = `
   text-wrap: balance;
   white-space: normal !important;
 }
+/* R-421 (Director 2026-12-02 «Ricomposto»): the FIRST empty seat breathes — a gold→emerald halo behind its bezel says
+ * where to start without any text (the «party incomplete» reason stays sr-only, ruling 2026-11-22). :has() picks the
+ * first empty seat wrapper among its siblings; the halo rides inside the seat's own scaled box. */
+@keyframes cassettoSeatBreath {
+  0%, 100% { opacity: .55; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+[data-hudreal-cassetto] [data-slot-id]:has([data-slot-state="empty"]):not([data-slot-id]:has([data-slot-state="empty"]) ~ [data-slot-id]) [data-testid^="slot-button-"]::before {
+  content: ''; position: absolute; inset: -14px; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, transparent 50%, rgba(255,214,120,.55) 61%, rgba(90,230,160,.34) 74%, transparent 100%);
+  animation: cassettoSeatBreath 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hudreal-cassetto] [data-testid^="slot-button-"]::before { animation: none !important; opacity: .85; }
+}
 /* CONFIRM — the button IS the painted plaque (label inpainted away) with a live DOM label. State looks are filters on the
    picture (tokens); nothing is drawn over it except the text. */
 [data-hudreal-cassetto] [data-testid="cassetto-confirm"] .confirm-art { transition: filter 170ms ease; }
@@ -294,6 +317,22 @@ const RACK_SCOPED_CSS = `
 }
 `;
 
+/** R-421: vein scale of the R-420 basins (230% of a ~294 px panel ≈ 680 px at 1440 = 1360 u of this column). */
+const MARBLE_VEIN_U = 1360;
+/** The R-420 marble as a well fill, the stone offset per well so neighbours do not repeat the same veins. */
+const wellMarble = (x: number, y: number) => [
+  'var(--skin-hud-marble-light, none)',
+  `url(${ASSET}/ground-lifted.webp) ${x}% ${y}% / ${u(MARBLE_VEIN_U)} auto no-repeat`,
+  'var(--skin-hud-marble-base, #04222b)',
+].join(', ');
+
+/** R-421: the supplies niche — the Stash's own ornate square socket (VillageStashPanel SQUARE_SOCKET_SRC). */
+const BAG_SOCKET_SRC = '/assets/ui/hud-real/controls/square-socket-ornate.webp';
+/** R-421: the ghost in an empty niche — the Stash's consumables glyph, desaturated: «a consumable goes here». */
+const BAG_GHOST_SRC = '/assets/ui/hud-real/controls/stash-filter-icon-consumable-gemini.webp';
+/** R-421: the bag row clears the well frame's bottom band (the rack used to). */
+const BAG_PAD_B_U = PARTY_FRAME_U.y + 8;
+
 /** A framed block (well): brass hairline, dark enamel fill. */
 const wellStyle: React.CSSProperties = {
   position: 'relative',
@@ -309,13 +348,10 @@ const wellStyle: React.CSSProperties = {
    * strengthens the brass frame. Supersedes rev6 «velluto+vignettatura» (pure gradients, no art — too weak,
    * «debolucci»); the marble-veiled direction rejected in round 1 («troppo nero» at 45-62% veil) is what the
    * Director chose once the veil dropped to minimum. */
-  background: [
-    'radial-gradient(ellipse 120% 85% at 50% 0%, rgba(46,170,116,.30) 0%, transparent 55%)',
-    'radial-gradient(ellipse 150% 130% at 50% 118%, rgba(0,0,0,.66) 0%, transparent 62%)',
-    'linear-gradient(rgba(4,22,24,.12), rgba(2,12,16,.22))',
-    `url(${ASSET}/ground.webp) center / cover no-repeat`,
-    '#04222b',
-  ].join(', '),
+  /* R-421 (Director 2026-12-02 «Ricomposto va bene»): the wells wear the SAME marble as the Roster/Stash basins (R-420) —
+   *  same stone lift (baked into ground-lifted.webp, scripts/hud-real/build-marble-lifted.py), same vein scale, same top
+   *  light token — so the HUD has one material, not two. Supersedes the rev7 C3 veil above for the fill only. */
+  background: wellMarble(30, 12),
   boxShadow: 'inset 0 1px 0 rgba(255,222,140,.30), inset 0 0 0 1px rgba(46,150,108,.5), inset 0 0 24px rgba(34,140,96,.42), inset 0 -16px 34px rgba(0,0,0,.58)',
 };
 
@@ -340,19 +376,17 @@ const BigPct: React.FC<{ pct?: number; tone: 'danger' | 'gold' | 'success'; labe
 
 /** Level scale as lit/dimmed emblems: `level` of `max` lit (the small copy of the well's emblem), the rest dimmed.
  *  Shared by risk (skulls) and reward (chests — OB-7 app-5: «5 simboli anche lui»). */
-const EmblemLevel: React.FC<{ src: string; level?: number; max: number; label: string; testId: string; dataAttr: string }> = ({ src, level, max, label, testId, dataAttr }) => (
-  <span data-testid={testId} role="img" aria-label={label} title={label} data-level={level ?? 0} style={{ display: 'inline-flex', gap: u(5), alignItems: 'center' }}>
+/*  R-421 (Director 2026-12-02 «Forzieri + oro piccolo»): `size` (u) and `mirrored` — the chest scale on the reward side
+ *  lights from the big chest outwards (right → left), mirroring the skulls that light from the big skull. */
+const EmblemLevel: React.FC<{ src: string; level?: number; max: number; label: string; testId: string; dataAttr: string; size?: number; mirrored?: boolean }> = ({ src, level, max, label, testId, dataAttr, size = 44, mirrored = false }) => (
+  <span data-testid={testId} role="img" aria-label={label} title={label} data-level={level ?? 0} style={{ display: 'inline-flex', flexDirection: mirrored ? 'row-reverse' : 'row', gap: u(5), alignItems: 'center' }}>
     {Array.from({ length: max }, (_, i) => (
-      <img key={i} src={src} alt="" draggable={false} {...{ [dataAttr]: i < (level ?? 0) ? 'on' : 'off' }} style={{ width: u(44), height: u(44), objectFit: 'contain', filter: i < (level ?? 0) ? 'none' : 'grayscale(1) brightness(.55)', opacity: i < (level ?? 0) ? 1 : 0.4 }} />
+      <img key={i} src={src} alt="" draggable={false} {...{ [dataAttr]: i < (level ?? 0) ? 'on' : 'off' }} style={{ width: u(size), height: u(size), objectFit: 'contain', filter: i < (level ?? 0) ? 'none' : 'grayscale(1) brightness(.55)', opacity: i < (level ?? 0) ? 1 : 0.4 }} />
     ))}
   </span>
 );
 
-/** Journey pill art: centre of each segment as % of the image width (measured on journey-pill.webp 1498×270:
- *  lit Outbound enamel ~74–471 → 18.3% (R-378 rev5, Director: «la scritta outbound nn è centrata»),
- *  middle segment between the two slanted cut rails ~500–1010 → 50.4% (rev6, misura sui binari oro),
- *  right ~1040–1420 → 82%). */
-const JOURNEY_CENTERS = [18.3, 50.4, 82];
+/* R-421: the journey pill (journey-pill-keyed.webp) and its JOURNEY_CENTERS left /game with the one-line strip. */
 
 /** Journey: the leg shown lit (the mockup lights Outbound) and the engraved glyph of each leg (outbound / on site / return).
  *  R-378 rev3 (Director 2026-11-24 «le icone del viaggio sono brutte, guarda il mockup»): painted engraved-gold
@@ -418,11 +452,15 @@ const PartyScroller: React.FC<{ windowU: number; children: React.ReactNode }> = 
       attrs={{ 'data-cassetto-party-scroll': '' }}
       autoFade
       rowStyle={{
-        width: u(windowU),
-        padding: `${u(20)} 0 ${u(30)}`,
+        width: u(windowU + 2 * PARTY_HALO_U),
+        padding: `${u(20)} ${u(PARTY_HALO_U)} ${u(30)}`,
+        boxSizing: 'border-box',
       }}
     >
-      <div style={{ width: 'max-content' }}>{children}</div>
+      {/* R-421: `overflow-x: clip` — the shared hud64 seat carries an invisible layer ~45% wider than the seat; on the
+       *  LAST seat it stuck out of the grid and made the row scroll (band shown) although every seat fit. clip keeps
+       *  the scrollable width = the seats, and (unlike hidden) leaves the vertical axis visible for the halo. */}
+      <div style={{ width: 'max-content', overflowX: 'clip' }}>{children}</div>
     </BandedRow>
   </div>
 );
@@ -598,16 +636,22 @@ export const HudRealCassettoV2: React.FC<HudRealCassettoV2Props> = ({
                 </div>
                 <span aria-hidden style={{ flex: '1 1 0', height: u(2), background: `linear-gradient(90deg, ${C.gold}aa, transparent)` }} />
               </div>
-              <img aria-hidden alt="" draggable={false} src={`${ASSET}/cart-gem.webp`} style={{ display: 'block', width: u(128), height: 'auto', margin: `0 auto`, pointerEvents: 'none' }} />
+              {/* R-421 (Director 2026-12-02 «piccola imperfezione tra il titolo e la descrizione»): `-clean` drops the
+               *  detached brass fleck the golden slice carried top-right (scripts/hud-real/clean-cart-gem-speck.py). */}
+              <img aria-hidden alt="" draggable={false} src={`${ASSET}/cart-gem-clean.webp`} style={{ display: 'block', width: u(128), height: 'auto', margin: `0 auto`, pointerEvents: 'none' }} />
               <p style={{ margin: `${u(-4)} auto 0`, maxWidth: '96%', fontStyle: 'italic', fontSize: fzMin(36), lineHeight: 1.32, color: C.briefing, textShadow: '0 1px 2px rgba(0,0,0,.7)', textWrap: 'balance' }}>
                 {quest.briefing}
               </p>
             </div>
           </div>
 
-          {/* ---------- party-slots ---------- */}
-          <div data-block="party-slots" style={{ ...wellStyle, marginTop: u(18), flex: '1 1 auto', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: u(200) }}>
-            <div data-cassetto-rack="" style={{ padding: `${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U)} ${u(PARTY_PAD_B_U)}` }}>
+          {/* ---------- party-slots (+ supplies) ----------
+           *  R-421 (Director 2026-12-02 «Ricomposto va bene»): the party is the protagonist well — every seat of the quest
+           *  visible, the first empty one breathing (RACK_SCOPED_CSS) — and the supplies live in the SAME well under a hairline,
+           *  no longer a well of their own. */}
+          <div data-block="party-slots" style={{ ...wellStyle, marginTop: u(18), flex: '1 1 auto', display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly', minHeight: u(200) }}>
+            {/* R-421: the side pad gives PARTY_HALO_U back to the scroller's own halo padding — the seats stay at PARTY_PAD_X_U from the well edge. */}
+            <div data-cassetto-rack="" style={{ padding: `${u(PARTY_PAD_T_U)} ${u(PARTY_PAD_X_U - PARTY_HALO_U)} ${u(PARTY_PAD_B_U)}` }}>
               <PartyScroller windowU={partyWindowU}>
                 <ResidentSlotRack
                   slots={slots}
@@ -624,131 +668,114 @@ export const HudRealCassettoV2: React.FC<HudRealCassettoV2Props> = ({
                 />
               </PartyScroller>
             </div>
+            <span aria-hidden data-cassetto-party-rule="" style={{ display: 'block', flexShrink: 0, height: 1, margin: `0 ${u(110)}`, background: `linear-gradient(90deg, transparent, ${C.gold}8c, transparent)` }} />
+
+            {/* ---------- bag-slots: SUPPLIES — the Stash's sockets, a ghost consumable in each empty one (R-421) ---------- */}
+            <div data-block="bag-slots" style={{ position: 'relative', flexShrink: 0, paddingBottom: u(BAG_PAD_B_U) }}>
+              <BandedRow attrs={{ 'data-cassetto-bag-scroll': '' }} rowStyle={{ display: 'flex', padding: `${u(30)} ${u(PARTY_PAD_X_U)} ${u(12)}` }}>
+                {loadout && (
+                  <div data-cassetto-bag="" style={{ display: 'flex', gap: u(22), alignItems: 'center', margin: '0 auto', flexShrink: 0 }}>
+                    {loadout.slots.map((slot, i) => (
+                      <span
+                        key={i}
+                        data-testid={`bag-slot-${i}`}
+                        data-bag-socket=""
+                        style={{
+                          width: u(112), height: u(112), flexShrink: 0,
+                          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                          borderRadius: u(16),
+                          backgroundImage: `url(${BAG_SOCKET_SRC})`, backgroundPosition: 'center', backgroundSize: '100% 100%', backgroundRepeat: 'no-repeat',
+                        }}
+                      >
+                        {slot ? (
+                          <button
+                            type="button"
+                            data-testid={`loadout-item-${slot.id}`}
+                            data-bag-slot-index={i}
+                            aria-label={t('questExpedition.bag.removeSlot', { item: slot.label })}
+                            title={slot.label}
+                            onClick={() => loadout.onReleaseItem(slot.id)}
+                            style={{ padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', display: 'inline-flex' }}
+                          >
+                            <StashItemTile icon={slot.icon} qty={slot.qty} size={46} iconSize={26} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid={`bag-slot-empty-${i}`}
+                            aria-label={t('questExpedition.bag.emptySlot', { index: i + 1 })}
+                            onClick={(e) => loadout.onOpenStash(e.currentTarget)}
+                            style={{ width: '100%', height: '100%', padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                          >
+                            <img aria-hidden alt="" draggable={false} data-bag-ghost="" src={BAG_GHOST_SRC} style={{ width: u(60), height: u(60), filter: 'grayscale(1) sepia(.35) brightness(.85)', opacity: 0.38 }} />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </BandedRow>
+            </div>
           </div>
 
-          {/* ---------- bag-slots: SUPPLIES (R-337 niches; per-quest count, scrolls sideways when they do not fit) ---------- */}
-          <div data-block="bag-slots" style={{ ...wellStyle, marginTop: u(22), flexShrink: 0 }}>
-            <BandedRow attrs={{ 'data-cassetto-bag-scroll': '' }} rowStyle={{ display: 'flex', padding: `${u(40)} ${u(28)} ${u(34)}` }}>
-              {loadout && (
-                <div data-cassetto-bag="" style={{ display: 'flex', gap: u(18), alignItems: 'center', margin: '0 auto', flexShrink: 0 }}>
-                  {loadout.slots.map((slot, i) => (
-                    <span
-                      key={i}
-                      data-testid={`bag-slot-${i}`}
-                      style={{
-                        width: u(170), height: u(104), flexShrink: 0,
-                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                        /* Gemini-generated niche (2026-11-21, second pass: the first had a hairline that vanished at this size): bold polished
-                         * brass frame, chamfered corners with studs, recessed deep-green interior. Corners (90 px of the source) keep their
-                         * studs; edges and interior stretch. An empty niche is dimmed so a filled one reads as the lit one. */
-                        ...paintedNiche(u(15), u(2)),
-                        opacity: slot ? 1 : 0.85,
-                      }}
-                    >
-                      {slot ? (
-                        <button
-                          type="button"
-                          data-testid={`loadout-item-${slot.id}`}
-                          data-bag-slot-index={i}
-                          aria-label={t('questExpedition.bag.removeSlot', { item: slot.label })}
-                          title={slot.label}
-                          onClick={() => loadout.onReleaseItem(slot.id)}
-                          style={{ padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', display: 'inline-flex' }}
-                        >
-                          <StashItemTile icon={slot.icon} qty={slot.qty} size={46} iconSize={26} />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          data-testid={`bag-slot-empty-${i}`}
-                          aria-label={t('questExpedition.bag.emptySlot', { index: i + 1 })}
-                          onClick={(e) => loadout.onOpenStash(e.currentTarget)}
-                          style={{ width: '100%', height: '100%', padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                        >
-                          <span aria-hidden style={{ fontFamily: CINZEL, fontSize: fzMin(70), lineHeight: 1, color: C.goldInk, opacity: 1, textShadow: '0 1px 3px rgba(0,0,0,.8)' }}>+</span>
-                        </button>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </BandedRow>
-          </div>
-
-          {/* ---------- journey-strip (no text title) ----------
-           *  New mockup (Director 2026-11-21 «il viaggio è superiore, prendiamo quello», redone after «ancora sbagliato»): ONE pill split by
-           *  slanted cuts into three segments — rounded outer ends, near-black teal with a gold edge, the active one emerald; a small emerald
-           *  diamond centred on the top and bottom edge of every segment, one on each slanted joint and one on each end; the engraved icon sits
-           *  ABOVE the leg name. The days are game data the mockup does not show: they go in a small caption row under the pill. */}
-          <div data-block="journey-strip" style={{ ...wellStyle, marginTop: u(22), padding: `${u(44)} 0 ${u(30)}`, flexShrink: 0 }}>
-            {/* V2 (R-374 rev2): the pill's decorated ends must not touch the well's painted frame — inset 56 u. */}
-            <div style={{ position: 'relative', margin: `0 ${u(56)}` }}>
-              {/* Gemini-generated pill, ORNATE pass (Director 2026-11-22 «il componente viaggi è ancora quello vecchio»):
-               *  `journey-pill.webp` — lit emerald Outbound, two dark recessed segments, slanted cuts with branch flourishes,
-               *  8 emerald gems — keyed, empty: icons and names stay live DOM on top (i18n). */}
-              {/* R-378 rev8 (Director 2026-11-25 «il componente viaggio ha un'ombra dietro che deve sparire»):
-               *  `-keyed` derivative — the Gemini original baked an opaque dark smoke surround (invisible on the
-               *  flat wells, glaring on the rev7 marble); the surround is keyed out via GrabCut (interior dark
-               *  segments, enamel and gold verified intact). Original journey-pill.webp untouched. */}
-              <img data-cassetto-journey-art="" aria-hidden alt="" draggable={false} src={`${ASSET}/journey-pill-keyed.webp`} style={{ display: 'block', width: '100%', height: 'auto' }} />
-              {quest.legs.map((leg, i) => (
-                <div key={i} style={{ position: 'absolute', top: 0, bottom: 0, left: `${JOURNEY_CENTERS[i] ?? 50}%`, transform: `translateX(-50%) translateY(${u(4)})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: u(4), pointerEvents: 'none' }}>
-                  {/* R-378 rev4 (Director 2026-11-24 «le icone devono avere lo stesso colore delle scritte … più grandi»):
-                   *  glyphs regraded onto the label champagne (#f3e193 / lit #fff6cf) — same ink as the text, big again
-                   *  now that the labels shrank; only the lit leg gets a warm lift.
-                   *  Rev5: the leg group drops translateY u(9) («scendi un po' le icone che toccano ancora il
-                   *  frame») so the glyphs clear the pill's top rim, and the labels shrank another ~5%.
-                   *  Rev6: eased to u(4) — u(9) pushed the labels onto the bottom rim — and At-site re-centred
-                   *  at 50.4% (measured between the pill's slanted cut rails). */}
-                  <img aria-hidden alt="" draggable={false} src={`${ASSET}/${LEG_ICONS[i] ?? 'journey-ico-atsite.webp'}`} style={{ width: u(51), height: u(51), objectFit: 'contain', filter: i === ACTIVE_LEG ? 'brightness(1.12) drop-shadow(0 0 6px rgba(255,235,150,.5)) drop-shadow(0 1px 2px rgba(0,0,0,.8))' : 'drop-shadow(0 1px 2px rgba(0,0,0,.8))' }} />
-                  <span style={{ fontFamily: CINZEL, fontSize: fzMin(22), fontWeight: 700, letterSpacing: '0.04em', lineHeight: 1.05, color: i === ACTIVE_LEG ? '#fff6cf' : C.goldInk, textShadow: '0 1px 3px rgba(0,0,0,.9)', whiteSpace: 'nowrap' }}>{leg.label}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', margin: `${u(6)} ${u(56)} 0` }}>
-              {quest.legs.map((leg, i) => (
-                <div key={i} data-testid={`cassetto-leg-days-${i}`} style={{ flex: 1, textAlign: 'center', fontFamily: CINZEL, fontSize: fzMin(24), fontWeight: 600, letterSpacing: '0.06em', color: C.goldInk }}>
-                  {typeof leg.days === 'number' ? t('gameFrame.cassetto.legDays', { count: leg.days }) : leg.days}
-                </div>
-              ))}
-            </div>
+          {/* ---------- journey-strip: ONE thin line (R-421, Director 2026-12-02 «Ricomposto va bene») ----------
+           *  The journey is fixed information, not a choice: it drops its well and the painted pill for a hairline-ruled strip —
+           *  each leg's engraved glyph (R-378 rev3) + its days, emerald joints, «= total» last. The leg name moves to the
+           *  tooltip/accessible name. Supersedes the 2026-11-21 pill strip for /game. */}
+          <div data-block="journey-strip" style={{ marginTop: u(16), padding: `${u(14)} ${u(16)}`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: u(20), borderTop: `1px solid ${C.gold}59`, borderBottom: `1px solid ${C.gold}59` }}>
+            {quest.legs.map((leg, i) => {
+              const days = typeof leg.days === 'number' ? t('gameFrame.cassetto.legDays', { count: leg.days }) : leg.days;
+              return (
+                <React.Fragment key={i}>
+                  {i > 0 && <i aria-hidden data-journey-joint="" style={{ width: u(11), height: u(11), flexShrink: 0, transform: 'rotate(45deg)', background: 'linear-gradient(135deg, #8dffc6, #1f8a5a)', boxShadow: '0 0 5px rgba(63,191,134,.75)' }} />}
+                  <span data-testid={`cassetto-leg-${i}`} title={`${leg.label} — ${days}`} aria-label={`${leg.label}: ${days}`} style={{ display: 'inline-flex', alignItems: 'center', gap: u(10), whiteSpace: 'nowrap' }}>
+                    <img aria-hidden alt="" draggable={false} src={`${ASSET}/${LEG_ICONS[i] ?? 'journey-ico-atsite.webp'}`} style={{ width: u(51), height: u(51), objectFit: 'contain', filter: i === ACTIVE_LEG ? 'brightness(1.12) drop-shadow(0 0 6px rgba(255,235,150,.5)) drop-shadow(0 1px 2px rgba(0,0,0,.8))' : 'drop-shadow(0 1px 2px rgba(0,0,0,.8))' }} />
+                    <span data-testid={`cassetto-leg-days-${i}`} aria-hidden style={{ fontFamily: CINZEL, fontSize: fzMin(26), fontWeight: 700, letterSpacing: '0.04em', color: i === ACTIVE_LEG ? '#fff6cf' : C.goldInk, textShadow: '0 1px 3px rgba(0,0,0,.9)' }}>{days}</span>
+                  </span>
+                </React.Fragment>
+              );
+            })}
             {quest.totalDays != null && (
-              <div data-testid="cassetto-journey-total" style={{ textAlign: 'center', marginTop: u(6) }}>
-                <span style={{ fontFamily: CINZEL, fontSize: fzMin(26), fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.goldInk }}>
-                  {t('gameFrame.cassetto.journeyTotal', { count: quest.totalDays })}
-                </span>
-              </div>
+              <span data-testid="cassetto-journey-total" aria-label={t('gameFrame.cassetto.journeyTotal', { count: quest.totalDays })} style={{ fontFamily: CINZEL, fontSize: fzMin(26), fontWeight: 700, letterSpacing: '0.08em', color: C.title, whiteSpace: 'nowrap', textShadow: '0 1px 3px rgba(0,0,0,.9)' }}>
+                = {t('gameFrame.cassetto.legDays', { count: quest.totalDays })}
+              </span>
             )}
           </div>
 
-          {/* ---------- risk-rewards: TWO wells, NO labels (OB-7 app-5, Director 2026-11-21: «nn voglio le scritte
-           *  risk e reward» — amends the 2026-11-21 «Risk/reward + journey» labels ruling). Each well: big emblem
-           *  left, then a column — the sim's % ON TOP and aligned («% sopra, n sotto, e allinearsi bene»). Risk
-           *  keeps its lit/dimmed skull scale; the chest scale is GONE (R-378, Director 2026-11-24: «elimina i 5
-           *  forzieri speculari ai 5 teschi (i teschi rimangono)»). The reward well carries the CONCRETE
-           *  reward under the % («mostriamo nel reward il reward, sotto la % di vittoria, presentato bene») —
-           *  visible before the commit (Pillar 4), tooltip keeps the detail. NO cost cell (INV-5). ---------- */}
-          <div data-block="risk-rewards" style={{ marginTop: u(22), display: 'flex', gap: u(14), flexShrink: 0 }}>
-            <div data-testid="cassetto-risk-well" data-risk-state={quest.riskPending ?? 'ready'} style={{ ...wellStyle, flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: u(12), padding: `${u(38)} ${u(16)} ${u(28)} ${u(20)}` }}>
-              <img src={`${ASSET}/skull.webp`} alt="" draggable={false} style={{ width: u(128), height: u(128), flexShrink: 0 }} />
+          {/* ---------- risk-rewards: ONE «stake» well (R-421, Director 2026-12-02 «Ricomposto va bene, ma % di morte e % di
+           *  successo devono essere mostrate») ----------
+           *  Risk and reward face each other in a single well — skull left, chest right (mirrored), a gold hairline with an
+           *  emerald gem between them. Both % readouts stay (death % over the skull scale, victory % over the concrete reward);
+           *  before the sim answers they keep the muted dash of 2026-11-20. No labels (OB-7 app-5), no chest scale (R-378). ---------- */}
+          <div data-block="risk-rewards" data-cassetto-stake="" style={{ ...wellStyle, background: wellMarble(60, 55), marginTop: u(16), display: 'flex', alignItems: 'stretch', flexShrink: 0 }}>
+            <div data-testid="cassetto-risk-well" data-risk-state={quest.riskPending ?? 'ready'} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: u(12), padding: `${u(38)} ${u(8)} ${u(28)} ${u(20)}` }}>
+              <img src={`${ASSET}/skull.webp`} alt="" draggable={false} style={{ width: u(116), height: u(116), flexShrink: 0 }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: u(10), alignItems: 'flex-start', minWidth: 0 }}>
                 <BigPct pct={quest.deathPct} tone="danger" testId="cassetto-death-pct" size={48} label={t('questExpedition.forecast.death', { pct: Math.round(quest.deathPct ?? 0) })} />
                 <EmblemLevel src={`${ASSET}/skull.webp`} level={quest.riskPending ? undefined : quest.riskLevel} max={quest.riskLevelMax ?? 4} testId="cassetto-risk-value" dataAttr="data-skull" label={`${t('gameFrame.cassetto.risk', 'Risk')}: ${quest.riskPending === 'computing' ? '…' : quest.riskLabel}`} />
               </div>
             </div>
-            <div data-testid="cassetto-reward-well" style={{ ...wellStyle, flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: u(12), padding: `${u(38)} ${u(16)} ${u(28)} ${u(20)}` }}>
-              <img src={`${ASSET}/chest.webp`} alt="" draggable={false} style={{ width: u(128), height: u(128), flexShrink: 0 }} />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: u(10), alignItems: 'flex-start', minWidth: 0 }}>
-                <BigPct pct={quest.successPct} tone="success" testId="cassetto-success-pct" size={48} label={t('questExpedition.forecast.reward', { pct: Math.round(quest.successPct ?? 0) })} leading={<img src={`${ASSET}/laurel.webp`} alt="" aria-hidden draggable={false} data-laurel="" style={{ width: u(46), height: u(46), flexShrink: 0, opacity: quest.successPct != null ? 1 : 0.4 }} />} />
-                {/* the concrete reward, in gold-rimmed insets under the victory % — readable at a glance, `title` carries the detail */}
-                <div data-testid="cassetto-reward-items" role="group" aria-label={t('gameFrame.cassetto.reward', 'Reward')} style={{ display: 'flex', flexWrap: 'wrap', gap: u(8), marginTop: u(2) }}>
-                  {quest.rewards.map((r) => (
-                    <span key={r.icon} title={`${r.qty} ${r.icon}`} style={{ display: 'inline-flex', alignItems: 'center', gap: u(6), padding: `${u(5)} ${u(11)}`, borderRadius: u(6), border: `1px solid ${C.gold}66`, background: 'rgba(4,40,30,.42)', boxShadow: 'inset 0 1px 0 rgba(255,238,170,.08), 0 1px 3px rgba(0,0,0,.4)', fontFamily: CINZEL, fontSize: fzMin(30), fontWeight: 700, color: C.goldInk, textShadow: '0 1px 2px rgba(0,0,0,.85)', whiteSpace: 'nowrap' }}>
-                      <img src={`/assets/ui/resources/res-${r.icon}-64.webp`} alt="" style={{ width: u(34), height: u(34) }} draggable={false} />
-                      {r.qty}
-                    </span>
-                  ))}
+            <span aria-hidden data-cassetto-stake-divider="" style={{ position: 'relative', flexShrink: 0, width: 1, margin: `${u(44)} 0 ${u(34)}`, background: `linear-gradient(180deg, transparent, ${C.gold}b3, transparent)` }}>
+              <i style={{ position: 'absolute', left: '50%', top: '50%', width: u(14), height: u(14), transform: 'translate(-50%, -50%) rotate(45deg)', background: 'linear-gradient(135deg, #8dffc6, #1f8a5a)', boxShadow: '0 0 6px rgba(63,191,134,.8)' }} />
+            </span>
+            <div data-testid="cassetto-reward-well" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', gap: u(12), padding: `${u(38)} ${u(20)} ${u(28)} ${u(8)}` }}>
+              <img src={`${ASSET}/chest.webp`} alt="" draggable={false} style={{ width: u(116), height: u(116), flexShrink: 0 }} />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: u(10), alignItems: 'flex-end', minWidth: 0 }}>
+                {/* R-421 «Forzieri + oro piccolo»: row 1 = the concrete gold, small, beside the victory %; row 2 = the chest scale
+                 *  (authored tier, lit from the big chest outwards) — the mirror of % over skulls on the risk side. */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: u(12) }}>
+                  {/* the concrete reward, small — readable at a glance, `title` carries the detail */}
+                  <div data-testid="cassetto-reward-items" role="group" aria-label={t('gameFrame.cassetto.reward', 'Reward')} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: u(6) }}>
+                    {quest.rewards.map((r) => (
+                      <span key={r.icon} data-reward-chip="small" title={`${r.qty} ${r.icon}`} style={{ display: 'inline-flex', alignItems: 'center', gap: u(4), padding: `${u(3)} ${u(8)}`, borderRadius: u(5), border: `1px solid ${C.gold}59`, background: 'rgba(4,40,30,.42)', fontFamily: CINZEL, fontSize: fzMin(22), fontWeight: 700, color: C.goldInk, textShadow: '0 1px 2px rgba(0,0,0,.85)', whiteSpace: 'nowrap' }}>
+                        <img src={`/assets/ui/resources/res-${r.icon}-64.webp`} alt="" style={{ width: u(24), height: u(24) }} draggable={false} />
+                        {r.qty}
+                      </span>
+                    ))}
+                  </div>
+                  <BigPct pct={quest.successPct} tone="success" testId="cassetto-success-pct" size={48} label={t('questExpedition.forecast.reward', { pct: Math.round(quest.successPct ?? 0) })} leading={<img src={`${ASSET}/laurel.webp`} alt="" aria-hidden draggable={false} data-laurel="" style={{ width: u(46), height: u(46), flexShrink: 0, opacity: quest.successPct != null ? 1 : 0.4 }} />} />
                 </div>
+                <EmblemLevel src={`${ASSET}/chest.webp`} level={quest.rewardLevel} max={quest.rewardLevelMax ?? 5} size={38} mirrored testId="cassetto-reward-level" dataAttr="data-chest" label={`${t('gameFrame.cassetto.reward', 'Reward')}: ${quest.rewardLevel ?? 0}/${quest.rewardLevelMax ?? 5}`} />
               </div>
             </div>
           </div>

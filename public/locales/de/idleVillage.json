@@ -524,5 +524,22 @@
     "sections": {
       "quote": "Zitat"
     }
+  },
+  "gameFrame": {
+    "stash": {
+      "use": "Use",
+      "useHint": "Same action as clicking the item: pack it into the first free bag slot.",
+      "filterHint": "Show only this kind of goods"
+    },
+    "roster": {
+      "sort": {
+        "directionHint": "Reverse the selected stat ordering"
+      }
+    }
+  },
+  "roster": {
+    "stats": {
+      "staminaShort": "STA"
+    }
   }
 }

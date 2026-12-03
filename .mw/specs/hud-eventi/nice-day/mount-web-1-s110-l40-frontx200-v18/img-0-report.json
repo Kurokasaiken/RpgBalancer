@@ -1,0 +1,107 @@
+{
+ "input": ".mw/specs/hud-eventi/nice-day/web-1/img-0.png",
+ "align": {
+  "resized": false,
+  "registered": false,
+  "padded": false
+ },
+ "fit": {
+  "scale": 0.664,
+  "dx": 572,
+  "dy": 44,
+  "iou": 0.515
+ },
+ "manual": {
+  "scala": 1.1,
+  "dx": -40.0,
+  "dy": 0.0
+ },
+ "matrix": [
+  [
+   0.730400025844574,
+   0.0,
+   496.15521240234375
+  ],
+  [
+   0.0,
+   0.730400025844574,
+   -23.500099182128906
+  ]
+ ],
+ "holesFilledPx": 818,
+ "groundLine": 457.0,
+ "squashY": 1.0,
+ "rampa": 187.0,
+ "righe": "panel",
+ "alfaJson": "/tmp/nice-day-alpha-frontx200-v18.json",
+ "velo": false,
+ "veloForza": 0.0,
+ "alfaSuggerita": {
+  "strumento": "eventi-alfa/v1",
+  "evento": "suggerito-dal-disegno",
+  "pannelloModo": "fronte",
+  "fronte": [
+   [
+    683,
+    238
+   ],
+   [
+    727,
+    270
+   ],
+   [
+    813,
+    297
+   ],
+   [
+    872,
+    347
+   ],
+   [
+    898,
+    397
+   ],
+   [
+    983,
+    415
+   ]
+  ],
+  "fronteLarghezza": 170,
+  "fronteCurva": 1.5,
+  "fronteGrana": 0.15,
+  "fronteVisibilita": 0,
+  "fronteAreaVisibile": 0,
+  "veloForza": 0.62,
+  "veloLarghezza": 230,
+  "veloCurva": 1.2,
+  "altoModo": "sagoma",
+  "altoForza": 1.0,
+  "altoInizioX": 560,
+  "altoFineX": 680,
+  "altoCurva": 1.0,
+  "altoInclinazione": 0.4,
+  "inizioX": 700,
+  "fineX": 922,
+  "curva": 3.0,
+  "righe": "panel",
+  "nota": "suggerimento automatico: fine = dove il contrasto del dipinto arriva al 50% del suo massimo (+70 px)",
+  "contrastoPlateau": 38.2
+ },
+ "pannello": "fronte",
+ "fronteLarghezzaUsata": 170.0,
+ "alto": {
+  "altoModo": "sagoma",
+  "altoForza": 1.0,
+  "altoInizioX": 560.0,
+  "altoFineX": 680.0,
+  "altoCurva": 1.0,
+  "altoInclinazione": 0.4
+ },
+ "massFilledPx": 782,
+ "paintBBox": [
+  660,
+  86,
+  1579,
+  467
+ ]
+}

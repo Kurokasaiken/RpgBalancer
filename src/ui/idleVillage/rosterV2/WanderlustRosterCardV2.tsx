@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { WanderlustStatBar } from '@/ui/wanderlust-surface/layout/WanderlustStatBar';
 import { WanderlustPortrait } from '@/ui/wanderlust-surface/layout/WanderlustPortrait';
 import { C1Medallion } from '@/ui/idleVillage/components/C1Medallion';
-import { EngravedIcon } from '@/ui/idleVillage/components/gameFrame/engravedIcons';
+import { EngravedIcon, type EngravedIconId } from '@/ui/idleVillage/components/gameFrame/engravedIcons';
+import { HudTooltip } from '@/ui/idleVillage/components/gameFrame/HudTooltip';
 import type { ResidentCompatibilityState } from '../components/ResidentRosterTypes';
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -47,6 +48,8 @@ export interface WanderlustRosterCardV2Props {
   statusKind?: RosterStatusKind;
   /** R-183: quest XP accumulated by the resident — surfaced in the name tooltip. */
   xp?: number;
+  /** R-423: compact meta line reserves the level seat (HeroLevelDecor draws on it). Default true. */
+  hasLevel?: boolean;
 }
 
 export type RosterStatusKind = 'active' | 'injured' | 'dead' | 'exhausted' | 'away' | 'assigned';
@@ -60,7 +63,21 @@ const STATUS_TONE: Record<RosterStatusKind, string> = {
   assigned: 'var(--skin-event-warning, #e3b04b)',
 };
 
+/* R-416 (Director 2026-12-02): on compact rows the state is an engraved icon
+ *  beside the medallion, not a caps word. `active` says nothing. */
+const STATUS_ICON: Record<Exclude<RosterStatusKind, 'active'>, EngravedIconId> = {
+  injured: 'status-wound',
+  dead: 'status-fallen',
+  exhausted: 'ico-cycle',
+  away: 'ico-compass',
+  assigned: 'cmd-lock',
+};
+
 // V9 skin-aware color tokens (base layout primitives)
+/** R-419: value column wide enough for «280/280» in the 12px game serif, so the
+ *  two stacked tracks keep identical lengths whatever the digits. */
+const ROSTER_STAT_VALUE_W = 52;
+
 const COLOR = {
   gold: 'var(--skin-icon-color, #d8b13e)',
   goldBright: 'var(--skin-title-color, #f0cf6a)',
@@ -105,6 +122,7 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
   compact = false,
   statusKind,
   xp,
+  hasLevel = true,
 }) => {
   const { t } = useTranslation('idleVillage');
   const [isHovered, setIsHovered] = useState(false);
@@ -393,17 +411,19 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
           border: isHovered
             ? '1px solid color-mix(in srgb, var(--skin-title-color) 58%, transparent)'
             : '1px solid color-mix(in srgb, var(--skin-title-color) 24%, transparent)',
+          /* R-416 plate: a top-lit lacquer sheen over the enamel bed gives the
+           *  row volume instead of a flat box. */
           background: isHovered
-            ? 'var(--skin-roster-compact-row-bg-hover, color-mix(in srgb, var(--skin-hud-enamel-deep) 82%, transparent))'
-            : 'var(--skin-roster-compact-row-bg, color-mix(in srgb, var(--skin-hud-enamel-deep) 78%, transparent))',
+            ? 'var(--skin-roster-compact-row-sheen), var(--skin-roster-compact-row-bg-hover, color-mix(in srgb, var(--skin-hud-enamel-deep) 82%, transparent))'
+            : 'var(--skin-roster-compact-row-sheen), var(--skin-roster-compact-row-bg, color-mix(in srgb, var(--skin-hud-enamel-deep) 78%, transparent))',
           /* Alcova (Director 2026-12-02): each row sits in a shallow carved socket —
            *  dark inner cut on top, faint champagne counter-light below. Hover is an
            *  ENGRAVED frame, not a lifted card: the gold hairline brightens, a thin
            *  champagne inner line lights up and a whisper of outer glow — all inside
            *  the same 1px footprint, zero layout shift. */
           boxShadow: isHovered
-            ? 'inset 0 2px 5px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(240,207,106,0.10), inset 0 0 0 1px rgba(240,207,106,0.16), 0 0 7px rgba(223,184,87,0.16)'
-            : 'inset 0 2px 5px rgba(0,0,0,0.42), inset 0 -1px 0 rgba(240,207,106,0.07)',
+            ? 'var(--skin-roster-compact-row-shadow-hover)'
+            : 'var(--skin-roster-compact-row-shadow)',
           transition: 'background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease',
         }}
         onClick={handleClick}
@@ -421,22 +441,43 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
         data-compatibility={compatibilityState}
         data-density="compact"
       >
-        {/* Dense row (Director 2026-11-20): small plain portrait, no medallion — the lit level ring is the only frame. */}
-        <span data-wanderlust-portrait style={{ gridRow: '1 / span 2', display: 'inline-block', width: 'var(--skin-roster-compact-row-portrait-size)', height: 'var(--skin-roster-compact-row-portrait-size)', flexShrink: 0 }}>
+        {/* R-416 medallion: every hero gets the gold bezel (a carved ring with
+         *  an inner shadow), with or without a level — the level shield and the
+         *  lit ring are drawn on top by HeroLevelDecor. */}
+        <span
+          data-wanderlust-portrait
+          data-roster-medallion=""
+          style={{
+            gridRow: '1 / span 2',
+            position: 'relative',
+            display: 'inline-block',
+            width: 'var(--skin-roster-compact-row-portrait-size)',
+            height: 'var(--skin-roster-compact-row-portrait-size)',
+            flexShrink: 0,
+            borderRadius: '50%',
+            padding: 'var(--skin-roster-medallion-bezel)',
+            boxSizing: 'border-box',
+            background: 'var(--skin-roster-medallion-ring)',
+            boxShadow: 'var(--skin-roster-medallion-shadow)',
+          }}
+        >
           {portraitUrl ? (
-            <img src={portraitUrl} alt="" draggable={false} style={{ width: 'var(--skin-roster-compact-row-portrait-size)', height: 'var(--skin-roster-compact-row-portrait-size)', borderRadius: '50%', objectFit: 'cover', display: 'block', pointerEvents: 'none' }} />
+            <img src={portraitUrl} alt="" draggable={false} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', display: 'block', pointerEvents: 'none', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.6)' }} />
           ) : (
             <C1Medallion portraitUrl={portraitUrl} sizePx={28} isDragging={isDragging} />
           )}
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--skin-hud-inline-gap)', minWidth: 0, gridRow: '1 / span 2' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, flex: '1 1 auto' }}>
+          {/* R-423 (Director 2026-12-03, amends R-416): identity column — the name
+           *  on top, a meta line underneath with the level seat (HeroLevelDecor
+           *  draws the shield over it) and the state icons. */}
+          <div data-roster-identity="" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 'var(--skin-roster-compact-meta-row-gap)', flex: '1 1 auto', minWidth: 0 }}>
           <span
             data-roster-name
             title={nameTitle}
             style={{
               fontFamily: FONT.display,
-              fontSize: 'var(--skin-hud-name-size)',
+              fontSize: 'var(--skin-roster-compact-name-size, var(--skin-hud-name-size))',
               fontWeight: 'var(--skin-hud-name-weight)',
               letterSpacing: 'var(--skin-hud-name-tracking)',
               color: COLOR.parchment,
@@ -445,15 +486,31 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               lineHeight: 'var(--skin-roster-compact-row-name-line-height)',
-              /* The name is who: when the row narrows the status gives way first and the
-               * name keeps at least a few letters (R-234: at 1280 only «ASSIGNED» was left). */
-              flex: '0 1 auto',
+              flex: '1 1 auto',
               minWidth: '6ch',
             }}
           >
             {label}
           </span>
-          {statusText && (
+          <div data-roster-meta="" style={{ display: 'flex', alignItems: 'center', gap: 'var(--skin-roster-compact-meta-icon-gap)', minHeight: 'var(--skin-roster-compact-meta-height)', minWidth: 0 }}>
+          {hasLevel && <span data-roster-level-seat="" aria-hidden style={{ width: 'var(--skin-roster-compact-level-seat)', height: 'var(--skin-roster-compact-meta-height)', flexShrink: 0 }} />}
+          {([statusKind].filter((k): k is Exclude<RosterStatusKind, 'active'> => !!k && k !== 'active')).map((kind) => (
+            /* Bare engraved state icon, tinted by its tone — no enamel disc
+             *  behind the glyph (HUD rule 6b); HudTooltip explains it. */
+            <HudTooltip key={kind} label={t(`roster.status.${kind}`)} side="right">
+              <span
+                data-roster-status-icon={kind}
+                role="img"
+                aria-label={t(`roster.status.${kind}`)}
+                tabIndex={0}
+                style={{ display: 'inline-flex', lineHeight: 0, color: STATUS_TONE[kind], filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.85))' }}
+              >
+                <EngravedIcon id={STATUS_ICON[kind]} size={12} aria-hidden />
+              </span>
+            </HudTooltip>
+          ))}
+          {!statusKind && statusText && (
+            /* Legacy subtitle path (no statusKind): keep the caps word. */
             <span
               style={{
                 fontFamily: FONT.display,
@@ -473,22 +530,36 @@ const WanderlustRosterCardV2 = memo<WanderlustRosterCardV2Props>(({
             </span>
           )}
           </div>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 3, flex: '0 0 52%', minWidth: 0, lineHeight: 'var(--skin-roster-compact-row-stat-line-height)' }}>
-          <div title={`${t('roster.stats.hp')} ${hp}/${maxHp}`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-            {/* Reference grammar: engraved heart for HP, dot for stamina —
-             *  icon tinted by the bar's own token, never a label. */}
-            <EngravedIcon id="ico-salve" size={9} aria-hidden style={{ color: COLOR.hp, flexShrink: 0 }} />
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <WanderlustStatBar label="HP" value={hp} maxValue={maxHp} variant="hp" size="xs" hideLabel />
-            </span>
           </div>
-          <div title={`${t('roster.stats.stamina')} ${100 - fatigue}/100`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-            <EngravedIcon id="ico-dot" size={8} aria-hidden style={{ color: COLOR.stamina, flexShrink: 0 }} />
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <WanderlustStatBar label="Stamina" value={100 - fatigue} maxValue={100} variant="stamina" size="xs" hideLabel />
-            </span>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 'var(--skin-roster-compact-bar-stack-gap)', flex: '0 0 52%', minWidth: 0, lineHeight: 'var(--skin-roster-compact-row-stat-line-height)' }}>
+            <div title={`${t('roster.stats.hp')} ${hp}/${maxHp}`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+              {/* Reference grammar: engraved heart for HP, dot for stamina —
+               *  icon tinted by the bar's own token, never a label. */}
+              <EngravedIcon id="ico-salve" size={9} aria-hidden style={{ color: COLOR.hp, flexShrink: 0 }} />
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <WanderlustStatBar label="HP" value={hp} maxValue={maxHp} variant="hp" size="sm" hideLabel toneByFill valueMinWidth={ROSTER_STAT_VALUE_W} valueTone="muted" valueFontSize="var(--skin-roster-compact-stat-value-size)" valueFontFamily="var(--skin-roster-compact-stat-value-font)" />
+              </span>
+            </div>
+            <div title={`${t('roster.stats.stamina')} ${100 - fatigue}/100`} style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+              {/* R-423: stamina no longer wears the frame brass — roster tokens
+               *  re-point the stat bar's stamina variables for this row only. */}
+              <EngravedIcon id="ico-bolt" size={9} aria-hidden data-stat-icon="stamina" style={{ color: 'var(--skin-roster-stamina-icon)', flexShrink: 0 }} />
+              <span
+                data-roster-stamina-bar=""
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  ['--skin-statbar-stamina-start' as string]: 'var(--skin-roster-stamina-start)',
+                  ['--skin-statbar-stamina-end' as string]: 'var(--skin-roster-stamina-end)',
+                  ['--skin-statbar-stamina-glow' as string]: 'var(--skin-roster-stamina-glow)',
+                  /* /game renders the materic bar: its stamina recipe reads --mat-stamina-fill. */
+                  ['--mat-stamina-fill' as string]: 'var(--skin-roster-stamina-fill)',
+                } as CSSProperties}
+              >
+                <WanderlustStatBar label="Stamina" value={100 - fatigue} maxValue={100} variant="stamina" size="sm" hideLabel valueMinWidth={ROSTER_STAT_VALUE_W} valueTone="muted" valueFontSize="var(--skin-roster-compact-stat-value-size)" valueFontFamily="var(--skin-roster-compact-stat-value-font)" />
+              </span>
+            </div>
           </div>
-        </div>
         </div>
       </div>
     );

@@ -10,6 +10,7 @@
  *   none  — nothing to say (the tab disappears)
  */
 import type { HudEvent } from './HudEventLedger';
+import { EVENTS_BAR_CONFIG, type EventsBarConfig } from '@/balancing/config/idleVillage/eventsBarConfig';
 
 export type NextEventState = 'alarm' | 'quiet' | 'none';
 export interface NextEventModel { state: NextEventState; event?: HudEvent }
@@ -25,4 +26,47 @@ export function nextEventModel(events: readonly HudEvent[]): NextEventModel {
   if (!event) return { state: 'none' };
   const alarm = event.typeId === 'threat' && event.daysLeft <= NEXT_EVENT_THREAT_ALARM_DAYS;
   return { state: alarm ? 'alarm' : 'quiet', event };
+}
+
+type HeroShowcaseConfig = EventsBarConfig['heroBar']['showcase'];
+
+/**
+ * Explicit hero/mock preview ids requested through `?eventsPreview=`.
+ * PLAN-143: `/game` is quiet by default; Castle Siege and the other mock rows
+ * appear only when their ids are explicitly listed (comma-separated). `0` or
+ * an empty/absent query means no showcase row.
+ */
+export function heroEventPreviewIds(eventsPreviewQuery: string | null): string[] {
+  if (!eventsPreviewQuery || eventsPreviewQuery === '0') return [];
+  return eventsPreviewQuery
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean);
+}
+
+/** Whether the configured Castle Siege showcase is explicitly part of the preview feed. */
+export function heroEventShowcaseEnabled(
+  eventsPreviewQuery: string | null,
+  showcase: HeroShowcaseConfig = EVENTS_BAR_CONFIG.heroBar.showcase,
+): boolean {
+  return showcase.enabled && heroEventPreviewIds(eventsPreviewQuery).includes(showcase.eventId);
+}
+
+/**
+ * Builds the configured hero showcase row for the HUD ledger. The title is
+ * still live i18n text owned by the caller; the event identity, type,
+ * countdown and map anchor stay config-first.
+ */
+export function heroEventShowcaseEvent(
+  title: string,
+  showcase: HeroShowcaseConfig = EVENTS_BAR_CONFIG.heroBar.showcase,
+): HudEvent | null {
+  if (!showcase.enabled) return null;
+  return {
+    id: showcase.eventId,
+    typeId: showcase.typeId,
+    title,
+    daysLeft: showcase.daysLeft,
+    at: { ...showcase.at },
+  };
 }

@@ -19,14 +19,25 @@ invariants:
       ritratto (PLAN-067 T-A6)
     test_refs:
       - tests/unit/idleVillage/heroLevelDecor.nameClear.test.tsx
+  - id: R-423-compact-level-seat
+    source: director-spec
+    source_ref: R-423
+    statement: >-
+      R-423 (Director 2026-12-03, emenda R-416): se la riga compact riserva il posto del livello
+      (`data-roster-level-seat` nella riga meta sotto il nome) lo scudo si posa sul posto,
+      allineato a sinistra (left = seat.left, top = seat.top, nessuna traslazione), e non
+      attraversa piu' la ghiera del medaglione. Senza posto vale R-353-compact-badge-corner.
+    test_refs:
+      - tests/unit/idleVillage/r423RosterMetaLine.test.tsx
   - id: R-353-compact-badge-corner
     source: plan
     source_ref: R-353
     statement: >-
-      R-353 mockup row: in densità `compact` il badge di livello si ancora sul bordo bottom-LEFT del
-      medaglione (right edge = portrait.left + 10, top = portrait.bottom − 14, sagoma shield
-      clip-path) — mai vicino al nome; fuori densità compact vale il contratto top-right
-      (R-234-level-badge-clear-of-name).
+      R-416 (Director 2026-12-02, emenda R-353): in densità `compact` lo scudetto di livello pende
+      dal medaglione — centrato sotto il ritratto (left = centro portrait, translateX(-50%)) e
+      risale di 10px sul bordo inferiore (top = portrait.bottom − 10) così resta dentro la riga da
+      40px; sagoma shield via border-radius, `data-hero-level-shield`. Mai sotto il nome né a fine
+      riga; fuori densità compact vale il contratto top-right (R-234-level-badge-clear-of-name).
     test_refs:
       - tests/unit/idleVillage/r353RosterRow.test.tsx
   - id: R-234-levelup-rises

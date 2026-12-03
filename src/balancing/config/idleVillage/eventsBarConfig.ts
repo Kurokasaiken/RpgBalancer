@@ -46,8 +46,22 @@ const eventsBarConfigSchema = z
         imageLeftPx: z.number(),
         imageTopPx: z.number(),
         imageWidthPx: z.number().positive(),
+        /** Global rightward shift applied only to the painting layer, quiet states included,
+         *  so every scene keeps the Castle Siege canonical placement (Director 2026-12-03).
+         *  Never compensate a bad mount with per-art shifts: fix scale/dx/dy or alpha in the asset. */
+        paintingShiftXPx: z.number().nonnegative(),
         /** live text box (css px, relative to the slot). */
         text: z
+          .object({
+            xPx: z.number().nonnegative(),
+            yPx: z.number().nonnegative(),
+            wPx: z.number().positive(),
+            hPx: z.number().positive(),
+          })
+          .strict(),
+        /** quiet-state live text box. Same x/y anchor as the hero text, slightly wider only
+         *  because there is no compact countdown; the copy stays caption/gold/centred. */
+        quietText: z
           .object({
             xPx: z.number().nonnegative(),
             yPx: z.number().nonnegative(),
@@ -60,6 +74,19 @@ const eventsBarConfigSchema = z
           z.string(),
           z.object({ body: z.string().min(1), velo: z.string().min(1), painting: z.string().min(1) }).strict(),
         ),
+        /** Visual showcase available through the explicit `/game?eventsPreview=` seam while
+         *  the real event emitter is pending (PLAN-143/R-415). This is feed configuration,
+         *  not gameplay state; `/game` without the query stays quiet. */
+        showcase: z
+          .object({
+            enabled: z.boolean(),
+            eventId: z.string().min(1),
+            typeId: z.string().min(1),
+            titleKey: z.string().min(1),
+            daysLeft: z.number().nonnegative(),
+            at: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).strict(),
+          })
+          .strict(),
       })
       .strict(),
     /** Live-reading spacing inside the shared Time-shell content well. */
@@ -129,13 +156,28 @@ const RAW_EVENTS_BAR_CONFIG: EventsBarConfig = {
     imageLeftPx: 419.5 - ((1584 - 300) * 419.5) / 1584,
     imageTopPx: 12.2 - ((246 - 100) * 419.5) / 1584,
     imageWidthPx: ((1584 - 300) * 419.5) / 1584,
+    paintingShiftXPx: 60,
     text: { xPx: 125, yPx: 24, wPx: 138, hPx: 24 },
+    quietText: { xPx: 125, yPx: 24, wPx: 180, hPx: 24 },
     arts: {
       'castle-siege': {
         body: '/assets/ui/hud-real/events/hero/castle-siege-body.webp',
         velo: '/assets/ui/hud-real/events/hero/castle-siege-velo.webp',
         painting: '/assets/ui/hud-real/events/hero/castle-siege-painting.webp',
       },
+      'nice-day': {
+        body: '/assets/ui/hud-real/events/hero/nice-day-body.webp',
+        velo: '/assets/ui/hud-real/events/hero/nice-day-velo.webp',
+        painting: '/assets/ui/hud-real/events/hero/nice-day-painting.webp',
+      },
+    },
+    showcase: {
+      enabled: true,
+      eventId: 'castle-siege',
+      typeId: 'threat',
+      titleKey: 'gameFrame.events.fixtures.castleSiege',
+      daysLeft: 5,
+      at: { x: 0.5, y: 0.5 },
     },
   },
   content: {

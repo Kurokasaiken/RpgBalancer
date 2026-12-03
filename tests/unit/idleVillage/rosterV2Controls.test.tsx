@@ -13,7 +13,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DndContext } from '@dnd-kit/core';
 import { DragProvider } from '@/ui/idleVillage/components/DragContext';
@@ -236,6 +236,24 @@ describe('DragTestContainerV2 header controls', () => {
     expect(container.querySelector('[data-testid="roster-stat-sort-direction"]')?.getAttribute('data-ctl')).toBe('round');
   });
 
+  // INV:drag-test-container-v2.INV-9 — filter/sort explain themselves via HudTooltip, never native title.
+  it('header filter/sort controls use HUD tooltip grammar instead of native title hints (R-417)', async () => {
+    const { container } = render(
+      <DragTestContainerV2 residents={RESIDENTS} useWanderlustSkin density="compact" />,
+      { wrapper: WRAPPER },
+    );
+    const filterSelect = container.querySelector('[data-testid="roster-filter-select"]') as HTMLSelectElement;
+    const sortSelect = container.querySelector('[data-testid="roster-stat-sort-select"]') as HTMLSelectElement;
+    const filterPill = filterSelect.closest('label');
+    const sortPill = sortSelect.closest('label');
+    expect(filterPill).not.toHaveAttribute('title');
+    expect(sortPill).not.toHaveAttribute('title');
+    fireEvent.focus(filterSelect);
+    await waitFor(() => expect(filterPill).toHaveAttribute('aria-describedby'));
+    fireEvent.focus(sortSelect);
+    await waitFor(() => expect(sortPill).toHaveAttribute('aria-describedby'));
+  });
+
   // INV:drag-test-container-v2.INV-4 — R-412 replaces the slice-kit plaque with
   // the actual painted Stash-frame construction. The painting is the shell; the
   // roster content lives in asset-measured DOM zones over it.
@@ -248,7 +266,7 @@ describe('DragTestContainerV2 header controls', () => {
     const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
     expect(shell).not.toBeNull();
     expect(shell.style.aspectRatio).toBe('1146 / 831');
-    expect(shell.querySelector('img[src*="stash-frame-roster-nocorners.webp"]')).not.toBeNull();
+    expect(shell.querySelector('img[src*="stash-frame-roster-emblem.webp"]')).not.toBeNull();
     expect(container.querySelector('[data-frame-manifest="stash-painted-frame"]')).toBeNull();
     const close = shell.querySelector('[data-panel-close]') as HTMLElement;
     expect(close).not.toBeNull();
@@ -261,10 +279,11 @@ describe('DragTestContainerV2 header controls', () => {
     expect(title.style.height).toBe('10.5%');
 
     const rows = container.querySelector('[data-testid="roster-stash-rows"]') as HTMLElement;
-    expect(Number.parseFloat(rows.style.left)).toBeCloseTo(3.927, 3);
-    expect(Number.parseFloat(rows.style.top)).toBeCloseTo(15.644, 3);
-    expect(Number.parseFloat(rows.style.width)).toBeCloseTo(92.147, 3);
-    expect(Number.parseFloat(rows.style.height)).toBeCloseTo(79.422, 3);
+    // R-416: rows sit inside the re-seated painted basin (asset x 58..1090, y 130..784).
+    expect(Number.parseFloat(rows.style.left)).toBeCloseTo((58 / 1146) * 100, 3);
+    expect(Number.parseFloat(rows.style.top)).toBeCloseTo((130 / 831) * 100, 3);
+    expect(Number.parseFloat(rows.style.width)).toBeCloseTo((1032 / 1146) * 100, 3);
+    expect(Number.parseFloat(rows.style.height)).toBeCloseTo((654 / 831) * 100, 3);
   });
 
   // INV:drag-test-container-v2.INV-5 — the painted rows zone owns the vertical
@@ -328,7 +347,7 @@ describe('DragTestContainerV2 header controls', () => {
     );
     const shell = container.querySelector('[data-testid="roster-stash-panel"]') as HTMLElement;
     expect(shell.style.aspectRatio).toBe('1146 / 831');
-    expect(shell.querySelector('img[src*="stash-frame-roster-nocorners.webp"]')).not.toBeNull();
+    expect(shell.querySelector('img[src*="stash-frame-roster-emblem.webp"]')).not.toBeNull();
   });
 
   // INV:roster-stash-panel.INV-2 — title, controls, rows and close are live

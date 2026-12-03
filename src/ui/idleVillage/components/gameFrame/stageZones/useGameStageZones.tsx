@@ -449,6 +449,20 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
   const drag = useStagePanelDragClaim(panelId, frameRef, res);
 
   const expanded = res.presentationEffective === 'expanded' && !!res.rect;
+  const minimizeCfg = DEFAULT_GAME_FRAME_CONFIG.stageZones.minimizeControl;
+  /* Seat of the panel's own close control (viewport px), measured only when
+   *  the minimize control is enabled — no close, no minimize. */
+  const [closeSeat, setCloseSeat] = useState<{ left: number; top: number; size: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!minimizeCfg.enabled || !expanded) return;
+    const close = frameRef.current?.querySelector<HTMLElement>('[data-panel-close]');
+    if (!close) {
+      setCloseSeat(null);
+      return;
+    }
+    const r = close.getBoundingClientRect();
+    setCloseSeat({ left: r.left, top: r.top, size: r.height });
+  }, [minimizeCfg.enabled, expanded, res.rect]);
   const baseZ = zIndex ?? DEFAULT_GAME_FRAME_CONFIG.zLayers.panels;
   const frameStyle: CSSProperties = {
     position: 'fixed',
@@ -479,12 +493,11 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
       onPointerDownCapture={drag.onPointerDownCapture}
       onDoubleClickCapture={drag.onDoubleClickCapture}
     >
-      {expanded && res.rect && (
-        /* Free-windows minimize (R-413, Director ruling 2026-12-01 «tieni
-         *  minimizza libero»): collapses the window to a floating tab at its
-         *  own position. Rendered `position: fixed` off the rect so it works
-         *  for self-positioned children too (`positioned={false}`); being a
-         *  <button> it never starts a drag (DRAG_EXCLUDE_SELECTOR). */
+      {expanded && res.rect && minimizeCfg.enabled && closeSeat && (
+        /* Free-windows minimize (R-413). R-416: off by default
+         *  (`stageZones.minimizeControl.enabled`); when on it seats beside the
+         *  panel's own close control (measured), never on the painted frame.
+         *  Being a <button> it never starts a drag (DRAG_EXCLUDE_SELECTOR). */
         <button
           type="button"
           data-stage-minimize={panelId}
@@ -496,11 +509,11 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
           }}
           style={{
             position: 'fixed',
-            left: res.rect.x + 6,
-            top: res.rect.y + 6,
+            left: closeSeat.left - minimizeCfg.gapPx - closeSeat.size,
+            top: closeSeat.top,
             zIndex: 2,
-            width: 20,
-            height: 20,
+            width: closeSeat.size,
+            height: closeSeat.size,
             display: 'grid',
             placeItems: 'center',
             padding: 0,
@@ -509,7 +522,6 @@ export function StagePanelFrame({ panelId, positioned = true, style, className, 
             background: 'var(--skin-surface-bg)',
             border: '1px solid var(--skin-hud-row-filet)',
             borderRadius: '50%',
-            opacity: 0.75,
           }}
         >
           <EngravedIcon id="cmd-minimize" size={12} />

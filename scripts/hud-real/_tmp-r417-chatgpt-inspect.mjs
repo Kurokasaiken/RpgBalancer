@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.connectOverCDP('http://localhost:9222');
+const ctx = b.contexts()[0];
+const pages = ctx.pages().filter(pg => pg.url().includes('chatgpt.com'));
+console.log('chatgpt tabs:', pages.length);
+for (const pg of pages) console.log(' -', pg.url().slice(0, 70), '|', (await pg.title()).slice(0, 40));
+const p = pages[0];
+await p.screenshot({ path: '/tmp/chatgpt-state.png' });
+console.log('screenshot saved');
+process.exit(0);

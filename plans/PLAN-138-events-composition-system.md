@@ -89,10 +89,12 @@ letto dal golden; alfa del dipinto con lo stesso fronte; la parte alta si vede a
 Gemini ha **libertà** su cosa e come dipingere (prompt `base.txt` riscritto, profilo `eventi-sagoma`). Le rampe
 orizzontali descritte sopra sono **superate** (restano come `--pannello rampa`). Componente: `HudRealEventsBar` +
 `EVENTS_BAR_CONFIG.heroBar` (tre livelli + testo vivo); Castle Siege montato (`public/assets/ui/hud-real/events/hero/`),
-visibile con il seam DEV `?eventsPreview=castle-siege`. Verifiche: 7 test nuovi + 29 `r339TopChrome` verdi, witness
+inizialmente visibile con il seam DEV `?eventsPreview=castle-siege`. Verifiche: 7 test nuovi + 29 `r339TopChrome` verdi, witness
 headless 1440×900 DPR 1 e 2 e 2000×1024, `errors: []`, slot 419.5×68.35 invariato (`test-results/plan138-hero-mount/`).
-**Aperto:** fumo tagliato in alto dallo schermo; evento di gioco che emetta l'arte; gemma per famiglia; prova con un dipinto
-Gemini nato dal prompt a libertà; contratto `game-top-chrome` INV-15.
+R-414 (2026-12-03): il Director ha chiesto il montaggio su `/game`; la riga Castle Siege diventa showcase config-first
+montato di default anche fuori DEV, con `?eventsPreview=0` opt-out diagnostico e INV-15 permanentato.
+**Aperto:** fumo tagliato in alto dallo schermo; evento di gioco reale che emetta la famiglia hero; gemma per famiglia; prova con un dipinto
+Gemini nato dal prompt a libertà.
 
 > **r020 (2026-11-28): la modalità produttiva diventa «ospiti della cornice».**
 > Leggere prima la §0; dove r019 e r020 divergono vale r020.

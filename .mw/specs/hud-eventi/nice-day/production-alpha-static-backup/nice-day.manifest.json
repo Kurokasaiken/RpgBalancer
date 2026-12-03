@@ -1,0 +1,48 @@
+{
+ "event": "nice-day",
+ "canvas": [
+  1584,
+  672
+ ],
+ "crop": [
+  300,
+  100,
+  1584,
+  470
+ ],
+ "layers": {
+  "body": {
+   "file": "nice-day-body.webp",
+   "bytes": 17432,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "9cc5fb5b411df713719577f659d7b27b27ed1db0f6787301d19a55a43b162f84",
+   "source": ".mw/specs/hud-eventi/sagoma/body-montato-nudo.png",
+   "sourceSha256": "a30af43c66c50dade5ac5ae6ffa273505186958edc40470e5463dec438ba4b20"
+  },
+  "velo": {
+   "file": "nice-day-velo.webp",
+   "bytes": 5348,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "31e314043c3e23c70fb37897420a3c4d86371444b1f45dbf00d2381ba4be8a97",
+   "source": "img-0-velo.png",
+   "sourceSha256": "05d450c1a0e0b2ed83aa837adea98d11797ec4366f00776b1aa5ecca5f1149a1"
+  },
+  "painting": {
+   "file": "nice-day-painting.webp",
+   "bytes": 102422,
+   "size": [
+    1284,
+    370
+   ],
+   "sha256": "06c44961d1a57df3bce225542eb61d588c20dc996333eae3f07dc9f2d120b5b6",
+   "source": "img-0-livello.png",
+   "sourceSha256": "07b17d3fe07307dd70c9d3c3ce1f2201976e5682f2445fcf3652d360fa809c2f"
+  }
+ }
+}

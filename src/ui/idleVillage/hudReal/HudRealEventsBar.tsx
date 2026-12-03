@@ -16,6 +16,7 @@ import {
   type GameFrameEventTypeConfig,
 } from '@/balancing/config/idleVillage/gameFrameConfig';
 import { EVENTS_BAR_CONFIG, type EventsBarConfig } from '@/balancing/config/idleVillage/eventsBarConfig';
+import { HERO_EVENT_MOCKS_CONFIG } from '@/balancing/config/idleVillage/heroEventMocksConfig';
 import { HUD_TYPE, hudPx } from './hudType';
 import { HudGlyph } from '@/ui/idleVillage/components/gameFrame/hudIcons';
 import type { HudEvent } from '@/ui/idleVillage/components/gameFrame/HudEventLedger';
@@ -117,10 +118,18 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
   /* PLAN-138 r021 hero bar: an event with registered art is three stacked layers (baptized body,
    *  black "D" veil, painting with its own alpha) cut from one canvas, with the live title and
    *  countdown on top. The slot is the empty-battle slot, the layers overflow it. */
-  const heroArt = selected && BAR.heroBar.enabled ? BAR.heroBar.arts[selected.id] : undefined;
-  if (selected && heroArt) {
+  const selectedHeroArt = selected && BAR.heroBar.enabled ? BAR.heroBar.arts[selected.artId ?? selected.id] : undefined;
+  const quietArtId = HERO_EVENT_MOCKS_CONFIG.quiet.artId;
+  const quietHeroArt = !selected && BAR.heroBar.enabled ? BAR.heroBar.arts[quietArtId] : undefined;
+  const heroRender = selected && selectedHeroArt
+    ? { art: selectedHeroArt, heroId: selected.id, quiet: false }
+    : !selected && quietHeroArt
+      ? { art: quietHeroArt, heroId: quietArtId, quiet: true }
+      : undefined;
+  if (heroRender) {
     const hero = BAR.heroBar;
     const slot = BAR.emptyBattle;
+    const heroArt = heroRender.art;
     const layerStyle: React.CSSProperties = {
       position: 'absolute',
       left: hero.imageLeftPx,
@@ -134,9 +143,10 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
       <button
         type="button"
         data-hudreal-events-bar=""
-        data-events-hero={selected.id}
-        data-event-id={selected.id}
-        data-event-type={selected.typeId}
+        data-events-hero={heroRender.heroId}
+        {...(heroRender.quiet ? { 'data-events-empty-hero': heroRender.heroId } : {})}
+        data-event-id={selected?.id ?? 'none'}
+        data-event-type={selected?.typeId ?? 'none'}
         data-gem-tone={tone}
         data-events-count={events.length}
         aria-label={ariaLabel}
@@ -161,14 +171,20 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
 `}</style>
         <img src={heroArt.body} alt="" draggable={false} data-events-hero-layer="body" style={layerStyle} />
         <img src={heroArt.velo} alt="" draggable={false} data-events-hero-layer="velo" style={layerStyle} />
-        <img src={heroArt.painting} alt="" draggable={false} data-events-hero-layer="painting" style={layerStyle} />
+        <img
+          src={heroArt.painting}
+          alt=""
+          draggable={false}
+          data-events-hero-layer="painting"
+          style={{ ...layerStyle, transform: `translateX(${hero.paintingShiftXPx}px)` }}
+        />
         <span
           style={{
             position: 'absolute',
-            left: hero.text.xPx,
-            top: hero.text.yPx,
-            width: hero.text.wPx,
-            height: hero.text.hPx,
+            left: heroRender.quiet ? hero.quietText.xPx : hero.text.xPx,
+            top: heroRender.quiet ? hero.quietText.yPx : hero.text.yPx,
+            width: heroRender.quiet ? hero.quietText.wPx : hero.text.wPx,
+            height: heroRender.quiet ? hero.quietText.hPx : hero.text.hPx,
             display: 'flex',
             alignItems: 'center',
             columnGap: BAR.content.horizontalGapPx,
@@ -185,34 +201,38 @@ export const HudRealEventsBar: React.FC<HudRealEventsBarProps> = ({
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
               fontFamily: BAR.fonts.title,
-              fontSize: hudPx(HUD_TYPE.body),
+              fontSize: hudPx(heroRender.quiet ? HUD_TYPE.caption : HUD_TYPE.body),
               fontWeight: BAR.content.titleWeight,
               letterSpacing: BAR.content.titleTrackingPx,
-              color: BAR.colors.text,
+              color: heroRender.quiet ? BAR.colors.gold : BAR.colors.text,
             }}
           >
-            {title}
+            {heroRender.quiet ? countdown : title}
           </span>
-          <span
-            data-events-bar-type=""
-            style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}
-          >
-            {typeLabel}
-          </span>
-          <span
-            data-events-bar-countdown=""
-            style={{
-              flex: '0 0 auto',
-              fontFamily: BAR.fonts.body,
-              fontSize: hudPx(HUD_TYPE.body),
-              fontWeight: BAR.content.countdownWeight,
-              color: BAR.colors.gold,
-              fontVariantNumeric: 'tabular-nums',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {compactCountdown}
-          </span>
+          {!heroRender.quiet && (
+            <>
+              <span
+                data-events-bar-type=""
+                style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}
+              >
+                {typeLabel}
+              </span>
+              <span
+                data-events-bar-countdown=""
+                style={{
+                  flex: '0 0 auto',
+                  fontFamily: BAR.fonts.body,
+                  fontSize: hudPx(HUD_TYPE.body),
+                  fontWeight: BAR.content.countdownWeight,
+                  color: BAR.colors.gold,
+                  fontVariantNumeric: 'tabular-nums',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {compactCountdown}
+              </span>
+            </>
+          )}
         </span>
       </button>
     );

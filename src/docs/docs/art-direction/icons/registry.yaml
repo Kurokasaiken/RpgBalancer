@@ -461,6 +461,17 @@ icons:
   - {id: cmd-sort, livello: incisa, famiglia: comando, soggetto: up and down solid arrowheads stacked, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: Roster V2, provenance: null}
   - {id: cmd-lock, livello: incisa, famiglia: comando, soggetto: solid padlock with shackle, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: GameFrame plinth (T1.3), provenance: null}
   - {id: cmd-recenter, livello: incisa, famiglia: comando, soggetto: solid crosshair ring with four ticks and a centre dot, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: HudRecenterButton (T1.3), provenance: null}
+  - id: nav-roster-group
+    livello: dipinta
+    famiglia: navigazione
+    soggetto: "Painterly heraldic heater shield with ornate gold frame enclosing three adventurers (armored knight, hooded ranger, white-bearded mage with staff), deep green enamel, stash-chest painted style family, transparent cut-out."
+    taglie: [128]
+    display_px: 40
+    stato: approved
+    prompt: .mw/specs/icons/nav-roster/VISUAL_FORK.md
+    file: public/assets/ui/nav/nav-roster-painted-128.webp
+    fonte: R-417 nav roster · visual fork round 2 — candidate C shield+figures (Director ruling 2026-12-02), painterly stash-chest derivation; supersedes fork A solid group; generation run .mw/runs/r417-nav-roster-fork (ChatGPT web transport)
+    provenance: .mw/runs/r417-nav-roster-fork/provenance.json
   # ── Incise · navigazione ─────────────────────────────────────────────────
   - {id: nav-village, livello: incisa, famiglia: navigazione, soggetto: solid gabled house with chimney, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: GameFrame plinth, provenance: null}
   - {id: nav-map, livello: incisa, famiglia: navigazione, soggetto: solid folded map in three panels, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: GameFrame plinth, provenance: null}
@@ -494,6 +505,7 @@ icons:
   - {id: ico-cup, livello: incisa, famiglia: oggetto, soggetto: solid goblet, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestEpilogue (reward), provenance: null}
   - {id: ico-vial, livello: incisa, famiglia: oggetto, soggetto: solid round potion flask with liquid and bubbles, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestEpilogue (diseases), provenance: null}
   - {id: ico-spark, livello: incisa, famiglia: oggetto, soggetto: solid four-point concave spark, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestEpilogue (xp), provenance: null}
+  - {id: ico-bolt, livello: incisa, famiglia: oggetto, soggetto: solid lightning bolt for stamina energy, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: R-417 roster row mockup (stamina), provenance: null}
   - {id: ico-target, livello: incisa, famiglia: oggetto, soggetto: solid bullseye of two rings with a centre dot, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestBeltPlaque (crosshair / hasBonusPerc, R-196), provenance: null}
   - {id: ico-grapnel, livello: incisa, famiglia: oggetto, soggetto: solid grappling hook with top ring, shaft and twin flukes, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestBeltPlaque (cable / hasCorda, R-196), provenance: null}
   - {id: ico-salve, livello: incisa, famiglia: oggetto, soggetto: solid lobed heart, taglie: [24], stato: approved, prompt: null, file: src/ui/idleVillage/components/gameFrame/engravedIcons.tsx, fonte: QuestBeltPlaque (heart / hasHealing, R-196), provenance: null}

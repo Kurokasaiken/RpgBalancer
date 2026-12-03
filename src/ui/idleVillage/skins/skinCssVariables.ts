@@ -401,13 +401,63 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
   '--skin-hud-bar-gap': '3px',
   /* R-405: roster-only compact row scale — the generic HUD row tokens above
    * stay unchanged because events, hero sheet and resource readouts consume them. */
-  '--skin-roster-compact-row-gap': '2px',
-  '--skin-roster-compact-row-padding': '2px 8px',
+  '--skin-roster-compact-row-gap': '4px',
+  '--skin-roster-compact-row-padding': '4px 10px 4px 8px',
   '--skin-roster-compact-bar-gap': '2px',
-  '--skin-roster-compact-row-min-height': '34px',
-  '--skin-roster-compact-row-portrait-size': '28px',
+  '--skin-roster-compact-row-min-height': '40px',
+  '--skin-roster-compact-row-portrait-size': '38px', /* R-420: 32→38, faces carry the colour */
   '--skin-roster-compact-row-name-line-height': '1.15',
   '--skin-roster-compact-row-stat-line-height': '1',
+  /* R-419 (Director 2026-12-02 «1 — dentro i pannelli»): legibility inside the
+   * same row box — HP/MP numbers leave the 9px system-ui fallback for the game
+   * serif, names and the LV digit step up. Roster-only: the shared
+   * `--skin-hud-name-size` stays 13px for events, hero sheet and registry. */
+  '--skin-roster-compact-name-size': '15px',
+  '--skin-roster-compact-stat-value-size': '12px',
+  '--skin-roster-compact-stat-value-font': 'var(--skin-font-serif)',
+  '--skin-roster-compact-level-size': '11px',
+  /* R-423 (Director 2026-12-03): name on top, meta line underneath (level seat + state icons). */
+  '--skin-roster-compact-meta-height': '14px',
+  '--skin-roster-compact-meta-row-gap': '1px',
+  '--skin-roster-compact-meta-icon-gap': '6px',
+  '--skin-roster-compact-level-seat': '22px',
+  /* R-423: stamina leaves the frame brass — pale silver, distinct from HP green and the gold frame. */
+  '--skin-roster-stamina-start': '#7d8a86',
+  '--skin-roster-stamina-end': '#e6e4d4',
+  '--skin-roster-stamina-glow': 'rgba(230,228,212,0.30)',
+  '--skin-roster-stamina-icon': '#dcdccc',
+  /* Materic stat-bar recipe (same two layers as the shipped golden-sand fill) in the R-423 silver. */
+  '--skin-roster-stamina-fill': 'radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(90deg, #5f6b67, #a9b2aa, #ecebdd)',
+  /* R-420 (Director 2026-12-02 «2 — Con colore»): Roster and Stash wells wear the
+   * quest wells' marble (R-353 rev7 `ground.webp`), zoomed onto its veins and lifted
+   * so they read at panel scale, under an emerald top light and a deep bottom
+   * vignette. The stone sits on its own layer so the filter never touches content. */
+  '--skin-hud-marble-base': '#04222b',
+  '--skin-hud-marble-stone': 'url(/assets/ui/hud-real/slicekit/cassetto/ground.webp) 30% 12% / 230% auto no-repeat',
+  '--skin-hud-marble-stone-filter': 'brightness(1.55) contrast(1.35) saturate(1.15)',
+  '--skin-hud-marble-light': 'radial-gradient(ellipse 110% 70% at 50% -5%, rgba(120,230,170,.30) 0%, transparent 60%), radial-gradient(ellipse 150% 120% at 50% 120%, rgba(0,0,0,.62) 0%, transparent 60%)',
+  '--skin-hud-marble-shadow': 'inset 0 1px 0 rgba(255,222,140,.30), inset 0 0 0 1px rgba(46,150,108,.5), inset 0 0 18px rgba(34,140,96,.42), inset 0 -12px 26px rgba(0,0,0,.58)',
+  '--skin-hud-marble-radius': '9px',
+  /* R-424 (Director 2026-12-03): the Roster basin is the Cassetto's black — near-black with a faint teal
+   *  breath, a deep inner shadow and NO green ring/glow; wide corners keep the painted frame's ornament
+   *  tails on top of the well. */
+  '--skin-roster-well-bg': 'radial-gradient(ellipse 90% 80% at 50% 40%, #061310, #030806 70%, #020605)',
+  '--skin-roster-well-shadow': 'inset 0 0 18px rgba(0,0,0,.65), inset 0 -10px 22px rgba(0,0,0,.5)',
+  '--skin-roster-well-radius': '11px', /* = BASIN_CORNER_R 40 asset px of the painted basin (build-roster-frame-emblem.py) at the 320px shell */
+  /* R-420: empty stash alcoves sink (no gold) so the eye lands on what you own. */
+  '--skin-stash-empty-filter': 'brightness(.42) saturate(.35)',
+  '--skin-stash-empty-opacity': '.8',
+  /* R-420: inner rim glow strength of the item-tinted stash cell. */
+  '--skin-stash-item-tint-mix': '65%',
+  /* R-420: stat bars that read how full they are (WanderlustStatBar `toneByFill`). */
+  '--skin-statbar-warn-start': '#8a5a10',
+  '--skin-statbar-warn-end': '#ffc861',
+  '--skin-statbar-warn-glow': 'rgba(240,170,60,0.5)',
+  '--skin-statbar-warn-text': '#ffd38a',
+  '--skin-statbar-danger-start': '#7c1a10',
+  '--skin-statbar-danger-end': '#ff8a70',
+  '--skin-statbar-danger-glow': 'rgba(220,60,40,0.6)',
+  '--skin-statbar-danger-text': '#ff9a82',
   /* R-407 (Director 2026-12-01 «meno spazio vuoto, denso»): roster-only chrome
    * packing — tighter panel padding/frame clearance/stack rhythm than the
    * shared HUD tokens so the freed space goes to list rows. */
@@ -425,8 +475,27 @@ export const BASE_SKIN_CSS_VARS: SkinCssVarMap = {
    *  row surface sinks toward the Stash well tone — enamel-deep near-solid
    *  instead of the 55% wash that let the lighter plaque lift it to teal.
    *  Measured in /game: Stash wells (9,26,18), rows before (6,56,42). */
-  '--skin-roster-compact-row-bg': 'color-mix(in srgb, var(--skin-hud-enamel-deep) 96%, transparent)',
-  '--skin-roster-compact-row-bg-hover': 'color-mix(in srgb, var(--skin-title-color) 10%, var(--skin-hud-enamel-deep) 86%)',
+  /* R-417 (Director 2026-12-02 «le pgCard sono ancora piatte, stesso colore
+   *  unico»): the row bed is no longer one flat enamel wash — it is a lit
+   *  lacquer plaque with a full tonal range, lift-green under the top light
+   *  sinking to enamel-deep at the bottom edge, in the mockup's painted-row
+   *  family. Hover warms the whole range toward champagne instead of swapping
+   *  to a different flat. */
+  /* R-420: raised lacquer plaques, semi-transparent so the marble well reads through. */
+  '--skin-roster-compact-row-bg': 'linear-gradient(180deg, rgba(8,40,31,.34) 0%, rgba(3,22,18,.50) 55%, rgba(2,12,10,.74) 100%), url(/assets/ui/hud-real/panel-oil-emerald.webp) 34% 42% / 640px auto no-repeat',
+  '--skin-roster-compact-row-bg-hover': 'linear-gradient(180deg, rgba(14,58,45,.26) 0%, rgba(4,28,22,.44) 55%, rgba(2,14,12,.70) 100%), url(/assets/ui/hud-real/panel-oil-emerald.webp) 34% 42% / 640px auto no-repeat',
+  /* R-416 (Director 2026-12-02 «le componenti interne di ogni pg danno un
+   *  aspetto piatto»): rows become lacquer plates with volume — 40px pitch,
+   *  4px gaps, top-lit sheen, carved bed shadow; every portrait sits in a gold
+   *  bezel; state is an enamel pip beside the medallion; bars 6px. */
+  '--skin-roster-compact-row-sheen': 'linear-gradient(180deg, rgba(255,236,190,0.07) 0%, rgba(255,236,190,0.015) 42%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.22) 100%)',
+  '--skin-roster-compact-row-shadow': 'inset 0 1px 0 rgba(255,222,140,.30), inset 0 -2px 3px rgba(0,0,0,.55), 0 3px 6px rgba(0,0,0,.65)',
+  '--skin-roster-compact-row-shadow-hover': 'inset 0 1px 0 rgba(255,222,140,.40), inset 0 -2px 3px rgba(0,0,0,.5), inset 0 0 0 1px rgba(240,207,106,.18), 0 3px 6px rgba(0,0,0,.65), 0 0 8px rgba(223,184,87,.18)',
+  '--skin-roster-compact-bar-stack-gap': '5px',
+  '--skin-roster-medallion-bezel': '2px',
+  '--skin-roster-medallion-ring': 'linear-gradient(160deg, #f3d98a 0%, #b8892f 38%, #6e4f1a 62%, #d9b560 100%)',
+  '--skin-roster-medallion-shadow': '0 1px 3px rgba(0,0,0,0.85), 0 0 0 1px rgba(0,0,0,0.55)',
+  '--skin-roster-status-pip-size': '14px',
   '--skin-hud-title-size': '12px',
   '--skin-hud-title-weight': '600',
   '--skin-hud-title-tracking': '0.2em',

@@ -5,6 +5,58 @@
 
 ---
 
+## 2026-12-02 — R-421: cassetto planner «Ricomposto» con le % sempre presenti
+
+**Da:** cassetto planner a 5 riquadri di peso uguale (squadra, provviste, viaggio, rischio, ricompensa), marmo più debole di Roster/Stash dopo R-420, 4° posto nascosto sotto la barra di scorrimento, "+" muti nelle provviste.
+**A:** fork a 2 opzioni chiuso su **2 — Ricomposto**: squadra protagonista con tutti i posti visibili e lo zaino nello stesso riquadro (nicchie stile Stash con glifo fantasma), primo posto vuoto acceso, viaggio su una riga sottile, rischio e ricompensa in un solo riquadro «posta in gioco» (teschio di fronte al forziere), marmo dei riquadri uguale a R-420. **Condizione del Director:** «% di morte e % di successo devono essere mostrate» — le due % restano nel riquadro unico (in attesa della simulazione: trattino tenue, come da regola 2026-11-20). Fix collaterale: macchiolina d'oro staccata nell'ornamento tra titolo e descrizione (`cart-gem-clean.webp`). Il nero esterno resta (battesimo 2026-11-22).
+**Forzieri (chiuso stesso giorno):** il Director ha scelto **«Forzieri + oro piccolo»** — scala di forzieri accesi come i teschi (livello dal tier del POI, sempre noto, specchiata: si accende dal forziere grande) + oro concreto in piccolo accanto alla % di vittoria. Amenda R-378 2026-11-24 «elimina i 5 forzieri speculari ai 5 teschi».
+**Fonte:** RICHIESTE R-421 · `.mw/runs/r421-cassetto/board-cassetto.png`
+
+---
+
+## 2026-12-02 — R-420: Roster e Stash «marmo, luce e colore»
+
+**Da:** Roster e Stash giudicati «blandi, piatti» dal Director dopo R-419 (stesso verde ovunque, niente luce, vuoto più decorato del pieno).
+**A:** fork visivo a 2 opzioni chiuso su **2 — marmo, luce e colore**: sotto entrambi i pannelli il marmo dei pozzi quest (R-353 Rev7, `ground.webp`) schiarito e ingrandito sulle venature con luce smeraldo dall'alto e vignetta in basso; righe roster in rilievo semi-trasparenti; ritratti 32→38px; barra HP colorata per livello (piena = verde, media = ambra, bassa = rosso, anche il numero); caselle stash vuote spente (niente oro), bordo interno di ogni cella tinto col colore dell'oggetto. Bocciata la 1 (solo marmo e luce: sul roster cambiava poco).
+**Costo accettato:** righe più alte → circa 3,5 righe roster visibili invece di 4; nomi lunghi possono troncarsi.
+**Fonte:** RICHIESTE R-420 · `.mw/runs/r420-vivid/board-vivid.png`
+
+---
+
+## 2026-12-02 — R-419: scala HUD /game = più grande dentro gli stessi pannelli
+
+**Da:** testi e icone dell'HUD misurati troppo piccoli a 1440×900 (roster HP/MP 9px `system-ui`, icone risorse 15px, oggetti stash 25px coperti dal badge `×1`, scheda oggetto 11–12px).
+**A:** fork visivo a 2 opzioni chiuso dal Director su **1 — stessi pannelli, dentro più grande**: le dimensioni dei pannelli e lo spazio della mappa restano invariati; si ingrandisce il contenuto recuperando lo spazio interno (roster numeri 12px nel serif del gioco, nomi 15px, cifra livello 11px; icone risorse 26px; oggetti stash 34px con badge quantità piccolo nell'angolo; scheda oggetto +2px). Bocciata la 2 (HUD intero +15%): toglie mappa e porta i 9px solo a ~10px.
+**Motivo:** risponde al vincolo R-353 Rev4 B («se aumentiamo il testo da dove riduciamo il resto»): lo spazio esisteva già dentro i pannelli.
+**Fonte:** RICHIESTE R-419 · `.mw/runs/r419-scale/board-scala.png` · `.mw/runs/r419-scale/census.json`
+
+---
+
+## 2026-12-02 — R-417: roster navbar painterly shield+figures, ruling fork round 2
+
+**Da:** il fork round 1 (solid group, entry 2026-12-03 qui sopra) era stato respinto dal Director — «devi crearlo con il riferimento dello stash».
+**A:** il fork round 2 painterly (derivato dal baule dipinto del medaglione stash) è chiuso: il Director ha scelto **C — shield + figures** (scudo araldico con cornice oro e tre avventurieri dipinti, famiglia verde-smalto/oro del forziere). Candidati generati via trasporto web ChatGPT (CDP background, login Director) perché le API immagine (Gemini/OpenAI/OpenRouter/NIM) erano tutte esaurite in giornata; il candidato D (helmet trio) non è stato generato per quota giornaliera ChatGPT Free — non serve più. Asset montato `public/assets/ui/nav/nav-roster-painted-128.webp` (flood-fill bg removal + cut-out trasparente); `HudGlyph company` ripuntato; `nav-group-128.webp` resta sul disco come storico superseded ma non è più referenziato.
+**Motivo:** coerenza painterly col baule stash richiesta dal Director; a 27px la silhouette dello scudo resta leggibile nel medaglione del dock.
+**Fonte:** `.mw/specs/icons/nav-roster/VISUAL_FORK.md` §Fork round 2 · `.mw/runs/r417-nav-roster-fork/provenance.json` · `test-results/r417-nav-roster-fork-card.png` · `tests/unit/idleVillage/navNight11.test.ts` · `scripts/probes/r417-hud-witness.mjs`
+
+**Emendamento stesso giorno (feedback Director «nn hai sostituito l'icona del roster, le pgCard sono ancora piatte»):**
+- l'icona roster che il Director intendeva è anche quella **nel medaglione dipinto del frame roster** (`stash-frame-roster-emblem.webp` — ancora il glifo flat night11): il build script canonico `scripts/hud-real/build-roster-frame-emblem.py` ora compone lo scudo painterly C nel disco smalto (sostituisce il glifo oro flat); rigenerato e verificato in witness.
+- icona nav brighten: v1 troppo scura nel socket → v2 (gamma 0.82, sat 1.22, contrast 1.12) rimontata, stesso path asset.
+- righe pg «piatte, colore unico»: i token skin `--skin-roster-compact-row-bg(-hover)` passano da wash smalto quasi uniforme a gradiente lacca full-range (lift-green in luce → enamel-deep a fondo), famiglia righe dipinte del mockup.
+
+---
+
+## 2026-12-03 — R-417: roster navbar painted solid-group, seconda eccezione al ruling inciso
+
+> **SUPERSEDED lo stesso giorno (message 143):** il Director ha respinto l'icona scelta — «devi crearlo con il riferimento dello stash (nn della nav bar, ma dello stash)». Il fork riaperto richiede candidati painterly derivati dal baule dipinto del medaglione stash (`emblem-chest` in `stash-frame-no-grid.webp`), non dalla linea flat-oro della navbar. Nuovo fork in `.mw/specs/icons/nav-roster/VISUAL_FORK.md` §Reopening; implementazione in attesa di nuovo ruling.
+
+**Da:** R-404 ripristinava i glifi incisi per `village`, `map`, `roster`, `villageStash`; R-411 aveva già fatto eccezione per il solo stash painted.
+**A:** anche `roster` diventa un'eccezione painted esplicita. Il visual fork PLAN-142 T-002 è stato chiuso dal Director con **A — solid group**; `HudRealNav` non ha più l'override inciso `roster: nav-company` e ricade sul `HudGlyph company` registrato come `/assets/ui/nav/nav-group-128.webp`. `village` e `map` restano incise; `villageStash` resta il baule painted R-411; le icone Night 11 restano superseded.
+**Motivo:** richiesta Director di un'icona roster «più bella e in stile con il baule di stash»; il gruppo solido è leggibile alla misura reale nav e resta nella famiglia champagne-gold del forziere.
+**Fonte:** RICHIESTE R-417 · PLAN-142 T-002/T-003 · `.mw/specs/icons/nav-roster/VISUAL_FORK.md` · `public/assets/ui/nav/nav-group-128.webp` · `tests/unit/idleVillage/navNight11.test.ts`
+
+---
+
 ## 2026-12-01 — R-411: navbar stash usa il forziere più recente del set
 
 **Da:** R-404 — il ripristino delle icone nav incise aveva forzato anche `villageStash` sul glifo frontale `nav-stash`.

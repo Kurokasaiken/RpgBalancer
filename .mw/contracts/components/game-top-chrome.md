@@ -11,6 +11,13 @@ fast_checks:
 e2e_checks: []
 e2e_trigger_globs: []
 invariants:
+  - id: game-top-chrome.R-419-resource-glyph
+    source: director-spec
+    source_ref: R-419
+    statement: >-
+      R-419 (Director 2026-12-02 «1 — dentro i pannelli»): nella chip risorse (slim compact montata da GameTopChrome e barra piena) il glifo riempie ≥80% della nicchia dipinta (slim 26/32, piena 32/40) e la nicchia sta nell'altezza dello slot (41 / 46 design px); geometria e arte della barra invariate.
+    test_refs:
+      - tests/unit/idleVillage/r419HudLegibility.test.tsx
   - id: game-top-chrome.INV-1
     source: plan
     source_ref: PLAN-119
@@ -198,6 +205,30 @@ invariants:
       non-empty nella nuova lingua visiva.
     test_refs:
       - tests/unit/idleVillage/r339TopChrome.test.tsx
+  - id: game-top-chrome.INV-15
+    source: director-spec
+    source_ref: R-415
+    statement: >-
+      Hero event art esplicita, default quiet (PLAN-143; aggiorna la messa in scena temporanea R-414):
+      `/game` non inserisce più la riga Castle Siege nel ledger senza una richiesta esplicita. La riga configurata
+      `EVENTS_BAR_CONFIG.heroBar.showcase` entra solo tramite seam di preview (`?eventsPreview=castle-siege`, anche in
+      lista comma-separated); `?eventsPreview=0`, query assente o id diverso non montano showcase. Quando un evento con
+      arte registrata è selezionato, `HudRealEventsBar` usa la composizione hero in `heroBar.arts` invece del guscio Time
+      mirrored; eventi senza arte conservano il guscio Time. Lo stato empty/quiet usa la composizione hero registrata per
+      `HERO_EVENT_MOCKS_CONFIG.quiet.artId` quando presente, altrimenti conserva il fallback INV-14. La lookup hero legge
+      `selected.artId ?? selected.id`, così i mock possono riusare arte canonica senza collidere con id runtime. Il livello
+      `painting` riceve lo shift config-first globale `heroBar.paintingShiftXPx = 60` verso destra per non coprire il countdown compatto;
+      body e velo conservano la registrazione canonica del ritaglio. Lo shift è invariante e vale identico anche per lo stato
+      quiet: non esistono override per-art e una collisione visiva non si corregge mai spostando il painting a sinistra o
+      azzerando lo shift; si corregge il montaggio dentro la tela (`scale`, `dx`, `dy`, maschera/fronte alfa). Il testo quiet usa
+      `quietText` x125/y24/180×24: stessa ancora x/y del testo hero, larghezza vicina all'empty box originale;
+      la tipografia quiet resta caption 14/colore oro, centrata, senza restyling body 16/chiaro. Non allargare il box a 230px:
+      col testo centrato sposta otticamente la frase troppo a destra (correzione Director 2026-12-03).
+      Al 2026-12-03 `nice-day` è registrato come candidato quiet da `mount-web2-b-fit-s95-sq75`
+      (`scale .95`, `dx 0`, `squash-y .75`, fronte D canonico comune painting+velo, `fronteVisibilita 0`);
+      posizione/shift runtime canonici fissati, battesimo estetico non registrato; il fallback INV-14 resta la riserva se la voce viene ritirata.
+    test_refs:
+      - tests/unit/idleVillage/eventsHeroBar.test.tsx
 ---
 # game-top-chrome
 

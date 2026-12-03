@@ -52,6 +52,8 @@ export interface GamePerfProbe {
   report(): GamePerfReport;
   /** Clears segments and marks (not the boot record). */
   reset(): void;
+  /** Canonical validated budgets, exposed so headless witnesses never duplicate the numbers. */
+  readonly budgets: typeof GAME_PERF_BUDGETS.budgets;
 }
 
 interface OpenSegment {
@@ -120,6 +122,7 @@ export function createGamePerfProbe(): GamePerfProbe {
   };
 
   const probe: GamePerfProbe = {
+    budgets: GAME_PERF_BUDGETS.budgets,
     begin(name) {
       open.set(name, { deltas: [], startedAt: performance.now() });
       if (!openOrder.includes(name)) openOrder.push(name);

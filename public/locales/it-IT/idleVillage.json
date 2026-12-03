@@ -1013,7 +1013,9 @@
         "granary": "Granaio completato",
         "harvest": "Raccolto di grano pronto",
         "caravan": "Arriva una carovana di mercanti",
-        "castleSiege": "Castle Siege"
+        "castleSiege": "Castle Siege",
+        "knightsTournament": "Torneo dei Cavalieri",
+        "mageRequest": "Richiesta del Mago"
       },
       "move": "Sposta il pannello",
       "all": "Tutti",
@@ -1120,7 +1122,8 @@
         "ariaLabel": "Ordina i residenti per statistica",
         "placeholder": "Ordina per…",
         "asc": "Crescente",
-        "desc": "Decrescente"
+        "desc": "Decrescente",
+        "directionHint": "Inverti l’ordinamento della statistica selezionata"
       },
       "zanara": {
         "expand": "Apri il roster completo",
@@ -1219,7 +1222,10 @@
       "pack": "Insacca",
       "capacityShort": "{count} / {max}",
       "usableInExpeditions": "Usabile nelle spedizioni",
-      "viewToggle": "Cambia vista griglia / elenco"
+      "viewToggle": "Cambia vista griglia / elenco",
+      "use": "Usa",
+      "useHint": "Stessa azione del click sull’oggetto: lo mette nel primo slot libero della sacca.",
+      "filterHint": "Mostra solo questo tipo di oggetti"
     },
     "buildings": {
       "stash": {
@@ -1799,7 +1805,8 @@
     "stats": {
       "hp": "Salute",
       "stamina": "Resistenza",
-      "xpTitle": "{name} · {xp} PE"
+      "xpTitle": "{name} · {xp} PE",
+      "staminaShort": "RES"
     },
     "ineligibleReason": {
       "status-dead": "Morto",

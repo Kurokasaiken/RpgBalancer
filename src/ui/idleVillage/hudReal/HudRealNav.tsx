@@ -19,13 +19,16 @@ import { hudPx } from './hudType';
 
 const ASSET = '/assets/ui/hud-real/nav/bar-dark-medallion-v2.webp';
 /* R-404 (Director 2026-12-01): the dock voices use the older engraved pictograms,
- * not the painted Night 11 cut-outs. Stash is the one exception: the Director
+ * not the painted Night 11 cut-outs. Stash is one exception: the Director
  * correction keeps the newest approved chest from the same nav-icon set, already
- * registered as HudGlyph `stash` (`nav-stash-ground-128.webp`). */
+ * registered as HudGlyph `stash` (`nav-stash-ground-128.webp`). R-417 adds the
+ * second explicit exception: the roster uses the Director-baptized painterly
+ * shield-and-figures cut-out (`nav-roster-painted-128.webp`, R-417 visual fork
+ * round 2 — candidate C, Director ruling 2026-12-02), derived from the painted
+ * stash-chest style family. */
 const ENGRAVED_NAV_ICONS: Partial<Record<GameFrameNavItemConfig['id'], EngravedIconId>> = {
   village: 'nav-village',
   map: 'nav-map',
-  roster: 'nav-company',
   workshop: 'nav-shop',
   tavern: 'nav-tavern',
 };

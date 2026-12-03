@@ -1,11 +1,13 @@
-import React, { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import * as Tooltip from '@radix-ui/react-tooltip';
 import { SkinScope } from '@/ui/idleVillage/skins/primitives/SkinScope';
+import { HudTooltip } from './HudTooltip';
+import { EngravedIcon } from './engravedIcons';
 import { useHudPanelDrag } from './useHudPanelDrag';
 import { villageStashViewModel, type VillageStashRowView } from './villageStashViewModel';
 import { stashItemCovers, StashQtyBadge, StashItemTooltipBody, STASH_TOOLTIP_STYLE } from './stashItemFace';
-import { VillageStashItemIcon } from './villageStashItemIcons';
+import { VillageStashItemIcon, stashItemTint } from './villageStashItemIcons';
 import {
   countReservations,
   reservedElsewhereCount,
@@ -16,6 +18,7 @@ import { QUEST_STASH } from '@/balancing/config/idleVillage/quests/questStash';
 import { questPoiById } from '@/balancing/config/idleVillage/quests/questPois';
 import { bagAssignEligibility, type BagAssignEligibility } from './expeditionBagAssign';
 import type { VillageStashConfig } from '@/balancing/config/idleVillage/villageStashConfig';
+import { HudMarbleWell } from './HudMarbleWell';
 
 /**
  * VillageStashPanel — the village warehouse shelf (PLAN-032 SP-2, PLAN-073).
@@ -47,6 +50,13 @@ export interface VillageStashPanelProps {
   onClose: () => void;
 }
 
+interface StashPreviewState {
+  row: VillageStashRowView;
+  rect: DOMRect;
+  assignState?: BagAssignEligibility;
+  interactive: boolean;
+}
+
 const titleId = 'village-stash-panel-title';
 
 /* R-367/PLAN-125 1:1 mockup rebuild — 2026-11-25 clean-frame regeneration
@@ -59,6 +69,9 @@ const titleId = 'village-stash-panel-title';
  *  frame vuoto invece di accumulare toppe»). Zone geometry measured on the
  *  asset with grid overlay (scripts/hud-real/build-stash-frame-clean.py). */
 const STASH_BACKDROP_SRC = '/assets/ui/hud-real/stash-frame-no-grid.webp';
+/** R-420: marble well over the painted shelf basin and the band under it (asset px),
+ *  so the band below the grid reads as part of one stone well, not dead space. */
+export const STASH_MARBLE_WELL = { left: 54, top: 186, right: 1096, bottom: 780 } as const;
 /* Static emerald pennant extracted from the Night 11 reference: a centred header ornament,
  *  not a filter-selection follower (Director ruling 2026-11-27). */
 const STASH_CENTER_RIBBON_SRC = '/assets/ui/hud-real/stash-center-ribbon.webp';
@@ -132,8 +145,24 @@ const srOnlyText: CSSProperties = {
  */
 const StashCellFace: React.FC<{ row: VillageStashRowView; iconPx: number }> = ({ row, iconPx }) => {
   const { t } = useTranslation('idleVillage');
+  const tint = stashItemTint(row.icon);
   return (
     <>
+      {tint && (
+        /* R-420 (Director «2 — Con colore»): inner rim glow in the item's own colour. */
+        <span
+          aria-hidden
+          data-stash-item-tint={tint}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: 6,
+            pointerEvents: 'none',
+            ['--stash-item-tint' as string]: tint,
+            boxShadow: 'inset 0 0 14px 3px color-mix(in srgb, var(--stash-item-tint) var(--skin-stash-item-tint-mix), transparent)',
+          }}
+        />
+      )}
       {/* 1:1 mockup: the painted item icon fills most of the well, sitting
        *  directly on the dark lacquer; the ×N badge pins bottom-right. */}
       <span
@@ -153,8 +182,9 @@ const StashCellFace: React.FC<{ row: VillageStashRowView; iconPx: number }> = ({
       {row.qty != null && (
         /* cell box = painted rim outer; the badge pins inside the stone
          *  interior (≈ 9% inset), not on the brass rim (clean-frame port) */
-        <span aria-hidden style={{ position: 'absolute', inset: '9%', pointerEvents: 'none' }}>
-          <StashQtyBadge qty={row.qty} />
+        /* R-419: small corner badge on the rim, clear of the painted icon. */
+        <span aria-hidden data-testid={`stash-qty-${row.itemId}`} data-qty-badge="" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+          <StashQtyBadge qty={row.qty} compact />
         </span>
       )}
       <span style={srOnlyText}>
@@ -164,21 +194,6 @@ const StashCellFace: React.FC<{ row: VillageStashRowView; iconPx: number }> = ({
   );
 };
 
-/**
- * The shared stash tooltip (R-270: same vocabulary on both surfaces —
- * name · desc · covers · stock). Wraps the row element it triggers on;
- * the village `qty` IS the remaining stock.
- */
-const StashRowTooltip: React.FC<{ row: VillageStashRowView; children: React.ReactElement }> = ({ row, children }) => (
-  <Tooltip.Root delayDuration={120}>
-    <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
-    <Tooltip.Portal>
-      <Tooltip.Content side="top" sideOffset={6} collisionPadding={8} style={STASH_TOOLTIP_STYLE}>
-        <StashItemTooltipBody labelKey={row.nameKey} descKey={row.descKey} covers={stashItemCovers(row.itemId)} stockQty={row.qty} />
-      </Tooltip.Content>
-    </Tooltip.Portal>
-  </Tooltip.Root>
-);
 
 /** Single assign authority shared by the grid cell and the detail card's
  *  Pack control: a click assigns to the bound planner's first free bag slot,
@@ -195,6 +210,168 @@ const useStashPack = () => {
       );
     }
   };
+};
+
+
+/** R-419: shelf icon edge as a fraction of the panel width. */
+export const STASH_CELL_ICON_K = 0.106;
+
+const ACTION_BUTTON_STYLE: CSSProperties = {
+  width: '100%',
+  padding: '8px 18px',
+  borderRadius: 8,
+  border: '1px solid color-mix(in srgb, var(--skin-title-color) 65%, transparent)',
+  background: 'linear-gradient(180deg, color-mix(in srgb, var(--skin-status-met, #7bc96f) 30%, var(--skin-hud-enamel-deep, #0e2b1f)) 0%, color-mix(in srgb, var(--skin-hud-enamel-deep, #0e2b1f) 82%, black) 100%)',
+  boxShadow: 'inset 0 1px 0 color-mix(in srgb, var(--skin-title-color) 30%, transparent), inset 0 -2px 4px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.55)',
+  color: 'var(--skin-title-color)',
+  fontFamily: 'var(--skin-font-display)',
+  fontSize: 14,
+  letterSpacing: '0.14em',
+  textTransform: 'uppercase',
+  textShadow: '0 1px 2px rgba(0,0,0,0.8)',
+  cursor: 'pointer',
+};
+
+const CARD_CONTROL_STYLE: CSSProperties = {
+  width: 20,
+  height: 20,
+  display: 'inline-grid',
+  placeItems: 'center',
+  padding: 0,
+  border: 0,
+  background: 'transparent',
+  color: 'var(--skin-label-primary)',
+  cursor: 'pointer',
+};
+
+/**
+ * R-417 rich anchored item card. It is not a fixed inspector: the panel is
+ * portaled next to the cell that opened it, follows the hover-pinnable HUD
+ * contract (140ms crossing grace, pin + close controls), and its Use button
+ * calls the exact same first-free-slot assign authority as the cell click.
+ */
+const StashAnchoredCard: React.FC<{
+  preview: StashPreviewState;
+  panelRect: { left: number; top: number; width: number; height: number };
+  pinned: boolean;
+  onTogglePin: () => void;
+  onClose: () => void;
+  onHoverStart: () => void;
+  onHoverEnd: () => void;
+  onUse: (itemId: string) => void;
+}> = ({ preview, panelRect, pinned, onTogglePin, onClose, onHoverStart, onHoverEnd, onUse }) => {
+  const { t } = useTranslation('idleVillage');
+  const { row, interactive, assignState } = preview;
+  const item = defaultQuestItems[row.itemId];
+  const kind = item?.kind;
+  const eligible = interactive && assignState === 'eligible';
+  const reasonKey = !interactive
+    ? 'gameFrame.stash.openHint'
+    : assignState === 'bagFull'
+      ? 'gameFrame.stash.bagFullHint'
+      : assignState === 'packed'
+        ? 'gameFrame.stash.alreadyInBag'
+        : assignState === 'eligible'
+          ? 'gameFrame.stash.useHint'
+          : 'gameFrame.stash.unavailable';
+  /* R-417 correction (Director 2026-12-03): the card opens LATERALLY to the
+   *  whole stash panel — never over the grid it describes. Anchoring is to the
+   *  panel box (right side preferred, left fallback), vertically centred on
+   *  the panel and clamped to the viewport. */
+  const cardWidth = 300;
+  const estimatedHeight = 236;
+  const gap = 12;
+  const viewportW = window.innerWidth || 1024;
+  const viewportH = window.innerHeight || 768;
+  const panelRight = panelRect.left + panelRect.width;
+  const fitsRight = panelRight + gap + cardWidth <= viewportW - 8;
+  const fitsLeft = panelRect.left - gap - cardWidth >= 8;
+  const x = fitsRight
+    ? panelRight + gap
+    : fitsLeft
+      ? panelRect.left - gap - cardWidth
+      : Math.max(8, Math.min(panelRight + gap, viewportW - cardWidth - 8));
+  const desiredY = panelRect.top + panelRect.height / 2 - estimatedHeight / 2;
+  const y = Math.max(8, Math.min(desiredY, Math.max(8, viewportH - estimatedHeight - 8)));
+  const action = interactive ? (
+    <button
+      type="button"
+      data-testid="stash-item-use"
+      disabled={!eligible}
+      aria-label={t('gameFrame.stash.use')}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (eligible) onUse(row.itemId);
+      }}
+      style={{
+        ...ACTION_BUTTON_STYLE,
+        opacity: eligible ? 1 : 0.48,
+        cursor: eligible ? 'pointer' : 'not-allowed',
+      }}
+    >
+      {t('gameFrame.stash.use')}
+    </button>
+  ) : undefined;
+  return (
+    <div
+      data-testid="stash-item-card"
+      data-hud-controls=""
+      className="skin-scope"
+      role="dialog"
+      aria-label={t('gameFrame.stash.detailLabel')}
+      onMouseEnter={onHoverStart}
+      onMouseLeave={onHoverEnd}
+      style={{
+        ...STASH_TOOLTIP_STYLE,
+        position: 'fixed',
+        left: x,
+        top: y,
+        width: cardWidth,
+        maxWidth: 'calc(100vw - 16px)',
+        maxHeight: 'calc(100vh - 16px)',
+        overflowY: 'auto',
+        padding: '12px 13px',
+        pointerEvents: 'auto',
+        borderRadius: 10,
+        border: '1px solid color-mix(in srgb, var(--skin-title-color) 55%, transparent)',
+        background: 'linear-gradient(165deg, color-mix(in srgb, var(--skin-hud-enamel-deep, #123527) 88%, rgba(240,207,106,0.10)) 0%, var(--skin-hud-enamel-deep, #0e2b1f) 45%, color-mix(in srgb, var(--skin-hud-enamel-deep, #0e2b1f) 78%, black) 100%)',
+        boxShadow: 'inset 0 1px 0 color-mix(in srgb, var(--skin-title-color) 22%, transparent), inset 0 0 0 1px rgba(0,0,0,0.55), inset 0 -2px 8px rgba(0,0,0,0.45), 0 14px 34px rgba(0,0,0,0.65)',
+      }}
+    >
+      <div style={{ position: 'absolute', top: 5, right: 5, display: 'flex', gap: 2 }} data-hud-controls="">
+        <button
+          type="button"
+          aria-pressed={pinned}
+          aria-label={pinned ? t('floatingPanel.unpin') : t('floatingPanel.pin')}
+          title={pinned ? t('floatingPanel.unpin') : t('floatingPanel.pin')}
+          onClick={onTogglePin}
+          style={CARD_CONTROL_STYLE}
+        >
+          <EngravedIcon id="cmd-pin" size={12} aria-hidden />
+        </button>
+        <button
+          type="button"
+          aria-label={t('floatingPanel.close')}
+          title={t('floatingPanel.close')}
+          onClick={onClose}
+          style={CARD_CONTROL_STYLE}
+        >
+          <EngravedIcon id="cmd-close" size={12} aria-hidden />
+        </button>
+      </div>
+      <StashItemTooltipBody
+        rich
+        icon={row.icon}
+        kind={kind}
+        labelKey={row.nameKey}
+        descKey={row.descKey}
+        covers={stashItemCovers(row.itemId)}
+        stockQty={row.qty}
+        action={action}
+        actionHint={eligible ? undefined : t(reasonKey)}
+      />
+    </div>
+  );
 };
 
 /* R-339/PLAN-119 T3-S2 (artifact-r004 D7): the bound shelf marks each row's
@@ -233,25 +410,29 @@ const InteractiveStashCell: React.FC<{
   row: VillageStashRowView;
   assignState: BagAssignEligibility;
   iconPx: number;
-}> = ({ row, assignState, iconPx }) => {
+  onPreviewOpen: (row: VillageStashRowView, rect: DOMRect, assignState: BagAssignEligibility, interactive: boolean) => void;
+  onPreviewClose: () => void;
+}> = ({ row, assignState, iconPx, onPreviewOpen, onPreviewClose }) => {
   const { t } = useTranslation('idleVillage');
   const pack = useStashPack();
   return (
     <div role="listitem" style={{ position: 'relative', width: '100%', height: '100%' }}>
-      <StashRowTooltip row={row}>
-        <button
-          type="button"
-          data-testid={`stash-item-${row.itemId}`}
-          data-assign-state={assignState}
-          data-alcove="square"
-          className="stash-alcove-face"
-          aria-label={t('gameFrame.stash.addToBag', { item: t(row.nameKey) })}
-          onClick={() => pack(row.itemId)}
-          style={faceChrome(true, assignState)}
-        >
-          <StashCellFace row={row} iconPx={iconPx} />
-        </button>
-      </StashRowTooltip>
+      <button
+        type="button"
+        data-testid={`stash-item-${row.itemId}`}
+        data-assign-state={assignState}
+        data-alcove="square"
+        className="stash-alcove-face"
+        aria-label={t('gameFrame.stash.addToBag', { item: t(row.nameKey) })}
+        onClick={() => pack(row.itemId)}
+        onMouseEnter={(event) => onPreviewOpen(row, event.currentTarget.getBoundingClientRect(), assignState, true)}
+        onFocus={(event) => onPreviewOpen(row, event.currentTarget.getBoundingClientRect(), assignState, true)}
+        onMouseLeave={onPreviewClose}
+        onBlur={onPreviewClose}
+        style={faceChrome(true, assignState)}
+      >
+        <StashCellFace row={row} iconPx={iconPx} />
+      </button>
     </div>
   );
 };
@@ -330,6 +511,41 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
   const [shelfEl, setShelfEl] = useState<HTMLDivElement | null>(null);
   const [trackEl, setTrackEl] = useState<HTMLDivElement | null>(null);
   const [scrollMetrics, setScrollMetrics] = useState({ scrollHeight: 0, clientHeight: 0 });
+  const packFromCard = useStashPack();
+  const [preview, setPreview] = useState<StashPreviewState | null>(null);
+  const [previewPinned, setPreviewPinnedState] = useState(false);
+  const previewPinnedRef = useRef(false);
+  const previewCloseTimer = useRef<number | null>(null);
+  const setPreviewPinned = useCallback((value: boolean) => {
+    previewPinnedRef.current = value;
+    setPreviewPinnedState(value);
+  }, []);
+  const cancelPreviewClose = useCallback(() => {
+    if (previewCloseTimer.current != null) {
+      window.clearTimeout(previewCloseTimer.current);
+      previewCloseTimer.current = null;
+    }
+  }, []);
+  const closePreview = useCallback(() => {
+    cancelPreviewClose();
+    setPreviewPinned(false);
+    setPreview(null);
+  }, [cancelPreviewClose, setPreviewPinned]);
+  const schedulePreviewClose = useCallback(() => {
+    if (previewPinnedRef.current) return;
+    cancelPreviewClose();
+    previewCloseTimer.current = window.setTimeout(() => {
+      if (!previewPinnedRef.current) setPreview(null);
+    }, 140);
+  }, [cancelPreviewClose]);
+  const openPreview = useCallback((row: VillageStashRowView, rect: DOMRect, assignState: BagAssignEligibility | undefined, interactiveMode: boolean) => {
+    cancelPreviewClose();
+    if (previewPinnedRef.current) return;
+    setPreview({ row, rect, assignState, interactive: interactiveMode });
+  }, [cancelPreviewClose]);
+  useEffect(() => () => {
+    if (previewCloseTimer.current != null) window.clearTimeout(previewCloseTimer.current);
+  }, []);
   const visibleRows = useMemo(
     () => (tab === 'all' ? vm.rows : vm.rows.filter((r) => defaultQuestItems[r.itemId]?.kind === tab)),
     [tab, vm.rows],
@@ -365,9 +581,10 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
     w = (h * STASH_BACKDROP_W) / STASH_BACKDROP_H;
   }
   const tabs: string[] = ['all', ...kinds];
-  /* Painted icons fill ≈ 80% of the 102px well interior (asset px) —
-   *  in panel px that's ≈ 0.071·w. */
-  const cellIconPx = Math.max(8, Math.round(w * 0.078));
+  /* R-419 (Director 2026-12-02 «1 — dentro i pannelli»): the painted icon
+   *  fills the well (≈ 0.106·w → 34px at w=320, was 0.078·w = 25px and read
+   *  as an empty slot under the ×N badge). */
+  const cellIconPx = Math.max(8, Math.round(w * STASH_CELL_ICON_K));
   const fillerCount = visibleRows.length === 0
     ? visibleCapacity
     : visibleRows.length < visibleCapacity
@@ -402,11 +619,11 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
       }}
     >
       <SkinScope data-hud-controls="" style={{ position: 'relative', width: '100%', height: '100%' }}>
-        <Tooltip.Provider delayDuration={120}>
         <section data-hud-controls="" aria-labelledby={titleId}
           style={{ position: 'relative', width: '100%', height: '100%', containerType: 'size', overflow: 'hidden' }}
         >
           <img src={STASH_BACKDROP_SRC} alt="" aria-hidden draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+          <HudMarbleWell zone={STASH_MARBLE_WELL} assetW={STASH_BACKDROP_W} assetH={STASH_BACKDROP_H} />
           <style>{`[data-hud-panel="villageStash"] .skin-scope [data-testid="stash-filters"] button[data-ctl="round"]::after { display: none; }`}</style>
           <img
             src={STASH_CENTER_RIBBON_SRC}
@@ -489,27 +706,27 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
               const active = tab === id;
               const label = id === 'all' ? t('gameFrame.stash.tabs.all') : t(`gameFrame.stash.tabs.${id}`);
               return (
-                <button
-                  key={id}
-                  type="button"
-                  data-ctl="round"
-                  data-stash-filter-shape={id === 'all' ? 'pill' : 'round'}
-                  data-testid={`stash-filter-${id}`}
-                  aria-pressed={active}
-                  data-state={active ? 'selected' : undefined}
-                  aria-label={label}
-                  title={label}
-                  onClick={() => setTab(id)}
-                >
-                  <img
-                    src={STASH_FILTER_ICON_SRC[id] ?? STASH_FILTER_ICON_SRC.all}
-                    alt=""
-                    aria-hidden
-                    draggable={false}
-                    data-stash-filter-icon={id}
-                  />
-                  {id === 'all' && <span aria-hidden="true">{label}</span>}
-                </button>
+                <HudTooltip key={id} label={label} hint={t('gameFrame.stash.filterHint')} side="bottom">
+                  <button
+                    type="button"
+                    data-ctl="round"
+                    data-stash-filter-shape={id === 'all' ? 'pill' : 'round'}
+                    data-testid={`stash-filter-${id}`}
+                    aria-pressed={active}
+                    data-state={active ? 'selected' : undefined}
+                    aria-label={label}
+                    onClick={() => setTab(id)}
+                  >
+                    <img
+                      src={STASH_FILTER_ICON_SRC[id] ?? STASH_FILTER_ICON_SRC.all}
+                      alt=""
+                      aria-hidden
+                      draggable={false}
+                      data-stash-filter-icon={id}
+                    />
+                    {id === 'all' && <span aria-hidden="true">{label}</span>}
+                  </button>
+                </HudTooltip>
               );
             })}
           </div>
@@ -518,7 +735,10 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
            *  ten wells of stock exist (painted scrollbar is decorative). */}
           <div
             ref={setShelfEl}
-            onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
+            onScroll={(e) => {
+              setScrollTop(e.currentTarget.scrollTop);
+              if (!previewPinnedRef.current) closePreview();
+            }}
             role="list"
             data-testid="stash-shelf"
             data-stash-mode={interactive ? 'interactive' : 'readonly'}
@@ -552,15 +772,23 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
                   row={row}
                   assignState={assignStates[row.itemId] ?? 'eligible'}
                   iconPx={cellIconPx}
+                  onPreviewOpen={openPreview}
+                  onPreviewClose={schedulePreviewClose}
                 />
               ) : (
-                <StashRowTooltip key={row.itemId} row={row}>
-                  <div role="listitem" style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <div data-alcove="square" className="stash-alcove-face" style={faceChrome(false)}>
-                      <StashCellFace row={row} iconPx={cellIconPx} />
-                    </div>
+                <div
+                  key={row.itemId}
+                  role="listitem"
+                  onMouseEnter={(event) => openPreview(row, event.currentTarget.getBoundingClientRect(), undefined, false)}
+                  onFocus={(event) => openPreview(row, event.currentTarget.getBoundingClientRect(), undefined, false)}
+                  onMouseLeave={schedulePreviewClose}
+                  onBlur={schedulePreviewClose}
+                  style={{ position: 'relative', width: '100%', height: '100%' }}
+                >
+                  <div data-alcove="square" className="stash-alcove-face" style={faceChrome(false)}>
+                    <StashCellFace row={row} iconPx={cellIconPx} />
                   </div>
-                </StashRowTooltip>
+                </div>
               ),
             )}
             {Array.from({ length: fillerCount }, (_, i) => (
@@ -570,7 +798,8 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
                 data-testid="stash-empty-alcove"
                 data-alcove="square"
                 className="stash-alcove-face"
-                style={{ ...alcoveSocketStyle, width: '100%', height: '100%' }}
+                /* R-420: empty alcoves sink — no gold — so the eye lands on what you own. */
+                style={{ ...alcoveSocketStyle, width: '100%', height: '100%', filter: 'var(--skin-stash-empty-filter)', opacity: 'var(--skin-stash-empty-opacity)' }}
               />
             ))}
           </div>
@@ -638,7 +867,22 @@ export const VillageStashPanel: React.FC<VillageStashPanelProps> = ({ config, le
             {announcement}
           </span>
         </section>
-        </Tooltip.Provider>
+        {preview && createPortal(
+          <StashAnchoredCard
+            preview={preview}
+            panelRect={{ left, top, width: w, height: h }}
+            pinned={previewPinned}
+            onTogglePin={() => setPreviewPinned(!previewPinnedRef.current)}
+            onClose={closePreview}
+            onHoverStart={cancelPreviewClose}
+            onHoverEnd={schedulePreviewClose}
+            onUse={(itemId) => {
+              packFromCard(itemId);
+              closePreview();
+            }}
+          />,
+          document.body,
+        )}
       </SkinScope>
     </div>
   );

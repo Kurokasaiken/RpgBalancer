@@ -525,10 +525,13 @@ export default interface Resources {
         "expand": "Expand",
         "fixtures": {
           "caravan": "A merchant caravan arrives",
+          "castleSiege": "Castle Siege",
           "expedition": "Expedition returns from the north",
           "granary": "Granary finished",
           "harvest": "Wheat harvest ready",
           "invasion": "Goblin host reaches the village",
+          "knightsTournament": "Knights Tournament",
+          "mageRequest": "Mage Request",
           "wolves": "Wolves sighted by the old woods"
         },
         "move": "Move panel",
@@ -948,6 +951,7 @@ export default interface Resources {
           "ariaLabel": "Sort residents by stat",
           "asc": "Ascending",
           "desc": "Descending",
+          "directionHint": "Reverse the selected stat ordering",
           "placeholder": "Sort by…"
         },
         "title": "Roster",
@@ -1000,6 +1004,7 @@ export default interface Resources {
         "elsewhere": "{count} packed or committed elsewhere",
         "empty": "The shelf is empty — every copy is packed or away",
         "filterEmpty": "Nothing of this kind in store",
+        "filterHint": "Show only this kind of goods",
         "filterLabel": "Filter goods",
         "goodsCount": "{count} of {max} goods",
         "notReady": "Store unavailable — ledger could not load",
@@ -1014,6 +1019,8 @@ export default interface Resources {
         "title": "Stash",
         "unavailable": "No copies left in the store",
         "usableInExpeditions": "Usable in expeditions",
+        "use": "Use",
+        "useHint": "Same action as clicking the item: pack it into the first free bag slot.",
         "viewToggle": "Switch grid / list view"
       },
       "status": {
@@ -2532,6 +2539,7 @@ export default interface Resources {
       "stats": {
         "hp": "Health",
         "stamina": "Stamina",
+        "staminaShort": "STA",
         "xpTitle": "{name} · {xp} XP"
       },
       "status": {

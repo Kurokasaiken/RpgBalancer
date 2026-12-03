@@ -66,4 +66,29 @@ describe('village stash — shared item-face (village-stash-panel.INV-1)', () =>
     expect(screen.getByText('questItems.test.desc')).toBeInTheDocument();
     expect(screen.getByText(`questExpedition.bag.stock:${first.qty}`)).toBeInTheDocument();
   });
+
+  // INV:stash-item-face.INV-1 — rich anchored-card vocabulary shared by shelf and planner.
+  it('renders the rich anchored-card vocabulary when the shelf passes icon, kind and an action', () => {
+    render(
+      <StashItemTooltipBody
+        rich
+        icon="🧪"
+        kind="consumable"
+        labelKey="questItems.test.name"
+        descKey="questItems.test.desc"
+        covers={['STR']}
+        stockQty={3}
+        action={<button type="button">gameFrame.stash.use</button>}
+      />,
+    );
+    const card = screen.getByTestId('stash-item-rich-card');
+    expect(card.querySelector('img,svg')).toBeTruthy();
+    expect(card).toHaveTextContent('questItems.test.name');
+    expect(card).toHaveTextContent('gameFrame.stash.tabs.consumable');
+    expect(card).toHaveTextContent('questItems.test.desc');
+    /* R-417 mockup grammar: stock is the ×N badge overlapping the icon socket,
+     *  not a prose line. */
+    expect(within(card).getByTestId('stash-qty-badge')).toHaveTextContent('×3');
+    expect(within(card).getByRole('button', { name: 'gameFrame.stash.use' })).toBeInTheDocument();
+  });
 });

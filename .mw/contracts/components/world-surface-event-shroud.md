@@ -10,9 +10,16 @@ scope_files:
 fast_checks: []
 e2e_checks: []
 e2e_trigger_globs: []
-invariants: []
+invariants:
+  - id: world-surface-event-shroud.INV-1
+    source: director-bug
+    source_ref: R-418
+    statement: >-
+      A chiusura completata lo shroud deve coprire tutta la viewport: i bordi alpha degli asset non possono lasciare
+      strisce di mappa visibili.
+    test_refs:
+      - tests/unit/idleVillage/worldSurfaceEventShroud.test.ts
 ---
-
 # world-surface-event-shroud
 
 Unità `ui-component` (tier 2, default) — contratto vivo PLAN-054. Root: `src/ui/idleVillage/components/WorldSurfaceEventShroud.tsx`.

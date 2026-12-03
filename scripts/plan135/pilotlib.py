@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_DIR = ROOT / '.mw/specs/mappa2-apron'
 PILOT_DIR = SPEC_DIR / 'pilot'
-BASE_PATH = ROOT / 'public/assets/world/mappa2/base/layers/base_flat.v2.webp'
+BASE_PATH = ROOT / 'public/assets/world/mappa2/base/layers/base_flat.nocanopy.v2.webp'
 CANVAS = {'width': 2752, 'height': 1536}
 WORLD_CONT = {'x0': -560, 'y0': -200, 'x1': 3312, 'y1': 1536}
 WORLD_INCLUSIVE = {'x0': -560, 'y0': -200, 'x1': 3311, 'y1': 1535}

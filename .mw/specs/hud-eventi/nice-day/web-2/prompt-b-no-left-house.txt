@@ -1,0 +1,24 @@
+Image 1 is the canvas: flat pure magenta #FF00FF with one flat grey shape. Paint ONE scene that fills exactly the grey shape — same position, same size, same outline — and nothing else. Everything outside the shape stays flat pure magenta #FF00FF: no gradient, no glow, no shadow on the magenta. The grey is only a placeholder: no grey may remain.
+
+Image 2 is a finished example for another event (a castle under siege): this is the kind of image we need back, the scene alone on magenta filling the same shape. Use the shape the way image 2 does. Do not copy its subject, its composition or its objects: the example only shows how the shape is used, not what to paint.
+
+Image 3 shows how we use your image: we put our own game bar (the green and gold panel with the gem, on the left) under the long flat-bottomed band of the shape, and we make the scene fade in out of the panel ourselves. So never paint the bar: no frame, no gold lines, no gem, no panel, no border, no medallion.
+
+Image 4 is our current quiet village painting. Use its place, palette, brushwork and peaceful mountain-valley identity, but compose a cleaner alternative.
+
+The event: nothing is happening: the player's frontier village in a mountain valley, at peace.
+
+Composition requirements:
+- Preserve the exact silhouette and the long flat-bottomed band. The flat bottom edge is the ground line.
+- The left half of the band should contain no crisp architecture at all: only soft distance, dark masses, low mist, water or stones as you prefer. You are free to decide the exact motifs, but keep this zone visually quiet.
+- Put every readable piece of architecture in the right half only: a small warm village cluster around the center-right, then one heavy foreground mass of your choice in the lower-right bulge; the existing watermill may remain if it serves the composition.
+- Make the top part of the shape unmistakable: one luminous soft element of your choice must rise there, taller on the left and lower on the right. It should emerge softly and semi-transparently, but be luminous enough to read against the dark green-black lower edge even at small size.
+- Create a clear diagonal rhythm: dark empty forest at lower left, luminous mountains and smoke above, warm village and watermill at right.
+- The left end of the band remains the darkest part, almost black-green, then gradually warms toward the right with no sudden jump.
+- The ragged right end: loose dry brushstrokes the colour of parchment, fanning slightly upward and fraying into the magenta. No straight edge, no vertical cut, no rectangle.
+
+Mood and colour: calm, end of the day, warm and quiet, less saturated than a danger scene. Give it depth in several planes with a jump in scale, a readable silhouette even when shown very small, and one small saturated amber accent.
+
+Style: our hand-painted style — broad oil brushwork with thick impasto, Jaime Jones-like confident strokes, Rude Beauty palette.
+
+No text, no letters, no logos anywhere. No round portal, no rainbow light, no new decorative frame.

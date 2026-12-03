@@ -1,0 +1,30 @@
+[
+  {
+    "option": "A",
+    "label": "A \u2014 solid group (existing cut-out)",
+    "file": "public/assets/ui/nav/nav-group-128.webp",
+    "sha256": "cf297a03a3e4a766fa2fb48639e6403b16cdd44e0df1c9f85a4d6f28a7b2a975",
+    "note": "Massa piena, parente diretta del baule stash; gi\u00e0 derivata dal candidato r2-group battezzato nel programma nav."
+  },
+  {
+    "option": "B",
+    "label": "B \u2014 banner + figure",
+    "file": ".mw/runs/20261124-poi-nav-icone/gen/navleg2/r2-banner.png",
+    "sha256": "2dd1230059b804137c3ae573d5fcc457af36068aa6e0b5608d5b4aefab1cb0d9",
+    "note": "Pi\u00f9 \u201ccompagnia/gilda\u201d, ma verticale e sottile: rischio sparizione a 27px."
+  },
+  {
+    "option": "C",
+    "label": "C \u2014 leader + armored companion",
+    "file": ".mw/runs/20261124-poi-nav-icone/gen/navleg2/r2-duo.png",
+    "sha256": "c7b5b76e05ea345399aa50f386dc87c268e0d07fcfff2b4ed8cb12e589630744",
+    "note": "Narrativa roster forte, ma due soggetti dettagliati competono in piccolo."
+  },
+  {
+    "option": "D",
+    "label": "D \u2014 full trio",
+    "file": ".mw/runs/20261124-poi-nav-icone/gen/navleg2/r-trio-full.png",
+    "sha256": "751fe223a46a353dba7867a1db26b9d238a2fdb0d67b3679521015003735d782",
+    "note": "Leggibile come villaggio/popolazione, troppo affollata per un socket nav da 27px."
+  }
+]

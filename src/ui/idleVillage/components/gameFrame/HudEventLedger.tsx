@@ -23,6 +23,8 @@ export interface HudEvent {
   daysLeft: number;
   /** Where it happens on the map, as fractions of the world canvas (0-1); lets the host focus the camera on it. */
   at?: { x: number; y: number };
+  /** Visual hero-art id when it differs from the runtime row id (mock rows can reuse canonical art). */
+  artId?: string;
   /** The row is mounted but not yet shown: an announcement card is still travelling to it and hands over on arrival. */
   arriving?: boolean;
 }

@@ -737,6 +737,18 @@ const gameFrameStageZonesSchema = z.object({
         .optional(),
     }),
   ),
+  /**
+   * R-416 (Director 2026-12-02): the free-windows minimize control is OFF by
+   * default («attualmente non ci serve più il −»). Kept switchable; when
+   * enabled it seats beside the panel's own close control, never at the rect
+   * corner over the painted frame.
+   */
+  minimizeControl: z.object({
+    enabled: z.boolean(),
+    seat: z.literal('beside-close'),
+    /** Gap between the minimize control and the close control, px. */
+    gapPx: z.number().nonnegative(),
+  }),
 });
 
 /**
@@ -1161,6 +1173,7 @@ const RAW_DEFAULT_GAME_FRAME_CONFIG: GameFrameConfig = {
     strip: { wingRailPx: 32, wingTabPx: { wPx: 32, hPx: 160 }, gapPx: 4, centerTab: { wPx: 160, hPx: 28 }, maxPerZone: 4 },
     authorizedPairs: [['roster', 'villageStash']],
     hysteresisPx: 24,
+    minimizeControl: { enabled: false, seat: 'beside-close', gapPx: 6 },
     panels: {
       roster: {
         zone: 'leftWing',

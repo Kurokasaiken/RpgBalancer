@@ -14,6 +14,20 @@ fast_checks:
 e2e_checks: []
 e2e_trigger_globs: []
 invariants:
+  - id: village-stash-panel.R-420-tint-and-silence
+    source: director-spec
+    source_ref: R-420
+    statement: >-
+      R-420 (Director 2026-12-02 «2 — Con colore»): le alcove vuote affondano (`--skin-stash-empty-filter`/`-opacity`, niente oro); ogni cella con icona dipinta porta un bagliore interno nel colore dell'oggetto (`stashItemTint` → tabella generata `stashIconTints.ts` da `scripts/hud-real/build-stash-icon-tints.py`, forza `--skin-stash-item-tint-mix`).
+    test_refs:
+      - tests/unit/idleVillage/r420RosterStashVivid.test.tsx
+  - id: village-stash-panel.R-419-icon-fill
+    source: director-spec
+    source_ref: R-419
+    statement: >-
+      R-419 (Director 2026-12-02 «1 — dentro i pannelli»): l'icona dipinta della cella è `STASH_CELL_ICON_K`·w (≥34px a w=320) e il badge ×N è la chip compatta (12px, soglia testi HUD) seduta sull'angolo basso-destro, mai sopra l'icona.
+    test_refs:
+      - tests/unit/idleVillage/r419HudLegibility.test.tsx
   - id: PLAN-073-stash-dual-mode
     source: plan
     source_ref: PLAN-073
@@ -89,10 +103,12 @@ invariants:
     source: plan
     source_ref: R-353
     statement: >-
-      Nessuna card di dettaglio fissa (ritirata 2026-11-26, Director): ogni item si descrive col tooltip
-      condiviso su hover/focus (nome, effetto, covers, stock). Il click assegna SOLO in modo bound, sulla
-      cella stessa (`stash-item-{id}`, stessa autorità `store.assign`, reject via lastEvent); in read-only
-      il click non fa nulla e non ci sono bottoni. Regola globale: `.windsurf/rules/50-interaction-patterns.md`.
+      Nessuna card di dettaglio fissa (ritirata 2026-11-26, Director): ogni item si descrive con una card
+      tooltip ancorata alla cella su hover/focus — non una colonna/pannello permanente. AMEND R-417
+      (Director 2026-12-03): la card è ricca e può contenere il controllo `Use`; sia il click sulla cella
+      sia `Use` passano alla stessa autorità `store.assign` (primo slot libero, reject via lastEvent).
+      In read-only la cella non muta il ledger e la card non mostra alcun affordance di mutazione.
+      Regola globale: `.windsurf/rules/50-interaction-patterns.md`.
     test_refs:
       - tests/unit/idleVillage/r353StashGrid.test.tsx
   - id: village-stash-panel.INV-5
@@ -123,6 +139,40 @@ invariants:
     test_refs:
       - tests/unit/idleVillage/r353StashGrid.test.tsx
       - tests/unit/idleVillage/skinScope.paintedCtl.test.ts
+  - id: village-stash-panel.INV-7
+    source: director-spec
+    source_ref: R-417
+    statement: >-
+      R-417/PLAN-142 T-005: hover/focus su una cella apre una rich anchored card portaled sopra il pannello
+      (`data-testid="stash-item-card"`), ancorata alla cella senza diventare pannello fisso. La card mostra icona
+      grande, nome, kind localizzato, stock, descrizione, statistiche coperte e hint azione; il controllo `Use`
+      esiste solo in modo bound, esegue la stessa assegnazione first-free-slot del click cella e quando la bag è
+      piena è disabled con `gameFrame.stash.bagFullHint`. La card può essere pinnata e resta aperta finché non
+      viene chiusa esplicitamente; in read-only mantiene lo stesso vocabolario informativo senza `Use`.
+    test_refs:
+      - tests/unit/idleVillage/villageStash.test.tsx
+      - tests/unit/idleVillage/villageStash.itemFace.test.tsx
+  - id: village-stash-panel.INV-9
+    source: director-spec
+    source_ref: R-417
+    statement: >-
+      R-417 correzione Director 2026-12-03 («la stash card non deve nascondere lo stash quando appare, ma
+      lateralmente»): la rich anchored card si ancora al BOX del pannello stash — lato destro preferito,
+      sinistro in fallback, centrata verticalmente e clampata al viewport — e non si sovrappone mai alla
+      griglia che descrive; i colori della card sono la famiglia smalto-verde/oro del frame dipinto,
+      non una superficie lacca piatta.
+    test_refs:
+      - scripts/probes/r417-hud-witness.mjs
+  - id: village-stash-panel.INV-8
+    source: director-spec
+    source_ref: R-417
+    statement: >-
+      R-417/PLAN-142 T-006: ogni quantità resta un badge dedicato ad alto contrasto dentro il pozzetto
+      (`data-qty-badge`, `×N`, mai un contatore capacità X/Y) e i filtri icon-only dello stash spiegano la
+      propria funzione con la grammatica `HudTooltip` su hover/focus, senza `title` nativo. Le categorie restano
+      solo quelle realmente presenti nel catalogo; niente Resources/Materials finti.
+    test_refs:
+      - tests/unit/idleVillage/villageStash.test.tsx
   - id: expedition-bag-assign.INV-1
     source: plan
     source_ref: PLAN-119

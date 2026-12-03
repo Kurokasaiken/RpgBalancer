@@ -75,6 +75,12 @@ export interface WorldSurfaceEventCardProps {
   onArrive?: () => void;
   /** The host is idle (boot finished): render the card once, invisibly, so its first real show costs nothing. */
   warm?: boolean;
+  /** User clicks confirm normally; trailer mode auto-confirms after the card is armed, without user side-effects. */
+  interactionMode?: 'user' | 'trailer';
+  /** Trailer-only delay before the first-class auto-confirm. */
+  autoConfirmDelayMs?: number;
+  /** Whether the landing thud may create/resume WebAudio. Trailer captures default this off. */
+  audioEnabled?: boolean;
 }
 
 type Stage = 'idle' | 'modal' | 'peeling' | 'falling' | 'marching' | 'done';
@@ -198,6 +204,9 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
   rowSelector,
   onArrive,
   warm = false,
+  interactionMode = 'user',
+  autoConfirmDelayMs = 0,
+  audioEnabled = true,
 }) => {
   const { t } = useTranslation('idleVillage');
   const [stage, setStage] = useState<Stage>('modal');
@@ -268,15 +277,28 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
     /* Pre-create the thud AudioContext while the card idles in `modal` waiting
      * for the player: the constructor blocks the main thread, so it must never
      * run inside the landing animation (PLAN-034 T-008). */
+    if (!audioEnabled || !visible) return undefined;
     const warm = window.setTimeout(() => ensureThudAudioContext(), 300);
     return () => window.clearTimeout(warm);
-  }, []);
+  }, [audioEnabled, visible]);
 
   /* Once the host is idle, mount the case invisibly for a moment so layout, filter raster and GPU upload are paid now. */
   useEffect(() => {
     if (!warm) return undefined;
     setWarming(true);
-    const timer = window.setTimeout(() => setWarming(false), WARM_MS);
+    try {
+      performance.mark('world-event-card-warm:start');
+    } catch {
+      /* marks are best-effort */
+    }
+    const timer = window.setTimeout(() => {
+      setWarming(false);
+      try {
+        performance.mark('world-event-card-warm:end');
+      } catch {
+        /* marks are best-effort */
+      }
+    }, WARM_MS);
     return () => window.clearTimeout(timer);
   }, [warm]);
 
@@ -310,7 +332,7 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
         onArriveRef.current?.();
       }, MORPH_MS);
       const timer = window.setTimeout(() => {
-        playThud();
+        if (audioEnabled) playThud();
         if (screenMode) {
           onLandRef.current?.();
           setStage('done');
@@ -332,7 +354,7 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
       return () => window.clearTimeout(timer);
     }
     return undefined;
-  }, [stage, screenMode, landingSelector, rowSelector, cardScale]);
+  }, [stage, screenMode, landingSelector, rowSelector, cardScale, audioEnabled]);
 
   /* The design-system card has no `disabled` seam (and is not ours to extend here): until the card has fully
    * appeared its own action button is disabled from outside, so it neither looks nor acts armed (R-234). */
@@ -341,25 +363,38 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
     if (button) button.disabled = !armed;
   });
 
-  const handleAction = useCallback(() => {
+  const confirmCard = useCallback((mode: 'user' | 'trailer') => {
     if (stage !== 'modal' || !armed) return;
-    trackTelemetryEvent('world_surface_event_ack', {
-      eventType: 'world_surface_event_ack',
-      data: { event: 'goblin_invasion', daysLeft },
-      context: 'world-surface-event-card',
-      timestamp: Date.now(),
-      metadata: {},
-    });
-    // Resume the shared thud context inside the player's gesture (autoplay policy);
-    // if the warm-up hasn't run yet this also creates it here, off the landing path.
-    void ensureThudAudioContext()?.resume();
+    if (mode === 'user') {
+      trackTelemetryEvent('world_surface_event_ack', {
+        eventType: 'world_surface_event_ack',
+        data: { event: 'goblin_invasion', daysLeft },
+        context: 'world-surface-event-card',
+        timestamp: Date.now(),
+        metadata: {},
+      });
+      // Resume the shared thud context inside the player's gesture (autoplay policy);
+      // if the warm-up hasn't run yet this also creates it here, off the landing path.
+      if (audioEnabled) void ensureThudAudioContext()?.resume();
+    }
     // Screen mode: the sticker starts exactly on the goblin of the case, whatever the case's parallax is doing.
     const source = screenMode ? rootRef.current?.querySelector<HTMLElement>('[data-testid="goblin-window-sticker"]') : null;
     const anchor = rootRef.current?.getBoundingClientRect();
     startPose.current = source && anchor ? poseOf(source, anchor, true) : null;
     onComplete?.();
     setStage('peeling');
-  }, [stage, armed, onComplete, daysLeft, screenMode]);
+  }, [stage, armed, onComplete, daysLeft, screenMode, audioEnabled]);
+
+  const handleAction = useCallback(() => confirmCard('user'), [confirmCard]);
+
+  /* PLAN-143 T-006: trailer capture uses the same visual transition as the user
+   * path, but its confirmation is a first-class timer — no synthetic click,
+   * telemetry, autoplay gesture or gameplay mutation inside the card. */
+  useEffect(() => {
+    if (interactionMode !== 'trailer' || stage !== 'modal' || !armed || autoConfirmDelayMs < 0) return undefined;
+    const timer = window.setTimeout(() => confirmCard('trailer'), autoConfirmDelayMs);
+    return () => window.clearTimeout(timer);
+  }, [interactionMode, stage, armed, autoConfirmDelayMs, confirmCard]);
 
   /* The sticker takes over the goblin the moment the peel starts: it is mounted at its card position and the window
    * hides its own goblin, so the two never show together (the old mount at `falling` drew both for ~0.5 s). */
@@ -402,6 +437,7 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
               ariaLabel={String(t('world.goblinInvasion.title'))}
               peeled={stage === 'peeling'}
               goblinHidden={stickerDetached}
+              staticEffects={stage === 'falling' || stage === 'marching' || stage === 'done'}
               style={{
                 position: 'absolute',
                 top: '50%',
@@ -435,6 +471,7 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
     return (
       <div
         aria-hidden
+        data-testid="world-event-card-warm"
         style={{ position: 'absolute', left: screenAnchor.left, top: screenAnchor.top, width: 0, height: 0, zIndex, opacity: 0.01, pointerEvents: 'none' }}
       >
         <div style={{ position: 'absolute', left: 0, top: 0, width: 0, height: 0, transform: `scale(${cardScale})` }}>{modalBody}</div>
@@ -477,6 +514,8 @@ export const WorldSurfaceEventCard: React.FC<WorldSurfaceEventCardProps> = ({
     <div
       ref={rootRef}
       data-testid="world-event-card"
+      data-stage={stage}
+      data-armed={armed ? 'true' : 'false'}
       style={{
         position: 'absolute',
         left: screenAnchor ? screenAnchor.left : worldCenter.x,

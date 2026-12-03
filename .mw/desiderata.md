@@ -2039,3 +2039,68 @@ visual-fork offline con mare pulito, reef sparsi e reef+luoghi latenti;
 <!-- REQ:v39-no-baked-ships -->nessuna nave viene cotta nel dipinto: navi e rotte restano
 dinamiche.
 
+
+## v40 — Cielo del tempo: stagioni vere e meteo regionale nella miniatura HUD
+
+**Status:** `FROZEN`
+**Date:** 2026-12-03
+**Authorized by:** Fausto — *"plan multi ai web"* (avallo sulla candidata presentata in
+sessione + metodo di pianificazione, precedente R-179/v59)
+
+### User-stated (parole del Director)
+
+1. *«nel componente del tempo, dove c'è il coso che tiene il sole, dietro ha una specie
+   di "cielo". dovremmo fare diversi cicli dove facciamo vedere magari una versione
+   diversa ogni tanto. Freddo, pioggia, neve, autunno, estate, ecc»* — il cielo dietro
+   il quadrante sole/luna (miniatura sky wheel della barra del tempo, PLAN-137) cicla
+   tra varianti visive stagionali e meteo.
+2. *«il gioco avrà diversi punti di meteo, non è che se piove ovunque nella mappa. Ma
+   magari facciamo che se almeno in un punto piove, o nevica, ecc allora lo mostriamo?»*
+   — il meteo è regionale; la miniatura mostra il meteo se **almeno una regione** ha un
+   evento attivo.
+3. *«Se un giorno dura 1 min, un anno è 6 ore»* — anno di gioco = 360 giorni = 6 ore reali.
+4. *«quindi possiamo fare sia stagioni che eventi atmosferici "veri"»* — entrambi i
+   sistemi: stagioni legate al calendario **ed** eventi meteo reali (non varietà
+   decorativa casuale).
+
+### AI inference (derivata, marcata come tale)
+
+5. Quattro stagioni di ~90 giorni di gioco ciascuna (~90 min reali); le transizioni sono
+   blend graduali su più giorni, mai tagli netti.
+6. Gerarchia visiva: la stagione definisce la base del cielo (palette, luce, umore);
+   l'evento meteo è un overlay che la sovrascrive temporaneamente quando attivo.
+7. Config-first: durate, palette, tipi di meteo e regole di priorità in config
+   (`src/balancing/config/**` con schema Zod), niente valori hardcoded.
+8. Visual-fork card obbligatoria prima del piano di produzione (gate PLAN-047): come si
+   leggono stagione e meteo in pochi pixel di miniatura.
+9. Le varianti devono essere grossolane — umore/tinta dominante e pochi elementi grandi
+   (fiocchi, gocce, foglie) — perché la miniatura è piccolissima e il dettaglio fine
+   diventerebbe rumore.
+
+### Cosa questo NON autorizza
+
+- nessuna modifica al gameplay o agli effetti delle meccaniche esistenti;
+- nessuna simulazione meteo regionale completa se il perimetro approvato la esclude;
+- nessuna implementazione senza visual-fork offline e ruling esplicito.
+
+### Still unresolved
+
+- perimetro della prima iterazione: solo miniatura HUD alimentata da stagioni + stato
+  meteo minimo, oppure anche simulazione regionale completa sulla mappa;
+- quali eventi meteo nel primo batch (pioggia, neve, nebbia, temporale, freddo intenso…);
+- regola di priorità quando più regioni hanno meteo diverso attivo;
+- se/come il meteo diventa visibile sulla mappa stessa e quando;
+- se la sky wheel nord della mappa (oggi OFF per R-398) entra nel perimetro.
+
+**Formulazione approvata (FROZEN):**
+<!-- REQ:v40-seasons-true -->le stagioni sono una funzione del calendario di gioco
+(anno = 360 giorni = 6 ore reali), con transizioni graduali blendate su più giorni;
+<!-- REQ:v40-weather-regional -->il meteo è regionale: eventi atmosferici veri legati a
+regioni/punti della mappa, non un meteo globale uniforme;
+<!-- REQ:v40-hud-any-region -->la miniatura del cielo nella barra del tempo mostra
+l'evento meteo se almeno una regione ne ha uno attivo, come overlay sopra la base
+stagionale;
+<!-- REQ:v40-config-first -->durate, palette, tipi di meteo, priorità e soglie vivono in
+config validato, mai hardcoded nel componente;
+<!-- REQ:v40-fork-first -->prima di qualsiasi produzione serve una visual-fork offline
+sulla leggibilità di stagione+meteo nella miniatura.

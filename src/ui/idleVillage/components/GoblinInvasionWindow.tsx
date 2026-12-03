@@ -31,6 +31,11 @@ export interface GoblinInvasionWindowProps {
    * Only the caller knows when the sticker has taken over.
    */
   goblinHidden?: boolean;
+  /**
+   * Render the same case without live refraction/parallax/particles. Used while the card folds into its ledger row:
+   * the detail is invisible at that scale, but re-rastering it every frame is the expensive path.
+   */
+  staticEffects?: boolean;
 }
 
 const W = 520;
@@ -185,12 +190,14 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
   goblinImageWithBorder = defaultGoblinImageWithBorder,
   peeled: peeledProp,
   goblinHidden = false,
+  staticEffects = false,
 }) => {
   const [internalPeeled, setInternalPeeled] = useState(false);
   const isPeeled = peeledProp !== undefined ? peeledProp : internalPeeled;
   const [mx, setMx] = useState(0);
   const [my, setMy] = useState(0);
   const reduced = useReducedMotion();
+  const effectsReduced = reduced || staticEffects;
   const rootRef = useRef<HTMLDivElement>(null);
   const uid = React.useId().replace(/:/g, '');
   const glassFilterId = `f-glass-${uid}`;
@@ -214,8 +221,8 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
       ref={rootRef}
       className={className}
       onClick={() => peeledProp === undefined && setInternalPeeled((p) => !p)}
-      onPointerMove={reduced ? undefined : handlePointerMove}
-      onPointerLeave={reduced ? undefined : handleLeave}
+      onPointerMove={effectsReduced ? undefined : handlePointerMove}
+      onPointerLeave={effectsReduced ? undefined : handleLeave}
       style={{
         position: 'relative',
         width: W,
@@ -412,7 +419,7 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
           height: INNER_H,
           borderRadius: RX - 8,
           overflow: 'hidden',
-          transform: reduced
+          transform: effectsReduced
             ? 'none'
             : `perspective(900px) rotateX(calc(var(--my) * -2deg)) rotateY(calc(var(--mx) * 3deg))`,
           zIndex: 4,
@@ -429,10 +436,10 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             left: '-4%',
             top: '-4%',
             objectFit: 'cover',
-            transform: reduced
+            transform: effectsReduced
               ? 'none'
               : `translate3d(calc(var(--mx) * 6px), calc(var(--my) * 3px), 0)`,
-            filter: reduced ? 'none' : `url(#${glassFilterId})`,
+            filter: effectsReduced ? 'none' : `url(#${glassFilterId})`,
           }}
         />
         <div
@@ -452,10 +459,10 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             height: '100%',
             objectFit: 'contain',
             opacity: goblinHidden ? 0 : 1,
-            transform: reduced
+            transform: effectsReduced
               ? 'none'
               : `translate3d(calc(var(--mx) * 18px), calc(var(--my) * 12px), 0)`,
-            filter: reduced ? 'none' : `url(#${glassFilterId})`,
+            filter: effectsReduced ? 'none' : `url(#${glassFilterId})`,
           }}
         />
         <img
@@ -471,14 +478,14 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             clipPath: isPeeled
               ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
               : 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)',
-            transition: reduced ? 'none' : (isPeeled ? 'clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1)' : 'clip-path 0.08s ease-out'),
-            transform: reduced
+            transition: effectsReduced ? 'none' : (isPeeled ? 'clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1)' : 'clip-path 0.08s ease-out'),
+            transform: effectsReduced
               ? 'none'
               : `translate3d(calc(var(--mx) * 18px), calc(var(--my) * 12px), 0)`,
-            filter: reduced
+            filter: effectsReduced
               ? 'none'
               : (isPeeled
-                  ? `url(#${glassFilterId}) drop-shadow(8px 0 18px rgba(0,0,0,0.55))`
+                  ? 'drop-shadow(8px 0 18px rgba(0,0,0,0.55))'
                   : `url(#${glassFilterId})`),
           }}
         />
@@ -495,11 +502,11 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             filter: 'blur(22px)',
             mixBlendMode: 'screen',
             opacity: 1.0,
-            animation: reduced ? 'none' : 'window-light-breathe 6s ease-in-out infinite',
-            transform: reduced
+            animation: effectsReduced || isPeeled ? 'none' : 'window-light-breathe 6s ease-in-out infinite',
+            transform: effectsReduced
               ? 'rotate(18deg)'
               : 'rotate(18deg) translate3d(calc(var(--mx) * -24px), calc(var(--my) * -18px), 0)',
-            transition: reduced ? 'none' : 'transform 100ms ease-out',
+            transition: effectsReduced ? 'none' : 'transform 100ms ease-out',
             pointerEvents: 'none',
             zIndex: 6,
           }}
@@ -530,15 +537,15 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             mixBlendMode: 'screen',
             pointerEvents: 'none',
             zIndex: 5,
-            transform: reduced
+            transform: effectsReduced
               ? 'none'
               : 'translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0)',
-            transition: reduced ? 'none' : 'transform 100ms ease-out',
+            transition: effectsReduced ? 'none' : 'transform 100ms ease-out',
           }}
         />
 
         {/* Dust motes */}
-        <DustCanvas mx={mx} my={my} active={!reduced} />
+        <DustCanvas mx={mx} my={my} active={!effectsReduced && !isPeeled && !goblinHidden} />
 
         {/* Glass — derived from WanderlustMedalOverlay convex crystal */}
         <svg
@@ -552,10 +559,10 @@ export const GoblinInvasionWindow: React.FC<GoblinInvasionWindowProps> = ({
             borderRadius: RX - 8,
             pointerEvents: 'none',
             zIndex: 8,
-            transform: reduced
+            transform: effectsReduced
               ? 'none'
               : `translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px), 0)`,
-            transition: reduced ? 'none' : 'transform 100ms ease-out',
+            transition: effectsReduced ? 'none' : 'transform 100ms ease-out',
           }}
           aria-hidden="true"
         >

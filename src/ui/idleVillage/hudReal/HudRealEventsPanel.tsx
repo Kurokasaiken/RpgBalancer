@@ -91,7 +91,9 @@ export const HudRealEventsPanel: React.FC<HudRealEventsPanelProps> = ({
   const slotIds = ['all', ...slotTypes.map((type) => type.id)];
 
   const rows = useMemo(() => {
-    const visible = events.filter((event) => !event.arriving);
+    /* Rows arriving from the event card stay mounted but invisible: the card
+     * measures this exact row for its fold morph, then the row fades in. */
+    const visible = events;
     const filtered = filter === 'all' ? visible : visible.filter((event) => event.typeId === filter);
     return [...filtered].sort((a, b) => priority(a) - priority(b) || a.daysLeft - b.daysLeft);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -207,7 +209,10 @@ export const HudRealEventsPanel: React.FC<HudRealEventsPanelProps> = ({
                 key={event.id}
                 type="button"
                 data-events-panel-row={event.id}
+                data-event-id={event.id}
                 data-event-type={event.typeId}
+                aria-hidden={event.arriving || undefined}
+                tabIndex={event.arriving ? -1 : 0}
                 onClick={() => onSelect?.(event)}
                 style={{
                   position: 'relative',
@@ -217,8 +222,11 @@ export const HudRealEventsPanel: React.FC<HudRealEventsPanelProps> = ({
                   padding: 0,
                   border: 0,
                   background: 'transparent',
-                  cursor: onSelect ? 'pointer' : 'default',
+                  cursor: onSelect && !event.arriving ? 'pointer' : 'default',
                   textAlign: 'left',
+                  opacity: event.arriving ? 0 : 1,
+                  transition: 'opacity 280ms ease-out',
+                  pointerEvents: event.arriving ? 'none' : 'auto',
                 }}
               >
                 <img src={PANEL.assets.row} alt="" draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />

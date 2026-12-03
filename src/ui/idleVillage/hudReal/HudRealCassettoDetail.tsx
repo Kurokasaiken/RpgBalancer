@@ -77,7 +77,9 @@ export const HudRealCassettoDetail: React.FC<HudRealCassettoDetailProps> = (p) =
       successPct: sim?.outcomePct.reward,
       /* OB-7 app-5 (Director 2026-11-21): chest scale mirrors the skull scale — level from the POI's authored
        *  offer tier (main=5/5 lit, normal=3/5). */
-      rewardLevel: p.poi?.tier === 'main' ? 5 : p.poi?.tier === 'normal' ? 3 : undefined,
+      /* R-421 (Director 2026-12-02 «Forzieri + oro piccolo»): the chest scale is painted again, so an unauthored tier
+       *  must not read as «no reward» — it falls back to `normal`, the same default the map marker uses (MapQuestPoi). */
+      rewardLevel: (p.poi?.tier ?? 'normal') === 'main' ? 5 : 3,
       rewardLevelMax: 5,
       /* Director 2026-11-20 «vignetta da quest»: the scenario's own cover
        *  art — the per-quest painted illustration at the head of the

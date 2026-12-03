@@ -27,7 +27,7 @@ export type EngravedIconId =
   | 'role-leader' | 'role-member' | 'role-bodyguard' | 'role-scout' | 'status-wound' | 'status-fallen'
   // oggetti usati dalle finestre HUD
   | 'ico-scroll' | 'ico-axe' | 'ico-gust' | 'ico-chest' | 'ico-pouch' | 'ico-cup' | 'ico-vial' | 'ico-spark'
-  | 'ico-target' | 'ico-grapnel' | 'ico-salve' | 'ico-banner' | 'ico-dot'
+  | 'ico-target' | 'ico-grapnel' | 'ico-salve' | 'ico-banner' | 'ico-dot' | 'ico-bolt'
   | 'ico-compass' | 'ico-swords' | 'ico-cycle';
 
 const EO = { fillRule: 'evenodd', clipRule: 'evenodd' } as const;
@@ -334,6 +334,8 @@ const GLYPHS: Record<EngravedIconId, React.ReactNode> = {
   /* Plain marker dot — the Director's stamina glyph on roster bars
    *  (reference: heart for HP, dot for stamina). */
   'ico-dot': <circle cx="12" cy="12" r="5.4" />,
+  /* Lightning bolt — stamina/energy glyph in the R-417 roster row mockup. */
+  'ico-bolt': <path d="M13.8 2.2 5.4 13.4h4.9l-1.5 8.4 8.8-11.6h-5z" />,
 
   /* Cassetto journey legs (R-378 rev2, Director 2026-11-24 «i glifi dei villaggi nn vanno bene, guarda
    *  cm era il mockup» — mockup-cassetto-goblin-v3.webp): compass rose = the march out, crossed swords

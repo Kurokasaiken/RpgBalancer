@@ -35,6 +35,12 @@ describe('createGamePerfProbe', () => {
     expect(probe.report().marks.a).toBeTypeOf('number');
   });
 
+  it('exposes the canonical budgets without duplicating them in witnesses', () => {
+    const probe = createGamePerfProbe();
+    expect(probe.budgets.gestureP95MaxMs).toBe(33);
+    expect(probe.budgets.headless.p95Multiplier).toBeGreaterThan(1);
+  });
+
   it('end() closes the most recent open segment and reset() clears', () => {
     const probe = createGamePerfProbe();
     probe.begin('one');
