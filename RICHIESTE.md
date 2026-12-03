@@ -18,6 +18,16 @@ Triage 2026-10-12 (R-156): 28 voci chiuse su evidenza kanban/artefatto — `cont
 
 ---
 
+## R-425 — Tempo: regressioni del body e controlli interni da allineare agli slot di Eventi aperto
+
+**Stato:** in corso
+
+**Richiesta (verbatim, 2026-12-03):** *"c'è stata una regressione nel \"body\" del compoente tempo. Vedi queste imperfezioni? e anche i componenti interni nn sn quelli corretti. dovrebbero essere quelli che sn dentro il componente Eventi quando è aperto"*
+
+**Contesto:** screenshot allegato dal Director sul controllo `×4`: imperfezioni visive nel corpo/vestizione del componente Tempo e controlli rotondi interni non conformi; riferimento atteso = gli slot/controlli dipinti dentro il componente Eventi quando è aperto. Intervento limitato alla regressione visiva del Tempo, senza redesign non avallato.
+
+---
+
 ## R-424 — Roster: fondo nero, pattern a olio nelle card, frame sopra, via il filo verde
 
 **Stato:** in corso (in attesa di ok visivo; niente commit)
